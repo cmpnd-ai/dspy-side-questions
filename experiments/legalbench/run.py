@@ -1,28 +1,19 @@
-"""Side-question optimizer on one LegalBench subtask with 3-fold outer cross-validation.
-
-Usage: run_legalbench.py <task> [proposals per fold] [folds]
-Every row gets one held-out prediction. Inside each fold, the non-test rows split 2:1 into train and val.
-"""
+"""LegalBench subtasks: task configs, data loading and stratified folds."""
 
 import csv
-import json
 import os
 import random
 import sys
-import time
 
 sys.path.insert(0, "/Users/dbreunig/Development/cmpnd/dspy-question-decompose")
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/
 
-import numpy as np
-import dspy
 from dotenv import dotenv_values
 
 env = dotenv_values("/Users/dbreunig/Development/cmpnd/grand-comfort-bench/.env")
 os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
 os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
 
-from sideq import DSPyJevBackend, Question, SideQuestionOptimizer, encode_labels, task_context_from_signature
 
 YN = {"Yes": "Yes.", "No": "No."}
 TASKS = {
@@ -117,63 +108,3 @@ def stratified_folds(rows, k, seed):
         fold[i] = pos % k
     return fold
 
-
-def main(task, budget=3, k=3):
-    cfg = TASKS[task]
-    rows = load(task)
-    key = cfg["key"]
-    crit = cfg.get("criteria", YN)
-    core = Question("answer", cfg["question"], "choice", crit)
-    sig = dspy.Signature({key: (str, dspy.InputField(desc=cfg["input_desc"])),
-                          "answer": (DSPyJevBackend.annotation(core), dspy.OutputField(desc=cfg["question"]))},
-                         cfg["instructions"])
-    jev = dspy.LM("typesafe:jev-latest")
-    teacher_lm = dspy.LM("openai/gpt-6.1-sol")
-    backend = DSPyJevBackend(sig, jev)
-    outer = stratified_folds(rows, k, f"{task}-outer")
-    out = {"task": task, "n": len(rows), "labels": list(crit), "folds": [], "rows": []}
-    for f in range(k):
-        test = [r for r, o in zip(rows, outer) if o == f]
-        rest = [r for r, o in zip(rows, outer) if o != f]
-        inner = stratified_folds(rest, 3, f"{task}-inner-{f}")
-        train = [r for r, o in zip(rest, inner) if o != 0]
-        val = [r for r, o in zip(rest, inner) if o == 0]
-        opt = SideQuestionOptimizer(reflection_lm=teacher_lm, max_questions=10, max_metric_calls=None,
-                                    max_proposals=budget, class_weight="balanced", seed=f,
-                                    display_progress_bar=False)
-        t0, c0, h0 = time.time(), backend.calls, len(teacher_lm.history)
-        program = opt.compile(core, backend, [key], "answer", train, val,
-                              task_context=task_context_from_signature(sig))
-        P = program.prober
-        core_te = P.answers(test, [core])[0]
-        side_te = P.side_matrix(test, program.questions)
-        base_te = program.baseline.predict(core_te, np.zeros((len(test), 0)))
-        final_te = program.combiner.predict(core_te, side_te)
-        y = encode_labels(core, test, "answer")
-        for i, r in enumerate(test):
-            out["rows"].append({"index": r["index"], "fold": f, "y": int(y[i]), "raw": core_te[i].tolist(),
-                                "baseline": base_te[i].tolist(), "final": final_te[i].tolist()})
-        acc = lambda p: float((p.argmax(1) == y).mean())
-        fold_info = {
-            "fold": f, "n_train": len(train), "n_val": len(val), "n_test": len(test),
-            "seconds": round(time.time() - t0), "jev_calls": backend.calls - c0,
-            "teacher_calls": len(teacher_lm.history) - h0,
-            "candidates": [c["side_questions"] for c in program.gepa_result.candidates],
-            "val_scores": program.gepa_result.val_aggregate_scores,
-            "questions": [q.to_side_json() for q in program.questions],
-            "weights": program.combiner.side_weights(),
-            "combiner": {"coef": program.combiner.coef, "intercept": program.combiner.intercept},
-            "test_acc": {"raw": acc(core_te), "baseline": acc(base_te), "final": acc(final_te)},
-        }
-        out["folds"].append(fold_info)
-        print(task, f, fold_info["test_acc"], f"{fold_info['seconds']}s jev={fold_info['jev_calls']} "
-              f"teacher={fold_info['teacher_calls']} kept={len(program.questions)}", flush=True)
-    out["jev_prompt_tokens"] = sum((h.get("usage") or {}).get("prompt_tokens", 0) or 0 for h in jev.history)
-    out["teacher_usage"] = [h.get("usage") for h in teacher_lm.history]
-    os.makedirs(f"{S}/legalbench/results/latest", exist_ok=True)
-    json.dump(out, open(f"{S}/legalbench/results/latest/{task}.json", "w"), indent=1, default=str)
-    print(task, "DONE", flush=True)
-
-
-if __name__ == "__main__":
-    main(sys.argv[1], *(int(a) for a in sys.argv[2:]))
