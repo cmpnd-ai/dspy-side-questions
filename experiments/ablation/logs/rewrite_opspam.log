@@ -1,0 +1,12 @@
+opspam: rewritten core question:
+Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the following cues together rather than treating any one as decisive. The strongest evidence for Truthful is a compressed, conversational, quick-message style with fragments, shorthand, asides, or abrupt informal observations—not merely a typo, exclamation mark, or first-person wording. Strong evidence for Deceptive is a review dominated by broad evaluations of quality, comfort, cleanliness, service, or location rather than concrete observations, transactions, or incidents. A named booking website, travel operator, airline arrangement, or rewards program actually used to arrange the stay is strong evidence for Truthful. A connected narrative of incidents, actions, and consequences favors Deceptive, unlike a simple list of hotel observations. An unfavorable overall verdict also favors Deceptive. Specific spatial relationships, such as what a room faces or what lies across the street, favor Truthful; generic location praise does not. Weaker Truthful cues include concrete drawbacks in a favorable review or concrete positives in an unfavorable one, comparisons with the author's own previous hotel stays, and a substantial focus on how employees treated the reviewer. Detailed physical descriptions of materials, colors, components, equipment, or particular damage or dirt provide a weak Deceptive cue, unlike general quality or size descriptions or merely naming amenities.
+
+Answer options: {"Deceptive": "Fabricated by someone who did not stay at the hotel.", "Truthful": "Written by a real guest about an actual stay."}
+
+opspam: train 640, test 640; 10 side questions folded in; metric accuracy
+  plain            0.573   vs plain_refit -0.084 [-0.130, -0.037]
+  plain_refit      0.658   vs plain_refit +0.000 [+0.000, +0.000]
+  rewritten        0.731   vs plain_refit +0.073 [+0.031, +0.117]
+  rewritten_refit  0.759   vs plain_refit +0.102 [+0.059, +0.139]
+  program          0.794   vs plain_refit +0.136 [+0.094, +0.175]
+  cost rewritten  tokens in 623 -> 934  1.5x cost  1.09x time

@@ -1,0 +1,227 @@
+{
+  "questions": [
+    {
+      "name": "explicit_unauthenticated_access",
+      "instructions": "Does `description` explicitly say that an unauthenticated attacker or guest can exploit the vulnerability?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The attacker is described as unauthenticated, anonymous, a guest, or able to attack without logging in.",
+        "false": "Merely calling the attacker remote does not count."
+      }
+    },
+    {
+      "name": "existing_authenticated_access",
+      "instructions": "Does `description` say that the attacker already needs authenticated access to the affected application or service?",
+      "kind": "noul",
+      "criteria": {
+        "true": "An existing attacker login, account, authenticated session, or named account role is a prerequisite.",
+        "false": "A victim's login, an account obtained through exploitation, or mere network reachability does not count."
+      }
+    },
+    {
+      "name": "explicit_powerful_prerequisite",
+      "instructions": "Does `description` explicitly require the attacker to already have administrator, root, System, or other high-privilege access?",
+      "kind": "noul",
+      "criteria": {
+        "true": "These privileges must exist before exploitation. An explicit characterization of the attacker as a high-privilege user also counts.",
+        "false": "Privileges gained through the vulnerability, the vulnerable service's execution identity, and a victim administrator's privileges do not count. A content-role title alone does not count."
+      }
+    },
+    {
+      "name": "attacker_content_contribution",
+      "instructions": "Does `description` place the attacker's malicious input in content that users create within the application, such as comments, posts, records, or attachments?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The attacker contributes application content through a user-facing workflow.",
+        "false": "A crafted network packet, a URL sent to a victim, or a standalone file opened in a desktop program does not count as application content contribution."
+      }
+    },
+    {
+      "name": "management_function_surface",
+      "instructions": "Is the vulnerable feature in `description` used to manage application settings, device configuration, database operations, or system diagnostics?",
+      "kind": "noul",
+      "criteria": {
+        "true": "This asks about the feature's purpose, even when the description leaves its access controls unspecified.",
+        "false": "Ordinary browsing, purchasing, commenting, or viewing content does not count."
+      }
+    },
+    {
+      "name": "attacker_local_execution",
+      "instructions": "Does `description` describe exploitation from an attacker-controlled process or application already running on the affected host?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Local attacker code, an attacker app, or attacker operations on shared host memory count.",
+        "false": "Code execution achieved as the attack's result and a victim application processing externally supplied input do not count."
+      }
+    },
+    {
+      "name": "linux_kernel_component",
+      "instructions": "Is the vulnerable component identified in `description` as part of the Linux kernel?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "persistent_script_injection",
+      "instructions": "Does `description` describe stored cross-site scripting, where attacker-supplied content is saved and later rendered as executable script?",
+      "kind": "noul",
+      "criteria": {
+        "true": "An explicit Stored XSS label counts even when the storage workflow is omitted.",
+        "false": "Reflected XSS and descriptions that mention only generic XSS without indicating persistence do not count."
+      }
+    },
+    {
+      "name": "victim_action_attack_path",
+      "instructions": "Does `description` describe a victim triggering the attack by opening attacker-supplied material or carrying out a forged request?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Examples include opening a malicious document, following a crafted link, or being induced to submit a CSRF request. An explicit CSRF label counts.",
+        "false": "Merely viewing previously injected application content does not count unless the description identifies a crafted link or other attacker-induced action."
+      }
+    },
+    {
+      "name": "authentication_defeat",
+      "instructions": "Does `description` identify a way for the attacker to defeat login authentication, such as bypassing token validation or using hard-coded credentials?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The flaw supplies or circumvents proof of identity that would ordinarily be needed to log in.",
+        "false": "An authorization flaw that lets an already logged-in user exceed their permissions does not by itself count."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.0,
+        -0.2878746950840047,
+        0.0,
+        0.6351366746815107,
+        -2.2172399007174217,
+        0.0,
+        -1.2554934453483078,
+        -0.5729090277159244,
+        -0.7539117633087986,
+        -1.4273512528057712,
+        -0.12765607894358855,
+        2.1223566164341605,
+        0.0
+      ],
+      [
+        -0.09927959093146561,
+        0.03725368234955942,
+        -0.19735533290876875,
+        -2.044378013470334,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.7027765991560122,
+        1.7960114932585656,
+        2.227223317640495,
+        0.0,
+        0.3485571009456918
+      ],
+      [
+        0.38423038344788896,
+        0.0,
+        0.011805939899205685,
+        0.0,
+        2.0098378896665094,
+        7.390555704623686,
+        1.6918657820255656,
+        0.59022999992137,
+        0.0,
+        0.0,
+        0.0,
+        -2.177149529899379,
+        -2.87198961632355
+      ]
+    ],
+    "intercept": [
+      1.2707605454366981,
+      -0.5125053257447085,
+      -0.7582552196921571
+    ],
+    "n_core": 3,
+    "n_side": 10,
+    "n_levels": 0,
+    "knots": []
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the CVSS v3.1 base metrics of a software vulnerability from its description.",
+      "fields": [
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "Privileges Required:",
+          "description": "What privileges must the attacker already hold before the attack?"
+        },
+        {
+          "prefix": "Explicit Unauthenticated Access:",
+          "description": "Does `description` explicitly say that an unauthenticated attacker or guest can exploit the vulnerability?"
+        },
+        {
+          "prefix": "Existing Authenticated Access:",
+          "description": "Does `description` say that the attacker already needs authenticated access to the affected application or service?"
+        },
+        {
+          "prefix": "Explicit Powerful Prerequisite:",
+          "description": "Does `description` explicitly require the attacker to already have administrator, root, System, or other high-privilege access?"
+        },
+        {
+          "prefix": "Attacker Content Contribution:",
+          "description": "Does `description` place the attacker's malicious input in content that users create within the application, such as comments, posts, records, or attachments?"
+        },
+        {
+          "prefix": "Management Function Surface:",
+          "description": "Is the vulnerable feature in `description` used to manage application settings, device configuration, database operations, or system diagnostics?"
+        },
+        {
+          "prefix": "Attacker Local Execution:",
+          "description": "Does `description` describe exploitation from an attacker-controlled process or application already running on the affected host?"
+        },
+        {
+          "prefix": "Linux Kernel Component:",
+          "description": "Is the vulnerable component identified in `description` as part of the Linux kernel?"
+        },
+        {
+          "prefix": "Persistent Script Injection:",
+          "description": "Does `description` describe stored cross-site scripting, where attacker-supplied content is saved and later rendered as executable script?"
+        },
+        {
+          "prefix": "Victim Action Attack Path:",
+          "description": "Does `description` describe a victim triggering the attack by opening attacker-supplied material or carrying out a forged request?"
+        },
+        {
+          "prefix": "Authentication Defeat:",
+          "description": "Does `description` identify a way for the attacker to defeat login authentication, such as bypassing token validation or using hard-coded credentials?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

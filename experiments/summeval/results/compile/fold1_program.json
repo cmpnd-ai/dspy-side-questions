@@ -1,0 +1,188 @@
+{
+  "questions": [
+    {
+      "name": "changed_participant_relationship",
+      "instructions": "Does `summary` assign an action or relationship to a different participant than `document` does?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include changing who acted, who received an action, or who was targeted. A shortened but unambiguous name does not qualify."
+      }
+    },
+    {
+      "name": "unsupported_descriptive_attribute",
+      "instructions": "Does `summary` give a person, place, or object a descriptive attribute that `document` does not support?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Consider occupation, nationality, physical features, condition, or location. Ignore spelling and formatting differences that preserve identity and meaning."
+      }
+    },
+    {
+      "name": "preserved_central_event",
+      "instructions": "Does `summary` accurately describe the central event or situation reported in `document`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The main reported development is accurately represented even if secondary clauses contain mistakes or awkward wording.",
+        "false": "The central development is omitted or materially misrepresented."
+      }
+    },
+    {
+      "name": "independently_supported_clauses",
+      "instructions": "Does `summary` contain a complete factual clause that is directly supported by a passage in `document`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The clause preserves the source's subject and assertion. Matching isolated words or names is insufficient."
+      }
+    },
+    {
+      "name": "caption_supported_content",
+      "instructions": "Does `summary` include factual content supported by an image caption in `document`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include caption-like descriptions embedded in the article text, whether or not the main narrative also supports the content."
+      }
+    },
+    {
+      "name": "broken_sentence_structure",
+      "instructions": "Does `summary` contain a grammatically unfinished or awkwardly joined clause?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include missing sentence components and merged fragments. Lowercasing, token spacing, and punctuation conventions alone do not qualify."
+      }
+    },
+    {
+      "name": "ancillary_publication_content",
+      "instructions": "Does `summary` contain a reader-directed instruction or publication credit?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include navigation prompts, invitations to read related coverage, and contributor credits. Ordinary reporting attributed to a publication does not qualify."
+      }
+    },
+    {
+      "name": "explicitly_qualified_claim",
+      "instructions": "Does `summary` explicitly mark a claim as someone's allegation, belief, expectation, or conditional possibility?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The qualification must appear in the summary itself, such as an accusation attributed to a person or a prediction presented as an expectation."
+      }
+    },
+    {
+      "name": "altered_event_status",
+      "instructions": "Does `summary` change the reported stage of an event from the stage described in `document`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include presenting a proposal as completed, an expected appearance as already occurring, or a historical achievement as belonging to an upcoming event. Ignore harmless tense variation."
+      }
+    },
+    {
+      "name": "merged_source_assertions",
+      "instructions": "Does `summary` join material from separate passages in `document` into a new factual relationship?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The joining creates a connection absent from the source, such as making separately mentioned people joint actors. Merely placing supported facts next to each other does not qualify."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "score",
+    "coef": [
+      1.0813609340058477,
+      -1.0362180961409837,
+      0.5531148880942424,
+      0.21081351299558695,
+      -0.6388632492532956,
+      0.02542915994953076,
+      0.0010568569576064738,
+      -0.6369923424775861,
+      0.06869369102971788,
+      0.5136291234731588,
+      0.604336674266138
+    ],
+    "intercept": [
+      0.03574497639282059
+    ],
+    "n_core": 1,
+    "n_side": 10,
+    "n_levels": 5
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the factual consistency of a summary with its source document. A factually consistent summary contains only statements that are entailed by the source document. A summary that contains facts not found in the document, or facts that contradict it, is less consistent.",
+      "fields": [
+        {
+          "prefix": "Document:",
+          "description": "The source news article."
+        },
+        {
+          "prefix": "Summary:",
+          "description": "A machine-written summary of the article."
+        },
+        {
+          "prefix": "Consistency:",
+          "description": "How factually consistent is the summary with the document?"
+        },
+        {
+          "prefix": "Changed Participant Relationship:",
+          "description": "Does `summary` assign an action or relationship to a different participant than `document` does?"
+        },
+        {
+          "prefix": "Unsupported Descriptive Attribute:",
+          "description": "Does `summary` give a person, place, or object a descriptive attribute that `document` does not support?"
+        },
+        {
+          "prefix": "Preserved Central Event:",
+          "description": "Does `summary` accurately describe the central event or situation reported in `document`?"
+        },
+        {
+          "prefix": "Independently Supported Clauses:",
+          "description": "Does `summary` contain a complete factual clause that is directly supported by a passage in `document`?"
+        },
+        {
+          "prefix": "Caption Supported Content:",
+          "description": "Does `summary` include factual content supported by an image caption in `document`?"
+        },
+        {
+          "prefix": "Broken Sentence Structure:",
+          "description": "Does `summary` contain a grammatically unfinished or awkwardly joined clause?"
+        },
+        {
+          "prefix": "Ancillary Publication Content:",
+          "description": "Does `summary` contain a reader-directed instruction or publication credit?"
+        },
+        {
+          "prefix": "Explicitly Qualified Claim:",
+          "description": "Does `summary` explicitly mark a claim as someone's allegation, belief, expectation, or conditional possibility?"
+        },
+        {
+          "prefix": "Altered Event Status:",
+          "description": "Does `summary` change the reported stage of an event from the stage described in `document`?"
+        },
+        {
+          "prefix": "Merged Source Assertions:",
+          "description": "Does `summary` join material from separate passages in `document` into a new factual relationship?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

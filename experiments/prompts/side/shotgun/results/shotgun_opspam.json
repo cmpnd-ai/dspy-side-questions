@@ -1,0 +1,254 @@
+{
+ "task": "opspam",
+ "shotgun_instructions": "Write yes/no questions whose answers help answer someone's question about many items.\n\nTHE PROBLEM\nSomeone needs one question answered for each of many items, such as forum posts, contract\nclauses or news summaries. They wrote a task description (task) and their question (question).\nA reader goes through the items one at a time. For each item, the reader sees the task\ndescription and the item, reads them once, and answers yes/no questions about what they read.\nThe reader understands language and has good common sense. The reader cannot look anything up,\ntake notes, or work through a problem step by step.\n\nThe reader answers their question for every item and often gets it wrong. You cannot change\ntheir question. You can give the reader more yes/no questions to answer about each item. The\nreader answers each of your questions separately and never sees the answer to any other\nquestion. The answers to your questions, together with the reader's answer to their question,\nthen decide the final answer.\n\nYour job is to write max_questions yes/no questions, all at once, that together gather as much\ninformation as possible about the right answer to their question.\n\nTHINK OF IT AS TWENTY QUESTIONS\nImagine playing twenty questions with one change: you must write down all your questions before\nany are answered. You cannot use one answer to choose the next question. A good list therefore\ncovers the space. Each question splits the possible items in a different direction, and together\nthe answers narrow down what kind of item this is. A question that almost every item answers the\nsame way tells you nothing. A question that repeats another question tells you nothing new. A\nquestion about one unusual detail helps only in the rare game where that detail appears.\n\nAim for:\n- Coverage. Every question should apply to nearly every item, and a sizable share of items should\n  get a yes. A question that is yes for only a few items rarely helps.\n- Information. Each question should split the items along a dimension that matters for their\n  question: an element of a rule in the task description, the topic, the parties, the setting,\n  the kind of document or statement.\n- Supplement. Each question should reveal something that their question and your other questions\n  do not. The reader already answers their question. Rewording it adds nothing, because the\n  reader makes the same mistakes in the new wording.\n\nFor example, suppose their question is \"Is the will valid?\" and the task description says a will\nis valid when the person making it signs it, two witnesses sign it, and the person is of sound\nmind. A good list asks about each part of that rule separately: \"Did the person making the will\nsign it?\", \"Does the text say that witnesses signed the will?\", \"Does the text suggest the person\nwas confused or seriously ill when signing?\" It adds questions that describe the situation: \"Is\nthe will handwritten?\", \"Was the will changed after it was signed?\", \"Is a family member\nchallenging the will?\" Each of these applies to most items. A poor list asks narrow checks drawn\nfrom single mistakes, such as \"Was the will written on a napkin?\"\n\nHOW TO WORK\n1. Before reading the examples, list the factors that decide the answer to their question. Use\n   the task description, their question and its answer options. Include the elements of any rule\n   or definition, and the ways items commonly differ.\n2. Read the examples. Compare the items with poor scores with the items with good scores. Note\n   which factors the reader seems to get wrong, and which kinds of item the reader handles badly.\n3. Write the list. Cover the factors from step 1, and give more questions to the factors behind\n   the mistakes from step 2. Write each question so the reader can answer it from the item alone.\n4. Review the questions asked so far. Each comes with a weight that shows how strongly its answers\n   moved the final answer. A weight near zero means its answers did not help, so replace it with a\n   question about a different factor. Keep questions with large weights unless the examples show\n   they mislead.\n\nHOW TO WRITE EACH QUESTION\nThe reader takes each question literally and answers the question as written. The reader is good\nat common-sense judgments about meaning: the topic, the tone, who is involved, what is described.\nWrite each question so the reader can make that judgment well:\n- Ask one judgment per question. If a question joins two conditions with \"and\", or asks \"does X,\n  and if so does Y\", split it into two questions. The answers are combined afterward.\n- A short list of alternatives is fine when its items are examples of one idea, as in \"Does the\n  post mention rent, a lease, or a security deposit?\" Split the list when its items are separate\n  judgments.\n- Phrase the question so that yes means the property is present. Avoid negations such as \"free\n  of\" or \"does not\", and never use a double negative.\n- Ask about the item directly, and name the item's field in backticks, such as `text`. Avoid\n  questions about a property of a property, and questions that need several steps of reasoning.\n- Make the boundary between yes and no clear. A word such as \"any\" leaves no middle ground.\n- Ask whether something holds. The reader gives the probability of yes, and that probability\n  does not measure how much of something there is.\n- Fill in yes_means and no_means only when the boundary is subtle. Put boundary cases,\n  contrasts and exclusions there, and make them agree with the question. Leave them empty\n  otherwise.\n- Keep counting, arithmetic, numeric comparisons and date ordering out of the questions. The\n  reader does these unreliably.\n- Write every question in your own words. Do not quote or closely paraphrase any one item.\n\nReturn at most max_questions questions. If the questions asked so far are already the best you\ncan do, return them unchanged.",
+ "runs": [
+  {
+   "arm": "base",
+   "rep": 0,
+   "test": 0.7984375,
+   "C": 3.0,
+   "n": 10,
+   "kept": 9,
+   "mean_abs_correlation": 0.174,
+   "yes_rate": 0.251,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+     "weight": 1.555,
+     "yes_rate": 0.148
+    },
+    {
+     "question": "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+     "weight": 0.696,
+     "yes_rate": 0.172
+    },
+    {
+     "question": "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+     "weight": 0.443,
+     "yes_rate": 0.28
+    },
+    {
+     "question": "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+     "weight": 1.471,
+     "yes_rate": 0.083
+    },
+    {
+     "question": "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+     "weight": 1.04,
+     "yes_rate": 0.131
+    },
+    {
+     "question": "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+     "weight": 0.264,
+     "yes_rate": 0.208
+    },
+    {
+     "question": "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+     "weight": 0.329,
+     "yes_rate": 0.255
+    },
+    {
+     "question": "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+     "weight": 0.295,
+     "yes_rate": 0.408
+    },
+    {
+     "question": "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+     "weight": 0.0,
+     "yes_rate": 0.42
+    },
+    {
+     "question": "Does `review` use the hotel's full formal name in its prose?",
+     "weight": 1.835,
+     "yes_rate": 0.405
+    }
+   ]
+  },
+  {
+   "arm": "shotgun",
+   "rep": 0,
+   "test": 0.7609375,
+   "C": 1.0,
+   "n": 10,
+   "kept": 9,
+   "mean_abs_correlation": 0.163,
+   "yes_rate": 0.263,
+   "questions": [
+    {
+     "question": "Does `review` describe a concrete physical arrangement inside the hotel, such as where a fixture sits, how spaces connect, or which part of the building contains a room or facility?",
+     "weight": 1.034,
+     "yes_rate": 0.275
+    },
+    {
+     "question": "Does `review` place the hotel in a specific spatial relationship to a named street, business, attraction, or transit stop?",
+     "weight": 0.85,
+     "yes_rate": 0.173
+    },
+    {
+     "question": "Does `review` offer a concrete tip about how a future guest could handle a practical part of the visit?",
+     "weight": 0.888,
+     "yes_rate": 0.194
+    },
+    {
+     "question": "Does `review` identify a particular booking arrangement, such as a named reservation website, a package, a corporate rate, or a prepaid offer?",
+     "weight": 0.916,
+     "yes_rate": 0.133
+    },
+    {
+     "question": "Does `review` describe a particular physical feature or condition more precisely than ordinary judgments such as clean, dirty, comfortable, spacious, or luxurious?",
+     "weight": 0.472,
+     "yes_rate": 0.723
+    },
+    {
+     "question": "Does `review` frame the visit as a special personal occasion, such as a celebration, romantic escape, or deliberately planned family treat?",
+     "weight": 0.548,
+     "yes_rate": 0.113
+    },
+    {
+     "question": "Does `review` explicitly judge the experience against expectations created by the hotel's luxury image, star rating, advertising, or high price?",
+     "weight": 0.555,
+     "yes_rate": 0.227
+    },
+    {
+     "question": "Does `review` describe a dispute over whether the hotel supplied the reservation or room type the writer requested?",
+     "weight": 0.394,
+     "yes_rate": 0.122
+    },
+    {
+     "question": "Is `review` mainly a series of broad judgments about the hotel rather than descriptions of particular observations or interactions?",
+     "weight": 0.0,
+     "yes_rate": 0.359
+    },
+    {
+     "question": "Does `review` distinguish between particular aspects of the stay that worked well and particular aspects that worked poorly?",
+     "weight": 0.485,
+     "yes_rate": 0.308
+    }
+   ]
+  },
+  {
+   "arm": "base",
+   "rep": 1,
+   "test": 0.75,
+   "C": 3.0,
+   "n": 10,
+   "kept": 10,
+   "mean_abs_correlation": 0.143,
+   "yes_rate": 0.313,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific booking, payment, or billing arrangement the writer personally dealt with?",
+     "weight": 0.557,
+     "yes_rate": 0.252
+    },
+    {
+     "question": "Does `review` explain where a room, object, or hotel facility is situated relative to something else?",
+     "weight": 1.024,
+     "yes_rate": 0.314
+    },
+    {
+     "question": "Does `review` give practical information about using a particular nearby business, parking facility, or public transportation stop?",
+     "weight": 0.533,
+     "yes_rate": 0.117
+    },
+    {
+     "question": "Does `review` include both a favorable observation and an unfavorable observation about the stay?",
+     "weight": 0.361,
+     "yes_rate": 0.395
+    },
+    {
+     "question": "Does `review` use language that sounds like an advertisement for the hotel's luxury, amenities, or ideal guest experience?",
+     "weight": 0.836,
+     "yes_rate": 0.308
+    },
+    {
+     "question": "Does `review` explain the personal circumstances that led the writer to take the trip or choose this hotel?",
+     "weight": 0.249,
+     "yes_rate": 0.434
+    },
+    {
+     "question": "Does `review` characterize hotel staff with broad judgments about their attitude?",
+     "weight": 0.068,
+     "yes_rate": 0.633
+    },
+    {
+     "question": "Does `review` describe a distinctive detail about how hotel equipment or a service procedure worked?",
+     "weight": 1.334,
+     "yes_rate": 0.158
+    },
+    {
+     "question": "Does `review` explicitly acknowledge a limit to what the writer personally used, observed, or knew?",
+     "weight": 0.348,
+     "yes_rate": 0.239
+    },
+    {
+     "question": "Does `review` compare this experience with the writer's own previous hotel stays?",
+     "weight": 0.498,
+     "yes_rate": 0.277
+    }
+   ]
+  },
+  {
+   "arm": "shotgun",
+   "rep": 1,
+   "test": 0.7484375,
+   "C": 1.0,
+   "n": 10,
+   "kept": 10,
+   "mean_abs_correlation": 0.214,
+   "yes_rate": 0.383,
+   "questions": [
+    {
+     "question": "Does `review` express an overall unfavorable opinion of the hotel?",
+     "weight": 0.932,
+     "yes_rate": 0.494
+    },
+    {
+     "question": "Does `review` explicitly describe both a satisfying feature and a disappointing feature of the visit?",
+     "weight": 0.38,
+     "yes_rate": 0.344
+    },
+    {
+     "question": "Does `review` give a specific monetary amount connected to the author's trip?",
+     "weight": 0.605,
+     "yes_rate": 0.178
+    },
+    {
+     "question": "Does `review` describe a specific physical arrangement within the hotel?",
+     "weight": 0.695,
+     "yes_rate": 0.362
+    },
+    {
+     "question": "Does `review` identify a particular nearby place or transport option that the author used or recommends?",
+     "weight": 0.303,
+     "yes_rate": 0.209
+    },
+    {
+     "question": "Does `review` explain a distinctive detail of how a hotel service or piece of equipment worked during the visit?",
+     "weight": 0.834,
+     "yes_rate": 0.512
+    },
+    {
+     "question": "Does `review` provide personal background explaining why the author took the trip or chose this hotel?",
+     "weight": 0.016,
+     "yes_rate": 0.459
+    },
+    {
+     "question": "Is `review` mainly made up of general judgments that could describe many different hotels?",
+     "weight": 0.167,
+     "yes_rate": 0.319
+    },
+    {
+     "question": "Does `review` describe a concrete action hotel staff took in response to the author's request or problem?",
+     "weight": 0.32,
+     "yes_rate": 0.408
+    },
+    {
+     "question": "Does `review` use sweeping language to urge readers to choose or avoid the hotel?",
+     "weight": 0.045,
+     "yes_rate": 0.547
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5510 @@
+{
+ "task": "learned_hands_consumer",
+ "n": 300,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 122,
+   "jev_calls": 933,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"residential_tenancy\",\n    \"instructions\": \"Does `text` describe a problem arising from renting a home or sharing a residential lease?\",\n    \"true\": \"Includes rental applications, fraudulent offers of residential rentals, rent, roommates, deposits, habitability, and moving out.\",\n    \"false\": \"Buying a home, booking a hotel, and leasing consumer equipment do not by themselves qualify.\"\n  },\n  {\n    \"name\": \"family_relationship_authority\",\n    \"instructions\": \"Does `text` concern someone's legal rights or obligations arising from a family relationship?\",\n    \"true\": \"Includes parental authority, control of a child's finances or personal information, support, adoption, divorce, and custody.\",\n    \"false\": \"A family member merely helping with an ordinary purchase or bill is insufficient.\"\n  },\n  {\n    \"name\": \"neighbor_property_dispute\",\n    \"instructions\": \"Does `text` describe a dispute with a neighbor about interference with the use or condition of property?\",\n    \"true\": \"Includes damage, drainage, nuisance, and interference caused by occupants of neighboring property.\",\n    \"false\": \"A dispute with a contractor hired to work on the property is not a neighbor dispute.\"\n  },\n  {\n    \"name\": \"goods_purchase\",\n    \"instructions\": \"Does `text` raise a legal problem about buying or selling a physical item?\",\n    \"true\": \"Includes proposed purchases, private sales, defective goods, seller disclosures, and ownership paperwork for purchased vehicles.\",\n    \"false\": \"Damage to belongings outside a sale and unauthorized borrowing alone do not qualify.\"\n  },\n  {\n    \"name\": \"paid_service_dispute\",\n    \"instructions\": \"Does `text` raise a dispute about a paid service provider's charges or promised service?\",\n    \"true\": \"Includes medical billing, repairs, construction, telecommunications, subscriptions, parking, and travel bookings.\",\n    \"false\": \"Residential rent and duties arising solely from being a landlord do not count as paid services here.\"\n  },\n  {\n    \"name\": \"payment_reversal\",\n    \"instructions\": \"Does `text` discuss reversing or withholding payment for a purchase through a bank, card issuer, or payment platform?\",\n    \"true\": \"Includes chargebacks, merchant losses from stolen cards, and payment-platform disputes.\",\n    \"false\": \"An ordinary request that a landlord or relative reimburse expenses is insufficient.\"\n  },\n  {\n    \"name\": \"financial_account_operation\",\n    \"instructions\": \"Does `text` describe a problem with a financial provider's handling of an account or its funds?\",\n    \"true\": \"Includes banks, lenders, payment services, and cryptocurrency exchanges handling balances, withdrawals, transfers, or loan payments.\",\n    \"false\": \"A relative controlling an account or a scammer receiving money does not qualify unless the financial provider's own conduct is disputed.\"\n  },\n  {\n    \"name\": \"substantive_tax_issue\",\n    \"instructions\": \"Does `text` ask about tax filing, tax liability, tax refunds, or tax collection?\",\n    \"true\": \"Includes import duties and sales taxes when their payment is disputed.\",\n    \"false\": \"Tax returns requested only as financial evidence in another legal proceeding are insufficient.\"\n  },\n  {\n    \"name\": \"payment_entitlement\",\n    \"instructions\": \"Does `text` dispute who is entitled to money transferred or owed under an agreement?\",\n    \"true\": \"Includes mistaken payments, scholarship repayment, unpaid contract work, purchase payments, and contractual refunds.\",\n    \"false\": \"A request for damages alone is insufficient without a disputed transfer or payment obligation.\"\n  },\n  {\n    \"name\": \"insurance_claim\",\n    \"instructions\": \"Does `text` raise a question about an insurance claim or what an insurance policy covers?\",\n    \"true\": \"Includes claim denials, competing policies, settlement payments, and potentially improper recovery from insurers.\",\n    \"false\": \"Mentioning insurance as background or as a reason someone requested personal information is insufficient.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"residential_tenancy\",\n    \"instructions\": \"Does `text` describe a dispute arising from renting someone's residence?\",\n    \"true\": \"Includes roommates, rent arrears, residential security deposits, and charges after moving out.\",\n    \"false\": \"A vacation reservation, storage-unit rental, or home purchase alone does not count.\"\n  },\n  {\n    \"name\": \"household_utilities\",\n    \"instructions\": \"Does `text` seek help with a household utility company's billing or service-account requirements?\",\n    \"true\": \"Includes water, sewer, electricity, gas, and trash-service accounts.\",\n    \"false\": \"Merely mentioning utility expenses as background does not count.\"\n  },\n  {\n    \"name\": \"employment_entitlement\",\n    \"instructions\": \"Does `text` dispute what an employer or prospective employer owes a worker or job applicant?\",\n    \"true\": \"Includes wages, overtime, severance, benefits, and recruitment-related expense reimbursement.\",\n    \"false\": \"Payment owed to an independent business by its customer does not count.\"\n  },\n  {\n    \"name\": \"commercial_customer_relationship\",\n    \"instructions\": \"Does the requested help in `text` concern the relationship between a business and a customer buying its goods or services?\",\n    \"true\": \"Includes customer-support practices, merchant disputes, professional services, travel bookings, and claims brought by either the business or its customer.\",\n    \"false\": \"Residential landlord-tenant dealings and employer-worker dealings alone do not count.\"\n  },\n  {\n    \"name\": \"unauthorized_financial_activity\",\n    \"instructions\": \"Does `text` describe someone allegedly obtaining money or creating financial charges through unauthorized use of another person's funds, account, or identity?\",\n    \"true\": \"Includes embezzlement, unauthorized card use, account takeover, and charges placed under someone else's identity.\",\n    \"false\": \"A disagreement about the price or quality of an authorized purchase alone does not count.\"\n  },\n  {\n    \"name\": \"debt_and_credit\",\n    \"instructions\": \"Does `text` seek help with debt repayment, debt collection, or an adverse credit report?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"insurance_issue\",\n    \"instructions\": \"Does `text` ask about an insurance company's handling of coverage, a claim, or premiums?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"tax_issue\",\n    \"instructions\": \"Does `text` raise a question about tax liability, withholding, tax records, or tax reporting?\",\n    \"true\": \"\",\n    \"false\": \"A collection agency's name containing the word tax does not by itself count.\"\n  },\n  {\n    \"name\": \"asset_debt_allocation\",\n    \"instructions\": \"Does `text` seek help determining ownership of assets or responsibility for debts shared within a personal relationship?\",\n    \"true\": \"Includes disputes about jointly financed property, ownership of vehicles, marital debts, and access to shared funds.\",\n    \"false\": \"Mentioning a spouse or relative's finances only to explain inability to afford a lawyer does not count.\"\n  },\n  {\n    \"name\": \"purchase_service_remedy\",\n    \"instructions\": \"Does `text` seek a remedy for goods or paid services that allegedly failed to match what was promised?\",\n    \"true\": \"Includes defective goods, misleading sales, failed repairs, missed service commitments, and disputed refunds.\",\n    \"false\": \"A dispute solely about residential occupancy or employment compensation does not count.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.7313432835820896,
+    0.8955223880597015,
+    0.9253731343283582
+   ],
+   "questions": [
+    {
+     "name": "residential_tenancy",
+     "instructions": "Does `text` describe a dispute arising from renting someone's residence?",
+     "true": "Includes roommates, rent arrears, residential security deposits, and charges after moving out.",
+     "false": "A vacation reservation, storage-unit rental, or home purchase alone does not count."
+    },
+    {
+     "name": "household_utilities",
+     "instructions": "Does `text` seek help with a household utility company's billing or service-account requirements?",
+     "true": "Includes water, sewer, electricity, gas, and trash-service accounts.",
+     "false": "Merely mentioning utility expenses as background does not count."
+    },
+    {
+     "name": "employment_entitlement",
+     "instructions": "Does `text` dispute what an employer or prospective employer owes a worker or job applicant?",
+     "true": "Includes wages, overtime, severance, benefits, and recruitment-related expense reimbursement.",
+     "false": "Payment owed to an independent business by its customer does not count."
+    },
+    {
+     "name": "commercial_customer_relationship",
+     "instructions": "Does the requested help in `text` concern the relationship between a business and a customer buying its goods or services?",
+     "true": "Includes customer-support practices, merchant disputes, professional services, travel bookings, and claims brought by either the business or its customer.",
+     "false": "Residential landlord-tenant dealings and employer-worker dealings alone do not count."
+    },
+    {
+     "name": "debt_and_credit",
+     "instructions": "Does `text` seek help with debt repayment, debt collection, or an adverse credit report?",
+     "true": "",
+     "false": ""
+    },
+    {
+     "name": "tax_issue",
+     "instructions": "Does `text` raise a question about tax liability, withholding, tax records, or tax reporting?",
+     "true": "",
+     "false": "A collection agency's name containing the word tax does not by itself count."
+    }
+   ],
+   "weights": [
+    1.6236648828168843,
+    0.1755476612034062,
+    0.3017962449038848,
+    1.4256589780491193,
+    0.02366694196463637,
+    0.32752153717385984
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.3169771682484488,
+      -0.3187375783397164,
+      -1.6236648828168843,
+      -0.1755476612034062,
+      -0.3017962449038848,
+      1.4256589780491193,
+      0.02366694196463637,
+      0.32752153717385984
+     ],
+     [
+      -0.3169771682484488,
+      0.3187375783397164,
+      1.6236648828168843,
+      0.1755476612034062,
+      0.3017962449038848,
+      -1.4256589780491193,
+      -0.02366694196463637,
+      -0.32752153717385984
+     ]
+    ],
+    "intercept": [
+     -0.6047163181983446,
+     0.6047163181983446
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7,
+    "baseline": 0.77,
+    "final": 0.85
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 129,
+   "jev_calls": 933,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"residential_tenancy\",\n    \"instructions\": \"Does the legal help requested in `text` concern rights or obligations arising from renting a home?\",\n    \"true\": \"Include rent, security deposits, eviction, lease termination, rental maintenance, and amenities owed by a landlord.\",\n    \"false\": \"Buying a home or mentioning that a neighbor is a renter does not by itself qualify.\"\n  },\n  {\n    \"name\": \"purchase_transaction\",\n    \"instructions\": \"Does `text` describe a dispute over the sale, delivery, or condition of something purchased?\",\n    \"true\": \"Include goods, vehicles, and purchased real estate, including concealed defects and missing deliveries.\",\n    \"false\": \"Rental housing conditions and damage to possessions outside a sale do not qualify.\"\n  },\n  {\n    \"name\": \"debt_banking_billing\",\n    \"instructions\": \"Does `text` ask about a financial account, a debt, or responsibility for a bill?\",\n    \"true\": \"Include bank accounts, loans, credit cards, collection demands, bankruptcy, and medical bills.\",\n    \"false\": \"Merely mentioning financial hardship or the expense of hiring a lawyer does not qualify.\"\n  },\n  {\n    \"name\": \"commercial_service_complaint\",\n    \"instructions\": \"Does `text` describe a customer's complaint about the service provided by a company or organization?\",\n    \"true\": \"Include poor performance, unavailable service, account access, installation, and unresponsive customer support, even for a free online service.\",\n    \"false\": \"An employee's complaint about an employer or a tenant's complaint about a landlord does not qualify.\"\n  },\n  {\n    \"name\": \"bodily_injury_claim\",\n    \"instructions\": \"Does `text` seek compensation on the basis that someone caused physical injury or illness?\",\n    \"true\": \"Include injury or illness attributed to unsafe food, an accident, or another party's negligence.\",\n    \"false\": \"A dispute about paying a medical bill alone does not qualify.\"\n  },\n  {\n    \"name\": \"neighbor_property_interference\",\n    \"instructions\": \"Does `text` concern a neighbor's actions interfering with the writer's home or property?\",\n    \"true\": \"Include physical damage, flooding, intrusive lighting, and similar interference.\",\n    \"false\": \"A seller's concealment of defects in a purchased home does not qualify.\"\n  },\n  {\n    \"name\": \"payment_for_labor\",\n    \"instructions\": \"Is the writer in `text` seeking payment for work that they or someone they represent performed?\",\n    \"true\": \"Include unpaid wages and unpaid freelance or contractor invoices.\",\n    \"false\": \"Defending against a customer's refund demand for previously paid work does not qualify.\"\n  },\n  {\n    \"name\": \"tax_obligations\",\n    \"instructions\": \"Does `text` ask about taxes, tax deductions, or scrutiny of tax records?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"insurance_process\",\n    \"instructions\": \"Does `text` ask about handling an insurance claim or obtaining payment under an insurance policy?\",\n    \"true\": \"Include coverage denials, reporting accidents, insurer investigations, and combining insurance payments with other compensation.\",\n    \"false\": \"A passing mention of having insurance does not qualify.\"\n  },\n  {\n    \"name\": \"money_handling_and_recovery\",\n    \"instructions\": \"Does `text` raise a legal issue about transferring, accounting for, or recovering money entrusted or paid to another person?\",\n    \"true\": \"Include duplicate payments, pooled funds, diverted funds, disputed receipt of money, and documentation proving payment.\",\n    \"false\": \"Seeking compensation for an injury or property damage alone does not qualify.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"residential_tenancy\",\n    \"instructions\": \"Is the legal dispute in `text` rooted in a residential rental arrangement?\",\n    \"true\": \"Includes disputes about landlords, tenants, subtenants, rent sharing, lease obligations, apartment charges, and rental-property management.\",\n    \"false\": \"Merely mentioning where someone lives does not count.\"\n  },\n  {\n    \"name\": \"utility_accounts\",\n    \"instructions\": \"Does `text` seek help with responsibility for a household utility account or utility bill?\",\n    \"true\": \"Includes electricity, water, sewer, and similar household utility charges or account ownership.\",\n    \"false\": \"A utility mentioned only as background does not count.\"\n  },\n  {\n    \"name\": \"goods_transaction\",\n    \"instructions\": \"Does `text` concern the legal rights arising from buying or selling a physical item?\",\n    \"true\": \"Includes payment, delivery, defects, warranties, and transfer of ownership or vehicle title.\",\n    \"false\": \"Damage charges for furnishings supplied with a rented apartment do not by themselves constitute buying or selling an item.\"\n  },\n  {\n    \"name\": \"unauthorized_financial_use\",\n    \"instructions\": \"Does `text` describe someone using another person's financial identity or payment information without permission?\",\n    \"true\": \"Includes unauthorized card transactions and debts or financial penalties placed in someone else's name through impersonation.\",\n    \"false\": \"A vague accusation of fraud without described misuse of financial identity or payment information does not count.\"\n  },\n  {\n    \"name\": \"financial_rights\",\n    \"instructions\": \"Does `text` ask about someone's rights to funds held or administered through a financial institution, creditor, or benefits program?\",\n    \"true\": \"Includes access to banked funds, loan servicing, repossession, garnishment, benefit payments, and insurance proceeds.\",\n    \"false\": \"Simply paying an ordinary bill through a bank account does not count.\"\n  },\n  {\n    \"name\": \"criminal_classification\",\n    \"instructions\": \"Is the main request in `text` to determine what crime someone's conduct constitutes?\",\n    \"true\": \"The requested help primarily concerns identifying a criminal offense or understanding its criminal seriousness.\",\n    \"false\": \"Seeking repayment, ownership, or account remedies does not count merely because the writer also mentions police or calls conduct theft or fraud.\"\n  },\n  {\n    \"name\": \"parking_enforcement\",\n    \"instructions\": \"Does `text` concern a vehicle being towed, booted, or impounded for an alleged parking violation?\",\n    \"true\": \"Includes disputes about permits, parking signs, and charges imposed to release the vehicle.\",\n    \"false\": \"Repossession for a vehicle loan and towing after a breakdown or collision do not count.\"\n  },\n  {\n    \"name\": \"third_party_accident_insurance\",\n    \"instructions\": \"Does `text` ask whether insurance associated with another party's vehicle must compensate the poster for a collision?\",\n    \"true\": \"Includes questions about coverage supplied by another driver, a vehicle owner, or a rental agency.\",\n    \"false\": \"Questions about consequences of claiming under the poster's own household insurance do not count.\"\n  },\n  {\n    \"name\": \"paid_service_agreement\",\n    \"instructions\": \"Does `text` dispute the terms or performance of a service someone agreed to purchase?\",\n    \"true\": \"Includes contractor payments, professional-service fees, cancellation terms, and paid application-processing services.\",\n    \"false\": \"Residential occupancy obligations and charges imposed through enforcement rather than an agreed purchase do not count.\"\n  },\n  {\n    \"name\": \"employment_relationship\",\n    \"instructions\": \"Is the legal issue in `text` about rights or obligations within an employment relationship?\",\n    \"true\": \"Includes workplace treatment, compensation, employee discipline, and restrictions on changing jobs.\",\n    \"false\": \"Buying services from an independent business does not by itself count as an employment relationship.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8208955223880597,
+    0.8955223880597015,
+    0.8507462686567164
+   ],
+   "questions": [
+    {
+     "name": "residential_tenancy",
+     "instructions": "Does the legal help requested in `text` concern rights or obligations arising from renting a home?",
+     "true": "Include rent, security deposits, eviction, lease termination, rental maintenance, and amenities owed by a landlord.",
+     "false": "Buying a home or mentioning that a neighbor is a renter does not by itself qualify."
+    },
+    {
+     "name": "purchase_transaction",
+     "instructions": "Does `text` describe a dispute over the sale, delivery, or condition of something purchased?",
+     "true": "Include goods, vehicles, and purchased real estate, including concealed defects and missing deliveries.",
+     "false": "Rental housing conditions and damage to possessions outside a sale do not qualify."
+    },
+    {
+     "name": "debt_banking_billing",
+     "instructions": "Does `text` ask about a financial account, a debt, or responsibility for a bill?",
+     "true": "Include bank accounts, loans, credit cards, collection demands, bankruptcy, and medical bills.",
+     "false": "Merely mentioning financial hardship or the expense of hiring a lawyer does not qualify."
+    },
+    {
+     "name": "commercial_service_complaint",
+     "instructions": "Does `text` describe a customer's complaint about the service provided by a company or organization?",
+     "true": "Include poor performance, unavailable service, account access, installation, and unresponsive customer support, even for a free online service.",
+     "false": "An employee's complaint about an employer or a tenant's complaint about a landlord does not qualify."
+    },
+    {
+     "name": "money_handling_and_recovery",
+     "instructions": "Does `text` raise a legal issue about transferring, accounting for, or recovering money entrusted or paid to another person?",
+     "true": "Include duplicate payments, pooled funds, diverted funds, disputed receipt of money, and documentation proving payment.",
+     "false": "Seeking compensation for an injury or property damage alone does not qualify."
+    }
+   ],
+   "weights": [
+    1.7672405609494601,
+    0.44165184061935014,
+    0.3045275030627359,
+    0.69322123079181,
+    0.7388503774182367
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.30325818868091003,
+      -0.07774297797751238,
+      -1.7672405609494601,
+      0.44165184061935014,
+      0.3045275030627359,
+      0.69322123079181,
+      0.7388503774182367
+     ],
+     [
+      -0.30325818868091003,
+      0.07774297797751238,
+      1.7672405609494601,
+      -0.44165184061935014,
+      -0.3045275030627359,
+      -0.69322123079181,
+      -0.7388503774182367
+     ]
+    ],
+    "intercept": [
+     -0.1661701510841314,
+     0.1661701510841314
+    ]
+   },
+   "test_acc": {
+    "raw": 0.74,
+    "baseline": 0.84,
+    "final": 0.88
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 110,
+   "jev_calls": 1000,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"customer_business_relationship\",\n    \"instructions\": \"Does `text` describe a dispute arising from a business's treatment of a customer or service user?\",\n    \"true\": \"Include complaints from either the customer or the business, online platform users, and visitors to commercial venues.\",\n    \"false\": \"An employer-worker or residential landlord-tenant relationship alone does not qualify.\"\n  },\n  {\n    \"name\": \"goods_service_performance\",\n    \"instructions\": \"Does `text` question whether a provider delivered the goods or services it promised?\",\n    \"true\": \"Include defective products, unfinished work, withheld property, inaccessible services, and misleading descriptions.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"debt_repayment_collection\",\n    \"instructions\": \"Does `text` concern collecting, repaying, or enforcing a debt?\",\n    \"true\": \"Include personal loans, unpaid bills, collection calls, repayment negotiations, and enforcement of a repayment judgment.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"insurance_policy_issue\",\n    \"instructions\": \"Does `text` ask about an insurance company's handling of coverage, claims, premiums, or policy cancellation?\",\n    \"true\": \"\",\n    \"false\": \"Merely mentioning a lack of insurance while seeking injury compensation is insufficient.\"\n  },\n  {\n    \"name\": \"residential_tenancy\",\n    \"instructions\": \"Does `text` concern an arrangement to rent a home or apartment?\",\n    \"true\": \"Include attempted rentals, rental scams, security deposits, lease renewal, rent demands, occupancy, and move-in or move-out disputes.\",\n    \"false\": \"A home purchase or a short vacation booking alone does not qualify.\"\n  },\n  {\n    \"name\": \"employment_terms\",\n    \"instructions\": \"Does `text` ask about obligations arising from an employer-worker relationship?\",\n    \"true\": \"Include employment contracts, compensation, relocation allowances, reimbursement, and repayment of employer-provided benefits.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"family_estate_rights\",\n    \"instructions\": \"Does `text` ask about rights arising from a family relationship or someone's death?\",\n    \"true\": \"Include divorce obligations, child support, custody, inheritance, and authority over a deceased person's belongings.\",\n    \"false\": \"A routine loan or payment dispute does not qualify merely because the parties are relatives or former partners.\"\n  },\n  {\n    \"name\": \"government_benefits\",\n    \"instructions\": \"Does `text` concern eligibility for or administration of government assistance benefits?\",\n    \"true\": \"Include disability benefits, SSI, and alleged misuse of benefit payments by a representative.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"physical_injury_liability\",\n    \"instructions\": \"Does `text` seek legal recourse for physical illness or bodily injury?\",\n    \"true\": \"Include injury compensation, medical negligence, accident injuries, and illness allegedly caused by food.\",\n    \"false\": \"A business responding to an unverified customer complaint does not itself constitute seeking recourse for bodily injury.\"\n  },\n  {\n    \"name\": \"payment_handling\",\n    \"instructions\": \"Does `text` ask about handling or documenting a transfer of money?\",\n    \"true\": \"Include bank transfers, duplicate payments, chargebacks, receipts, pooled-fund distributions, and tax consequences of receiving money.\",\n    \"false\": \"Merely stating a price, income, or damages amount is insufficient.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"residential_tenancy\",\n    \"instructions\": \"Does `text` describe a dispute arising from someone living in a rented home or sharing a residence?\",\n    \"true\": \"Includes rent, residential deposits, eviction, habitability, landlord access, and roommate obligations.\",\n    \"false\": \"A vacation accommodation booking or a paid screening service alone does not count as residential occupancy.\"\n  },\n  {\n    \"name\": \"personal_repayment\",\n    \"instructions\": \"Does `text` seek help recovering money that another person agreed to repay or contribute toward shared expenses?\",\n    \"true\": \"Includes informal loans, money taken from a shared account, and agreements to split travel or other expenses.\",\n    \"false\": \"A merchant refund, unpaid residential rent, or court-ordered family support alone does not count.\"\n  },\n  {\n    \"name\": \"financial_accounts_assets\",\n    \"instructions\": \"Does `text` ask about managing, accessing, transferring, or borrowing money through a financial account or investment?\",\n    \"true\": \"Includes bank accounts, payment accounts, credit products, and investment funds when their use or administration is at issue.\",\n    \"false\": \"Merely mentioning the account used to pay for something does not count.\"\n  },\n  {\n    \"name\": \"debt_collection\",\n    \"instructions\": \"Does `text` ask how to handle an outstanding bill, debt collection, or bankruptcy?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"medical_charges\",\n    \"instructions\": \"Does `text` present a medical or dental charge as a financial problem the poster wants help resolving?\",\n    \"true\": \"Includes bills for involuntary care and medical debts sent to collections.\",\n    \"false\": \"Medical treatment or health conditions mentioned only as background do not count.\"\n  },\n  {\n    \"name\": \"insurance_claim_handling\",\n    \"instructions\": \"Does `text` ask about an insurer's handling of a claim or coverage under an insurance policy?\",\n    \"true\": \"Includes required statements, claim denials, covered losses, and policy benefits.\",\n    \"false\": \"Mentioning insurance costs or an insurer's decision as background to a traffic penalty does not count.\"\n  },\n  {\n    \"name\": \"paid_product_service_performance\",\n    \"instructions\": \"Does `text` describe a seller or paid service provider allegedly failing to deliver what was promised?\",\n    \"true\": \"Includes defective goods, warranty failures, incorrect charges, unfinished contracted work, and damage during a paid service.\",\n    \"false\": \"Obligations arising solely from being an employer, family member, or residential landlord do not count.\"\n  },\n  {\n    \"name\": \"refund_request\",\n    \"instructions\": \"Does `text` ask about getting back money already paid for something?\",\n    \"true\": \"Includes refunds, chargebacks, prepaid unused services, deposits, and prepaid rent.\",\n    \"false\": \"Collecting a loan or seeking new compensation for an injury alone does not count.\"\n  },\n  {\n    \"name\": \"employment_rights\",\n    \"instructions\": \"Does `text` seek advice about the poster's rights as an employee in relation to an employer?\",\n    \"true\": \"Includes pay practices, overtime, leave, workplace discipline, resignation, and termination.\",\n    \"false\": \"A customer complaining about a business's employees does not count.\"\n  },\n  {\n    \"name\": \"criminal_traffic_penalties\",\n    \"instructions\": \"Does `text` seek help with criminal charges, probation, traffic citations, or a government-imposed driving restriction?\",\n    \"true\": \"Includes contesting fines, avoiding prosecution, and restoring a suspended license.\",\n    \"false\": \"Police involvement as background to a disputed medical bill or financial transaction alone does not count.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"residential_tenancy\",\n    \"instructions\": \"Does the legal help requested in `text` concern the rights or obligations of a residential landlord or tenant?\",\n    \"true\": \"Includes rent, security deposits, rental damage charges, eviction, access to the home, and lease-required repairs.\",\n    \"false\": \"A housing reference is only background to a separate transaction, such as work performed by a contractor.\"\n  },\n  {\n    \"name\": \"family_authority\",\n    \"instructions\": \"Does `text` ask about legal authority arising from marriage, parenthood, or custody?\",\n    \"true\": \"Includes divorce, control over a child's earnings, custody, and financial control within an abusive marriage.\",\n    \"false\": \"Relatives are involved, but the question concerns an ordinary loan or agreement to repay money rather than family-law authority.\"\n  },\n  {\n    \"name\": \"criminal_classification_or_process\",\n    \"instructions\": \"Does `text` seek help identifying an offense or navigating an accusation, investigation, ticket, or criminal punishment?\",\n    \"true\": \"The requested help concerns criminal characterization or enforcement, including traffic charges and workplace theft accusations.\",\n    \"false\": \"An offense is mentioned only as background to recovering money or disputing a financial transaction.\"\n  },\n  {\n    \"name\": \"loan_responsibility\",\n    \"instructions\": \"Does `text` ask about a person's obligation to repay borrowed money?\",\n    \"true\": \"Includes responsibility for a loan, interest, refinancing, and attempts to make someone else repay a loan.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"withheld_earnings\",\n    \"instructions\": \"Does `text` describe someone withholding payment of earnings for work already performed?\",\n    \"true\": \"Includes omitted work hours, unpaid wages, unpaid invoices, and withheld online earnings.\",\n    \"false\": \"A question only about the legally required pay rate or payroll method does not by itself count as withheld earnings.\"\n  },\n  {\n    \"name\": \"bill_or_charge_dispute\",\n    \"instructions\": \"Does `text` dispute a bill or charge imposed on the person seeking help?\",\n    \"true\": \"Includes questions about liability for a bill, unauthorized charges, unexpected fees, and charges exceeding an agreed amount.\",\n    \"false\": \"Financial hardship alone, or the cost of hiring a lawyer, does not count as disputing a bill.\"\n  },\n  {\n    \"name\": \"goods_or_service_performance\",\n    \"instructions\": \"Does `text` describe a seller or service provider failing to deliver the promised goods or work?\",\n    \"true\": \"Includes defective goods, incomplete work, poor workmanship, nondelivery, and failure to honor a warranty.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"refund_or_cancellation\",\n    \"instructions\": \"Does `text` ask about getting money back after paying for a product or service?\",\n    \"true\": \"Includes refunds, cancellation payments, returned deposits, and recovery of advance payments.\",\n    \"false\": \"Collecting earnings or repayment of a loan is not a refund.\"\n  },\n  {\n    \"name\": \"financial_services\",\n    \"instructions\": \"Does `text` seek help with a bank, payment platform, insurer, or tax authority about a financial transaction or obligation?\",\n    \"true\": \"Includes account security, disputed payments, chargebacks, checks, insurance claims, coverage, and tax obligations.\",\n    \"false\": \"Mentioning a bank balance or a possible insurance premium increase as background is insufficient.\"\n  },\n  {\n    \"name\": \"payment_agreement_enforcement\",\n    \"instructions\": \"Does `text` ask about enforcing an agreement that someone would pay a particular expense or amount owed?\",\n    \"true\": \"Includes shared-expense agreements, customer invoices, contractor payments, and promises to repay money.\",\n    \"false\": \"A general expectation of family financial support is insufficient unless a specific payment agreement is at issue.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8208955223880597,
+    0.8805970149253731,
+    0.8656716417910447,
+    0.8805970149253731
+   ],
+   "questions": [
+    {
+     "name": "customer_business_relationship",
+     "instructions": "Does `text` describe a dispute arising from a business's treatment of a customer or service user?",
+     "true": "Include complaints from either the customer or the business, online platform users, and visitors to commercial venues.",
+     "false": "An employer-worker or residential landlord-tenant relationship alone does not qualify."
+    },
+    {
+     "name": "debt_repayment_collection",
+     "instructions": "Does `text` concern collecting, repaying, or enforcing a debt?",
+     "true": "Include personal loans, unpaid bills, collection calls, repayment negotiations, and enforcement of a repayment judgment.",
+     "false": ""
+    },
+    {
+     "name": "residential_tenancy",
+     "instructions": "Does `text` concern an arrangement to rent a home or apartment?",
+     "true": "Include attempted rentals, rental scams, security deposits, lease renewal, rent demands, occupancy, and move-in or move-out disputes.",
+     "false": "A home purchase or a short vacation booking alone does not qualify."
+    },
+    {
+     "name": "family_estate_rights",
+     "instructions": "Does `text` ask about rights arising from a family relationship or someone's death?",
+     "true": "Include divorce obligations, child support, custody, inheritance, and authority over a deceased person's belongings.",
+     "false": "A routine loan or payment dispute does not qualify merely because the parties are relatives or former partners."
+    },
+    {
+     "name": "physical_injury_liability",
+     "instructions": "Does `text` seek legal recourse for physical illness or bodily injury?",
+     "true": "Include injury compensation, medical negligence, accident injuries, and illness allegedly caused by food.",
+     "false": "A business responding to an unverified customer complaint does not itself constitute seeking recourse for bodily injury."
+    },
+    {
+     "name": "payment_handling",
+     "instructions": "Does `text` ask about handling or documenting a transfer of money?",
+     "true": "Include bank transfers, duplicate payments, chargebacks, receipts, pooled-fund distributions, and tax consequences of receiving money.",
+     "false": "Merely stating a price, income, or damages amount is insufficient."
+    }
+   ],
+   "weights": [
+    1.4287970462438742,
+    0.765486651954235,
+    1.1230988804879374,
+    0.2314157231654484,
+    0.8729184005796232,
+    0.4000664834453678
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.13783785877073432,
+      -0.27447040408528744,
+      1.4287970462438742,
+      0.765486651954235,
+      -1.1230988804879374,
+      -0.2314157231654484,
+      -0.8729184005796232,
+      0.4000664834453678
+     ],
+     [
+      -0.13783785877073432,
+      0.27447040408528744,
+      -1.4287970462438742,
+      -0.765486651954235,
+      1.1230988804879374,
+      0.2314157231654484,
+      0.8729184005796232,
+      -0.4000664834453678
+     ]
+    ],
+    "intercept": [
+     -0.9194871092449698,
+     0.9194871092449698
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7,
+    "baseline": 0.72,
+    "final": 0.87
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "448",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0007746943349031462,
+    0.9992253056650969
+   ]
+  },
+  {
+   "index": "543",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.44486571632287714,
+    0.5551342836771228
+   ],
+   "final": [
+    0.5073597536169987,
+    0.4926402463830013
+   ]
+  },
+  {
+   "index": "427",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.3833059514611329,
+    0.616694048538867
+   ],
+   "final": [
+    0.030494791226807136,
+    0.9695052087731929
+   ]
+  },
+  {
+   "index": "473",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.3189724272256492,
+    0.6810275727743508
+   ],
+   "final": [
+    0.02546880965276034,
+    0.9745311903472397
+   ]
+  },
+  {
+   "index": "586",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7999445618212713,
+    0.20005543817872862
+   ],
+   "final": [
+    0.9771652805483441,
+    0.022834719451655872
+   ]
+  },
+  {
+   "index": "540",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.754988872153462,
+    0.24501112784653806
+   ],
+   "final": [
+    0.814377636951087,
+    0.185622363048913
+   ]
+  },
+  {
+   "index": "364",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.02891000665086068,
+    0.9710899933491394
+   ],
+   "final": [
+    0.016659313662659582,
+    0.9833406863373404
+   ]
+  },
+  {
+   "index": "537",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.4182124964582633,
+    0.5817875035417367
+   ],
+   "final": [
+    0.05479291258796805,
+    0.945207087412032
+   ]
+  },
+  {
+   "index": "345",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0008873902669538922,
+    0.9991126097330462
+   ]
+  },
+  {
+   "index": "493",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5942335271775074,
+    0.4057664728224926
+   ],
+   "final": [
+    0.0571272906957862,
+    0.9428727093042139
+   ]
+  },
+  {
+   "index": "536",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.9591641491100031,
+    0.04083585088999683
+   ]
+  },
+  {
+   "index": "602",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0008349325111283517,
+    0.9991650674888716
+   ]
+  },
+  {
+   "index": "377",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.47488153656786664,
+    0.5251184634321333
+   ],
+   "final": [
+    0.4409156249961349,
+    0.559084375003865
+   ]
+  },
+  {
+   "index": "422",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0008624667837622106,
+    0.9991375332162378
+   ]
+  },
+  {
+   "index": "382",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.05897452289928271,
+    0.9410254771007174
+   ],
+   "final": [
+    0.049100809405472706,
+    0.9508991905945273
+   ]
+  },
+  {
+   "index": "349",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0008590609956550268,
+    0.999140939004345
+   ]
+  },
+  {
+   "index": "560",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.6202887262464026,
+    0.37971127375359737
+   ],
+   "final": [
+    0.05897798969522164,
+    0.9410220103047783
+   ]
+  },
+  {
+   "index": "530",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.2477164311690661,
+    0.7522835688309338
+   ],
+   "final": [
+    0.7606536394391505,
+    0.23934636056084949
+   ]
+  },
+  {
+   "index": "316",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7999445618212713,
+    0.20005543817872862
+   ],
+   "final": [
+    0.11904501750706589,
+    0.880954982492934
+   ]
+  },
+  {
+   "index": "519",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.77,
+    0.23
+   ],
+   "baseline": [
+    0.37280486430462256,
+    0.6271951356953774
+   ],
+   "final": [
+    0.40014668506367673,
+    0.5998533149363232
+   ]
+  },
+  {
+   "index": "558",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.49137987604485667,
+    0.5086201239551433
+   ],
+   "final": [
+    0.04022994265897789,
+    0.9597700573410222
+   ]
+  },
+  {
+   "index": "356",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0008820548885980969,
+    0.9991179451114018
+   ]
+  },
+  {
+   "index": "323",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.02891000665086068,
+    0.9710899933491394
+   ],
+   "final": [
+    0.011811510943476416,
+    0.9881884890565235
+   ]
+  },
+  {
+   "index": "457",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.08922825211781628,
+    0.9107717478821837
+   ],
+   "final": [
+    0.09233094370255011,
+    0.90766905629745
+   ]
+  },
+  {
+   "index": "544",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03786618587131021,
+    0.9621338141286897
+   ],
+   "final": [
+    0.025220161412583694,
+    0.9747798385874163
+   ]
+  },
+  {
+   "index": "510",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.28317193623416725,
+    0.7168280637658327
+   ],
+   "final": [
+    0.23393062898559697,
+    0.7660693710144031
+   ]
+  },
+  {
+   "index": "347",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.02891000665086068,
+    0.9710899933491394
+   ],
+   "final": [
+    0.11085240339476204,
+    0.889147596605238
+   ]
+  },
+  {
+   "index": "329",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7155215290132656,
+    0.2844784709867344
+   ],
+   "final": [
+    0.8918290005367668,
+    0.10817099946323323
+   ]
+  },
+  {
+   "index": "533",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0008299122697552929,
+    0.9991700877302448
+   ]
+  },
+  {
+   "index": "396",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.47,
+    0.53
+   ],
+   "baseline": [
+    0.18894189859682692,
+    0.8110581014031731
+   ],
+   "final": [
+    0.158471025518255,
+    0.841528974481745
+   ]
+  },
+  {
+   "index": "542",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.02891000665086068,
+    0.9710899933491394
+   ],
+   "final": [
+    0.010491869162929272,
+    0.9895081308370708
+   ]
+  },
+  {
+   "index": "568",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.72,
+    0.28
+   ],
+   "baseline": [
+    0.32700567796596036,
+    0.6729943220340396
+   ],
+   "final": [
+    0.02346718999353663,
+    0.9765328100064634
+   ]
+  },
+  {
+   "index": "430",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.05897452289928271,
+    0.9410254771007174
+   ],
+   "final": [
+    0.0506166269334389,
+    0.949383373066561
+   ]
+  },
+  {
+   "index": "331",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7999445618212713,
+    0.20005543817872862
+   ],
+   "final": [
+    0.11086511067765793,
+    0.8891348893223421
+   ]
+  },
+  {
+   "index": "550",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.24,
+    0.76
+   ],
+   "baseline": [
+    0.11504972702440533,
+    0.8849502729755946
+   ],
+   "final": [
+    0.12507523590117278,
+    0.8749247640988272
+   ]
+  },
+  {
+   "index": "508",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.27056912703850133,
+    0.7294308729614987
+   ],
+   "final": [
+    0.0220523406078604,
+    0.9779476593921397
+   ]
+  },
+  {
+   "index": "421",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.49137987604485667,
+    0.5086201239551433
+   ],
+   "final": [
+    0.05303894868575625,
+    0.9469610513142437
+   ]
+  },
+  {
+   "index": "556",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.02891000665086068,
+    0.9710899933491394
+   ],
+   "final": [
+    0.016400402514543045,
+    0.9835995974854569
+   ]
+  },
+  {
+   "index": "549",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.07207839766774408,
+    0.9279216023322558
+   ]
+  },
+  {
+   "index": "344",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.6488639122326897,
+    0.3511360877673104
+   ],
+   "final": [
+    0.06310169346992692,
+    0.936898306530073
+   ]
+  },
+  {
+   "index": "437",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5279512842565702,
+    0.47204871574342977
+   ],
+   "final": [
+    0.046845080468685636,
+    0.9531549195313144
+   ]
+  },
+  {
+   "index": "341",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.65,
+    0.35
+   ],
+   "baseline": [
+    0.2767626174264386,
+    0.7232373825735614
+   ],
+   "final": [
+    0.31060341760617827,
+    0.6893965823938217
+   ]
+  },
+  {
+   "index": "360",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.044448356261563314,
+    0.9555516437384367
+   ],
+   "final": [
+    0.009103841078421807,
+    0.9908961589215782
+   ]
+  },
+  {
+   "index": "335",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9695459490753304,
+    0.03045405092466968
+   ]
+  },
+  {
+   "index": "451",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03786618587131021,
+    0.9621338141286897
+   ],
+   "final": [
+    0.024697219072247492,
+    0.9753027809277526
+   ]
+  },
+  {
+   "index": "407",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7155215290132656,
+    0.2844784709867344
+   ],
+   "final": [
+    0.08395162591416942,
+    0.9160483740858305
+   ]
+  },
+  {
+   "index": "311",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.69,
+    0.31
+   ],
+   "baseline": [
+    0.3038360735275592,
+    0.6961639264724407
+   ],
+   "final": [
+    0.3395903809460697,
+    0.6604096190539303
+   ]
+  },
+  {
+   "index": "397",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.27056912703850133,
+    0.7294308729614987
+   ],
+   "final": [
+    0.018307010124646233,
+    0.9816929898753538
+   ]
+  },
+  {
+   "index": "309",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.004880612233287642,
+    0.9951193877667124
+   ],
+   "final": [
+    0.0008932169260882632,
+    0.9991067830739118
+   ]
+  },
+  {
+   "index": "409",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.09217228885346174,
+    0.9078277111465383
+   ],
+   "final": [
+    0.0732609032183712,
+    0.9267390967816287
+   ]
+  },
+  {
+   "index": "186",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7999445618212713,
+    0.20005543817872862
+   ],
+   "final": [
+    0.7841568442718237,
+    0.21584315572817636
+   ]
+  },
+  {
+   "index": "156",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.8964498701606174,
+    0.10355012983938267
+   ]
+  },
+  {
+   "index": "3",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.9583124462605379,
+    0.0416875537394621
+   ]
+  },
+  {
+   "index": "88",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.520906394387547,
+    0.47909360561245296
+   ]
+  },
+  {
+   "index": "177",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.983049002647106,
+    0.016950997352893998
+   ]
+  },
+  {
+   "index": "116",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5279512842565702,
+    0.47204871574342977
+   ],
+   "final": [
+    0.7524405677565027,
+    0.24755943224349716
+   ]
+  },
+  {
+   "index": "31",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.6202887262464026,
+    0.37971127375359737
+   ],
+   "final": [
+    0.9333706278418803,
+    0.06662937215811966
+   ]
+  },
+  {
+   "index": "13",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.47488153656786664,
+    0.5251184634321333
+   ],
+   "final": [
+    0.5072153606144427,
+    0.4927846393855573
+   ]
+  },
+  {
+   "index": "27",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9147820599608055,
+    0.08521794003919438
+   ],
+   "final": [
+    0.8582495952626278,
+    0.14175040473737216
+   ]
+  },
+  {
+   "index": "251",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.4182124964582633,
+    0.5817875035417367
+   ],
+   "final": [
+    0.44552505495830397,
+    0.5544749450416961
+   ]
+  },
+  {
+   "index": "67",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9147820599608055,
+    0.08521794003919438
+   ],
+   "final": [
+    0.9891069092335357,
+    0.010893090766464322
+   ]
+  },
+  {
+   "index": "12",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9832392050680041,
+    0.016760794931995875
+   ]
+  },
+  {
+   "index": "154",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9829845877192922,
+    0.017015412280707867
+   ]
+  },
+  {
+   "index": "93",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9813244350420945,
+    0.018675564957905524
+   ]
+  },
+  {
+   "index": "229",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.964603481738268,
+    0.03539651826173196
+   ]
+  },
+  {
+   "index": "22",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.3189724272256492,
+    0.6810275727743508
+   ],
+   "final": [
+    0.28683557270807064,
+    0.7131644272919293
+   ]
+  },
+  {
+   "index": "28",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7155215290132656,
+    0.2844784709867344
+   ],
+   "final": [
+    0.959495172760519,
+    0.04050482723948093
+   ]
+  },
+  {
+   "index": "235",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5942335271775074,
+    0.4057664728224926
+   ],
+   "final": [
+    0.8563013221886522,
+    0.1436986778113478
+   ]
+  },
+  {
+   "index": "52",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9765951447941873,
+    0.023404855205812664
+   ]
+  },
+  {
+   "index": "121",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9830890797963261,
+    0.016910920203673824
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9829322536115385,
+    0.017067746388461695
+   ]
+  },
+  {
+   "index": "304",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.9260061597125891,
+    0.07399384028741088
+   ]
+  },
+  {
+   "index": "283",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.5483256883773616,
+    0.45167431162263827
+   ],
+   "final": [
+    0.05019915147486921,
+    0.9498008485251308
+   ]
+  },
+  {
+   "index": "105",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5942335271775074,
+    0.4057664728224926
+   ],
+   "final": [
+    0.9396227899938218,
+    0.06037721000617834
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9984739925883779,
+    0.0015260074116220563
+   ],
+   "final": [
+    0.9993852625658527,
+    0.0006147374341474231
+   ]
+  },
+  {
+   "index": "296",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.31125612250632234,
+    0.6887438774936776
+   ],
+   "final": [
+    0.8894577055157865,
+    0.11054229448421354
+   ]
+  },
+  {
+   "index": "226",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.754988872153462,
+    0.24501112784653806
+   ],
+   "final": [
+    0.9660661429208611,
+    0.03393385707913894
+   ]
+  },
+  {
+   "index": "244",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.2477164311690661,
+    0.7522835688309338
+   ],
+   "final": [
+    0.31922108556068746,
+    0.6807789144393126
+   ]
+  },
+  {
+   "index": "32",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.9344187942713706,
+    0.06558120572862923
+   ]
+  },
+  {
+   "index": "26",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5942335271775074,
+    0.4057664728224926
+   ],
+   "final": [
+    0.9052220566256897,
+    0.09477794337431023
+   ]
+  },
+  {
+   "index": "303",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.49137987604485667,
+    0.5086201239551433
+   ],
+   "final": [
+    0.8444886780429103,
+    0.1555113219570897
+   ]
+  },
+  {
+   "index": "271",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9752452155449393,
+    0.02475478445506064
+   ]
+  },
+  {
+   "index": "144",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9147820599608055,
+    0.08521794003919438
+   ],
+   "final": [
+    0.9887844226528306,
+    0.011215577347169233
+   ]
+  },
+  {
+   "index": "184",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.49137987604485667,
+    0.5086201239551433
+   ],
+   "final": [
+    0.5037063905585886,
+    0.4962936094414114
+   ]
+  },
+  {
+   "index": "236",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.9826569292756696,
+    0.017343070724330487
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7999445618212713,
+    0.20005543817872862
+   ],
+   "final": [
+    0.9772546740074617,
+    0.022745325992538406
+   ]
+  },
+  {
+   "index": "207",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9984739925883779,
+    0.0015260074116220563
+   ],
+   "final": [
+    0.9993620229192384,
+    0.000637977080761483
+   ]
+  },
+  {
+   "index": "238",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.6488639122326897,
+    0.3511360877673104
+   ],
+   "final": [
+    0.9520041279220761,
+    0.04799587207792388
+   ]
+  },
+  {
+   "index": "201",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.0801014466318797,
+    0.9198985533681203
+   ],
+   "final": [
+    0.0953532960752043,
+    0.9046467039247956
+   ]
+  },
+  {
+   "index": "90",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.3353785520187655,
+    0.6646214479812346
+   ],
+   "final": [
+    0.3760630685157356,
+    0.6239369314842644
+   ]
+  },
+  {
+   "index": "94",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.754988872153462,
+    0.24501112784653806
+   ],
+   "final": [
+    0.9718815381506556,
+    0.0281184618493444
+   ]
+  },
+  {
+   "index": "111",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5942335271775074,
+    0.4057664728224926
+   ],
+   "final": [
+    0.05615610534077484,
+    0.9438438946592252
+   ]
+  },
+  {
+   "index": "166",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6804116990752188,
+    0.3195883009247811
+   ],
+   "final": [
+    0.9550157904694777,
+    0.04498420953052229
+   ]
+  },
+  {
+   "index": "39",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5942335271775074,
+    0.4057664728224926
+   ],
+   "final": [
+    0.7260411029776819,
+    0.2739588970223182
+   ]
+  },
+  {
+   "index": "110",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.044448356261563314,
+    0.9555516437384367
+   ],
+   "final": [
+    0.18975966477173795,
+    0.8102403352282621
+   ]
+  },
+  {
+   "index": "126",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7155215290132656,
+    0.2844784709867344
+   ],
+   "final": [
+    0.9705116220794291,
+    0.029488377920570994
+   ]
+  },
+  {
+   "index": "290",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9984739925883779,
+    0.0015260074116220563
+   ],
+   "final": [
+    0.9994061260971959,
+    0.0005938739028041036
+   ]
+  },
+  {
+   "index": "56",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9984739925883779,
+    0.0015260074116220563
+   ],
+   "final": [
+    0.9994230835467478,
+    0.0005769164532521521
+   ]
+  },
+  {
+   "index": "102",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.754988872153462,
+    0.24501112784653806
+   ],
+   "final": [
+    0.7029005867784458,
+    0.2970994132215542
+   ]
+  },
+  {
+   "index": "214",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8521388517496262,
+    0.14786114825037378
+   ],
+   "final": [
+    0.983298313197593,
+    0.016701686802407037
+   ]
+  },
+  {
+   "index": "366",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.22058432210451348,
+    0.7794156778954865
+   ],
+   "final": [
+    0.009801470204198168,
+    0.9901985297958018
+   ]
+  },
+  {
+   "index": "442",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.23076163362865668,
+    0.7692383663713434
+   ],
+   "final": [
+    0.4092631600093425,
+    0.5907368399906575
+   ]
+  },
+  {
+   "index": "467",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.29222064784088,
+    0.70777935215912
+   ],
+   "final": [
+    0.3651788954832079,
+    0.634821104516792
+   ]
+  },
+  {
+   "index": "548",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.6083181923797125,
+    0.3916818076202874
+   ],
+   "final": [
+    0.03825256439912382,
+    0.9617474356008762
+   ]
+  },
+  {
+   "index": "484",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.0027415734136849754,
+    0.997258426586315
+   ]
+  },
+  {
+   "index": "601",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.4430417358909227,
+    0.5569582641090773
+   ],
+   "final": [
+    0.4746658753610024,
+    0.5253341246389975
+   ]
+  },
+  {
+   "index": "575",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.2404558053023535,
+    0.7595441946976466
+   ],
+   "final": [
+    0.2557919473398711,
+    0.7442080526601289
+   ]
+  },
+  {
+   "index": "466",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.11720097097270693,
+    0.8827990290272931
+   ],
+   "final": [
+    0.0962889521729747,
+    0.9037110478270253
+   ]
+  },
+  {
+   "index": "514",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.686556939436458,
+    0.31344306056354204
+   ],
+   "final": [
+    0.04919418114158179,
+    0.9508058188584183
+   ]
+  },
+  {
+   "index": "499",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.0027835115571442724,
+    0.9972164884428558
+   ]
+  },
+  {
+   "index": "474",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.76,
+    0.24
+   ],
+   "baseline": [
+    0.4688225864070495,
+    0.5311774135929505
+   ],
+   "final": [
+    0.06078119517274912,
+    0.9392188048272508
+   ]
+  },
+  {
+   "index": "376",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5518980174967857,
+    0.4481019825032143
+   ],
+   "final": [
+    0.6145822176751006,
+    0.3854177823248994
+   ]
+  },
+  {
+   "index": "463",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6234472184810909,
+    0.3765527815189092
+   ],
+   "final": [
+    0.08110474937103716,
+    0.9188952506289629
+   ]
+  },
+  {
+   "index": "386",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.59,
+    0.41
+   ],
+   "baseline": [
+    0.390046174020458,
+    0.609953825979542
+   ],
+   "final": [
+    0.4037378711637474,
+    0.5962621288362525
+   ]
+  },
+  {
+   "index": "330",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.08488837986974355,
+    0.9151116201302565
+   ]
+  },
+  {
+   "index": "348",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.4801264861632534,
+    0.5198735138367467
+   ],
+   "final": [
+    0.030631885659448962,
+    0.969368114340551
+   ]
+  },
+  {
+   "index": "611",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.4801264861632534,
+    0.5198735138367467
+   ],
+   "final": [
+    0.835707290854724,
+    0.16429270914527597
+   ]
+  },
+  {
+   "index": "520",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.002796676401953832,
+    0.9972033235980462
+   ]
+  },
+  {
+   "index": "603",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5518980174967857,
+    0.4481019825032143
+   ],
+   "final": [
+    0.05293682508042516,
+    0.9470631749195749
+   ]
+  },
+  {
+   "index": "567",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.40249921432174923,
+    0.5975007856782508
+   ],
+   "final": [
+    0.4563927479184065,
+    0.5436072520815934
+   ]
+  },
+  {
+   "index": "562",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.00044173524392473025,
+    0.9995582647560752
+   ]
+  },
+  {
+   "index": "610",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.0027992226185726693,
+    0.9972007773814273
+   ]
+  },
+  {
+   "index": "527",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.0028239876442897314,
+    0.9971760123557103
+   ]
+  },
+  {
+   "index": "590",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.55,
+    0.45
+   ],
+   "baseline": [
+    0.37396007968176637,
+    0.6260399203182335
+   ],
+   "final": [
+    0.7161936862560663,
+    0.2838063137439337
+   ]
+  },
+  {
+   "index": "369",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.5429963963988225,
+    0.45700360360117753
+   ],
+   "final": [
+    0.07923701249687422,
+    0.9207629875031257
+   ]
+  },
+  {
+   "index": "557",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.6083181923797125,
+    0.3916818076202874
+   ],
+   "final": [
+    0.14671462837329247,
+    0.8532853716267075
+   ]
+  },
+  {
+   "index": "338",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6613141861989074,
+    0.3386858138010927
+   ],
+   "final": [
+    0.23968659718760058,
+    0.7603134028123993
+   ]
+  },
+  {
+   "index": "607",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.72,
+    0.28
+   ],
+   "baseline": [
+    0.4479599450723056,
+    0.5520400549276945
+   ],
+   "final": [
+    0.5506198499614757,
+    0.4493801500385242
+   ]
+  },
+  {
+   "index": "446",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.23566338000064627,
+    0.7643366199993538
+   ],
+   "final": [
+    0.010121106472647436,
+    0.9898788935273526
+   ]
+  },
+  {
+   "index": "339",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.76,
+    0.24
+   ],
+   "baseline": [
+    0.4688225864070495,
+    0.5311774135929505
+   ],
+   "final": [
+    0.5288588917074305,
+    0.4711411082925695
+   ]
+  },
+  {
+   "index": "418",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.5266909814212878,
+    0.47330901857871227
+   ],
+   "final": [
+    0.10929028303428957,
+    0.8907097169657104
+   ]
+  },
+  {
+   "index": "461",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.1287730137958463,
+    0.8712269862041537
+   ],
+   "final": [
+    0.1106260289506746,
+    0.8893739710493255
+   ]
+  },
+  {
+   "index": "428",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.003239648004095291,
+    0.9967603519959046
+   ]
+  },
+  {
+   "index": "447",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.06458291746527202,
+    0.935417082534728
+   ],
+   "final": [
+    0.04390048796246282,
+    0.9560995120375371
+   ]
+  },
+  {
+   "index": "608",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.002783949919521586,
+    0.9972160500804785
+   ]
+  },
+  {
+   "index": "559",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.22573947508904707,
+    0.7742605249109529
+   ],
+   "final": [
+    0.010979516179582127,
+    0.9890204838204179
+   ]
+  },
+  {
+   "index": "492",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.505108996821084,
+    0.49489100317891593
+   ],
+   "final": [
+    0.683366404134619,
+    0.3166335958653809
+   ]
+  },
+  {
+   "index": "487",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.06458291746527202,
+    0.935417082534728
+   ],
+   "final": [
+    0.04305128221925301,
+    0.956948717780747
+   ]
+  },
+  {
+   "index": "373",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.3859759233200608,
+    0.6140240766799392
+   ],
+   "final": [
+    0.7403438357422714,
+    0.2596561642577286
+   ]
+  },
+  {
+   "index": "393",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.06458291746527202,
+    0.935417082534728
+   ],
+   "final": [
+    0.050461597980971884,
+    0.9495384020190281
+   ]
+  },
+  {
+   "index": "343",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.0027992226185726693,
+    0.9972007773814273
+   ]
+  },
+  {
+   "index": "367",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.5948687194908187,
+    0.4051312805091814
+   ],
+   "final": [
+    0.07923795251395657,
+    0.9207620474860434
+   ]
+  },
+  {
+   "index": "450",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.505108996821084,
+    0.49489100317891593
+   ],
+   "final": [
+    0.7965650541900947,
+    0.20343494580990537
+   ]
+  },
+  {
+   "index": "358",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.4430417358909227,
+    0.5569582641090773
+   ],
+   "final": [
+    0.04259974029423046,
+    0.9574002597057695
+   ]
+  },
+  {
+   "index": "355",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.002796676401953832,
+    0.9972033235980462
+   ]
+  },
+  {
+   "index": "488",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.10373349236205918,
+    0.8962665076379408
+   ],
+   "final": [
+    0.08390592819091817,
+    0.9160940718090819
+   ]
+  },
+  {
+   "index": "307",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.06458291746527202,
+    0.935417082534728
+   ],
+   "final": [
+    0.04390048796246282,
+    0.9560995120375371
+   ]
+  },
+  {
+   "index": "389",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.32744959116188,
+    0.67255040883812
+   ],
+   "final": [
+    0.4449343257664859,
+    0.5550656742335142
+   ]
+  },
+  {
+   "index": "503",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.1390312754305997,
+    0.8609687245694003
+   ],
+   "final": [
+    0.12874391423849335,
+    0.8712560857615066
+   ]
+  },
+  {
+   "index": "455",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.008083966784758789,
+    0.9919160332152412
+   ],
+   "final": [
+    0.0028576763771982717,
+    0.9971423236228018
+   ]
+  },
+  {
+   "index": "208",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.5429963963988225,
+    0.45700360360117753
+   ],
+   "final": [
+    0.7075298230687888,
+    0.29247017693121113
+   ]
+  },
+  {
+   "index": "167",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.6408128735078882,
+    0.3591871264921118
+   ],
+   "final": [
+    0.8826304149925355,
+    0.11736958500746457
+   ]
+  },
+  {
+   "index": "239",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9613511629122966,
+    0.03864883708770342
+   ]
+  },
+  {
+   "index": "190",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.9806472014391094,
+    0.019352798560890436
+   ]
+  },
+  {
+   "index": "84",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9517271834605145,
+    0.04827281653948544
+   ],
+   "final": [
+    0.9758927285107909,
+    0.024107271489209083
+   ]
+  },
+  {
+   "index": "71",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9271435087756568,
+    0.07285649122434322
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.9139302146242357,
+    0.0860697853757642
+   ]
+  },
+  {
+   "index": "277",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9354096314136127,
+    0.06459036858638728
+   ]
+  },
+  {
+   "index": "220",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9517271834605145,
+    0.04827281653948544
+   ],
+   "final": [
+    0.8685788813938309,
+    0.13142111860616912
+   ]
+  },
+  {
+   "index": "7",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.5614086695570598,
+    0.4385913304429402
+   ],
+   "final": [
+    0.7930795152683088,
+    0.20692048473169122
+   ]
+  },
+  {
+   "index": "298",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9597419482315808,
+    0.04025805176841933
+   ]
+  },
+  {
+   "index": "134",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9517271834605145,
+    0.04827281653948544
+   ],
+   "final": [
+    0.9781568277073265,
+    0.021843172292673477
+   ]
+  },
+  {
+   "index": "87",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.5402543677417319,
+    0.4597456322582681
+   ]
+  },
+  {
+   "index": "101",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.5948687194908187,
+    0.4051312805091814
+   ],
+   "final": [
+    0.7601160317215188,
+    0.23988396827848135
+   ]
+  },
+  {
+   "index": "231",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6613141861989074,
+    0.3386858138010927
+   ],
+   "final": [
+    0.8027952506709715,
+    0.19720474932902854
+   ]
+  },
+  {
+   "index": "260",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.8722581892334906,
+    0.12774181076650928
+   ]
+  },
+  {
+   "index": "264",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9017223168296835,
+    0.09827768317031642
+   ]
+  },
+  {
+   "index": "130",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.5716380982221667,
+    0.4283619017778332
+   ],
+   "final": [
+    0.7223058353314769,
+    0.2776941646685232
+   ]
+  },
+  {
+   "index": "51",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6613141861989074,
+    0.3386858138010927
+   ],
+   "final": [
+    0.8886961391726387,
+    0.11130386082736132
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5827284584348988,
+    0.4172715415651012
+   ],
+   "final": [
+    0.9014992829728302,
+    0.09850071702716968
+   ]
+  },
+  {
+   "index": "204",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6613141861989074,
+    0.3386858138010927
+   ],
+   "final": [
+    0.9716301377935409,
+    0.02836986220645913
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5827284584348988,
+    0.4172715415651012
+   ],
+   "final": [
+    0.8598165356261598,
+    0.14018346437384016
+   ]
+  },
+  {
+   "index": "297",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.971182700392629,
+    0.028817299607370978
+   ]
+  },
+  {
+   "index": "25",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9783891225459597,
+    0.02161087745404025
+   ]
+  },
+  {
+   "index": "129",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.43822415939846315,
+    0.5617758406015367
+   ],
+   "final": [
+    0.6174621350908075,
+    0.3825378649091925
+   ]
+  },
+  {
+   "index": "254",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.5614086695570598,
+    0.4385913304429402
+   ],
+   "final": [
+    0.8677957787109394,
+    0.13220422128906054
+   ]
+  },
+  {
+   "index": "145",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.1858682312590144,
+    0.8141317687409856
+   ],
+   "final": [
+    0.329514738596596,
+    0.670485261403404
+   ]
+  },
+  {
+   "index": "189",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.5266909814212878,
+    0.47330901857871227
+   ],
+   "final": [
+    0.13809622099765032,
+    0.8619037790023497
+   ]
+  },
+  {
+   "index": "162",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6613141861989074,
+    0.3386858138010927
+   ],
+   "final": [
+    0.6437512006994511,
+    0.3562487993005489
+   ]
+  },
+  {
+   "index": "224",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9633224754803955,
+    0.03667752451960454
+   ]
+  },
+  {
+   "index": "217",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9780869359291631,
+    0.021913064070836877
+   ]
+  },
+  {
+   "index": "282",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.15684555540266265,
+    0.8431544445973373
+   ],
+   "final": [
+    0.14191362171495991,
+    0.8580863782850401
+   ]
+  },
+  {
+   "index": "276",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.7635024917928395,
+    0.23649750820716045
+   ]
+  },
+  {
+   "index": "138",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5518980174967857,
+    0.4481019825032143
+   ],
+   "final": [
+    0.7624307265295263,
+    0.23756927347047374
+   ]
+  },
+  {
+   "index": "213",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.686556939436458,
+    0.31344306056354204
+   ],
+   "final": [
+    0.9666520535012918,
+    0.033347946498708265
+   ]
+  },
+  {
+   "index": "44",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5518980174967857,
+    0.4481019825032143
+   ],
+   "final": [
+    0.8902242294421042,
+    0.1097757705578957
+   ]
+  },
+  {
+   "index": "55",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.9750419610174929,
+    0.024958038982507223
+   ]
+  },
+  {
+   "index": "289",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9216505284691835,
+    0.07834947153081656
+   ]
+  },
+  {
+   "index": "131",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.9404300608373178,
+    0.05956993916268206
+   ]
+  },
+  {
+   "index": "176",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.7710127347750201,
+    0.22898726522498003
+   ],
+   "final": [
+    0.43702182197787653,
+    0.5629781780221235
+   ]
+  },
+  {
+   "index": "164",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9517271834605145,
+    0.04827281653948544
+   ],
+   "final": [
+    0.9174901635711139,
+    0.08250983642888608
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9517271834605145,
+    0.04827281653948544
+   ],
+   "final": [
+    0.9797170578356654,
+    0.02028294216433454
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.686556939436458,
+    0.31344306056354204
+   ],
+   "final": [
+    0.9445380541754486,
+    0.05546194582455135
+   ]
+  },
+  {
+   "index": "78",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5518980174967857,
+    0.4481019825032143
+   ],
+   "final": [
+    0.923619580167447,
+    0.07638041983255293
+   ]
+  },
+  {
+   "index": "85",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.9159834049835194,
+    0.0840165950164807
+   ]
+  },
+  {
+   "index": "8",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.5716380982221667,
+    0.4283619017778332
+   ],
+   "final": [
+    0.780373476812127,
+    0.2196265231878731
+   ]
+  },
+  {
+   "index": "256",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7199112030731623,
+    0.28008879692683775
+   ],
+   "final": [
+    0.966275206799109,
+    0.03372479320089101
+   ]
+  },
+  {
+   "index": "97",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9517271834605145,
+    0.04827281653948544
+   ],
+   "final": [
+    0.9604287640155718,
+    0.03957123598442823
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9517271834605145,
+    0.04827281653948544
+   ],
+   "final": [
+    0.9927628659597697,
+    0.0072371340402302975
+   ]
+  },
+  {
+   "index": "95",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.5948687194908187,
+    0.4051312805091814
+   ],
+   "final": [
+    0.8450844511178418,
+    0.15491554888215828
+   ]
+  },
+  {
+   "index": "483",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.4451049603745458,
+    0.5548950396254543
+   ],
+   "final": [
+    0.05321524014579097,
+    0.946784759854209
+   ]
+  },
+  {
+   "index": "322",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.22828788435154437,
+    0.7717121156484557
+   ],
+   "final": [
+    0.20540579091526304,
+    0.7945942090847369
+   ]
+  },
+  {
+   "index": "412",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.00962508429559668,
+    0.9903749157044034
+   ]
+  },
+  {
+   "index": "453",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.5578792274091735,
+    0.44212077259082644
+   ],
+   "final": [
+    0.10340932481753803,
+    0.8965906751824618
+   ]
+  },
+  {
+   "index": "342",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.3330929855632357,
+    0.6669070144367644
+   ]
+  },
+  {
+   "index": "419",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.01256477287095924,
+    0.9874352271290409
+   ]
+  },
+  {
+   "index": "370",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.5690186813238004,
+    0.43098131867619954
+   ]
+  },
+  {
+   "index": "569",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.1019693658140774,
+    0.8980306341859225
+   ],
+   "final": [
+    0.08758983409817875,
+    0.9124101659018211
+   ]
+  },
+  {
+   "index": "515",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.008781591685411842,
+    0.9912184083145882
+   ]
+  },
+  {
+   "index": "354",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.17150809201866052,
+    0.8284919079813395
+   ],
+   "final": [
+    0.14352278000000798,
+    0.856477219999992
+   ]
+  },
+  {
+   "index": "496",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.06048703152200267,
+    0.9395129684779974
+   ],
+   "final": [
+    0.044198751960926465,
+    0.9558012480390736
+   ]
+  },
+  {
+   "index": "391",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7980768226102016,
+    0.20192317738979845
+   ],
+   "final": [
+    0.4421479781990353,
+    0.5578520218009648
+   ]
+  },
+  {
+   "index": "432",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8527176928630881,
+    0.14728230713691184
+   ],
+   "final": [
+    0.9511405425654899,
+    0.04885945743451018
+   ]
+  },
+  {
+   "index": "398",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.122225545639467,
+    0.8777744543605329
+   ],
+   "final": [
+    0.13337003392455787,
+    0.8666299660754421
+   ]
+  },
+  {
+   "index": "433",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7092824718947437,
+    0.29071752810525636
+   ],
+   "final": [
+    0.32253952726485163,
+    0.6774604727351483
+   ]
+  },
+  {
+   "index": "517",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.22677951132417692,
+    0.7732204886758232
+   ]
+  },
+  {
+   "index": "332",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.39209790994818344,
+    0.6079020900518166
+   ],
+   "final": [
+    0.12459654589745695,
+    0.875403454102543
+   ]
+  },
+  {
+   "index": "564",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.1019693658140774,
+    0.8980306341859225
+   ],
+   "final": [
+    0.5210403840272069,
+    0.4789596159727932
+   ]
+  },
+  {
+   "index": "321",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.013558051798633909,
+    0.9864419482013661
+   ]
+  },
+  {
+   "index": "597",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.06048703152200267,
+    0.9395129684779974
+   ],
+   "final": [
+    0.04571654210042099,
+    0.9542834578995791
+   ]
+  },
+  {
+   "index": "480",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.8734324699577827,
+    0.12656753004221738
+   ]
+  },
+  {
+   "index": "577",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.43870020343774635,
+    0.5612997965622536
+   ]
+  },
+  {
+   "index": "551",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.65,
+    0.35
+   ],
+   "baseline": [
+    0.268747204994263,
+    0.7312527950057369
+   ],
+   "final": [
+    0.029793730003110457,
+    0.9702062699968896
+   ]
+  },
+  {
+   "index": "372",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.2327656957221734,
+    0.7672343042778267
+   ],
+   "final": [
+    0.19189181894775806,
+    0.8081081810522419
+   ]
+  },
+  {
+   "index": "337",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.013088998287823186,
+    0.9869110017121769
+   ]
+  },
+  {
+   "index": "324",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.06875777329765208,
+    0.9312422267023479
+   ],
+   "final": [
+    0.0237509839404202,
+    0.9762490160595798
+   ]
+  },
+  {
+   "index": "452",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7980768226102016,
+    0.20192317738979845
+   ],
+   "final": [
+    0.9448611542717122,
+    0.05513884572828784
+   ]
+  },
+  {
+   "index": "438",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8527176928630881,
+    0.14728230713691184
+   ],
+   "final": [
+    0.22003183188728662,
+    0.7799681681127134
+   ]
+  },
+  {
+   "index": "580",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.01201783829862828,
+    0.9879821617013717
+   ]
+  },
+  {
+   "index": "425",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.24,
+    0.76
+   ],
+   "baseline": [
+    0.12890334903633957,
+    0.8710966509636604
+   ],
+   "final": [
+    0.16349436409577237,
+    0.8365056359042277
+   ]
+  },
+  {
+   "index": "326",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.2522351470430012,
+    0.7477648529569988
+   ],
+   "final": [
+    0.27094474838754223,
+    0.7290552516124577
+   ]
+  },
+  {
+   "index": "482",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.32,
+    0.68
+   ],
+   "baseline": [
+    0.1475973646045741,
+    0.8524026353954258
+   ],
+   "final": [
+    0.09707408272304496,
+    0.902925917276955
+   ]
+  },
+  {
+   "index": "336",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.49512997576137874,
+    0.5048700242386213
+   ],
+   "final": [
+    0.0691449529430884,
+    0.9308550470569117
+   ]
+  },
+  {
+   "index": "465",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8527176928630881,
+    0.14728230713691184
+   ],
+   "final": [
+    0.17653607857556422,
+    0.8234639214244357
+   ]
+  },
+  {
+   "index": "475",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.1019693658140774,
+    0.8980306341859225
+   ],
+   "final": [
+    0.060017259722816796,
+    0.9399827402771832
+   ]
+  },
+  {
+   "index": "405",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.010757470134569343,
+    0.9892425298654306
+   ]
+  },
+  {
+   "index": "532",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7980768226102016,
+    0.20192317738979845
+   ],
+   "final": [
+    0.15336858385080274,
+    0.8466314161491973
+   ]
+  },
+  {
+   "index": "541",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.2522351470430012,
+    0.7477648529569988
+   ],
+   "final": [
+    0.21831060076757036,
+    0.7816893992324295
+   ]
+  },
+  {
+   "index": "547",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.6182708760606168,
+    0.38172912393938313
+   ]
+  },
+  {
+   "index": "439",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.012337141395211165,
+    0.9876628586047889
+   ]
+  },
+  {
+   "index": "402",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.59,
+    0.41
+   ],
+   "baseline": [
+    0.23739059713185007,
+    0.7626094028681499
+   ],
+   "final": [
+    0.033311494713594875,
+    0.966688505286405
+   ]
+  },
+  {
+   "index": "384",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.09180806879573036,
+    0.9081919312042697
+   ],
+   "final": [
+    0.08089418163351199,
+    0.9191058183664881
+   ]
+  },
+  {
+   "index": "333",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.67,
+    0.33
+   ],
+   "baseline": [
+    0.2808423156417029,
+    0.7191576843582971
+   ],
+   "final": [
+    0.15601397889596105,
+    0.843986021104039
+   ]
+  },
+  {
+   "index": "518",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6724179279739187,
+    0.32758207202608125
+   ],
+   "final": [
+    0.2586068844670059,
+    0.7413931155329941
+   ]
+  },
+  {
+   "index": "319",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8527176928630881,
+    0.14728230713691184
+   ],
+   "final": [
+    0.479542871508757,
+    0.520457128491243
+   ]
+  },
+  {
+   "index": "609",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5825626553889831,
+    0.41743734461101684
+   ],
+   "final": [
+    0.13351193335456887,
+    0.8664880666454311
+   ]
+  },
+  {
+   "index": "404",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.014495855121710931,
+    0.9855041448782892
+   ]
+  },
+  {
+   "index": "470",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.4041599464370131,
+    0.595840053562987
+   ],
+   "final": [
+    0.6059973103576183,
+    0.39400268964238166
+   ]
+  },
+  {
+   "index": "605",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.02661296366396382,
+    0.9733870363360363
+   ],
+   "final": [
+    0.007066028642545097,
+    0.992933971357455
+   ]
+  },
+  {
+   "index": "585",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.4041599464370131,
+    0.595840053562987
+   ],
+   "final": [
+    0.012629259290906393,
+    0.9873707407090937
+   ]
+  },
+  {
+   "index": "58",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.51,
+    0.49
+   ],
+   "baseline": [
+    0.20410417717927332,
+    0.7958958228207267
+   ],
+   "final": [
+    0.18218350784887338,
+    0.8178164921511266
+   ]
+  },
+  {
+   "index": "192",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5825626553889831,
+    0.41743734461101684
+   ],
+   "final": [
+    0.7751526841347371,
+    0.22484731586526288
+   ]
+  },
+  {
+   "index": "112",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.980739419728749,
+    0.019260580271251028
+   ]
+  },
+  {
+   "index": "148",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.9573825254078666,
+    0.04261747459213337
+   ]
+  },
+  {
+   "index": "157",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.9932477170133214,
+    0.00675228298667869
+   ]
+  },
+  {
+   "index": "216",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.43058376145147426,
+    0.5694162385485257
+   ],
+   "final": [
+    0.8418480772679924,
+    0.15815192273200754
+   ]
+  },
+  {
+   "index": "74",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.24217100248420118,
+    0.7578289975157989
+   ],
+   "final": [
+    0.47054559184369915,
+    0.5294544081563008
+   ]
+  },
+  {
+   "index": "202",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7980768226102016,
+    0.20192317738979845
+   ],
+   "final": [
+    0.9173326652864612,
+    0.08266733471353889
+   ]
+  },
+  {
+   "index": "163",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.9720656640267549,
+    0.02793433597324509
+   ]
+  },
+  {
+   "index": "122",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.9810235317023823,
+    0.01897646829761767
+   ]
+  },
+  {
+   "index": "119",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.4451049603745458,
+    0.5548950396254543
+   ],
+   "final": [
+    0.8610393145493802,
+    0.13896068545061982
+   ]
+  },
+  {
+   "index": "253",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.8425612266178834,
+    0.15743877338211656
+   ]
+  },
+  {
+   "index": "80",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6724179279739187,
+    0.32758207202608125
+   ],
+   "final": [
+    0.9623444911049832,
+    0.03765550889501681
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.9683952401753056,
+    0.03160475982469441
+   ]
+  },
+  {
+   "index": "120",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7980768226102016,
+    0.20192317738979845
+   ],
+   "final": [
+    0.679278050868665,
+    0.32072194913133495
+   ]
+  },
+  {
+   "index": "219",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.9805621486831413,
+    0.01943785131685866
+   ]
+  },
+  {
+   "index": "68",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.5825626553889831,
+    0.41743734461101684
+   ],
+   "final": [
+    0.9525330005534146,
+    0.04746699944658545
+   ]
+  },
+  {
+   "index": "136",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9987993559329715,
+    0.001200644067028415
+   ],
+   "final": [
+    0.9991848719893828,
+    0.0008151280106173596
+   ]
+  },
+  {
+   "index": "18",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8527176928630881,
+    0.14728230713691184
+   ],
+   "final": [
+    0.4713196323511712,
+    0.5286803676488289
+   ]
+  },
+  {
+   "index": "205",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.55,
+    0.45
+   ],
+   "baseline": [
+    0.21974265568677037,
+    0.7802573443132297
+   ],
+   "final": [
+    0.6074274869178946,
+    0.39257251308210545
+   ]
+  },
+  {
+   "index": "173",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7092824718947437,
+    0.29071752810525636
+   ],
+   "final": [
+    0.9298523692387063,
+    0.07014763076129359
+   ]
+  },
+  {
+   "index": "64",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.6096071950915843,
+    0.3903928049084157
+   ],
+   "final": [
+    0.7646582097018257,
+    0.23534179029817434
+   ]
+  },
+  {
+   "index": "195",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7980768226102016,
+    0.20192317738979845
+   ],
+   "final": [
+    0.9895083031365443,
+    0.010491696863455868
+   ]
+  },
+  {
+   "index": "137",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.43058376145147426,
+    0.5694162385485257
+   ],
+   "final": [
+    0.6991714071529094,
+    0.3008285928470907
+   ]
+  },
+  {
+   "index": "35",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.9756158909595137,
+    0.024384109040486303
+   ]
+  },
+  {
+   "index": "75",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5143990223384803,
+    0.48560097766151966
+   ],
+   "final": [
+    0.9541016709516557,
+    0.04589832904834442
+   ]
+  },
+  {
+   "index": "159",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.9638961071993585,
+    0.03610389280064164
+   ]
+  },
+  {
+   "index": "294",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9987993559329715,
+    0.001200644067028415
+   ],
+   "final": [
+    0.9989939243960505,
+    0.0010060756039494397
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7092824718947437,
+    0.29071752810525636
+   ],
+   "final": [
+    0.9872547720896591,
+    0.012745227910340872
+   ]
+  },
+  {
+   "index": "278",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.870554485460053,
+    0.12944551453994693
+   ]
+  },
+  {
+   "index": "158",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.4451049603745458,
+    0.5548950396254543
+   ],
+   "final": [
+    0.7187711588169898,
+    0.2812288411830101
+   ]
+  },
+  {
+   "index": "41",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.5352439114849237,
+    0.46475608851507644
+   ],
+   "final": [
+    0.9309653109950083,
+    0.06903468900499164
+   ]
+  },
+  {
+   "index": "127",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.9709681198939499,
+    0.029031880106050154
+   ]
+  },
+  {
+   "index": "292",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.6393981994023119,
+    0.3606018005976882
+   ],
+   "final": [
+    0.9379983632035767,
+    0.06200163679642335
+   ]
+  },
+  {
+   "index": "104",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.39209790994818344,
+    0.6079020900518166
+   ],
+   "final": [
+    0.2606969166599864,
+    0.7393030833400135
+   ]
+  },
+  {
+   "index": "270",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.47725630691260873,
+    0.5227436930873913
+   ],
+   "final": [
+    0.5361943419590894,
+    0.4638056580409107
+   ]
+  },
+  {
+   "index": "98",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6724179279739187,
+    0.32758207202608125
+   ],
+   "final": [
+    0.9602645209680819,
+    0.03973547903191806
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.5143990223384803,
+    0.48560097766151966
+   ],
+   "final": [
+    0.7577142084070815,
+    0.24228579159291855
+   ]
+  },
+  {
+   "index": "197",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.1934633408083184,
+    0.8065366591916815
+   ],
+   "final": [
+    0.1792521932546047,
+    0.8207478067453953
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7092824718947437,
+    0.29071752810525636
+   ],
+   "final": [
+    0.9804426212863573,
+    0.019557378713642798
+   ]
+  },
+  {
+   "index": "114",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.7980768226102016,
+    0.20192317738979845
+   ],
+   "final": [
+    0.9606809396857857,
+    0.039319060314214185
+   ]
+  },
+  {
+   "index": "232",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.5578792274091735,
+    0.44212077259082644
+   ],
+   "final": [
+    0.9318764518204612,
+    0.0681235481795388
+   ]
+  },
+  {
+   "index": "212",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.6393981994023119,
+    0.3606018005976882
+   ],
+   "final": [
+    0.9165139947005708,
+    0.08348600529942907
+   ]
+  },
+  {
+   "index": "305",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.7508006728207997,
+    0.24919932717920049
+   ],
+   "final": [
+    0.9563687777796528,
+    0.043631222220347335
+   ]
+  },
+  {
+   "index": "77",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.9923613094716751,
+    0.007638690528324855
+   ]
+  },
+  {
+   "index": "187",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.6724179279739187,
+    0.32758207202608125
+   ],
+   "final": [
+    0.27447623669212196,
+    0.7255237633078782
+   ]
+  },
+  {
+   "index": "284",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.7092824718947437,
+    0.29071752810525636
+   ],
+   "final": [
+    0.98134932981557,
+    0.018650670184430004
+   ]
+  },
+  {
+   "index": "258",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.47725630691260873,
+    0.5227436930873913
+   ],
+   "final": [
+    0.5458878976449375,
+    0.45411210235506244
+   ]
+  },
+  {
+   "index": "300",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9173854842837349,
+    0.0826145157162652
+   ],
+   "final": [
+    0.8598392767771587,
+    0.14016072322284132
+   ]
+  },
+  {
+   "index": "149",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.5578792274091735,
+    0.44212077259082644
+   ],
+   "final": [
+    0.5830426932593858,
+    0.41695730674061426
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 2492936,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 23112,
+   "completion_tokens": 1770,
+   "total_tokens": 24882,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 21466
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 335
+   }
+  },
+  {
+   "prompt_tokens": 31796,
+   "completion_tokens": 1756,
+   "total_tokens": 33552,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30150
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 242
+   }
+  },
+  {
+   "prompt_tokens": 24277,
+   "completion_tokens": 1465,
+   "total_tokens": 25742,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22631
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 100
+   }
+  },
+  {
+   "prompt_tokens": 21720,
+   "completion_tokens": 1698,
+   "total_tokens": 23418,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 20074
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 288
+   }
+  },
+  {
+   "prompt_tokens": 33503,
+   "completion_tokens": 1944,
+   "total_tokens": 35447,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 31857
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 414
+   }
+  },
+  {
+   "prompt_tokens": 22136,
+   "completion_tokens": 1703,
+   "total_tokens": 23839,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 20490
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 272
+   }
+  },
+  {
+   "prompt_tokens": 25096,
+   "completion_tokens": 1491,
+   "total_tokens": 26587,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 23450
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 166
+   }
+  },
+  {
+   "prompt_tokens": 23152,
+   "completion_tokens": 1606,
+   "total_tokens": 24758,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 21506
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 223
+   }
+  },
+  {
+   "prompt_tokens": 22109,
+   "completion_tokens": 1628,
+   "total_tokens": 23737,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 20463
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 195
+   }
+  }
+ ]
+}

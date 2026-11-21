@@ -1,0 +1,131 @@
+{
+ "round1": {
+  "fixed": {
+   "test": 0.64,
+   "train_cv": 0.6125,
+   "C": 1.0,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?"
+   ],
+   "seconds": 7.4
+  },
+  "cv": {
+   "test": 0.6233333333333333,
+   "train_cv": 0.61625,
+   "C": 0.3,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?"
+   ],
+   "seconds": 0.7
+  }
+ },
+ "plain": {
+  "fixed": {
+   "test": 0.625,
+   "train_cv": 0.615,
+   "C": 1.0,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+    "Does the `response` describe an important development mainly through broad labels rather than concrete details?",
+    "Does the `prompt` ask specific factual questions whose answers are explicitly stated in a supplied reference passage?",
+    "Does the `response` state an answer in a sentence that closely mirrors the wording of a question in the `prompt`?",
+    "Does the `response` organize separate points using a recurring sentence pattern?",
+    "Does the `response` contain a conclusion or event that seems disconnected from the explanation immediately preceding it?",
+    "Does the `response` contain any apparent punctuation or formatting mistakes?",
+    "Does the `response` explicitly qualify how certain or generally applicable an answer is?",
+    "Does the `response` use language that seems poorly suited to the intended audience stated in the `prompt`?"
+   ],
+   "seconds": 5.8
+  },
+  "cv": {
+   "test": 0.625,
+   "train_cv": 0.615,
+   "C": 1.0,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+    "Does the `response` describe an important development mainly through broad labels rather than concrete details?",
+    "Does the `prompt` ask specific factual questions whose answers are explicitly stated in a supplied reference passage?",
+    "Does the `response` state an answer in a sentence that closely mirrors the wording of a question in the `prompt`?",
+    "Does the `response` organize separate points using a recurring sentence pattern?",
+    "Does the `response` contain a conclusion or event that seems disconnected from the explanation immediately preceding it?",
+    "Does the `response` contain any apparent punctuation or formatting mistakes?",
+    "Does the `response` explicitly qualify how certain or generally applicable an answer is?",
+    "Does the `response` use language that seems poorly suited to the intended audience stated in the `prompt`?"
+   ],
+   "seconds": 1.2
+  }
+ },
+ "measured": {
+  "fixed": {
+   "test": 0.6133333333333333,
+   "train_cv": 0.6125,
+   "C": 1.0,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+    "Does the `prompt` ask specific factual questions whose answers are supplied in an accompanying passage?",
+    "Does the `prompt` explicitly prescribe a tone or speaking style for the answer?",
+    "Does the `response` reuse recognizable descriptive phrases from source material supplied in the `prompt`?",
+    "Does the `response` change the meaning of any claim in source material supplied in the `prompt`?",
+    "Does the `response` contain noticeable punctuation or formatting irregularities?",
+    "Does the `response` contain a sentence that layers supplementary explanations around its main statement?",
+    "Does the `response` use a recurring grammatical pattern across separate list entries, questions, or dialogue turns?",
+    "Does the `response` use conspicuously ornate or elevated language?",
+    "Does the `response` describe an outcome that is hard to reconcile with its own account of what happened?",
+    "Does the `response` explicitly qualify the certainty or applicability of a factual claim?"
+   ],
+   "seconds": 6.1
+  },
+  "cv": {
+   "test": 0.6333333333333333,
+   "train_cv": 0.6175,
+   "C": 0.3,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+    "Does the `prompt` ask specific factual questions whose answers are supplied in an accompanying passage?",
+    "Does the `prompt` explicitly prescribe a tone or speaking style for the answer?",
+    "Does the `response` change the meaning of any claim in source material supplied in the `prompt`?",
+    "Does the `response` use a recurring grammatical pattern across separate list entries, questions, or dialogue turns?",
+    "Does the `response` explicitly qualify the certainty or applicability of a factual claim?"
+   ],
+   "seconds": 1.1
+  }
+ }
+}

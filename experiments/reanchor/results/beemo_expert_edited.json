@@ -1,0 +1,33 @@
+{
+ "task": "beemo_expert_edited",
+ "scores": {
+  "student": 0.5016666666666667,
+  "reanchor": 0.5983333333333334
+ },
+ "report": {
+  "train_score_before": 0.5062,
+  "train_score": 0.6112,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "author",
+    "parameter": "weights",
+    "value": {
+     "AI": 0.09,
+     "Human": 1.0
+    },
+    "train_score": 0.6112,
+    "train_score_at_start": 0.5062,
+    "observed": {
+     "calls": 800,
+     "candidates": 79
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 0
+    },
+    "train_score_original": 0.5062
+   }
+  ]
+ }
+}

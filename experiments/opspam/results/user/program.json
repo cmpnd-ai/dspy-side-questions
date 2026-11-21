@@ -1,0 +1,211 @@
+{
+  "questions": [
+    {
+      "name": "overall_negative",
+      "instructions": "Does `review` give an unfavorable overall assessment of the hotel?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The overall verdict is dissatisfaction, even if some features receive praise.",
+        "false": "The overall verdict is favorable or neutral, even if the review mentions drawbacks."
+      }
+    },
+    {
+      "name": "booking_channel",
+      "instructions": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes a named booking website, travel operator, airline arrangement, or points program actually used by the reviewer.",
+        "false": "Merely says the reviewer booked a room, read recommendations, or usually prefers a hotel brand."
+      }
+    },
+    {
+      "name": "physical_relationships",
+      "instructions": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Examples include a room facing a particular direction, a facility reached through a corridor, or a shop across the street.",
+        "false": "Broad descriptions such as central location, downtown, beautiful view, or close to attractions alone."
+      }
+    },
+    {
+      "name": "qualified_verdict",
+      "instructions": "Does `review` acknowledge a concrete feature that goes against its overall verdict?",
+      "kind": "noul",
+      "criteria": {
+        "true": "A favorable review identifies a drawback, or an unfavorable review identifies something that worked well.",
+        "false": "A merely hypothetical concession or vague introductory courtesy does not count."
+      }
+    },
+    {
+      "name": "sequential_story",
+      "instructions": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The review narrates actions and consequences, rather than simply covering different aspects of the hotel.",
+        "false": "A list of observations about the room, staff, location, and facilities is not itself a connected story."
+      }
+    },
+    {
+      "name": "general_evaluations",
+      "instructions": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Most of its substance is evaluative, even if it includes a little trip context or mentions particular amenities.",
+        "false": "Concrete observations, transactions, or incidents supply most of its substance."
+      }
+    },
+    {
+      "name": "physical_particulars",
+      "instructions": "Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Descriptions of materials, colors, components, shapes, equipment types, or particular signs of damage or dirt count.",
+        "false": "Merely calling a room spacious, a bed comfortable, decor attractive, or a bathroom dirty does not count. Simply naming an amenity does not count."
+      }
+    },
+    {
+      "name": "compressed_conversational_style",
+      "instructions": "Does `review` use a compressed, conversational writing style resembling a quick personal message?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Sentence fragments, shorthand, asides, and abrupt informal observations can establish this style.",
+        "false": "An isolated typo, exclamation mark, or use of first person is insufficient."
+      }
+    },
+    {
+      "name": "firsthand_hotel_comparison",
+      "instructions": "Does `review` compare this experience with the author's own previous hotel experiences?",
+      "kind": "noul",
+      "criteria": {
+        "true": "A previous visit to this property or firsthand experience at another hotel counts, including a stated former favorite.",
+        "false": "Comparisons based only on reputation, star ratings, advertisements, or what a luxury hotel ought to provide do not count."
+      }
+    },
+    {
+      "name": "staff_treatment_focus",
+      "instructions": "Is the way hotel employees treated the reviewer a central subject of `review`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Employee courtesy, attentiveness, responsiveness, or handling of a request is a substantial focus.",
+        "false": "A passing statement that staff were friendly or unhelpful among otherwise unrelated observations does not count."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.5085400608423539,
+        -0.12756620509972166,
+        1.0923493577552033,
+        -1.8743239479088536,
+        -0.9971532978410824,
+        -0.5458051472572987,
+        1.4105422430895365,
+        2.0564446869796926,
+        0.36305394882780095,
+        -2.962422171007444,
+        -0.482550922261869,
+        -0.3070244892978137
+      ],
+      [
+        -0.5085400608423539,
+        0.12756620509972166,
+        -1.0923493577552033,
+        1.8743239479088536,
+        0.9971532978410824,
+        0.5458051472572987,
+        -1.4105422430895365,
+        -2.0564446869796926,
+        -0.36305394882780095,
+        2.962422171007444,
+        0.482550922261869,
+        0.3070244892978137
+      ]
+    ],
+    "intercept": [
+      -0.23332555973523442,
+      0.23332555973523442
+    ],
+    "n_core": 2,
+    "n_side": 10,
+    "n_levels": 0
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Decide whether an online hotel review is a genuine guest review or a fake one.",
+      "fields": [
+        {
+          "prefix": "Review:",
+          "description": "A review of a Chicago hotel."
+        },
+        {
+          "prefix": "Verdict:",
+          "description": "Was this hotel review written by someone who did not actually stay at the hotel?"
+        },
+        {
+          "prefix": "Overall Negative:",
+          "description": "Does `review` give an unfavorable overall assessment of the hotel?"
+        },
+        {
+          "prefix": "Booking Channel:",
+          "description": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?"
+        },
+        {
+          "prefix": "Physical Relationships:",
+          "description": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?"
+        },
+        {
+          "prefix": "Qualified Verdict:",
+          "description": "Does `review` acknowledge a concrete feature that goes against its overall verdict?"
+        },
+        {
+          "prefix": "Sequential Story:",
+          "description": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?"
+        },
+        {
+          "prefix": "General Evaluations:",
+          "description": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?"
+        },
+        {
+          "prefix": "Physical Particulars:",
+          "description": "Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size?"
+        },
+        {
+          "prefix": "Compressed Conversational Style:",
+          "description": "Does `review` use a compressed, conversational writing style resembling a quick personal message?"
+        },
+        {
+          "prefix": "Firsthand Hotel Comparison:",
+          "description": "Does `review` compare this experience with the author's own previous hotel experiences?"
+        },
+        {
+          "prefix": "Staff Treatment Focus:",
+          "description": "Is the way hotel employees treated the reviewer a central subject of `review`?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+ "dataset": "hatespeech",
+ "n": 100,
+ "questions": 10,
+ "median_seconds": 0.1024855375289917,
+ "mean_cost_usd": 4.583502e-05,
+ "fields": {
+  "sentiment": {
+   "labels": [
+    6,
+    3,
+    24,
+    29,
+    38
+   ],
+   "raw": {
+    "qwk": 0.8125937031484258,
+    "exact": 0.65
+   },
+   "refit": {
+    "qwk": 0.8199329983249581,
+    "exact": 0.69
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.38
+   },
+   "spearman_expected": 0.8565739286198394
+  },
+  "respect": {
+   "labels": [
+    4,
+    9,
+    20,
+    31,
+    36
+   ],
+   "raw": {
+    "qwk": 0.8564043653072947,
+    "exact": 0.63
+   },
+   "refit": {
+    "qwk": 0.8355263157894737,
+    "exact": 0.66
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.36
+   },
+   "spearman_expected": 0.9020474246654264
+  },
+  "insult": {
+   "labels": [
+    7,
+    15,
+    19,
+    31,
+    28
+   ],
+   "raw": {
+    "qwk": 0.8329621380846325,
+    "exact": 0.55
+   },
+   "refit": {
+    "qwk": 0.8308429658866647,
+    "exact": 0.58
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.31
+   },
+   "spearman_expected": 0.8609434265594187
+  },
+  "humiliate": {
+   "labels": [
+    11,
+    18,
+    23,
+    39,
+    9
+   ],
+   "raw": {
+    "qwk": 0.7020881163222914,
+    "exact": 0.37
+   },
+   "refit": {
+    "qwk": 0.7353420195439739,
+    "exact": 0.47
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.39
+   },
+   "spearman_expected": 0.7826106501883832
+  },
+  "status": {
+   "labels": [
+    1,
+    0,
+    51,
+    39,
+    9
+   ],
+   "raw": {
+    "qwk": 0.4811612106238419,
+    "exact": 0.46
+   },
+   "refit": {
+    "qwk": 0.0,
+    "exact": 0.51
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.51
+   },
+   "spearman_expected": 0.7247046334479541
+  },
+  "dehumanize": {
+   "labels": [
+    16,
+    21,
+    39,
+    19,
+    5
+   ],
+   "raw": {
+    "qwk": 0.5775612726442381,
+    "exact": 0.41
+   },
+   "refit": {
+    "qwk": 0.6085909273384182,
+    "exact": 0.52
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.39
+   },
+   "spearman_expected": 0.662459496568118
+  },
+  "violence": {
+   "labels": [
+    46,
+    36,
+    6,
+    9,
+    3
+   ],
+   "raw": {
+    "qwk": 0.7146254458977408,
+    "exact": 0.58
+   },
+   "refit": {
+    "qwk": 0.7403210576015109,
+    "exact": 0.7
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.46
+   },
+   "spearman_expected": 0.7126238129182908
+  },
+  "genocide": {
+   "labels": [
+    73,
+    18,
+    6,
+    2,
+    1
+   ],
+   "raw": {
+    "qwk": 0.6401515151515151,
+    "exact": 0.77
+   },
+   "refit": {
+    "qwk": 0.0,
+    "exact": 0.73
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.73
+   },
+   "spearman_expected": 0.5424457213520614
+  },
+  "attack_defend": {
+   "labels": [
+    2,
+    11,
+    35,
+    41,
+    11
+   ],
+   "raw": {
+    "qwk": 0.6594452650582636,
+    "exact": 0.43
+   },
+   "refit": {
+    "qwk": 0.6611177170035671,
+    "exact": 0.49
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.41
+   },
+   "spearman_expected": 0.8338292242404448
+  },
+  "hatespeech": {
+   "labels": [
+    56,
+    27,
+    17
+   ],
+   "raw": {
+    "qwk": 0.4491116926043245,
+    "exact": 0.56
+   },
+   "refit": {
+    "qwk": 0.4170489296636085,
+    "exact": 0.57
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.56
+   },
+   "spearman_expected": 0.6029361198535904
+  }
+ }
+}

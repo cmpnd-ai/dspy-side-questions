@@ -1,0 +1,33 @@
+{
+ "task": "opspam",
+ "scores": {
+  "student": 0.5734375,
+  "reanchor": 0.65625
+ },
+ "report": {
+  "train_score_before": 0.5734,
+  "train_score": 0.6531,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "verdict",
+    "parameter": "weights",
+    "value": {
+     "Deceptive": 4.4,
+     "Truthful": 1.0
+    },
+    "train_score": 0.6531,
+    "train_score_at_start": 0.5734,
+    "observed": {
+     "calls": 640,
+     "candidates": 78
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 0
+    },
+    "train_score_original": 0.5734
+   }
+  ]
+ }
+}

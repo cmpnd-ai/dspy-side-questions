@@ -1,0 +1,44 @@
+{
+ "metric": "integrity",
+ "scores": {
+  "plain": {
+   "accuracy": 0.7619047619047619,
+   "macro_f1": 0.7407322248013353
+  },
+  "reanchor": {
+   "accuracy": 0.8095238095238095,
+   "macro_f1": 0.8073259459588829
+  },
+  "side_questions": {
+   "accuracy": 0.9047619047619048,
+   "macro_f1": 0.9040136854162899
+  }
+ },
+ "report": {
+  "train_score_before": 0.7,
+  "train_score": 0.775,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "integrity",
+    "parameter": "weights",
+    "value": {
+     "N": 0.7,
+     "L": 3.0,
+     "H": 1.0
+    },
+    "train_score": 0.775,
+    "train_score_at_start": 0.7,
+    "observed": {
+     "calls": 400,
+     "candidates": 117
+    },
+    "fold_check": {
+     "passed": 2,
+     "failed": 1
+    },
+    "train_score_original": 0.7
+   }
+  ]
+ }
+}

@@ -1,0 +1,181 @@
+{
+  "questions": [
+    {
+      "name": "overall_negative",
+      "instructions": "Does `review` give an unfavorable overall assessment of the hotel?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The overall verdict is dissatisfaction, even if some features receive praise.",
+        "false": "The overall verdict is favorable or neutral, even if the review mentions drawbacks."
+      }
+    },
+    {
+      "name": "booking_channel",
+      "instructions": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes a named booking website, travel operator, airline arrangement, or points program actually used by the reviewer.",
+        "false": "Merely says the reviewer booked a room, read recommendations, or usually prefers a hotel brand."
+      }
+    },
+    {
+      "name": "physical_relationships",
+      "instructions": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Examples include a room facing a particular direction, a facility reached through a corridor, or a shop across the street.",
+        "false": "Broad descriptions such as central location, downtown, beautiful view, or close to attractions alone."
+      }
+    },
+    {
+      "name": "qualified_verdict",
+      "instructions": "Does `review` acknowledge a concrete feature that goes against its overall verdict?",
+      "kind": "noul",
+      "criteria": {
+        "true": "A favorable review identifies a drawback, or an unfavorable review identifies something that worked well.",
+        "false": "A merely hypothetical concession or vague introductory courtesy does not count."
+      }
+    },
+    {
+      "name": "sequential_story",
+      "instructions": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The review narrates actions and consequences, rather than simply covering different aspects of the hotel.",
+        "false": "A list of observations about the room, staff, location, and facilities is not itself a connected story."
+      }
+    },
+    {
+      "name": "general_evaluations",
+      "instructions": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Most of its substance is evaluative, even if it includes a little trip context or mentions particular amenities.",
+        "false": "Concrete observations, transactions, or incidents supply most of its substance."
+      }
+    },
+    {
+      "name": "expectations_gap",
+      "instructions": "Does `review` explicitly contrast the experience with what the hotel's price, reputation, advertised standard, or promises led the reviewer to expect?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The reviewer describes a gap between an expected standard and the experience.",
+        "false": "Calling the hotel good value or expensive without discussing an expected standard does not count."
+      }
+    },
+    {
+      "name": "informal_note_style",
+      "instructions": "Does `review` use sentence fragments or shorthand that make it read like informal notes?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Telegraphic observations, abbreviated words, or loosely joined fragments count.",
+        "false": "Ordinary contractions, spelling mistakes, lowercase writing, or exclamation marks alone do not count."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.540466928638144,
+        -0.18048540040293803,
+        0.74097455658687,
+        -1.89921055617073,
+        -0.7719224348271319,
+        -0.5035805638455766,
+        0.6593888689703623,
+        1.1573452939280464,
+        0.37076996591042993,
+        -2.6802946157164302
+      ],
+      [
+        -0.540466928638144,
+        0.18048540040293803,
+        -0.74097455658687,
+        1.89921055617073,
+        0.7719224348271319,
+        0.5035805638455766,
+        -0.6593888689703623,
+        -1.1573452939280464,
+        -0.37076996591042993,
+        2.6802946157164302
+      ]
+    ],
+    "intercept": [
+      0.44938290328069463,
+      -0.44938290328069463
+    ],
+    "n_core": 2,
+    "n_side": 8,
+    "n_levels": 0
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Decide whether an online hotel review is a genuine guest review or a fake one.",
+      "fields": [
+        {
+          "prefix": "Review:",
+          "description": "A review of a Chicago hotel."
+        },
+        {
+          "prefix": "Verdict:",
+          "description": "Was this hotel review written by someone who did not actually stay at the hotel?"
+        },
+        {
+          "prefix": "Overall Negative:",
+          "description": "Does `review` give an unfavorable overall assessment of the hotel?"
+        },
+        {
+          "prefix": "Booking Channel:",
+          "description": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?"
+        },
+        {
+          "prefix": "Physical Relationships:",
+          "description": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?"
+        },
+        {
+          "prefix": "Qualified Verdict:",
+          "description": "Does `review` acknowledge a concrete feature that goes against its overall verdict?"
+        },
+        {
+          "prefix": "Sequential Story:",
+          "description": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?"
+        },
+        {
+          "prefix": "General Evaluations:",
+          "description": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?"
+        },
+        {
+          "prefix": "Expectations Gap:",
+          "description": "Does `review` explicitly contrast the experience with what the hotel's price, reputation, advertised standard, or promises led the reviewer to expect?"
+        },
+        {
+          "prefix": "Informal Note Style:",
+          "description": "Does `review` use sentence fragments or shorthand that make it read like informal notes?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

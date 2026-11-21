@@ -1,0 +1,3314 @@
+{
+ "report": {
+  "chosen": "side_questions",
+  "check": {
+   "examples": 160,
+   "student": 0.625,
+   "refit_core_only": 0.65625,
+   "side_questions": 0.85625,
+   "metric": "mean of metric"
+  },
+  "questions": [
+   {
+    "name": "overall_negative",
+    "instructions": "Does `review` give an unfavorable overall assessment of the hotel?",
+    "true": "The overall verdict is dissatisfaction, even if some features receive praise.",
+    "false": "The overall verdict is favorable or neutral, even if the review mentions drawbacks."
+   },
+   {
+    "name": "booking_channel",
+    "instructions": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?",
+    "true": "Includes a named booking website, travel operator, airline arrangement, or points program actually used by the reviewer.",
+    "false": "Merely says the reviewer booked a room, read recommendations, or usually prefers a hotel brand."
+   },
+   {
+    "name": "physical_relationships",
+    "instructions": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?",
+    "true": "Examples include a room facing a particular direction, a facility reached through a corridor, or a shop across the street.",
+    "false": "Broad descriptions such as central location, downtown, beautiful view, or close to attractions alone."
+   },
+   {
+    "name": "qualified_verdict",
+    "instructions": "Does `review` acknowledge a concrete feature that goes against its overall verdict?",
+    "true": "A favorable review identifies a drawback, or an unfavorable review identifies something that worked well.",
+    "false": "A merely hypothetical concession or vague introductory courtesy does not count."
+   },
+   {
+    "name": "sequential_story",
+    "instructions": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?",
+    "true": "The review narrates actions and consequences, rather than simply covering different aspects of the hotel.",
+    "false": "A list of observations about the room, staff, location, and facilities is not itself a connected story."
+   },
+   {
+    "name": "general_evaluations",
+    "instructions": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?",
+    "true": "Most of its substance is evaluative, even if it includes a little trip context or mentions particular amenities.",
+    "false": "Concrete observations, transactions, or incidents supply most of its substance."
+   },
+   {
+    "name": "physical_particulars",
+    "instructions": "Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size?",
+    "true": "Descriptions of materials, colors, components, shapes, equipment types, or particular signs of damage or dirt count.",
+    "false": "Merely calling a room spacious, a bed comfortable, decor attractive, or a bathroom dirty does not count. Simply naming an amenity does not count."
+   },
+   {
+    "name": "compressed_conversational_style",
+    "instructions": "Does `review` use a compressed, conversational writing style resembling a quick personal message?",
+    "true": "Sentence fragments, shorthand, asides, and abrupt informal observations can establish this style.",
+    "false": "An isolated typo, exclamation mark, or use of first person is insufficient."
+   },
+   {
+    "name": "firsthand_hotel_comparison",
+    "instructions": "Does `review` compare this experience with the author's own previous hotel experiences?",
+    "true": "A previous visit to this property or firsthand experience at another hotel counts, including a stated former favorite.",
+    "false": "Comparisons based only on reputation, star ratings, advertisements, or what a luxury hotel ought to provide do not count."
+   },
+   {
+    "name": "staff_treatment_focus",
+    "instructions": "Is the way hotel employees treated the reviewer a central subject of `review`?",
+    "true": "Employee courtesy, attentiveness, responsiveness, or handling of a request is a substantial focus.",
+    "false": "A passing statement that staff were friendly or unhelpful among otherwise unrelated observations does not count."
+   }
+  ],
+  "weights": [
+   1.0923493577552033,
+   1.8743239479088536,
+   0.9971532978410824,
+   0.5458051472572987,
+   1.4105422430895365,
+   2.0564446869796926,
+   0.36305394882780095,
+   2.962422171007444,
+   0.482550922261869,
+   0.3070244892978137
+  ],
+  "accepted_candidates": 3,
+  "val_scores": [
+   0.68125,
+   0.8125,
+   0.825,
+   0.79375
+  ],
+  "decision_calls": 3512
+ },
+ "returned": "SideQuestion",
+ "seconds": 56,
+ "teacher_usage": [
+  {},
+  {
+   "prompt_tokens": 25863,
+   "completion_tokens": 1879,
+   "total_tokens": 27742,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 24226
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 394
+   }
+  },
+  {}
+ ],
+ "test": [
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Deceptive",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Deceptive",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Deceptive"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  },
+  {
+   "y": "Truthful",
+   "student": "Truthful",
+   "program": "Truthful"
+  }
+ ]
+}

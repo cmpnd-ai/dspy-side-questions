@@ -1,0 +1,254 @@
+{
+ "task": "learned_hands_consumer",
+ "shotgun_instructions": "Write yes/no questions whose answers help answer someone's question about many items.\n\nTHE PROBLEM\nSomeone needs one question answered for each of many items, such as forum posts, contract\nclauses or news summaries. They wrote a task description (task) and their question (question).\nA reader goes through the items one at a time. For each item, the reader sees the task\ndescription and the item, reads them once, and answers yes/no questions about what they read.\nThe reader understands language and has good common sense. The reader cannot look anything up,\ntake notes, or work through a problem step by step.\n\nThe reader answers their question for every item and often gets it wrong. You cannot change\ntheir question. You can give the reader more yes/no questions to answer about each item. The\nreader answers each of your questions separately and never sees the answer to any other\nquestion. The answers to your questions, together with the reader's answer to their question,\nthen decide the final answer.\n\nYour job is to write max_questions yes/no questions, all at once, that together gather as much\ninformation as possible about the right answer to their question.\n\nTHINK OF IT AS TWENTY QUESTIONS\nImagine playing twenty questions with one change: you must write down all your questions before\nany are answered. You cannot use one answer to choose the next question. A good list therefore\ncovers the space. Each question splits the possible items in a different direction, and together\nthe answers narrow down what kind of item this is. A question that almost every item answers the\nsame way tells you nothing. A question that repeats another question tells you nothing new. A\nquestion about one unusual detail helps only in the rare game where that detail appears.\n\nAim for:\n- Coverage. Every question should apply to nearly every item, and a sizable share of items should\n  get a yes. A question that is yes for only a few items rarely helps.\n- Information. Each question should split the items along a dimension that matters for their\n  question: an element of a rule in the task description, the topic, the parties, the setting,\n  the kind of document or statement.\n- Supplement. Each question should reveal something that their question and your other questions\n  do not. The reader already answers their question. Rewording it adds nothing, because the\n  reader makes the same mistakes in the new wording.\n\nFor example, suppose their question is \"Is the will valid?\" and the task description says a will\nis valid when the person making it signs it, two witnesses sign it, and the person is of sound\nmind. A good list asks about each part of that rule separately: \"Did the person making the will\nsign it?\", \"Does the text say that witnesses signed the will?\", \"Does the text suggest the person\nwas confused or seriously ill when signing?\" It adds questions that describe the situation: \"Is\nthe will handwritten?\", \"Was the will changed after it was signed?\", \"Is a family member\nchallenging the will?\" Each of these applies to most items. A poor list asks narrow checks drawn\nfrom single mistakes, such as \"Was the will written on a napkin?\"\n\nHOW TO WORK\n1. Before reading the examples, list the factors that decide the answer to their question. Use\n   the task description, their question and its answer options. Include the elements of any rule\n   or definition, and the ways items commonly differ.\n2. Read the examples. Compare the items with poor scores with the items with good scores. Note\n   which factors the reader seems to get wrong, and which kinds of item the reader handles badly.\n3. Write the list. Cover the factors from step 1, and give more questions to the factors behind\n   the mistakes from step 2. Write each question so the reader can answer it from the item alone.\n4. Review the questions asked so far. Each comes with a weight that shows how strongly its answers\n   moved the final answer. A weight near zero means its answers did not help, so replace it with a\n   question about a different factor. Keep questions with large weights unless the examples show\n   they mislead.\n\nHOW TO WRITE EACH QUESTION\nThe reader takes each question literally and answers the question as written. The reader is good\nat common-sense judgments about meaning: the topic, the tone, who is involved, what is described.\nWrite each question so the reader can make that judgment well:\n- Ask one judgment per question. If a question joins two conditions with \"and\", or asks \"does X,\n  and if so does Y\", split it into two questions. The answers are combined afterward.\n- A short list of alternatives is fine when its items are examples of one idea, as in \"Does the\n  post mention rent, a lease, or a security deposit?\" Split the list when its items are separate\n  judgments.\n- Phrase the question so that yes means the property is present. Avoid negations such as \"free\n  of\" or \"does not\", and never use a double negative.\n- Ask about the item directly, and name the item's field in backticks, such as `text`. Avoid\n  questions about a property of a property, and questions that need several steps of reasoning.\n- Make the boundary between yes and no clear. A word such as \"any\" leaves no middle ground.\n- Ask whether something holds. The reader gives the probability of yes, and that probability\n  does not measure how much of something there is.\n- Fill in yes_means and no_means only when the boundary is subtle. Put boundary cases,\n  contrasts and exclusions there, and make them agree with the question. Leave them empty\n  otherwise.\n- Keep counting, arithmetic, numeric comparisons and date ordering out of the questions. The\n  reader does these unreliably.\n- Write every question in your own words. Do not quote or closely paraphrase any one item.\n\nReturn at most max_questions questions. If the questions asked so far are already the best you\ncan do, return them unchanged.",
+ "runs": [
+  {
+   "arm": "base",
+   "rep": 0,
+   "test": 0.9117647058823529,
+   "C": 1.0,
+   "n": 10,
+   "kept": 5,
+   "mean_abs_correlation": 0.139,
+   "yes_rate": 0.154,
+   "questions": [
+    {
+     "question": "Is the legal problem in `text` about the rental or occupancy of someone's home?",
+     "weight": 1.67,
+     "yes_rate": 0.235
+    },
+    {
+     "question": "Does the dispute in `text` concern responsibility for household electricity, gas, water, or sewer service?",
+     "weight": 0.0,
+     "yes_rate": 0.023
+    },
+    {
+     "question": "Does `text` describe a legal problem arising from buying or selling a physical item?",
+     "weight": 0.546,
+     "yes_rate": 0.159
+    },
+    {
+     "question": "Does `text` raise a complaint about a provider's handling of a paid service?",
+     "weight": 0.006,
+     "yes_rate": 0.364
+    },
+    {
+     "question": "Does `text` describe a problem with a financial account or payment transaction?",
+     "weight": 0.639,
+     "yes_rate": 0.159
+    },
+    {
+     "question": "Is someone in `text` seeking repayment of money or disputing an obligation to repay it?",
+     "weight": 0.0,
+     "yes_rate": 0.348
+    },
+    {
+     "question": "Does the legal problem in `text` involve insurance coverage, an insurance claim, or responsibility for medical bills?",
+     "weight": 0.0,
+     "yes_rate": 0.068
+    },
+    {
+     "question": "Does `text` ask for help with a tax obligation or tax reporting problem?",
+     "weight": 0.0,
+     "yes_rate": 0.03
+    },
+    {
+     "question": "Is the legal help requested in `text` about the person's rights as an employee?",
+     "weight": 0.0,
+     "yes_rate": 0.023
+    },
+    {
+     "question": "Is the help requested in `text` about criminal charges, punishment, or government permission to drive?",
+     "weight": 0.448,
+     "yes_rate": 0.129
+    }
+   ]
+  },
+  {
+   "arm": "shotgun",
+   "rep": 0,
+   "test": 0.8921568627450981,
+   "C": 3.0,
+   "n": 10,
+   "kept": 9,
+   "mean_abs_correlation": 0.118,
+   "yes_rate": 0.115,
+   "questions": [
+    {
+     "question": "Is the main dispute in `text` about the rights or obligations of someone renting a home as their residence?",
+     "weight": 2.25,
+     "yes_rate": 0.242
+    },
+    {
+     "question": "Does the dispute in `text` concern responsibility for a home's electricity, water, sewer, or similar basic utility account?",
+     "weight": 0.0,
+     "yes_rate": 0.015
+    },
+    {
+     "question": "Does `text` describe a dispute about whether a purchased product or paid service matched what was promised?",
+     "weight": 0.232,
+     "yes_rate": 0.25
+    },
+    {
+     "question": "Does `text` describe a problem with a financial account or the handling of a payment?",
+     "weight": 0.15,
+     "yes_rate": 0.273
+    },
+    {
+     "question": "Is someone in `text` seeking to enforce or resist an agreement to repay money?",
+     "weight": 1.314,
+     "yes_rate": 0.076
+    },
+    {
+     "question": "Does `text` raise a dispute about insurance benefits or responsibility for medical bills?",
+     "weight": 0.256,
+     "yes_rate": 0.045
+    },
+    {
+     "question": "Is a tax obligation or tax reporting problem one of the issues the author asks about in `text`?",
+     "weight": 0.553,
+     "yes_rate": 0.038
+    },
+    {
+     "question": "Is the main issue in `text` about someone's rights as a worker in relation to an employer?",
+     "weight": 0.607,
+     "yes_rate": 0.023
+    },
+    {
+     "question": "Is the author of `text` mainly asking about criminal enforcement or driving-license penalties?",
+     "weight": 1.414,
+     "yes_rate": 0.106
+    },
+    {
+     "question": "Is the main issue in `text` about family-law rights or control of a deceased person's affairs?",
+     "weight": 0.032,
+     "yes_rate": 0.083
+    }
+   ]
+  },
+  {
+   "arm": "base",
+   "rep": 1,
+   "test": 0.9117647058823529,
+   "C": 1.0,
+   "n": 10,
+   "kept": 6,
+   "mean_abs_correlation": 0.128,
+   "yes_rate": 0.168,
+   "questions": [
+    {
+     "question": "Does the dispute in `text` arise from a residential landlord\u2013tenant relationship?",
+     "weight": 1.83,
+     "yes_rate": 0.235
+    },
+    {
+     "question": "Does `text` describe a legal problem arising from buying or selling a physical product?",
+     "weight": 0.259,
+     "yes_rate": 0.167
+    },
+    {
+     "question": "Does `text` raise a question about a business's obligations toward its customers?",
+     "weight": 0.126,
+     "yes_rate": 0.477
+    },
+    {
+     "question": "Does `text` raise a legal issue about making payments, receiving payments, or repaying a debt?",
+     "weight": 0.014,
+     "yes_rate": 0.561
+    },
+    {
+     "question": "Is an insurance company's coverage or handling of a claim being questioned in `text`?",
+     "weight": 0.0,
+     "yes_rate": 0.015
+    },
+    {
+     "question": "Does `text` ask about managing taxes, investments, or money held in a financial account?",
+     "weight": 0.211,
+     "yes_rate": 0.045
+    },
+    {
+     "question": "Does `text` describe a disagreement about who owns or may dispose of assets held by spouses or partners?",
+     "weight": 0.0,
+     "yes_rate": 0.008
+    },
+    {
+     "question": "Does `text` raise a dispute about ownership rights in land or buildings?",
+     "weight": 0.0,
+     "yes_rate": 0.03
+    },
+    {
+     "question": "Is the requested help in `text` about a criminal investigation, criminal penalty, or government restriction on driving?",
+     "weight": 0.178,
+     "yes_rate": 0.114
+    },
+    {
+     "question": "Does `text` seek help about a person's rights as an employee?",
+     "weight": 0.0,
+     "yes_rate": 0.03
+    }
+   ]
+  },
+  {
+   "arm": "shotgun",
+   "rep": 1,
+   "test": 0.8921568627450981,
+   "C": 1.0,
+   "n": 10,
+   "kept": 4,
+   "mean_abs_correlation": 0.206,
+   "yes_rate": 0.173,
+   "questions": [
+    {
+     "question": "Does `text` ask about rights or obligations arising from renting a place to live, such as rent, security deposits, occupancy, move-out charges, or landlord repairs?",
+     "weight": 1.156,
+     "yes_rate": 0.22
+    },
+    {
+     "question": "Does `text` ask about ownership rights or permitted uses of land, such as property boundaries, mineral rights, access, or a transfer of real estate?",
+     "weight": 0.0,
+     "yes_rate": 0.045
+    },
+    {
+     "question": "Does `text` raise a dispute about buying, selling, returning, or repairing a physical product?",
+     "weight": 0.145,
+     "yes_rate": 0.189
+    },
+    {
+     "question": "Does `text` describe a problem in the relationship between a customer and a business providing a paid service?",
+     "weight": 0.814,
+     "yes_rate": 0.424
+    },
+    {
+     "question": "Does `text` ask about a bank account, investment, loan, credit card, or another financial product?",
+     "weight": 1.133,
+     "yes_rate": 0.144
+    },
+    {
+     "question": "Does `text` ask about an insurer's coverage, payment, reimbursement, or handling of a claim?",
+     "weight": 0.0,
+     "yes_rate": 0.03
+    },
+    {
+     "question": "Does `text` ask about taxes owed, tax reporting, or the tax consequences of a transaction?",
+     "weight": 0.0,
+     "yes_rate": 0.038
+    },
+    {
+     "question": "Does `text` raise a disagreement about a payment owed for goods or services?",
+     "weight": 0.0,
+     "yes_rate": 0.311
+    },
+    {
+     "question": "Does `text` describe a claim that a business's goods or services caused harm or failed to deliver what was promised?",
+     "weight": 0.0,
+     "yes_rate": 0.311
+    },
+    {
+     "question": "Does `text` ask about ownership of assets or responsibility for debts between spouses or separating partners?",
+     "weight": 0.0,
+     "yes_rate": 0.023
+    }
+   ]
+  }
+ ]
+}

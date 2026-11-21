@@ -1,0 +1,5972 @@
+{
+ "task": "learned_hands_crime",
+ "n": 300,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 563,
+   "jev_calls": 2961,
+   "teacher_calls": 19,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"criminal_proceedings\",\n    \"instructions\": \"Does `text` describe an arrest, criminal charge, criminal court case, or subpoena to participate in a prosecution?\",\n    \"true\": \"Include proceedings involving the author, another accused person, or a witness.\",\n    \"false\": \"A civil lawsuit, custody filing, or administrative traffic-camera hearing alone does not qualify.\"\n  },\n  {\n    \"name\": \"conduct_criminality_question\",\n    \"instructions\": \"Does `text` ask whether someone's conduct could constitute a criminal offense?\",\n    \"true\": \"Include hypothetical conduct, accidental conduct, and questions about fraud, assault, or other offenses before anyone is charged.\",\n    \"false\": \"Questions solely about violating a lease, workplace policy, or civil obligation do not qualify.\"\n  },\n  {\n    \"name\": \"reporting_or_prosecution_request\",\n    \"instructions\": \"Does `text` ask for help reporting suspected wrongdoing to law enforcement or getting someone criminally prosecuted?\",\n    \"true\": \"The author seeks advice about reporting or prosecution, rather than merely recounting a past police call.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"police_powers\",\n    \"instructions\": \"Does `text` seek advice about police authority or police handling of an investigation?\",\n    \"true\": \"Include stops, searches, questioning, detention, investigative records, and alleged police misconduct.\",\n    \"false\": \"A passing mention of calling police does not qualify.\"\n  },\n  {\n    \"name\": \"criminal_case_aftermath\",\n    \"instructions\": \"Does `text` seek help with consequences of a criminal case, such as jail, probation, a warrant, restitution, or a criminal record?\",\n    \"true\": \"Include sealing, expungement, and correcting criminal records.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"housing_contract_focus\",\n    \"instructions\": \"Is the legal help requested in `text` about rights or obligations under a housing arrangement or commercial agreement?\",\n    \"true\": \"Include lease termination, rent, deposits, commissions, warranties, payments, and repossession.\",\n    \"false\": \"Merely locating an incident at home or at a business does not qualify.\"\n  },\n  {\n    \"name\": \"family_law_focus\",\n    \"instructions\": \"Is the legal help requested in `text` about divorce, child custody, paternity, or parental obligations?\",\n    \"true\": \"Include accusations presented as part of a custody dispute.\",\n    \"false\": \"A family relationship between an alleged offender and victim alone does not qualify.\"\n  },\n  {\n    \"name\": \"private_recovery_remedy\",\n    \"instructions\": \"Does `text` ask how to recover money or property from another person or organization?\",\n    \"true\": \"Include compensation, reimbursement, return of belongings, and replacement value, even when criminal proceedings are also mentioned.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"physical_or_sexual_force\",\n    \"instructions\": \"Does `text` describe or contemplate physical violence or nonconsensual sexual contact?\",\n    \"true\": \"Include threatened or proposed physical attacks, self-defense, and intervention to protect another person.\",\n    \"false\": \"Insults, ordinary arguments, and vague allegations of mistreatment alone do not qualify.\"\n  },\n  {\n    \"name\": \"sexual_content_legality\",\n    \"instructions\": \"Does `text` raise legal concerns about seeking, obtaining, possessing, or distributing sexual images or other sexual material?\",\n    \"true\": \"Include accidental searches, images involving minors, deceptive requests for images, and nonconsensual distribution.\",\n    \"false\": \"A sexual relationship or sexual assault without an issue involving sexual material does not qualify.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"conduct_criminality_question\",\n    \"instructions\": \"Does `text` ask whether someone's conduct could constitute a criminal offense?\",\n    \"true\": \"Include hypothetical conduct, accidental conduct, and questions about fraud, assault, or other offenses before anyone is charged.\",\n    \"false\": \"Questions solely about violating a lease, workplace policy, or civil obligation do not qualify.\"\n  },\n  {\n    \"name\": \"criminal_case_aftermath\",\n    \"instructions\": \"Does `text` seek help with consequences of a criminal case, such as jail, probation, a warrant, restitution, or a criminal record?\",\n    \"true\": \"Include sealing, expungement, and correcting criminal records.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"family_law_focus\",\n    \"instructions\": \"Is the legal help requested in `text` about divorce, child custody, paternity, or parental obligations?\",\n    \"true\": \"Include accusations presented as part of a custody dispute.\",\n    \"false\": \"A family relationship between an alleged offender and victim alone does not qualify.\"\n  },\n  {\n    \"name\": \"private_recovery_remedy\",\n    \"instructions\": \"Does `text` ask how to recover money or property from another person or organization?\",\n    \"true\": \"Include compensation, reimbursement, return of belongings, and replacement value, even when criminal proceedings are also mentioned.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"unauthorized_financial_activity\",\n    \"instructions\": \"Does `text` allege that someone obtained money through deception or an unauthorized transaction?\",\n    \"true\": \"Include suspected scams, forged payment authorization, unauthorized withdrawals, and deliberately charging more than was agreed.\",\n    \"false\": \"An accounting error, disputed contractual fee, or unpaid bill alone does not qualify.\"\n  },\n  {\n    \"name\": \"intentional_property_interference\",\n    \"instructions\": \"Does `text` describe someone intentionally taking, withholding, damaging, or disposing of another person's belongings without permission?\",\n    \"true\": \"Include conduct by landlords, relatives, partners, and businesses, even when they claim a right to the belongings.\",\n    \"false\": \"Ordinary wear, accidental damage, and disputes solely about money owed do not qualify.\"\n  },\n  {\n    \"name\": \"civil_route_preference\",\n    \"instructions\": \"Does `text` express a preference for resolving alleged wrongdoing through a civil claim or private settlement rather than criminal punishment?\",\n    \"true\": \"The author explicitly favors a private remedy over prosecution or incarceration.\",\n    \"false\": \"Merely requesting compensation, without contrasting it with criminal enforcement, does not qualify.\"\n  },\n  {\n    \"name\": \"criminal_history_as_background\",\n    \"instructions\": \"Does `text` present someone's criminal history as background evidence for deciding a separate civil or family-law issue?\",\n    \"true\": \"For example, an offense is offered as evidence of parental fitness or credibility in a private dispute.\",\n    \"false\": \"Advice about defending the criminal case or managing the criminal record itself does not qualify.\"\n  },\n  {\n    \"name\": \"police_interaction_advice\",\n    \"instructions\": \"Does `text` ask what someone should do in dealing with police about a suspected offense?\",\n    \"true\": \"Include reporting an offense, responding to questioning, providing evidence, and following up on an investigation.\",\n    \"false\": \"A past police call mentioned only as background does not qualify.\"\n  },\n  {\n    \"name\": \"personal_safety_violation\",\n    \"instructions\": \"Does `text` describe an alleged violation of someone's physical safety or sexual autonomy?\",\n    \"true\": \"Include assault, sexual abuse, threats of physical harm, forced confinement, and suspected involuntary drugging, including disputed accusations.\",\n    \"false\": \"Ordinary arguments, infidelity, consensual sexual activity, and accidental injury alone do not qualify.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.9104477611940298,
+    0.9104477611940298,
+    0.9104477611940298
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      0.5306051421776575,
+      -0.045220503333473536
+     ],
+     [
+      -0.5306051421776575,
+      0.045220503333473536
+     ]
+    ],
+    "intercept": [
+     0.8757482065053117,
+     -0.8757482065053117
+    ]
+   },
+   "test_acc": {
+    "raw": 0.91,
+    "baseline": 0.88,
+    "final": 0.88
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 687,
+   "jev_calls": 2960,
+   "teacher_calls": 20,
+   "candidates": [
+    "[]"
+   ],
+   "val_scores": [
+    0.8955223880597015
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      1.1850070383835438,
+      0.004803346031948983
+     ],
+     [
+      -1.1850070383835438,
+      -0.004803346031948983
+     ]
+    ],
+    "intercept": [
+     1.0183256474424938,
+     -1.0183256474424938
+    ]
+   },
+   "test_acc": {
+    "raw": 0.92,
+    "baseline": 0.93,
+    "final": 0.93
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 616,
+   "jev_calls": 3062,
+   "teacher_calls": 18,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"family_rights\",\n    \"instructions\": \"Does the help requested in `text` concern family-law rights or responsibilities, such as custody, child support, paternity, divorce, or parental authority?\",\n    \"true\": \"Include disputes about authority over a child's residence or care. A family relationship alone is insufficient.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"housing_agreements\",\n    \"instructions\": \"Does the help requested in `text` concern rights under a housing arrangement, such as a lease, tenancy, occupancy permission, or mortgage?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"responding_to_accusations\",\n    \"instructions\": \"Does anyone in `text` seek advice about defending against an alleged criminal offense?\",\n    \"true\": \"Include fear of investigation or arrest before charges are filed, as well as responses to existing charges.\",\n    \"false\": \"An allegation made solely to change custody or another civil entitlement does not by itself qualify.\"\n  },\n  {\n    \"name\": \"criminal_status_consequences\",\n    \"instructions\": \"Does `text` ask about the consequences of someone's criminal case status, such as detention, probation, diversion, or a criminal record?\",\n    \"true\": \"Include practical consequences for marriage, employment, immigration, or travel.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"reporting_to_authorities\",\n    \"instructions\": \"Does `text` discuss reporting suspected criminal conduct to the police or another investigative authority?\",\n    \"true\": \"Include asking whether to report and following up on a report already made.\",\n    \"false\": \"Merely mentioning an officer serving civil papers does not qualify.\"\n  },\n  {\n    \"name\": \"property_victimization\",\n    \"instructions\": \"Does `text` describe someone allegedly taking, destroying, or fraudulently obtaining another person's money or belongings?\",\n    \"true\": \"Include attempted scams and belongings taken by a landlord.\",\n    \"false\": \"Ordinary unpaid debts, disputed fees, and disagreement about dividing jointly owned assets are insufficient.\"\n  },\n  {\n    \"name\": \"sexual_privacy_and_stalking\",\n    \"instructions\": \"Does `text` describe suspected sexual exploitation, unwanted sexual contact, stalking, or nonconsensual intimate recording?\",\n    \"true\": \"Include suspected sexual images involving minors and threats concerning intimate images.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"domestic_abuse_context\",\n    \"instructions\": \"Does `text` describe abusive or violent behavior within a family or romantic relationship?\",\n    \"true\": \"Include alleged abuse that the writer denies and abuse described as historical background.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"civil_financial_remedy\",\n    \"instructions\": \"Does the writer in `text` seek a civil financial remedy, such as damages, repayment, debt relief, or enforcement of a payment agreement?\",\n    \"true\": \"\",\n    \"false\": \"Criminal fines or restitution discussed as part of a prosecution do not alone qualify.\"\n  },\n  {\n    \"name\": \"routine_traffic_citation\",\n    \"instructions\": \"Does the help requested in `text` concern an ordinary speeding or parking citation?\",\n    \"true\": \"Include payment, reduction, and challenges to the citation.\",\n    \"false\": \"DUI charges, forged permits, and other separately alleged crimes do not qualify merely because a vehicle is involved.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"family_rights\",\n    \"instructions\": \"Does the help requested in `text` concern family-law rights or responsibilities, such as custody, child support, paternity, divorce, or parental authority?\",\n    \"true\": \"Include disputes about authority over a child's residence or care. A family relationship alone is insufficient.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"domestic_abuse_context\",\n    \"instructions\": \"Does `text` describe abusive or violent behavior within a family or romantic relationship?\",\n    \"true\": \"Include alleged abuse that the writer denies and abuse described as historical background.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"sexual_privacy_and_stalking\",\n    \"instructions\": \"Does `text` describe suspected sexual exploitation, unwanted sexual contact, stalking, or nonconsensual intimate recording?\",\n    \"true\": \"Include suspected sexual images involving minors and threats concerning intimate images.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"civil_financial_remedy\",\n    \"instructions\": \"Does the writer in `text` seek a civil financial remedy, such as damages, repayment, debt relief, or enforcement of a payment agreement?\",\n    \"true\": \"\",\n    \"false\": \"Criminal fines or restitution discussed as part of a prosecution do not alone qualify.\"\n  },\n  {\n    \"name\": \"possible_personal_culpability\",\n    \"instructions\": \"Does the writer in `text` ask whether someone's own conduct could make them legally blameworthy for a suspected crime?\",\n    \"true\": \"Include hypothetical conduct, accidental actions, mistaken interpretations, and fears raised before any authority makes an accusation.\",\n    \"false\": \"Questions solely about paying damages or complying with a civil agreement do not qualify.\"\n  },\n  {\n    \"name\": \"protective_order_procedure\",\n    \"instructions\": \"Does the help requested in `text` concern obtaining or responding to a restraining order or protective order?\",\n    \"true\": \"Include questions about filing, service, timing, eligibility, and restrictions imposed by the order.\",\n    \"false\": \"An order mentioned only as background to a different question is insufficient.\"\n  },\n  {\n    \"name\": \"primary_payment_dispute\",\n    \"instructions\": \"Is resolving responsibility for a payment the main practical goal of the help requested in `text`?\",\n    \"true\": \"Include collecting money, disputing a bill, allocating repair costs, and determining who owes a debt.\",\n    \"false\": \"Fees mentioned incidentally while seeking criminal defense or relief from a criminal record are insufficient.\"\n  },\n  {\n    \"name\": \"criminal_case_relief\",\n    \"instructions\": \"Does `text` request a change to an existing criminal case outcome or restriction?\",\n    \"true\": \"Include dismissing charges, ending probation, changing bail conditions, clearing a criminal record, and ending registration requirements.\",\n    \"false\": \"Changes to custody orders, civil judgments, or private payment obligations do not qualify.\"\n  },\n  {\n    \"name\": \"investigative_response\",\n    \"instructions\": \"Does the help requested in `text` concern how law enforcement should investigate suspected wrongdoing?\",\n    \"true\": \"Include reporting suspected crimes, obtaining or challenging evidence, responding to detectives, and challenging a failure to investigate.\",\n    \"false\": \"Police involvement mentioned only as background to a billing, custody, or contractual question is insufficient.\"\n  },\n  {\n    \"name\": \"intentional_physical_victimization\",\n    \"instructions\": \"Does `text` describe someone intentionally attacking, sexually assaulting, or physically confining another person?\",\n    \"true\": \"Include disputed allegations and conduct described without using a legal offense name.\",\n    \"false\": \"Accidental injuries, verbal hostility, unwanted messages, and poor medical care alone are insufficient.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"family_rights\",\n    \"instructions\": \"Does the help requested in `text` concern family-law rights or responsibilities, such as custody, child support, paternity, divorce, or parental authority?\",\n    \"true\": \"Include disputes about authority over a child's residence or care. A family relationship alone is insufficient.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"sexual_privacy_and_stalking\",\n    \"instructions\": \"Does `text` describe suspected sexual exploitation, unwanted sexual contact, stalking, or nonconsensual intimate recording?\",\n    \"true\": \"Include concerns about searching for sexual images involving minors, hypothetical sexual exploitation, and threats concerning intimate images.\",\n    \"false\": \"Consensual sexual activity between adults alone is insufficient.\"\n  },\n  {\n    \"name\": \"domestic_abuse_context\",\n    \"instructions\": \"Does `text` describe abusive or violent behavior within a family or romantic relationship?\",\n    \"true\": \"Include alleged abuse that the writer denies and abuse described as historical background.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"financial_resolution_focus\",\n    \"instructions\": \"Is the main help requested in `text` about resolving a financial obligation or recovering money through civil means?\",\n    \"true\": \"Include disputing bills, obtaining repayment, seeking damages, garnishing wages through a civil judgment, and managing debts.\",\n    \"false\": \"Criminal fines, bail, and restitution considered as part of defending a prosecution do not qualify.\"\n  },\n  {\n    \"name\": \"routine_traffic_citation\",\n    \"instructions\": \"Does the help requested in `text` concern an ordinary speeding or parking citation?\",\n    \"true\": \"Include payment, reduction, court procedure, and challenges to the citation.\",\n    \"false\": \"DUI charges, forged permits, and other separately alleged crimes do not qualify merely because a vehicle is involved.\"\n  },\n  {\n    \"name\": \"immigration_rights\",\n    \"instructions\": \"Does the help requested in `text` concern immigration status or permission to enter or remain in a country?\",\n    \"true\": \"Include green cards, visas, renewal, removal, and immigration consequences of an offense.\",\n    \"false\": \"A foreign nationality or an overseas trip alone is insufficient. Permission to travel under bail conditions is distinct from immigration permission.\"\n  },\n  {\n    \"name\": \"personal_criminal_exposure\",\n    \"instructions\": \"Does the writer in `text` ask whether their own conduct could lead to criminal investigation or punishment?\",\n    \"true\": \"Include hypothetical conduct, accidental conduct, denied allegations, and uncertainty about whether charges may follow a police encounter.\",\n    \"false\": \"Questions solely about another person's exposure do not qualify.\"\n  },\n  {\n    \"name\": \"criminal_record_handling\",\n    \"instructions\": \"Does `text` ask about removing, disclosing, or checking the visibility of a criminal record?\",\n    \"true\": \"Include arrest records, dismissed charges, expungement, diversion records, and employment or education background checks.\",\n    \"false\": \"A general concern about the consequences of a charge, without a record-handling question, is insufficient.\"\n  },\n  {\n    \"name\": \"criminal_enforcement_request\",\n    \"instructions\": \"Does the writer in `text` seek advice about getting authorities to investigate or act on suspected criminal conduct?\",\n    \"true\": \"Include deciding whether to report, obtaining action after a report, and challenging police failures to investigate.\",\n    \"false\": \"A report mentioned only as background does not qualify. Complaints about billing, professional standards, or lease compliance alone are insufficient.\"\n  },\n  {\n    \"name\": \"criminal_procedure_advice\",\n    \"instructions\": \"Does the help requested in `text` concern how to handle a criminal investigation or prosecution?\",\n    \"true\": \"Include police questioning, searches, obtaining criminal defense counsel, evidence disclosure, pleas, criminal hearings, and sentencing.\",\n    \"false\": \"Ordinary traffic-ticket proceedings and civil or administrative hearings do not qualify by themselves.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"family_rights\",\n    \"instructions\": \"Does the help requested in `text` concern family-law rights or responsibilities, such as custody, child support, paternity, divorce, or parental authority?\",\n    \"true\": \"Include disputes about authority over a child's residence or care. A family relationship alone is insufficient.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"sexual_privacy_and_stalking\",\n    \"instructions\": \"Does `text` describe suspected sexual exploitation, unwanted sexual contact, stalking, or nonconsensual intimate recording?\",\n    \"true\": \"Include concerns about searching for sexual images involving minors, hypothetical sexual exploitation, and threats concerning intimate images.\",\n    \"false\": \"Consensual sexual activity between adults alone is insufficient.\"\n  },\n  {\n    \"name\": \"domestic_abuse_context\",\n    \"instructions\": \"Does `text` describe abusive or violent behavior within a family or romantic relationship?\",\n    \"true\": \"Include alleged abuse that the writer denies and abuse described as historical background.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"financial_resolution_focus\",\n    \"instructions\": \"Is the main help requested in `text` about resolving a financial obligation or recovering money through civil means?\",\n    \"true\": \"Include disputing bills, obtaining repayment, seeking damages, garnishing wages through a civil judgment, and managing debts.\",\n    \"false\": \"Criminal fines, bail, and restitution considered as part of defending a prosecution do not qualify.\"\n  },\n  {\n    \"name\": \"routine_traffic_citation\",\n    \"instructions\": \"Does the help requested in `text` concern an ordinary speeding or parking citation?\",\n    \"true\": \"Include payment, reduction, court procedure, and challenges to the citation.\",\n    \"false\": \"DUI charges, forged permits, and other separately alleged crimes do not qualify merely because a vehicle is involved.\"\n  },\n  {\n    \"name\": \"dependent_care_decisions\",\n    \"instructions\": \"Does the writer in `text` seek advice about arranging a dependent family member's living situation or care?\",\n    \"true\": \"Include decisions about a child's residence, access to treatment information, hospitalization, and parental caregiving duties.\",\n    \"false\": \"Seeking punishment for a relative's conduct alone is insufficient.\"\n  },\n  {\n    \"name\": \"contributing_information\",\n    \"instructions\": \"Does the writer in `text` ask about contributing information to someone else's existing criminal case?\",\n    \"true\": \"Include volunteering past experiences, supplying evidence, or giving witness testimony to investigators or prosecutors.\",\n    \"false\": \"Starting a new complaint, defending an accusation, and asking generally why police have not acted are distinct.\"\n  },\n  {\n    \"name\": \"hypothetical_or_accidental_conduct\",\n    \"instructions\": \"Does `text` ask about possible consequences of hypothetical or accidental conduct?\",\n    \"true\": \"Include imagined scenarios, unintended actions, and mistakes that could be interpreted as wrongdoing.\",\n    \"false\": \"A denial of responsibility for an actual accusation alone is insufficient.\"\n  },\n  {\n    \"name\": \"online_sexual_material\",\n    \"instructions\": \"Does the legal concern in `text` involve accessing or sharing sexual material online?\",\n    \"true\": \"Include searches, suspicious links, downloads, private messages, and distribution of intimate images. Suspected material qualifies even when its contents were never confirmed.\",\n    \"false\": \"A physical sexual encounter alone is insufficient.\"\n  },\n  {\n    \"name\": \"accused_person_role\",\n    \"instructions\": \"Does `text` describe someone seeking help in the role of a suspected or accused offender?\",\n    \"true\": \"Include the writer or someone they are helping who faces police suspicion, criminal allegations, charges, or punishment.\",\n    \"false\": \"An opposing party described as an offender does not make the writer an accused person. Civil liability alone is insufficient.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8805970149253731,
+    0.9253731343283582,
+    0.9104477611940298,
+    0.9253731343283582,
+    0.9253731343283582
+   ],
+   "questions": [
+    {
+     "name": "family_rights",
+     "instructions": "Does the help requested in `text` concern family-law rights or responsibilities, such as custody, child support, paternity, divorce, or parental authority?",
+     "true": "Include disputes about authority over a child's residence or care. A family relationship alone is insufficient.",
+     "false": ""
+    },
+    {
+     "name": "sexual_privacy_and_stalking",
+     "instructions": "Does `text` describe suspected sexual exploitation, unwanted sexual contact, stalking, or nonconsensual intimate recording?",
+     "true": "Include suspected sexual images involving minors and threats concerning intimate images.",
+     "false": ""
+    },
+    {
+     "name": "domestic_abuse_context",
+     "instructions": "Does `text` describe abusive or violent behavior within a family or romantic relationship?",
+     "true": "Include alleged abuse that the writer denies and abuse described as historical background.",
+     "false": ""
+    },
+    {
+     "name": "civil_financial_remedy",
+     "instructions": "Does the writer in `text` seek a civil financial remedy, such as damages, repayment, debt relief, or enforcement of a payment agreement?",
+     "true": "",
+     "false": "Criminal fines or restitution discussed as part of a prosecution do not alone qualify."
+    },
+    {
+     "name": "routine_traffic_citation",
+     "instructions": "Does the help requested in `text` concern an ordinary speeding or parking citation?",
+     "true": "Include payment, reduction, and challenges to the citation.",
+     "false": "DUI charges, forged permits, and other separately alleged crimes do not qualify merely because a vehicle is involved."
+    }
+   ],
+   "weights": [
+    1.0107398609767313,
+    0.37498887819328586,
+    0.7140650871075868,
+    0.3203413804570894,
+    0.1697958406782779
+   ],
+   "combiner": {
+    "coef": [
+     [
+      1.034787450311095,
+      -8.500941562512303e-05,
+      -1.0107398609767313,
+      0.37498887819328586,
+      -0.7140650871075868,
+      -0.3203413804570894,
+      -0.1697958406782779
+     ],
+     [
+      -1.034787450311095,
+      8.500941562512303e-05,
+      1.0107398609767313,
+      -0.37498887819328586,
+      0.7140650871075868,
+      0.3203413804570894,
+      0.1697958406782779
+     ]
+    ],
+    "intercept": [
+     1.3590064823958365,
+     -1.3590064823958365
+    ]
+   },
+   "test_acc": {
+    "raw": 0.9,
+    "baseline": 0.9,
+    "final": 0.9
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "563",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "651",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.8034685829370182,
+    0.1965314170629818
+   ],
+   "final": [
+    0.8034685829370182,
+    0.1965314170629818
+   ]
+  },
+  {
+   "index": "632",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "605",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "570",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "358",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "488",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.08331345856474405,
+    0.9166865414352559
+   ],
+   "final": [
+    0.08331345856474405,
+    0.9166865414352559
+   ]
+  },
+  {
+   "index": "556",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "610",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8845569348384219,
+    0.11544306516157801
+   ],
+   "final": [
+    0.8845569348384219,
+    0.11544306516157801
+   ]
+  },
+  {
+   "index": "379",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "462",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "424",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "585",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "540",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "501",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "584",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "539",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "355",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.33,
+    0.67
+   ],
+   "baseline": [
+    0.6482126262586142,
+    0.3517873737413858
+   ],
+   "final": [
+    0.6482126262586142,
+    0.3517873737413858
+   ]
+  },
+  {
+   "index": "353",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.7068556997945311,
+    0.29314430020546883
+   ],
+   "final": [
+    0.7068556997945311,
+    0.29314430020546883
+   ]
+  },
+  {
+   "index": "352",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "506",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.35885275526862354,
+    0.6411472447313764
+   ],
+   "final": [
+    0.35885275526862354,
+    0.6411472447313764
+   ]
+  },
+  {
+   "index": "530",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "630",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8963514863037961,
+    0.10364851369620386
+   ],
+   "final": [
+    0.8963514863037961,
+    0.10364851369620386
+   ]
+  },
+  {
+   "index": "644",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.3110295028217278,
+    0.6889704971782723
+   ],
+   "final": [
+    0.3110295028217278,
+    0.6889704971782723
+   ]
+  },
+  {
+   "index": "517",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "575",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "682",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.8148560447947255,
+    0.18514395520527455
+   ],
+   "final": [
+    0.8148560447947255,
+    0.18514395520527455
+   ]
+  },
+  {
+   "index": "378",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "372",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.7372535848413164,
+    0.2627464151586836
+   ],
+   "final": [
+    0.7372535848413164,
+    0.2627464151586836
+   ]
+  },
+  {
+   "index": "384",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.04170044618687702,
+    0.9582995538131229
+   ],
+   "final": [
+    0.04170044618687702,
+    0.9582995538131229
+   ]
+  },
+  {
+   "index": "351",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.04170044618687702,
+    0.9582995538131229
+   ],
+   "final": [
+    0.04170044618687702,
+    0.9582995538131229
+   ]
+  },
+  {
+   "index": "536",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.39,
+    0.61
+   ],
+   "baseline": [
+    0.6893230501899164,
+    0.31067694981008376
+   ],
+   "final": [
+    0.6893230501899164,
+    0.31067694981008376
+   ]
+  },
+  {
+   "index": "377",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "597",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.19419695623629543,
+    0.8058030437637045
+   ],
+   "final": [
+    0.19419695623629543,
+    0.8058030437637045
+   ]
+  },
+  {
+   "index": "514",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "619",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "622",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "513",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "483",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.08331345856474405,
+    0.9166865414352559
+   ],
+   "final": [
+    0.08331345856474405,
+    0.9166865414352559
+   ]
+  },
+  {
+   "index": "679",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "407",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "371",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "485",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "421",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.6629291147498867,
+    0.33707088525011325
+   ],
+   "final": [
+    0.6629291147498867,
+    0.33707088525011325
+   ]
+  },
+  {
+   "index": "497",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "535",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "435",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "373",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "558",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "618",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ],
+   "final": [
+    0.0003278549015428119,
+    0.9996721450984571
+   ]
+  },
+  {
+   "index": "138",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.8663645229868379,
+    0.13363547701316214
+   ],
+   "final": [
+    0.8663645229868379,
+    0.13363547701316214
+   ]
+  },
+  {
+   "index": "5",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.8663645229868379,
+    0.13363547701316214
+   ],
+   "final": [
+    0.8663645229868379,
+    0.13363547701316214
+   ]
+  },
+  {
+   "index": "89",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "48",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8845569348384219,
+    0.11544306516157801
+   ],
+   "final": [
+    0.8845569348384219,
+    0.11544306516157801
+   ]
+  },
+  {
+   "index": "142",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "232",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.6323204093245851,
+    0.36767959067541495
+   ],
+   "final": [
+    0.6323204093245851,
+    0.36767959067541495
+   ]
+  },
+  {
+   "index": "86",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "242",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.8496950535481723,
+    0.15030494645182774
+   ],
+   "final": [
+    0.8496950535481723,
+    0.15030494645182774
+   ]
+  },
+  {
+   "index": "332",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "217",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "316",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "148",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "295",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8893249627514624,
+    0.11067503724853753
+   ],
+   "final": [
+    0.8893249627514624,
+    0.11067503724853753
+   ]
+  },
+  {
+   "index": "169",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8963514863037961,
+    0.10364851369620386
+   ],
+   "final": [
+    0.8963514863037961,
+    0.10364851369620386
+   ]
+  },
+  {
+   "index": "62",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.8175739956057373,
+    0.1824260043942627
+   ],
+   "final": [
+    0.8175739956057373,
+    0.1824260043942627
+   ]
+  },
+  {
+   "index": "269",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "143",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.8378737393678092,
+    0.1621262606321909
+   ],
+   "final": [
+    0.8378737393678092,
+    0.1621262606321909
+   ]
+  },
+  {
+   "index": "254",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "279",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.7277356847630049,
+    0.272264315236995
+   ],
+   "final": [
+    0.7277356847630049,
+    0.272264315236995
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8807229391454994,
+    0.11927706085450054
+   ],
+   "final": [
+    0.8807229391454994,
+    0.11927706085450054
+   ]
+  },
+  {
+   "index": "162",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8893249627514624,
+    0.11067503724853753
+   ],
+   "final": [
+    0.8893249627514624,
+    0.11067503724853753
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.8450097994964735,
+    0.15499020050352658
+   ],
+   "final": [
+    0.8450097994964735,
+    0.15499020050352658
+   ]
+  },
+  {
+   "index": "159",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8893249627514624,
+    0.11067503724853753
+   ],
+   "final": [
+    0.8893249627514624,
+    0.11067503724853753
+   ]
+  },
+  {
+   "index": "88",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8893249627514624,
+    0.11067503724853753
+   ],
+   "final": [
+    0.8893249627514624,
+    0.11067503724853753
+   ]
+  },
+  {
+   "index": "112",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.8228736809042264,
+    0.17712631909577345
+   ],
+   "final": [
+    0.8228736809042264,
+    0.17712631909577345
+   ]
+  },
+  {
+   "index": "70",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.877396183261342,
+    0.12260381673865801
+   ],
+   "final": [
+    0.877396183261342,
+    0.12260381673865801
+   ]
+  },
+  {
+   "index": "225",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "33",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8963514863037961,
+    0.10364851369620386
+   ],
+   "final": [
+    0.8963514863037961,
+    0.10364851369620386
+   ]
+  },
+  {
+   "index": "163",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "212",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "207",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "253",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.51,
+    0.49
+   ],
+   "baseline": [
+    0.7505321296003749,
+    0.2494678703996251
+   ],
+   "final": [
+    0.7505321296003749,
+    0.2494678703996251
+   ]
+  },
+  {
+   "index": "248",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.8614585871934969,
+    0.13854141280650314
+   ],
+   "final": [
+    0.8614585871934969,
+    0.13854141280650314
+   ]
+  },
+  {
+   "index": "178",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "122",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8893249627514624,
+    0.11067503724853753
+   ],
+   "final": [
+    0.8893249627514624,
+    0.11067503724853753
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "255",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "59",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "104",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.8254606373447984,
+    0.17453936265520162
+   ],
+   "final": [
+    0.8254606373447984,
+    0.17453936265520162
+   ]
+  },
+  {
+   "index": "175",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "325",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8893249627514624,
+    0.11067503724853753
+   ],
+   "final": [
+    0.8893249627514624,
+    0.11067503724853753
+   ]
+  },
+  {
+   "index": "157",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "294",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8963514863037961,
+    0.10364851369620386
+   ],
+   "final": [
+    0.8963514863037961,
+    0.10364851369620386
+   ]
+  },
+  {
+   "index": "100",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "139",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9298566133906234,
+    0.0701433866093765
+   ],
+   "final": [
+    0.9298566133906234,
+    0.0701433866093765
+   ]
+  },
+  {
+   "index": "19",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8963514863037961,
+    0.10364851369620386
+   ],
+   "final": [
+    0.8963514863037961,
+    0.10364851369620386
+   ]
+  },
+  {
+   "index": "170",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.8543654760264913,
+    0.14563452397350865
+   ],
+   "final": [
+    0.8543654760264913,
+    0.14563452397350865
+   ]
+  },
+  {
+   "index": "203",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8963514863037961,
+    0.10364851369620386
+   ],
+   "final": [
+    0.8963514863037961,
+    0.10364851369620386
+   ]
+  },
+  {
+   "index": "34",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8743830435011863,
+    0.12561695649881363
+   ],
+   "final": [
+    0.8743830435011863,
+    0.12561695649881363
+   ]
+  },
+  {
+   "index": "502",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "590",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.8569274316100585,
+    0.14307256838994153
+   ],
+   "final": [
+    0.8569274316100585,
+    0.14307256838994153
+   ]
+  },
+  {
+   "index": "489",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "639",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "599",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.013836261808466546,
+    0.9861637381915334
+   ],
+   "final": [
+    0.013836261808466546,
+    0.9861637381915334
+   ]
+  },
+  {
+   "index": "559",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.0018806922384924534,
+    0.9981193077615076
+   ],
+   "final": [
+    0.0018806922384924534,
+    0.9981193077615076
+   ]
+  },
+  {
+   "index": "581",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.4796318768243177,
+    0.5203681231756824
+   ],
+   "final": [
+    0.4796318768243177,
+    0.5203681231756824
+   ]
+  },
+  {
+   "index": "544",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "638",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "606",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "641",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.0001394362753923841,
+    0.9998605637246075
+   ],
+   "final": [
+    0.0001394362753923841,
+    0.9998605637246075
+   ]
+  },
+  {
+   "index": "423",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "417",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "686",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "347",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "457",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "503",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "580",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "455",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "519",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.0001394362753923841,
+    0.9998605637246075
+   ],
+   "final": [
+    0.0001394362753923841,
+    0.9998605637246075
+   ]
+  },
+  {
+   "index": "460",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "664",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "425",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.547443742662144,
+    0.45255625733785604
+   ],
+   "final": [
+    0.547443742662144,
+    0.45255625733785604
+   ]
+  },
+  {
+   "index": "603",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.14431759606587372,
+    0.8556824039341263
+   ],
+   "final": [
+    0.14431759606587372,
+    0.8556824039341263
+   ]
+  },
+  {
+   "index": "596",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "499",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "576",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "623",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.33,
+    0.67
+   ],
+   "baseline": [
+    0.3555475613843225,
+    0.6444524386156775
+   ],
+   "final": [
+    0.3555475613843225,
+    0.6444524386156775
+   ]
+  },
+  {
+   "index": "562",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "500",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "515",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "532",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "363",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.006281974658649924,
+    0.99371802534135
+   ],
+   "final": [
+    0.006281974658649924,
+    0.99371802534135
+   ]
+  },
+  {
+   "index": "649",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "445",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "655",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.003711791691468816,
+    0.9962882083085312
+   ],
+   "final": [
+    0.003711791691468816,
+    0.9962882083085312
+   ]
+  },
+  {
+   "index": "473",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.013836261808466546,
+    0.9861637381915334
+   ],
+   "final": [
+    0.013836261808466546,
+    0.9861637381915334
+   ]
+  },
+  {
+   "index": "665",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "350",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.8328311118725437,
+    0.16716888812745637
+   ],
+   "final": [
+    0.8328311118725437,
+    0.16716888812745637
+   ]
+  },
+  {
+   "index": "572",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "658",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "635",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "561",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "437",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "436",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "523",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "470",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "400",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "526",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "428",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ],
+   "final": [
+    2.537757446306089e-09,
+    0.9999999974622424
+   ]
+  },
+  {
+   "index": "123",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "180",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "0",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8733353000086704,
+    0.1266646999913296
+   ],
+   "final": [
+    0.8733353000086704,
+    0.1266646999913296
+   ]
+  },
+  {
+   "index": "82",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "341",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "219",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "199",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "165",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.8505930345582388,
+    0.1494069654417612
+   ],
+   "final": [
+    0.8505930345582388,
+    0.1494069654417612
+   ]
+  },
+  {
+   "index": "262",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "313",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.836614929893519,
+    0.163385070106481
+   ],
+   "final": [
+    0.836614929893519,
+    0.163385070106481
+   ]
+  },
+  {
+   "index": "119",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "124",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.72,
+    0.28
+   ],
+   "baseline": [
+    0.7765829126055595,
+    0.2234170873944406
+   ],
+   "final": [
+    0.7765829126055595,
+    0.2234170873944406
+   ]
+  },
+  {
+   "index": "277",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8733353000086704,
+    0.1266646999913296
+   ],
+   "final": [
+    0.8733353000086704,
+    0.1266646999913296
+   ]
+  },
+  {
+   "index": "206",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.875576231616175,
+    0.12442376838382489
+   ],
+   "final": [
+    0.875576231616175,
+    0.12442376838382489
+   ]
+  },
+  {
+   "index": "245",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "30",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.17,
+    0.83
+   ],
+   "baseline": [
+    0.10296540462498109,
+    0.897034595375019
+   ],
+   "final": [
+    0.10296540462498109,
+    0.897034595375019
+   ]
+  },
+  {
+   "index": "83",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "87",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "274",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.3,
+    0.7
+   ],
+   "baseline": [
+    0.30571957999205124,
+    0.6942804200079489
+   ],
+   "final": [
+    0.30571957999205124,
+    0.6942804200079489
+   ]
+  },
+  {
+   "index": "91",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "1",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.5077569387374725,
+    0.49224306126252754
+   ],
+   "final": [
+    0.5077569387374725,
+    0.49224306126252754
+   ]
+  },
+  {
+   "index": "334",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "328",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "278",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "173",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.816428718875072,
+    0.183571281124928
+   ],
+   "final": [
+    0.816428718875072,
+    0.183571281124928
+   ]
+  },
+  {
+   "index": "333",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.024816432154308652,
+    0.9751835678456914
+   ],
+   "final": [
+    0.024816432154308652,
+    0.9751835678456914
+   ]
+  },
+  {
+   "index": "283",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "287",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "213",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8656436977947503,
+    0.13435630220524986
+   ],
+   "final": [
+    0.8656436977947503,
+    0.13435630220524986
+   ]
+  },
+  {
+   "index": "97",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8733353000086704,
+    0.1266646999913296
+   ],
+   "final": [
+    0.8733353000086704,
+    0.1266646999913296
+   ]
+  },
+  {
+   "index": "189",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "297",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.65,
+    0.35
+   ],
+   "baseline": [
+    0.7321590429896944,
+    0.26784095701030564
+   ],
+   "final": [
+    0.7321590429896944,
+    0.26784095701030564
+   ]
+  },
+  {
+   "index": "211",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.8683338133378212,
+    0.13166618666217889
+   ],
+   "final": [
+    0.8683338133378212,
+    0.13166618666217889
+   ]
+  },
+  {
+   "index": "69",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8709044952981612,
+    0.1290955047018389
+   ],
+   "final": [
+    0.8709044952981612,
+    0.1290955047018389
+   ]
+  },
+  {
+   "index": "65",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.67,
+    0.33
+   ],
+   "baseline": [
+    0.745899922584941,
+    0.25410007741505897
+   ],
+   "final": [
+    0.745899922584941,
+    0.25410007741505897
+   ]
+  },
+  {
+   "index": "318",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8709044952981612,
+    0.1290955047018389
+   ],
+   "final": [
+    0.8709044952981612,
+    0.1290955047018389
+   ]
+  },
+  {
+   "index": "117",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "197",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "149",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.49,
+    0.51
+   ],
+   "baseline": [
+    0.58407717702437,
+    0.41592282297563
+   ],
+   "final": [
+    0.58407717702437,
+    0.41592282297563
+   ]
+  },
+  {
+   "index": "166",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "177",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.8505930345582388,
+    0.1494069654417612
+   ],
+   "final": [
+    0.8505930345582388,
+    0.1494069654417612
+   ]
+  },
+  {
+   "index": "238",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "324",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.8505930345582388,
+    0.1494069654417612
+   ],
+   "final": [
+    0.8505930345582388,
+    0.1494069654417612
+   ]
+  },
+  {
+   "index": "168",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8752470045127673,
+    0.1247529954872328
+   ],
+   "final": [
+    0.8752470045127673,
+    0.1247529954872328
+   ]
+  },
+  {
+   "index": "228",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8774597357703371,
+    0.12254026422966291
+   ],
+   "final": [
+    0.8774597357703371,
+    0.12254026422966291
+   ]
+  },
+  {
+   "index": "116",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8709044952981612,
+    0.1290955047018389
+   ],
+   "final": [
+    0.8709044952981612,
+    0.1290955047018389
+   ]
+  },
+  {
+   "index": "319",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.7391412664087471,
+    0.26085873359125294
+   ],
+   "final": [
+    0.7391412664087471,
+    0.26085873359125294
+   ]
+  },
+  {
+   "index": "648",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.396227174293231e-08,
+    0.9999999260377282
+   ]
+  },
+  {
+   "index": "566",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.0005149830951198885,
+    0.99948501690488
+   ],
+   "final": [
+    0.0006344767534006913,
+    0.9993655232465993
+   ]
+  },
+  {
+   "index": "469",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    6.8042918079121484e-09,
+    0.9999999931957082
+   ]
+  },
+  {
+   "index": "383",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    2.1441162261225194e-08,
+    0.9999999785588378
+   ]
+  },
+  {
+   "index": "545",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.499062385549673e-08,
+    0.9999999250093762
+   ]
+  },
+  {
+   "index": "404",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    6.890338642511642e-08,
+    0.9999999310966136
+   ]
+  },
+  {
+   "index": "395",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.4917025582921486e-08,
+    0.9999999550829743
+   ]
+  },
+  {
+   "index": "454",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.8378144849359626,
+    0.16218551506403736
+   ],
+   "final": [
+    0.8909945106109473,
+    0.10900548938905287
+   ]
+  },
+  {
+   "index": "411",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.499062385549673e-08,
+    0.9999999250093762
+   ]
+  },
+  {
+   "index": "616",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.212951814124428e-08,
+    0.9999999578704819
+   ]
+  },
+  {
+   "index": "360",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.345514608913897e-08,
+    0.9999999265448539
+   ]
+  },
+  {
+   "index": "567",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.15931289360071e-08,
+    0.9999999584068711
+   ]
+  },
+  {
+   "index": "433",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    6.862311517080239e-08,
+    0.9999999313768848
+   ]
+  },
+  {
+   "index": "516",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    3.5953602493677236e-08,
+    0.9999999640463975
+   ]
+  },
+  {
+   "index": "392",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.1860464403343975e-08,
+    0.9999999581395356
+   ]
+  },
+  {
+   "index": "571",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    6.89977805084159e-08,
+    0.9999999310022195
+   ]
+  },
+  {
+   "index": "385",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    8.502560231645314e-09,
+    0.9999999914974399
+   ]
+  },
+  {
+   "index": "397",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.77,
+    0.23
+   ],
+   "baseline": [
+    0.8339624188799962,
+    0.16603758112000375
+   ],
+   "final": [
+    0.8240049306005159,
+    0.17599506939948412
+   ]
+  },
+  {
+   "index": "647",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.303379412131421e-08,
+    0.9999999569662058
+   ]
+  },
+  {
+   "index": "512",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.7712331181762132,
+    0.22876688182378674
+   ],
+   "final": [
+    0.8476628418102078,
+    0.15233715818979215
+   ]
+  },
+  {
+   "index": "598",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.443765646015265e-08,
+    0.9999999255623435
+   ]
+  },
+  {
+   "index": "548",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    5.109423695963547e-08,
+    0.9999999489057632
+   ]
+  },
+  {
+   "index": "600",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.28,
+    0.72
+   ],
+   "baseline": [
+    0.3679645720858026,
+    0.6320354279141973
+   ],
+   "final": [
+    0.4715674826749044,
+    0.5284325173250957
+   ]
+  },
+  {
+   "index": "538",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    5.361056276912943e-08,
+    0.9999999463894373
+   ]
+  },
+  {
+   "index": "390",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.451170769677512e-08,
+    0.9999999254882923
+   ]
+  },
+  {
+   "index": "442",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.765226044916542,
+    0.234773955083458
+   ],
+   "final": [
+    0.7909100758424525,
+    0.2090899241575475
+   ]
+  },
+  {
+   "index": "477",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    5.820552956074984e-08,
+    0.9999999417944706
+   ]
+  },
+  {
+   "index": "593",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.8640156522188446,
+    0.13598434778115548
+   ]
+  },
+  {
+   "index": "614",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.578870265443949e-08,
+    0.9999999542112973
+   ]
+  },
+  {
+   "index": "415",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    9.904414149165384e-09,
+    0.9999999900955859
+   ]
+  },
+  {
+   "index": "663",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.6379198400962175e-08,
+    0.9999999536208016
+   ]
+  },
+  {
+   "index": "620",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.1860464403343975e-08,
+    0.9999999581395356
+   ]
+  },
+  {
+   "index": "479",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    1.0176597763584067e-08,
+    0.9999999898234023
+   ]
+  },
+  {
+   "index": "466",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.791244291299288e-08,
+    0.9999999520875572
+   ]
+  },
+  {
+   "index": "357",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.145436723245122e-08,
+    0.9999999285456327
+   ]
+  },
+  {
+   "index": "374",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.642609633675596,
+    0.35739036632440413
+   ]
+  },
+  {
+   "index": "555",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    6.768427349906894e-08,
+    0.9999999323157264
+   ]
+  },
+  {
+   "index": "450",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    5.1385718575418774e-08,
+    0.9999999486142814
+   ]
+  },
+  {
+   "index": "420",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    1.0628661529231264e-08,
+    0.9999999893713384
+   ]
+  },
+  {
+   "index": "543",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.0005149830951198885,
+    0.99948501690488
+   ],
+   "final": [
+    0.0008627284223831561,
+    0.9991372715776169
+   ]
+  },
+  {
+   "index": "604",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    4.1860464403343975e-08,
+    0.9999999581395356
+   ]
+  },
+  {
+   "index": "634",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    5.27196153581373e-08,
+    0.9999999472803845
+   ]
+  },
+  {
+   "index": "413",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    9.860431612712723e-09,
+    0.9999999901395683
+   ]
+  },
+  {
+   "index": "481",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.875574203909381,
+    0.12442579609061898
+   ]
+  },
+  {
+   "index": "549",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.451170769677512e-08,
+    0.9999999254882923
+   ]
+  },
+  {
+   "index": "484",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.451170769677512e-08,
+    0.9999999254882923
+   ]
+  },
+  {
+   "index": "672",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.06850433611364e-08,
+    0.9999999293149567
+   ]
+  },
+  {
+   "index": "365",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.32,
+    0.68
+   ],
+   "baseline": [
+    0.4357652787420075,
+    0.5642347212579925
+   ],
+   "final": [
+    0.23458924644866458,
+    0.7654107535513354
+   ]
+  },
+  {
+   "index": "419",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.8902553169929981,
+    0.10974468300700195
+   ]
+  },
+  {
+   "index": "680",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.135890392300608e-08,
+    0.9999999686410962
+   ],
+   "final": [
+    7.03367779375171e-08,
+    0.9999999296632222
+   ]
+  },
+  {
+   "index": "256",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.8679195325539194,
+    0.1320804674460805
+   ],
+   "final": [
+    0.9121640647601044,
+    0.08783593523989565
+   ]
+  },
+  {
+   "index": "20",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8922199270419698,
+    0.10778007295803012
+   ],
+   "final": [
+    0.9289637673738629,
+    0.071036232626137
+   ]
+  },
+  {
+   "index": "229",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9352309825116356,
+    0.06476901748836435
+   ]
+  },
+  {
+   "index": "308",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.934752356297784,
+    0.06524764370221597
+   ]
+  },
+  {
+   "index": "109",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.913722864479588,
+    0.08627713552041193
+   ]
+  },
+  {
+   "index": "239",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8976026428127218,
+    0.10239735718727813
+   ],
+   "final": [
+    0.932191298223678,
+    0.06780870177632208
+   ]
+  },
+  {
+   "index": "64",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9352309825116356,
+    0.06476901748836435
+   ]
+  },
+  {
+   "index": "140",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9152070118541824,
+    0.08479298814581752
+   ]
+  },
+  {
+   "index": "51",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9007916032554859,
+    0.09920839674451395
+   ],
+   "final": [
+    0.9318888797793838,
+    0.06811112022061622
+   ]
+  },
+  {
+   "index": "111",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9350249739898986,
+    0.0649750260101014
+   ]
+  },
+  {
+   "index": "317",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8948420737906582,
+    0.10515792620934188
+   ],
+   "final": [
+    0.9493359577714555,
+    0.050664042228544356
+   ]
+  },
+  {
+   "index": "128",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.24063964172697494,
+    0.7593603582730251
+   ],
+   "final": [
+    0.2426782742413833,
+    0.7573217257586168
+   ]
+  },
+  {
+   "index": "105",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9348183558918837,
+    0.0651816441081163
+   ]
+  },
+  {
+   "index": "343",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.8896440729504358,
+    0.11035592704956429
+   ],
+   "final": [
+    0.9203088618426274,
+    0.07969113815737253
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9518708212335409,
+    0.04812917876645908
+   ]
+  },
+  {
+   "index": "38",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.7630599024743205,
+    0.23694009752567938
+   ]
+  },
+  {
+   "index": "60",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.936210151468821,
+    0.06378984853117897
+   ]
+  },
+  {
+   "index": "247",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9158594322493704,
+    0.08414056775062959
+   ]
+  },
+  {
+   "index": "243",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9352309825116356,
+    0.06476901748836435
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9337860056914986,
+    0.0662139943085014
+   ]
+  },
+  {
+   "index": "85",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9627229728865602,
+    0.03727702711343985
+   ]
+  },
+  {
+   "index": "156",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.6581406895074507,
+    0.3418593104925493
+   ]
+  },
+  {
+   "index": "53",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.67,
+    0.33
+   ],
+   "baseline": [
+    0.7881106583514702,
+    0.21188934164852974
+   ],
+   "final": [
+    0.9088855946136819,
+    0.09111440538631821
+   ]
+  },
+  {
+   "index": "145",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9356179891626432,
+    0.06438201083735669
+   ]
+  },
+  {
+   "index": "307",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9007916032554859,
+    0.09920839674451395
+   ],
+   "final": [
+    0.93391127530441,
+    0.06608872469559005
+   ]
+  },
+  {
+   "index": "246",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.8844814589855488,
+    0.1155185410144512
+   ],
+   "final": [
+    0.8721791253823583,
+    0.1278208746176416
+   ]
+  },
+  {
+   "index": "72",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.4828601953937333,
+    0.5171398046062666
+   ],
+   "final": [
+    0.40865091830293104,
+    0.591349081697069
+   ]
+  },
+  {
+   "index": "339",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9346117567449338,
+    0.06538824325506609
+   ]
+  },
+  {
+   "index": "201",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9352309825116356,
+    0.06476901748836435
+   ]
+  },
+  {
+   "index": "208",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9350249739898986,
+    0.0649750260101014
+   ]
+  },
+  {
+   "index": "292",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9343605112933917,
+    0.06563948870660839
+   ]
+  },
+  {
+   "index": "285",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.8554675504438383,
+    0.14453244955616168
+   ],
+   "final": [
+    0.9049666541868161,
+    0.09503334581318394
+   ]
+  },
+  {
+   "index": "263",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9354131265708965,
+    0.0645868734291036
+   ]
+  },
+  {
+   "index": "187",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.933109779177775,
+    0.06689022082222496
+   ]
+  },
+  {
+   "index": "315",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9337860056914986,
+    0.0662139943085014
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.861859519524893,
+    0.138140480475107
+   ],
+   "final": [
+    0.9375529330804083,
+    0.06244706691959164
+   ]
+  },
+  {
+   "index": "209",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9007916032554859,
+    0.09920839674451395
+   ],
+   "final": [
+    0.9315795305248274,
+    0.06842046947517266
+   ]
+  },
+  {
+   "index": "205",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.69,
+    0.31
+   ],
+   "baseline": [
+    0.7984791353546923,
+    0.20152086464530777
+   ],
+   "final": [
+    0.8652680808396795,
+    0.13473191916032046
+   ]
+  },
+  {
+   "index": "222",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8948420737906582,
+    0.10515792620934188
+   ],
+   "final": [
+    0.8902510984241501,
+    0.10974890157584993
+   ]
+  },
+  {
+   "index": "137",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9328396647440341,
+    0.067160335255966
+   ]
+  },
+  {
+   "index": "196",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9176797322230763,
+    0.0823202677769237
+   ]
+  },
+  {
+   "index": "68",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.878384504492836,
+    0.12161549550716401
+   ]
+  },
+  {
+   "index": "136",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8976026428127218,
+    0.10239735718727813
+   ],
+   "final": [
+    0.8832564339219379,
+    0.11674356607806215
+   ]
+  },
+  {
+   "index": "261",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.8415534477258712,
+    0.15844655227412882
+   ],
+   "final": [
+    0.8985139205394957,
+    0.10148607946050434
+   ]
+  },
+  {
+   "index": "195",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.8134624180074935,
+    0.18653758199250658
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.8679195325539194,
+    0.1320804674460805
+   ],
+   "final": [
+    0.8494066051324538,
+    0.15059339486754625
+   ]
+  },
+  {
+   "index": "135",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8818563251178565,
+    0.11814367488214352
+   ],
+   "final": [
+    0.890581987187819,
+    0.10941801281218105
+   ]
+  },
+  {
+   "index": "113",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8976026428127218,
+    0.10239735718727813
+   ],
+   "final": [
+    0.8839546875300947,
+    0.11604531246990535
+   ]
+  },
+  {
+   "index": "311",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.9361336556230225,
+    0.0638663443769774
+   ]
+  },
+  {
+   "index": "231",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9104241951173959,
+    0.08957580488260408
+   ],
+   "final": [
+    0.932650138125023,
+    0.06734986187497712
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 9196761,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 21183,
+   "completion_tokens": 1556,
+   "total_tokens": 22739,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 19537
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 134
+   }
+  },
+  {
+   "prompt_tokens": 32610,
+   "completion_tokens": 1656,
+   "total_tokens": 34266,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30964
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 220
+   }
+  },
+  {
+   "prompt_tokens": 30787,
+   "completion_tokens": 1532,
+   "total_tokens": 32319,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 29141
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 145
+   }
+  },
+  {
+   "prompt_tokens": 32101,
+   "completion_tokens": 1836,
+   "total_tokens": 33937,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30455
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 360
+   }
+  },
+  {
+   "prompt_tokens": 31951,
+   "completion_tokens": 1593,
+   "total_tokens": 33544,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30305
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 199
+   }
+  },
+  {
+   "prompt_tokens": 30318,
+   "completion_tokens": 1656,
+   "total_tokens": 31974,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 28672
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 214
+   }
+  },
+  {
+   "prompt_tokens": 30552,
+   "completion_tokens": 1537,
+   "total_tokens": 32089,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 28906
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 175
+   }
+  },
+  {
+   "prompt_tokens": 31999,
+   "completion_tokens": 1628,
+   "total_tokens": 33627,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30353
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 165
+   }
+  },
+  {
+   "prompt_tokens": 33541,
+   "completion_tokens": 1587,
+   "total_tokens": 35128,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 31895
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 255
+   }
+  },
+  {
+   "prompt_tokens": 30322,
+   "completion_tokens": 1599,
+   "total_tokens": 31921,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 28676
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 208
+   }
+  },
+  {
+   "prompt_tokens": 33885,
+   "completion_tokens": 1650,
+   "total_tokens": 35535,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 32239
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 211
+   }
+  },
+  {
+   "prompt_tokens": 31521,
+   "completion_tokens": 1661,
+   "total_tokens": 33182,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 29875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 204
+   }
+  },
+  {
+   "prompt_tokens": 30318,
+   "completion_tokens": 1717,
+   "total_tokens": 32035,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 28672
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 204
+   }
+  },
+  {
+   "prompt_tokens": 31924,
+   "completion_tokens": 1686,
+   "total_tokens": 33610,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30278
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 322
+   }
+  },
+  {
+   "prompt_tokens": 31054,
+   "completion_tokens": 1541,
+   "total_tokens": 32595,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 29408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 122
+   }
+  },
+  {
+   "prompt_tokens": 32979,
+   "completion_tokens": 1644,
+   "total_tokens": 34623,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 31333
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 242
+   }
+  },
+  {
+   "prompt_tokens": 31049,
+   "completion_tokens": 1578,
+   "total_tokens": 32627,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 29403
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 168
+   }
+  },
+  {
+   "prompt_tokens": 27900,
+   "completion_tokens": 1631,
+   "total_tokens": 29531,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 26254
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 200
+   }
+  },
+  {
+   "prompt_tokens": 31783,
+   "completion_tokens": 1756,
+   "total_tokens": 33539,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30137
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 334
+   }
+  },
+  {
+   "prompt_tokens": 21304,
+   "completion_tokens": 1596,
+   "total_tokens": 22900,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 19658
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 175
+   }
+  },
+  {
+   "prompt_tokens": 24500,
+   "completion_tokens": 1655,
+   "total_tokens": 26155,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22854
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 202
+   }
+  },
+  {
+   "prompt_tokens": 25042,
+   "completion_tokens": 1885,
+   "total_tokens": 26927,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 23396
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 398
+   }
+  },
+  {
+   "prompt_tokens": 22344,
+   "completion_tokens": 1667,
+   "total_tokens": 24011,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 20698
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 210
+   }
+  },
+  {
+   "prompt_tokens": 24172,
+   "completion_tokens": 1736,
+   "total_tokens": 25908,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22526
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 326
+   }
+  },
+  {
+   "prompt_tokens": 20937,
+   "completion_tokens": 1546,
+   "total_tokens": 22483,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 19291
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 190
+   }
+  },
+  {
+   "prompt_tokens": 23749,
+   "completion_tokens": 1657,
+   "total_tokens": 25406,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22103
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 231
+   }
+  },
+  {
+   "prompt_tokens": 21780,
+   "completion_tokens": 1665,
+   "total_tokens": 23445,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 20134
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 236
+   }
+  },
+  {
+   "prompt_tokens": 23909,
+   "completion_tokens": 1649,
+   "total_tokens": 25558,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22263
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 215
+   }
+  },
+  {
+   "prompt_tokens": 21535,
+   "completion_tokens": 1541,
+   "total_tokens": 23076,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 19889
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 154
+   }
+  },
+  {
+   "prompt_tokens": 24281,
+   "completion_tokens": 1721,
+   "total_tokens": 26002,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22635
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 305
+   }
+  },
+  {
+   "prompt_tokens": 22727,
+   "completion_tokens": 2099,
+   "total_tokens": 24826,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 21081
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 651
+   }
+  },
+  {
+   "prompt_tokens": 21963,
+   "completion_tokens": 1793,
+   "total_tokens": 23756,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 20317
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 285
+   }
+  },
+  {
+   "prompt_tokens": 25571,
+   "completion_tokens": 1677,
+   "total_tokens": 27248,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 23925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 229
+   }
+  },
+  {
+   "prompt_tokens": 23355,
+   "completion_tokens": 1647,
+   "total_tokens": 25002,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 21709
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 152
+   }
+  },
+  {
+   "prompt_tokens": 22435,
+   "completion_tokens": 1572,
+   "total_tokens": 24007,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 20789
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 163
+   }
+  },
+  {
+   "prompt_tokens": 23539,
+   "completion_tokens": 1686,
+   "total_tokens": 25225,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 21893
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 228
+   }
+  },
+  {
+   "prompt_tokens": 23345,
+   "completion_tokens": 1693,
+   "total_tokens": 25038,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 21699
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 228
+   }
+  },
+  {
+   "prompt_tokens": 23736,
+   "completion_tokens": 1794,
+   "total_tokens": 25530,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22090
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 358
+   }
+  },
+  {
+   "prompt_tokens": 23678,
+   "completion_tokens": 1621,
+   "total_tokens": 25299,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22032
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 267
+   }
+  },
+  {
+   "prompt_tokens": 21259,
+   "completion_tokens": 1709,
+   "total_tokens": 22968,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 19613
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 329
+   }
+  },
+  {
+   "prompt_tokens": 31896,
+   "completion_tokens": 1816,
+   "total_tokens": 33712,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30250
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 331
+   }
+  },
+  {
+   "prompt_tokens": 34661,
+   "completion_tokens": 1775,
+   "total_tokens": 36436,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 33015
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 319
+   }
+  },
+  {
+   "prompt_tokens": 32063,
+   "completion_tokens": 1806,
+   "total_tokens": 33869,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30417
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 324
+   }
+  },
+  {
+   "prompt_tokens": 31147,
+   "completion_tokens": 1876,
+   "total_tokens": 33023,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 29501
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 412
+   }
+  },
+  {
+   "prompt_tokens": 29390,
+   "completion_tokens": 1782,
+   "total_tokens": 31172,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 27744
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 316
+   }
+  },
+  {
+   "prompt_tokens": 30112,
+   "completion_tokens": 1575,
+   "total_tokens": 31687,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 28466
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 208
+   }
+  },
+  {
+   "prompt_tokens": 32468,
+   "completion_tokens": 1710,
+   "total_tokens": 34178,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30822
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 216
+   }
+  },
+  {
+   "prompt_tokens": 32770,
+   "completion_tokens": 1691,
+   "total_tokens": 34461,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 31124
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 241
+   }
+  },
+  {
+   "prompt_tokens": 31795,
+   "completion_tokens": 1637,
+   "total_tokens": 33432,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30149
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 122
+   }
+  },
+  {
+   "prompt_tokens": 31821,
+   "completion_tokens": 1529,
+   "total_tokens": 33350,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30175
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 117
+   }
+  },
+  {
+   "prompt_tokens": 31617,
+   "completion_tokens": 1878,
+   "total_tokens": 33495,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 29971
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 460
+   }
+  },
+  {
+   "prompt_tokens": 29799,
+   "completion_tokens": 1637,
+   "total_tokens": 31436,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 28153
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 104
+   }
+  },
+  {
+   "prompt_tokens": 33169,
+   "completion_tokens": 1580,
+   "total_tokens": 34749,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 31523
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 92
+   }
+  },
+  {
+   "prompt_tokens": 31699,
+   "completion_tokens": 1969,
+   "total_tokens": 33668,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 30053
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 469
+   }
+  },
+  {
+   "prompt_tokens": 32789,
+   "completion_tokens": 1751,
+   "total_tokens": 34540,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 31143
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 242
+   }
+  },
+  {
+   "prompt_tokens": 30940,
+   "completion_tokens": 1975,
+   "total_tokens": 32915,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 29294
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 499
+   }
+  },
+  {
+   "prompt_tokens": 28864,
+   "completion_tokens": 1669,
+   "total_tokens": 30533,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 27218
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 165
+   }
+  }
+ ]
+}

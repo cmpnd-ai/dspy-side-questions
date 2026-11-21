@@ -1,0 +1,1751 @@
+{
+ "task": "contract_nli_permissible_copy",
+ "n": 87,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 38,
+   "n_val": 20,
+   "n_test": 29,
+   "seconds": 110,
+   "jev_calls": 250,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"reproduction_addressed\",\n    \"instructions\": \"Does `text` expressly refer to copying, reproducing, or duplicating the protected information?\",\n    \"true\": \"References to making copies or to copies already made count. The word copyright alone does not count.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"copying_subject_to_consent\",\n    \"instructions\": \"Does `text` make copying the protected information subject to the disclosing party's express approval?\",\n    \"true\": \"Includes prohibitions on copying without consent and restrictions on copying unless specifically authorized.\",\n    \"false\": \"Approval requirements applying only to disclosure or use do not count.\"\n  },\n  {\n    \"name\": \"purpose_based_copying_exception\",\n    \"instructions\": \"Does `text` specify the agreement's purpose or the recipient's contractual obligations as a basis for making reproductions?\",\n    \"true\": \"Includes exceptions to copying prohibitions for a business purpose, transaction, or performance of obligations.\",\n    \"false\": \"A purpose restriction applying only to use or disclosure does not count.\"\n  },\n  {\n    \"name\": \"copies_for_authorized_people\",\n    \"instructions\": \"Does `text` expressly allow copies to be made to meet the needs of employees or other authorized people?\",\n    \"true\": \"Includes exceptions allowing copies for people with a need to know or for review by permitted individuals.\",\n    \"false\": \"Permission to disclose information to those people, without addressing copies, does not count.\"\n  },\n  {\n    \"name\": \"party_copying_conditional\",\n    \"instructions\": \"Does `text` describe what applies if a receiving party makes copies of the other party's confidential information?\",\n    \"true\": \"The clause expressly presents a party making copies as a conditional event and states consequences for those copies.\",\n    \"false\": \"A passive reference to any copies that exist, without identifying a party making them, does not count.\"\n  },\n  {\n    \"name\": \"copy_marking_duties\",\n    \"instructions\": \"Does `text` require copies to carry or preserve confidentiality or ownership markings?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"definition_includes_recipient_materials\",\n    \"instructions\": \"Does `text` include recipient-created materials within its definition of protected information?\",\n    \"true\": \"Includes copies, notes, analyses, summaries, or other materials prepared by the recipient that contain or reflect the disclosed information.\",\n    \"false\": \"A standalone duty governing copies is not itself a definition of protected information.\"\n  },\n  {\n    \"name\": \"copying_in_grouped_prohibition\",\n    \"instructions\": \"Does `text` place copying within a prohibition that also covers other conduct such as use, publication, or disclosure?\",\n    \"true\": \"Copying and other conduct must be governed by the same prohibition.\",\n    \"false\": \"A copying-only restriction does not count merely because other obligations appear elsewhere in the clause.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8,
+    0.95
+   ],
+   "questions": [
+    {
+     "name": "copying_subject_to_consent",
+     "instructions": "Does `text` make copying the protected information subject to the disclosing party's express approval?",
+     "true": "Includes prohibitions on copying without consent and restrictions on copying unless specifically authorized.",
+     "false": "Approval requirements applying only to disclosure or use do not count."
+    },
+    {
+     "name": "party_copying_conditional",
+     "instructions": "Does `text` describe what applies if a receiving party makes copies of the other party's confidential information?",
+     "true": "The clause expressly presents a party making copies as a conditional event and states consequences for those copies.",
+     "false": "A passive reference to any copies that exist, without identifying a party making them, does not count."
+    }
+   ],
+   "weights": [
+    0.6152435852840883,
+    0.5946095846714864
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.21250821214222265,
+      -0.14215890614712492,
+      -0.6152435852840883,
+      0.5946095846714864
+     ],
+     [
+      -0.21250821214222265,
+      0.14215890614712492,
+      0.6152435852840883,
+      -0.5946095846714864
+     ]
+    ],
+    "intercept": [
+     -0.2212574658600616,
+     0.2212574658600616
+    ]
+   },
+   "test_acc": {
+    "raw": 0.896551724137931,
+    "baseline": 0.9310344827586207,
+    "final": 0.9655172413793104
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 38,
+   "n_val": 20,
+   "n_test": 29,
+   "seconds": 94,
+   "jev_calls": 201,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]"
+   ],
+   "val_scores": [
+    0.9
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      0.26248921812353876,
+      -0.23261867991157378
+     ],
+     [
+      -0.26248921812353876,
+      0.23261867991157378
+     ]
+    ],
+    "intercept": [
+     -0.07618133439520201,
+     0.07618133439520201
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7241379310344828,
+    "baseline": 0.7241379310344828,
+    "final": 0.7241379310344828
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 38,
+   "n_val": 20,
+   "n_test": 29,
+   "seconds": 84,
+   "jev_calls": 250,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"copy_creation_language\",\n    \"instructions\": \"Does `text` expressly discuss making copies, reproducing, duplicating, or reprinting information?\",\n    \"true\": \"Includes verbs describing creation of reproductions, even within a prohibition.\",\n    \"false\": \"Merely mentioning existing copies, disclosure, access, or use does not qualify.\"\n  },\n  {\n    \"name\": \"separate_copying_authorization\",\n    \"instructions\": \"Does `text` make copying or reproduction subject to a separate written approval, consent, or signed authorization?\",\n    \"true\": \"Includes prohibitions on copying without consent and authorization language whose effectiveness depends on a separate signature.\",\n    \"false\": \"Ordinary purpose restrictions and requirements to mark copies confidential do not qualify.\"\n  },\n  {\n    \"name\": \"purpose_copying_exception\",\n    \"instructions\": \"Does `text` expressly make an exception to a copying or reproduction restriction for carrying out the agreement's purpose or the parties' business relationship?\",\n    \"true\": \"The exception must apply to copying or reproduction, not merely to use or disclosure.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"affirmative_reproduction_grant\",\n    \"instructions\": \"Does `text` contain an affirmative statement authorizing a recipient to copy or reproduce material?\",\n    \"true\": \"Includes wording granting freedom to reproduce, instructions to make necessary copies, and authorization statements subject to signature.\",\n    \"false\": \"A prohibition with an exception, by itself, is not an affirmative statement.\"\n  },\n  {\n    \"name\": \"external_permission_reference\",\n    \"instructions\": \"Does `text` refer to permission supplied by other clauses or agreements?\",\n    \"true\": \"Includes references to numbered provisions, permissions elsewhere in the agreement, or a separate agreement.\",\n    \"false\": \"A purpose limitation or a requirement for the discloser's consent alone does not qualify.\"\n  },\n  {\n    \"name\": \"operational_copying_allowance\",\n    \"instructions\": \"Does `text` expressly allow copies for operational activities such as electronic storage, backups, or review by authorized people?\",\n    \"true\": \"Includes exceptions to copying prohibitions for these activities.\",\n    \"false\": \"Permission merely to disclose information to employees does not qualify.\"\n  },\n  {\n    \"name\": \"grouped_copying_restriction\",\n    \"instructions\": \"Does `text` place copying or reproduction in a shared restriction with other actions such as publishing, using, disclosing, or distributing information?\",\n    \"true\": \"The copying action and the other actions are governed by the same restrictive language.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"feedback_reproduction_rights\",\n    \"instructions\": \"Does `text` grant reproduction or exploitation rights over feedback provided by a party?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.9,
+    1.0
+   ],
+   "questions": [
+    {
+     "name": "purpose_copying_exception",
+     "instructions": "Does `text` expressly make an exception to a copying or reproduction restriction for carrying out the agreement's purpose or the parties' business relationship?",
+     "true": "The exception must apply to copying or reproduction, not merely to use or disclosure.",
+     "false": ""
+    }
+   ],
+   "weights": [
+    1.588586666620355
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.19738578969645906,
+      -0.09572948628032699,
+      1.588586666620355
+     ],
+     [
+      -0.19738578969645906,
+      0.09572948628032699,
+      -1.588586666620355
+     ]
+    ],
+    "intercept": [
+     -0.9506604433206505,
+     0.9506604433206505
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7931034482758621,
+    "baseline": 0.8620689655172413,
+    "final": 0.9310344827586207
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "0",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9510547818515986,
+    0.04894521814840148
+   ],
+   "final": [
+    0.9633350426700803,
+    0.036664957329919645
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9510547818515986,
+    0.04894521814840148
+   ],
+   "final": [
+    0.9637527758090915,
+    0.03624722419090851
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9510547818515986,
+    0.04894521814840148
+   ],
+   "final": [
+    0.9060022147189807,
+    0.09399778528101932
+   ]
+  },
+  {
+   "index": "14",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.523703659585319,
+    0.4762963404146811
+   ],
+   "final": [
+    0.5682574696083752,
+    0.43174253039162475
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7408207202639192,
+    0.2591792797360808
+   ],
+   "final": [
+    0.8051098335928714,
+    0.1948901664071286
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7408207202639192,
+    0.2591792797360808
+   ],
+   "final": [
+    0.7123378556958118,
+    0.28766214430418824
+   ]
+  },
+  {
+   "index": "19",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.013326094828210119,
+    0.9866739051717898
+   ]
+  },
+  {
+   "index": "20",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.29065858799037503,
+    0.7093414120096251
+   ],
+   "final": [
+    0.30667019315831584,
+    0.6933298068416841
+   ]
+  },
+  {
+   "index": "24",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.4678046904945602,
+    0.5321953095054399
+   ],
+   "final": [
+    0.2992954765999364,
+    0.7007045234000635
+   ]
+  },
+  {
+   "index": "25",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.01363136937022431,
+    0.9863686306297758
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.5291556392387894,
+    0.4708443607612105
+   ],
+   "final": [
+    0.48416035319716305,
+    0.5158396468028369
+   ]
+  },
+  {
+   "index": "41",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.12859739801107803,
+    0.8714026019889219
+   ],
+   "final": [
+    0.12222575797532614,
+    0.8777742420246738
+   ]
+  },
+  {
+   "index": "42",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.17733409024152055,
+    0.8226659097584795
+   ],
+   "final": [
+    0.15409764498111544,
+    0.8459023550188846
+   ]
+  },
+  {
+   "index": "48",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.012643521191648823,
+    0.9873564788083511
+   ]
+  },
+  {
+   "index": "51",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.01217102374160391,
+    0.987828976258396
+   ]
+  },
+  {
+   "index": "52",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.013396818968815689,
+    0.9866031810311844
+   ]
+  },
+  {
+   "index": "53",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.17733409024152055,
+    0.8226659097584795
+   ],
+   "final": [
+    0.15565419531270347,
+    0.8443458046872966
+   ]
+  },
+  {
+   "index": "55",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.10017951508720284,
+    0.8998204849127971
+   ],
+   "final": [
+    0.08331246816406582,
+    0.9166875318359341
+   ]
+  },
+  {
+   "index": "59",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.012638370469627205,
+    0.9873616295303728
+   ]
+  },
+  {
+   "index": "62",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.10017951508720284,
+    0.8998204849127971
+   ],
+   "final": [
+    0.08514701227263784,
+    0.9148529877273622
+   ]
+  },
+  {
+   "index": "63",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.5406201083726693,
+    0.45937989162733084
+   ],
+   "final": [
+    0.5466013290085766,
+    0.4533986709914234
+   ]
+  },
+  {
+   "index": "64",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.28062642221124806,
+    0.7193735777887519
+   ],
+   "final": [
+    0.1599510776965752,
+    0.8400489223034248
+   ]
+  },
+  {
+   "index": "67",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.1484245228391846,
+    0.8515754771608153
+   ],
+   "final": [
+    0.12858307039143588,
+    0.8714169296085641
+   ]
+  },
+  {
+   "index": "68",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.012638370469627205,
+    0.9873616295303728
+   ]
+  },
+  {
+   "index": "70",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.3465895704510876,
+    0.6534104295489124
+   ],
+   "final": [
+    0.344552716938695,
+    0.655447283061305
+   ]
+  },
+  {
+   "index": "75",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.01279284296978985,
+    0.98720715703021
+   ]
+  },
+  {
+   "index": "76",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.30017928272006267,
+    0.6998207172799373
+   ],
+   "final": [
+    0.24003878580008853,
+    0.7599612141999116
+   ]
+  },
+  {
+   "index": "78",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.12859739801107803,
+    0.8714026019889219
+   ],
+   "final": [
+    0.10903045379760079,
+    0.8909695462023991
+   ]
+  },
+  {
+   "index": "86",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.01717650604244533,
+    0.9828234939575546
+   ],
+   "final": [
+    0.012638370469627205,
+    0.9873616295303728
+   ]
+  },
+  {
+   "index": "3",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8398416837992063,
+    0.1601583162007937
+   ],
+   "final": [
+    0.8398416837992063,
+    0.1601583162007937
+   ]
+  },
+  {
+   "index": "4",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842126309495866,
+    0.0157873690504135
+   ],
+   "final": [
+    0.9842126309495866,
+    0.0157873690504135
+   ]
+  },
+  {
+   "index": "5",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842126309495866,
+    0.0157873690504135
+   ],
+   "final": [
+    0.9842126309495866,
+    0.0157873690504135
+   ]
+  },
+  {
+   "index": "12",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842126309495866,
+    0.0157873690504135
+   ],
+   "final": [
+    0.9842126309495866,
+    0.0157873690504135
+   ]
+  },
+  {
+   "index": "13",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8791981119269413,
+    0.12080188807305879
+   ],
+   "final": [
+    0.8791981119269413,
+    0.12080188807305879
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8119954607285795,
+    0.18800453927142038
+   ],
+   "final": [
+    0.8119954607285795,
+    0.18800453927142038
+   ]
+  },
+  {
+   "index": "18",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.5723808805774401,
+    0.4276191194225599
+   ],
+   "final": [
+    0.5723808805774401,
+    0.4276191194225599
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842126309495866,
+    0.0157873690504135
+   ],
+   "final": [
+    0.9842126309495866,
+    0.0157873690504135
+   ]
+  },
+  {
+   "index": "23",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.6175736917617227,
+    0.3824263082382773
+   ],
+   "final": [
+    0.6175736917617227,
+    0.3824263082382773
+   ]
+  },
+  {
+   "index": "26",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8791981119269413,
+    0.12080188807305879
+   ],
+   "final": [
+    0.8791981119269413,
+    0.12080188807305879
+   ]
+  },
+  {
+   "index": "31",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.5328036228649666,
+    0.4671963771350335
+   ],
+   "final": [
+    0.5328036228649666,
+    0.4671963771350335
+   ]
+  },
+  {
+   "index": "32",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.6828614799160903,
+    0.31713852008390986
+   ],
+   "final": [
+    0.6828614799160903,
+    0.31713852008390986
+   ]
+  },
+  {
+   "index": "33",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "34",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.6476421264672135,
+    0.3523578735327864
+   ],
+   "final": [
+    0.6476421264672135,
+    0.3523578735327864
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "40",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.10004800209022169,
+    0.8999519979097784
+   ],
+   "final": [
+    0.10004800209022169,
+    0.8999519979097784
+   ]
+  },
+  {
+   "index": "44",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.6397314707751013,
+    0.36026852922489877
+   ],
+   "final": [
+    0.6397314707751013,
+    0.36026852922489877
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "54",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "56",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "60",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "66",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "71",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "79",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.18025005800184016,
+    0.8197499419981598
+   ],
+   "final": [
+    0.18025005800184016,
+    0.8197499419981598
+   ]
+  },
+  {
+   "index": "80",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.10004800209022169,
+    0.8999519979097784
+   ],
+   "final": [
+    0.10004800209022169,
+    0.8999519979097784
+   ]
+  },
+  {
+   "index": "81",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "82",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "83",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.006775841883418339,
+    0.9932241581165816
+   ],
+   "final": [
+    0.006775841883418339,
+    0.9932241581165816
+   ]
+  },
+  {
+   "index": "1",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.6194788824026546,
+    0.38052111759734536
+   ],
+   "final": [
+    0.6269567751185,
+    0.3730432248814999
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.814578202785933,
+    0.1854217972140671
+   ],
+   "final": [
+    0.883551357275492,
+    0.11644864272450788
+   ]
+  },
+  {
+   "index": "7",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.11879500201232494,
+    0.881204997987675
+   ],
+   "final": [
+    0.07438387265517096,
+    0.9256161273448291
+   ]
+  },
+  {
+   "index": "8",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6966330218815732,
+    0.3033669781184268
+   ],
+   "final": [
+    0.8167914894951926,
+    0.18320851050480735
+   ]
+  },
+  {
+   "index": "10",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9725752728777896,
+    0.027424727122210404
+   ],
+   "final": [
+    0.9514647030481983,
+    0.04853529695180167
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9725752728777896,
+    0.027424727122210404
+   ],
+   "final": [
+    0.8985683818316758,
+    0.10143161816832437
+   ]
+  },
+  {
+   "index": "22",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6966330218815732,
+    0.3033669781184268
+   ],
+   "final": [
+    0.25980549814496706,
+    0.7401945018550329
+   ]
+  },
+  {
+   "index": "27",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6966330218815732,
+    0.3033669781184268
+   ],
+   "final": [
+    0.40618156947727724,
+    0.5938184305227228
+   ]
+  },
+  {
+   "index": "28",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007145075337939391,
+    0.9992854924662061
+   ],
+   "final": [
+    0.0043121967277445885,
+    0.9956878032722554
+   ]
+  },
+  {
+   "index": "30",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007145075337939391,
+    0.9992854924662061
+   ],
+   "final": [
+    0.004177907754471892,
+    0.9958220922455281
+   ]
+  },
+  {
+   "index": "35",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.4115897523730365,
+    0.5884102476269636
+   ],
+   "final": [
+    0.17061984189772353,
+    0.8293801581022765
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.814578202785933,
+    0.1854217972140671
+   ],
+   "final": [
+    0.8867806742969696,
+    0.11321932570303037
+   ]
+  },
+  {
+   "index": "38",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.423773109023756,
+    0.576226890976244
+   ],
+   "final": [
+    0.1607368222024796,
+    0.8392631777975204
+   ]
+  },
+  {
+   "index": "39",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.23918757523669026,
+    0.7608124247633098
+   ],
+   "final": [
+    0.25171222290960416,
+    0.7482877770903958
+   ]
+  },
+  {
+   "index": "45",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.0521884968322297,
+    0.9478115031677703
+   ],
+   "final": [
+    0.04440803257199992,
+    0.9555919674280001
+   ]
+  },
+  {
+   "index": "46",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03201473480575,
+    0.96798526519425
+   ],
+   "final": [
+    0.03401018679266224,
+    0.9659898132073377
+   ]
+  },
+  {
+   "index": "49",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.019569541483078847,
+    0.9804304585169212
+   ],
+   "final": [
+    0.0260314962408143,
+    0.9739685037591856
+   ]
+  },
+  {
+   "index": "50",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007145075337939391,
+    0.9992854924662061
+   ],
+   "final": [
+    0.004177907754471892,
+    0.9958220922455281
+   ]
+  },
+  {
+   "index": "57",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03201473480575,
+    0.96798526519425
+   ],
+   "final": [
+    0.035069594986930304,
+    0.9649304050130696
+   ]
+  },
+  {
+   "index": "58",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.06102726741753566,
+    0.9389727325824644
+   ],
+   "final": [
+    0.04987643712743862,
+    0.9501235628725614
+   ]
+  },
+  {
+   "index": "61",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.0521884968322297,
+    0.9478115031677703
+   ],
+   "final": [
+    0.04440803257199992,
+    0.9555919674280001
+   ]
+  },
+  {
+   "index": "65",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.11879500201232494,
+    0.881204997987675
+   ],
+   "final": [
+    0.07222572506057588,
+    0.9277742749394241
+   ]
+  },
+  {
+   "index": "69",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007145075337939391,
+    0.9992854924662061
+   ],
+   "final": [
+    0.0043121967277445885,
+    0.9956878032722554
+   ]
+  },
+  {
+   "index": "72",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.11879500201232494,
+    0.881204997987675
+   ],
+   "final": [
+    0.0701254493829585,
+    0.9298745506170414
+   ]
+  },
+  {
+   "index": "73",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007145075337939391,
+    0.9992854924662061
+   ],
+   "final": [
+    0.004177907754471892,
+    0.9958220922455281
+   ]
+  },
+  {
+   "index": "74",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.1715424909020057,
+    0.8284575090979942
+   ],
+   "final": [
+    0.08657658586841704,
+    0.913423414131583
+   ]
+  },
+  {
+   "index": "77",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007145075337939391,
+    0.9992854924662061
+   ],
+   "final": [
+    0.004177907754471892,
+    0.9958220922455281
+   ]
+  },
+  {
+   "index": "84",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007145075337939391,
+    0.9992854924662061
+   ],
+   "final": [
+    0.004177907754471892,
+    0.9958220922455281
+   ]
+  },
+  {
+   "index": "85",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.019569541483078847,
+    0.9804304585169212
+   ],
+   "final": [
+    0.025237976449662233,
+    0.9747620235503378
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 400329,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 7947,
+   "completion_tokens": 1517,
+   "total_tokens": 9464,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6301
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 240
+   }
+  },
+  {
+   "prompt_tokens": 7947,
+   "completion_tokens": 1361,
+   "total_tokens": 9308,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6301
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 219
+   }
+  },
+  {
+   "prompt_tokens": 12850,
+   "completion_tokens": 1726,
+   "total_tokens": 14576,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11204
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 8164,
+   "completion_tokens": 1485,
+   "total_tokens": 9649,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6518
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 185
+   }
+  },
+  {
+   "prompt_tokens": 8164,
+   "completion_tokens": 1399,
+   "total_tokens": 9563,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6518
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 157
+   }
+  },
+  {
+   "prompt_tokens": 8164,
+   "completion_tokens": 1460,
+   "total_tokens": 9624,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6518
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 209
+   }
+  },
+  {
+   "prompt_tokens": 7703,
+   "completion_tokens": 1191,
+   "total_tokens": 8894,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6057
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 99
+   }
+  },
+  {
+   "prompt_tokens": 12380,
+   "completion_tokens": 1318,
+   "total_tokens": 13698,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 10734
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 165
+   }
+  },
+  {
+   "prompt_tokens": 12380,
+   "completion_tokens": 1524,
+   "total_tokens": 13904,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 10734
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 345
+   }
+  }
+ ]
+}

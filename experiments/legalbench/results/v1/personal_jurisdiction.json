@@ -1,0 +1,1566 @@
+{
+ "task": "personal_jurisdiction",
+ "n": 50,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 22,
+   "n_val": 11,
+   "n_test": 17,
+   "seconds": 250,
+   "jev_calls": 435,
+   "teacher_calls": 17,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"defendant_home_forum\",\n    \"instructions\": \"Is the defendant described as being from, living in, or a citizen of the state where the lawsuit is filed?\",\n    \"true\": \"Direct evidence of jurisdiction based on the defendant's domicile, regardless of where the disputed events occurred.\",\n    \"false\": \"The stated residence or citizenship does not establish jurisdiction in the filing state.\"\n  },\n  {\n    \"name\": \"claim_events_in_forum\",\n    \"instructions\": \"Did the defendant's conduct giving rise to the lawsuit occur in the state where the lawsuit is filed?\",\n    \"true\": \"Evidence that the claim is connected to the defendant's conduct in the filing state.\",\n    \"false\": \"The location of the underlying conduct does not support jurisdiction in the filing state; jurisdiction may still rest on domicile.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.9090909090909091,
+    0.9090909090909091
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      0.030201025199544228,
+      -0.8429499255295673
+     ],
+     [
+      -0.030201025199544228,
+      0.8429499255295673
+     ]
+    ],
+    "intercept": [
+     -0.5936629573250327,
+     0.5936629573250327
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7058823529411765,
+    "baseline": 0.7058823529411765,
+    "final": 0.7058823529411765
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 22,
+   "n_val": 11,
+   "n_test": 17,
+   "seconds": 275,
+   "jev_calls": 496,
+   "teacher_calls": 20,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"defendant_home_forum\",\n    \"instructions\": \"Is the state where the lawsuit is filed identified as the defendant's home, residence, domicile, or state of citizenship?\",\n    \"true\": \"Supports Yes independently of where the events underlying the claim occurred.\",\n    \"false\": \"The text does not establish jurisdiction based on the defendant's domicile in the forum.\"\n  },\n  {\n    \"name\": \"injury_event_in_forum\",\n    \"instructions\": \"Did the accident, fight, or product malfunction that injured the plaintiff occur in the state where the lawsuit is filed?\",\n    \"true\": \"Provides evidence connecting the claim to the forum state.\",\n    \"false\": \"The injury-producing event occurred outside the forum or its location is not stated.\"\n  },\n  {\n    \"name\": \"underlying_sale_in_forum\",\n    \"instructions\": \"Did the plaintiff buy the allegedly defective product from the defendant in the state where the lawsuit is filed?\",\n    \"true\": \"Provides a direct connection between the product claim and a transaction in the forum.\",\n    \"false\": \"No purchase from the defendant in the forum is described.\"\n  },\n  {\n    \"name\": \"business_activity_in_forum\",\n    \"instructions\": \"Does the text describe the defendant working, making business visits, selling products, or marketing products in the state where the lawsuit is filed?\",\n    \"true\": \"Shows business contacts with the forum, which must be distinguished from domicile and contacts underlying this particular claim.\",\n    \"false\": \"No business activity by the defendant in the forum is described.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.6363636363636364,
+    0.7272727272727273
+   ],
+   "questions": [
+    {
+     "name": "defendant_home_forum",
+     "instructions": "Is the state where the lawsuit is filed identified as the defendant's home, residence, domicile, or state of citizenship?",
+     "true": "Supports Yes independently of where the events underlying the claim occurred.",
+     "false": "The text does not establish jurisdiction based on the defendant's domicile in the forum."
+    }
+   ],
+   "weights": [
+    0.9270953441937186
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.4105772592087172,
+      -0.3734353885294104,
+      0.9270953441937186
+     ],
+     [
+      -0.4105772592087172,
+      0.3734353885294104,
+      -0.9270953441937186
+     ]
+    ],
+    "intercept": [
+     0.19811796031521198,
+     -0.19811796031521198
+    ]
+   },
+   "test_acc": {
+    "raw": 0.9411764705882353,
+    "baseline": 0.8235294117647058,
+    "final": 1.0
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 22,
+   "n_val": 12,
+   "n_test": 16,
+   "seconds": 153,
+   "jev_calls": 448,
+   "teacher_calls": 13,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"defendant_home_forum\",\n    \"instructions\": \"Is the state where the lawsuit is filed identified as the home state of the person being sued, including descriptions such as \\u201cfrom,\\u201d \\u201cresides in,\\u201d or \\u201ca citizen of\\u201d that state?\",\n    \"true\": \"Direct evidence supporting personal jurisdiction based on the defendant\\u2019s domicile, regardless of where the incident occurred.\",\n    \"false\": \"The text does not establish jurisdiction through the individual defendant\\u2019s home state.\"\n  },\n  {\n    \"name\": \"underlying_events_in_forum\",\n    \"instructions\": \"Does the text place the incident or transaction underlying the lawsuit in the state where the lawsuit is filed?\",\n    \"true\": \"Evidence connecting the claim itself to the forum, rather than merely showing unrelated contacts.\",\n    \"false\": \"The underlying events occurred elsewhere; jurisdiction would need another basis, such as the defendant\\u2019s domicile.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_state\",\n    \"instructions\": \"Is the person being sued described as being from, living in, or being a citizen of the state where the lawsuit is filed? A planned future move does not count.\",\n    \"true\": \"The defendant\\u2019s stated home is in the forum state, supporting personal jurisdiction regardless of where the events occurred.\",\n    \"false\": \"The text does not establish personal jurisdiction through the defendant\\u2019s home in the forum state; contacts related to the claim may still establish it.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_state\",\n    \"instructions\": \"Is the individual being sued described as being from, living in, residing in, or being a citizen of the state where the lawsuit is filed?\",\n    \"true\": \"The defendant\\u2019s home state is the forum, supporting personal jurisdiction regardless of where the incident occurred.\",\n    \"false\": \"The facts do not establish a home-state basis for personal jurisdiction over the individual defendant.\"\n  },\n  {\n    \"name\": \"defendant_conduct_in_forum\",\n    \"instructions\": \"Did the defendant\\u2019s conduct giving rise to the lawsuit occur in the state where the lawsuit is filed?\",\n    \"true\": \"The defendant\\u2019s claim-related conduct occurred in the forum, supporting specific personal jurisdiction.\",\n    \"false\": \"The defendant\\u2019s underlying conduct occurred elsewhere; another basis, such as domicile, is needed.\"\n  },\n  {\n    \"name\": \"plaintiff_carried_product_into_forum\",\n    \"instructions\": \"Does the text describe the plaintiff personally carrying or riding a product from the state of purchase into the state where the lawsuit is filed?\",\n    \"true\": \"The product\\u2019s arrival in the forum resulted from the plaintiff\\u2019s travel, rather than a stated act by the defendant targeting that state.\",\n    \"false\": \"This particular unilateral-transport fact is absent.\"\n  },\n  {\n    \"name\": \"unrelated_forum_vacation\",\n    \"instructions\": \"Does the text describe the defendant visiting the lawsuit state as a later vacation stop after the alleged wrongdoing occurred elsewhere?\",\n    \"true\": \"The stated forum visit is separate from the conduct underlying the claim and does not itself establish the required nexus.\",\n    \"false\": \"This unrelated-vacation pattern is absent.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_in_forum\",\n    \"instructions\": \"Is the defendant described as living in, being from, or being a citizen of the state where the lawsuit is filed?\",\n    \"true\": \"Supports Yes: the defendant\\u2019s home state provides personal jurisdiction even when the dispute arose elsewhere.\",\n    \"false\": \"No home-state basis is identified; jurisdiction must rest on other contacts.\"\n  },\n  {\n    \"name\": \"buyer_transports_out_of_state_purchase\",\n    \"instructions\": \"Does the plaintiff personally take a product purchased from the defendant in another state into the state where the lawsuit is filed?\",\n    \"true\": \"Supports No: the buyer\\u2019s movement of the product does not itself establish the seller\\u2019s purposeful contacts with the forum.\",\n    \"false\": \"The fact pattern does not present this particular buyer-created connection to the forum.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_state\",\n    \"instructions\": \"Is the defendant described as living in, residing in, or being from the state where the lawsuit is filed?\",\n    \"true\": \"Supports personal jurisdiction based on the defendant's domicile, even if the events occurred elsewhere.\",\n    \"false\": \"Personal jurisdiction requires a basis other than the individual's stated home state.\"\n  },\n  {\n    \"name\": \"customer_transports_product\",\n    \"instructions\": \"Does the plaintiff personally bring a product purchased from the defendant in another state into the state where the lawsuit is filed?\",\n    \"true\": \"The product's presence in the forum results from the customer's travel; that fact alone does not establish the seller's purposeful contacts.\",\n    \"false\": \"The fact pattern does not present this customer-transported-product issue.\"\n  },\n  {\n    \"name\": \"forum_directed_advertising\",\n    \"instructions\": \"Does the defendant advertise its products or services in the state where the lawsuit is filed?\",\n    \"true\": \"Provides evidence of deliberate forum-directed business activity.\",\n    \"false\": \"Advertising does not supply a stated basis for purposeful contact with the forum.\"\n  },\n  {\n    \"name\": \"defendant_conduct_in_forum\",\n    \"instructions\": \"Did the defendant's allegedly wrongful conduct occur in the state where the lawsuit is filed?\",\n    \"true\": \"Supports a direct connection between the defendant's forum conduct and the claim.\",\n    \"false\": \"The location of the defendant's allegedly wrongful conduct does not supply that connection; domicile or another basis may still support jurisdiction.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_forum_home\",\n    \"instructions\": \"Is the state where the lawsuit is filed identified as the defendant's home, residence, or domicile?\",\n    \"true\": \"Supports personal jurisdiction based on the defendant's domicile, even when the events occurred elsewhere.\",\n    \"false\": \"Jurisdiction needs another basis besides the defendant's home in the forum.\"\n  },\n  {\n    \"name\": \"buyer_announces_destination\",\n    \"instructions\": \"Does the buyer tell the seller that she plans to take the purchased product back to her home state?\",\n    \"true\": \"The seller's knowledge of the product's destination comes from the buyer's stated plans, which alone does not establish purposeful contact with that state.\",\n    \"false\": \"The specific buyer-announced destination signal is absent.\"\n  },\n  {\n    \"name\": \"forum_directed_advertising\",\n    \"instructions\": \"Does the defendant advertise its products or services in the state where the lawsuit is filed?\",\n    \"true\": \"Provides affirmative evidence that the defendant deliberately seeks business in the forum state.\",\n    \"false\": \"Forum-directed advertising is not stated.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_forum\",\n    \"instructions\": \"Is the person being sued described as being from, living in, or a citizen of the state where the lawsuit is filed?\",\n    \"true\": \"The defendant is domiciled in the forum state, supporting personal jurisdiction even if the events occurred elsewhere.\",\n    \"false\": \"The text does not establish personal jurisdiction through the individual defendant's domicile in the forum state.\"\n  },\n  {\n    \"name\": \"defendant_conduct_in_forum\",\n    \"instructions\": \"Did the person being sued engage in the conduct giving rise to the lawsuit in the state where the lawsuit is filed?\",\n    \"true\": \"The defendant's own claim-related conduct occurred in the forum, supporting specific personal jurisdiction.\",\n    \"false\": \"The defendant's claim-related conduct occurred elsewhere; jurisdiction may still exist based on domicile.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_forum\",\n    \"instructions\": \"Is the state where the lawsuit is filed identified as the defendant's home state, residence, or state of citizenship?\",\n    \"true\": \"Yes supports personal jurisdiction based on domicile, even if the events underlying the lawsuit happened elsewhere.\",\n    \"false\": \"No affirmative basis for domicile jurisdiction is stated.\"\n  },\n  {\n    \"name\": \"buyer_carries_product_home\",\n    \"instructions\": \"Does the text describe the buyer personally carrying a product from an out-of-state seller into the state where the buyer later sues?\",\n    \"true\": \"The product's arrival in the forum reflects the buyer's travel rather than the seller directing activity there; this supports discounting jurisdiction based merely on the product's arrival or injury there.\",\n    \"false\": \"The buyer-transport pattern is absent.\"\n  },\n  {\n    \"name\": \"claim_conduct_in_forum\",\n    \"instructions\": \"Did the defendant's conduct giving rise to the lawsuit, such as the fight, fraud, collision, or allegedly defective sale, occur in the state where the lawsuit is filed?\",\n    \"true\": \"The claim-generating conduct supplies evidence of a connection between the defendant, the forum, and the lawsuit.\",\n    \"false\": \"The claim-generating conduct occurred elsewhere; unrelated forum visits or business activities do not supply that connection.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8333333333333334,
+    0.9166666666666666,
+    0.9166666666666666,
+    0.9166666666666666,
+    0.9166666666666666,
+    0.9166666666666666,
+    0.9166666666666666,
+    0.9166666666666666,
+    0.9166666666666666
+   ],
+   "questions": [
+    {
+     "name": "defendant_home_forum",
+     "instructions": "Is the state where the lawsuit is filed identified as the home state of the person being sued, including descriptions such as \u201cfrom,\u201d \u201cresides in,\u201d or \u201ca citizen of\u201d that state?",
+     "true": "Direct evidence supporting personal jurisdiction based on the defendant\u2019s domicile, regardless of where the incident occurred.",
+     "false": "The text does not establish jurisdiction through the individual defendant\u2019s home state."
+    }
+   ],
+   "weights": [
+    1.1507973502195663
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.04564477117521854,
+      -0.8456748249419219,
+      1.1507973502195663
+     ],
+     [
+      -0.04564477117521854,
+      0.8456748249419219,
+      -1.1507973502195663
+     ]
+    ],
+    "intercept": [
+     -1.038353358981866,
+     1.038353358981866
+    ]
+   },
+   "test_acc": {
+    "raw": 0.8125,
+    "baseline": 0.8125,
+    "final": 0.875
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "0",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.31301576806585346,
+    0.6869842319341465
+   ],
+   "final": [
+    0.31301576806585346,
+    0.6869842319341465
+   ]
+  },
+  {
+   "index": "1",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.2062338744256494,
+    0.7937661255743507
+   ],
+   "final": [
+    0.2062338744256494,
+    0.7937661255743507
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.19022578138739848,
+    0.8097742186126016
+   ],
+   "final": [
+    0.19022578138739848,
+    0.8097742186126016
+   ]
+  },
+  {
+   "index": "5",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.19022578138739848,
+    0.8097742186126016
+   ],
+   "final": [
+    0.19022578138739848,
+    0.8097742186126016
+   ]
+  },
+  {
+   "index": "7",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.9461670125149154,
+    0.0538329874850846
+   ],
+   "final": [
+    0.9461670125149154,
+    0.0538329874850846
+   ]
+  },
+  {
+   "index": "10",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2588775147311981,
+    0.741122485268802
+   ],
+   "final": [
+    0.2588775147311981,
+    0.741122485268802
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.5502225594195446,
+    0.4497774405804554
+   ],
+   "final": [
+    0.5502225594195446,
+    0.4497774405804554
+   ]
+  },
+  {
+   "index": "19",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.52,
+    0.48
+   ],
+   "baseline": [
+    0.5026435025833301,
+    0.4973564974166699
+   ],
+   "final": [
+    0.5026435025833301,
+    0.4973564974166699
+   ]
+  },
+  {
+   "index": "22",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.6132456744258328,
+    0.3867543255741671
+   ],
+   "final": [
+    0.6132456744258328,
+    0.3867543255741671
+   ]
+  },
+  {
+   "index": "23",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.9041204920779136,
+    0.09587950792208644
+   ],
+   "final": [
+    0.9041204920779136,
+    0.09587950792208644
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.3783305150207527,
+    0.6216694849792473
+   ],
+   "final": [
+    0.3783305150207527,
+    0.6216694849792473
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.23617378115297266,
+    0.7638262188470273
+   ],
+   "final": [
+    0.23617378115297266,
+    0.7638262188470273
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.21724416164801869,
+    0.7827558383519814
+   ],
+   "final": [
+    0.21724416164801869,
+    0.7827558383519814
+   ]
+  },
+  {
+   "index": "40",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.7312688542608071,
+    0.2687311457391928
+   ],
+   "final": [
+    0.7312688542608071,
+    0.2687311457391928
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.9152510209174367,
+    0.0847489790825632
+   ],
+   "final": [
+    0.9152510209174367,
+    0.0847489790825632
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.23159761955521296,
+    0.7684023804447869
+   ],
+   "final": [
+    0.23159761955521296,
+    0.7684023804447869
+   ]
+  },
+  {
+   "index": "49",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.55,
+    0.45
+   ],
+   "baseline": [
+    0.5306533870725418,
+    0.4693466129274583
+   ],
+   "final": [
+    0.5306533870725418,
+    0.4693466129274583
+   ]
+  },
+  {
+   "index": "4",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.76,
+    0.24
+   ],
+   "baseline": [
+    0.863805018906269,
+    0.13619498109373096
+   ],
+   "final": [
+    0.9533262566829008,
+    0.04667374331709922
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.10927952536960736,
+    0.8907204746303926
+   ],
+   "final": [
+    0.09012533112828451,
+    0.9098746688717155
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9760905235468854,
+    0.023909476453114576
+   ],
+   "final": [
+    0.9733535786562941,
+    0.02664642134370596
+   ]
+  },
+  {
+   "index": "12",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.10927952536960736,
+    0.8907204746303926
+   ],
+   "final": [
+    0.10135013831820154,
+    0.8986498616817985
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.5148728185005788,
+    0.48512718149942125
+   ],
+   "final": [
+    0.39747115278600514,
+    0.6025288472139949
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.9344463767528581,
+    0.06555362324714188
+   ],
+   "final": [
+    0.9043922974401617,
+    0.09560770255983832
+   ]
+  },
+  {
+   "index": "20",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.26395607910168284,
+    0.736043920898317
+   ],
+   "final": [
+    0.20087601092903226,
+    0.7991239890709677
+   ]
+  },
+  {
+   "index": "26",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.1392658842940036,
+    0.8607341157059963
+   ],
+   "final": [
+    0.11039856468378574,
+    0.8896014353162143
+   ]
+  },
+  {
+   "index": "27",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.5783093987416188,
+    0.4216906012583812
+   ],
+   "final": [
+    0.45584080252756887,
+    0.5441591974724312
+   ]
+  },
+  {
+   "index": "31",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.285075811276963,
+    0.7149241887230371
+   ],
+   "final": [
+    0.5307428531084379,
+    0.46925714689156195
+   ]
+  },
+  {
+   "index": "32",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.3771637486764207,
+    0.6228362513235793
+   ],
+   "final": [
+    0.31418511555006445,
+    0.6858148844499357
+   ]
+  },
+  {
+   "index": "33",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.9196557426899137,
+    0.0803442573100864
+   ],
+   "final": [
+    0.8773463573957877,
+    0.12265364260421233
+   ]
+  },
+  {
+   "index": "34",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.305193823849427,
+    0.6948061761505729
+   ],
+   "final": [
+    0.22829024253853042,
+    0.7717097574614696
+   ]
+  },
+  {
+   "index": "35",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.9344463767528581,
+    0.06555362324714188
+   ],
+   "final": [
+    0.9804642766634319,
+    0.019535723336568004
+   ]
+  },
+  {
+   "index": "39",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.2183112410448789,
+    0.7816887589551211
+   ],
+   "final": [
+    0.16239472519639261,
+    0.8376052748036074
+   ]
+  },
+  {
+   "index": "42",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.10927952536960736,
+    0.8907204746303926
+   ],
+   "final": [
+    0.08566667383979702,
+    0.914333326160203
+   ]
+  },
+  {
+   "index": "44",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.8730811811693807,
+    0.12691881883061917
+   ],
+   "final": [
+    0.9554686176007107,
+    0.04453138239928934
+   ]
+  },
+  {
+   "index": "3",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.14758282440443476,
+    0.8524171755955653
+   ],
+   "final": [
+    0.3047211302838624,
+    0.6952788697161375
+   ]
+  },
+  {
+   "index": "8",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.9569852336062945,
+    0.0430147663937056
+   ],
+   "final": [
+    0.9724871640618088,
+    0.027512835938191354
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.18248454283489135,
+    0.8175154571651085
+   ],
+   "final": [
+    0.12232322043370789,
+    0.8776767795662921
+   ]
+  },
+  {
+   "index": "13",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.4130480478970183,
+    0.5869519521029817
+   ],
+   "final": [
+    0.6609769121419494,
+    0.3390230878580507
+   ]
+  },
+  {
+   "index": "14",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.8285925806048863,
+    0.17140741939511367
+   ],
+   "final": [
+    0.7055867699897089,
+    0.29441323001029107
+   ]
+  },
+  {
+   "index": "18",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.49,
+    0.51
+   ],
+   "baseline": [
+    0.48254126139122727,
+    0.5174587386087728
+   ],
+   "final": [
+    0.29154600826079563,
+    0.7084539917392043
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.35741684941965607,
+    0.642583150580344
+   ],
+   "final": [
+    0.20467473276547143,
+    0.7953252672345286
+   ]
+  },
+  {
+   "index": "24",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.8858580210422707,
+    0.11414197895772922
+   ],
+   "final": [
+    0.9257936781219884,
+    0.07420632187801157
+   ]
+  },
+  {
+   "index": "25",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.09765733236411699,
+    0.902342667635883
+   ],
+   "final": [
+    0.10683628287508352,
+    0.8931637171249164
+   ]
+  },
+  {
+   "index": "28",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.30551094126290324,
+    0.6944890587370967
+   ],
+   "final": [
+    0.1752496053822189,
+    0.8247503946177812
+   ]
+  },
+  {
+   "index": "30",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.14758282440443476,
+    0.8524171755955653
+   ],
+   "final": [
+    0.11458280652453691,
+    0.8854171934754631
+   ]
+  },
+  {
+   "index": "38",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.15701623221228414,
+    0.8429837677877159
+   ],
+   "final": [
+    0.110893455217733,
+    0.8891065447822669
+   ]
+  },
+  {
+   "index": "41",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.11327723691544103,
+    0.8867227630845589
+   ],
+   "final": [
+    0.0970691922978687,
+    0.9029308077021314
+   ]
+  },
+  {
+   "index": "45",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9875029326736906,
+    0.0124970673263095
+   ],
+   "final": [
+    0.9974492027645471,
+    0.0025507972354528955
+   ]
+  },
+  {
+   "index": "46",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.11327723691544103,
+    0.8867227630845589
+   ],
+   "final": [
+    0.09310880105369125,
+    0.9068911989463087
+   ]
+  },
+  {
+   "index": "48",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.38867345155407895,
+    0.611326548445921
+   ],
+   "final": [
+    0.2241868931077849,
+    0.7758131068922152
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 702050,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 2251,
+   "completion_tokens": 754,
+   "total_tokens": 3005,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2248
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 290
+   }
+  },
+  {
+   "prompt_tokens": 2120,
+   "completion_tokens": 449,
+   "total_tokens": 2569,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2117
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 79
+   }
+  },
+  {
+   "prompt_tokens": 2412,
+   "completion_tokens": 770,
+   "total_tokens": 3182,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2409
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 165
+   }
+  },
+  {
+   "prompt_tokens": 2285,
+   "completion_tokens": 780,
+   "total_tokens": 3065,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2282
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 290
+   }
+  },
+  {
+   "prompt_tokens": 2347,
+   "completion_tokens": 434,
+   "total_tokens": 2781,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2344
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 85
+   }
+  },
+  {
+   "prompt_tokens": 2387,
+   "completion_tokens": 659,
+   "total_tokens": 3046,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 180
+   }
+  },
+  {
+   "prompt_tokens": 2239,
+   "completion_tokens": 939,
+   "total_tokens": 3178,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2236
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 427
+   }
+  },
+  {
+   "prompt_tokens": 2220,
+   "completion_tokens": 613,
+   "total_tokens": 2833,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2217
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 137
+   }
+  },
+  {
+   "prompt_tokens": 2455,
+   "completion_tokens": 663,
+   "total_tokens": 3118,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2452
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 305
+   }
+  },
+  {
+   "prompt_tokens": 2233,
+   "completion_tokens": 969,
+   "total_tokens": 3202,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2230
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 296
+   }
+  },
+  {
+   "prompt_tokens": 2361,
+   "completion_tokens": 445,
+   "total_tokens": 2806,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2358
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 101
+   }
+  },
+  {
+   "prompt_tokens": 2154,
+   "completion_tokens": 349,
+   "total_tokens": 2503,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2151
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 42
+   }
+  },
+  {
+   "prompt_tokens": 2454,
+   "completion_tokens": 852,
+   "total_tokens": 3306,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2451
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 488
+   }
+  },
+  {
+   "prompt_tokens": 2415,
+   "completion_tokens": 564,
+   "total_tokens": 2979,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2412
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 183
+   }
+  },
+  {
+   "prompt_tokens": 2390,
+   "completion_tokens": 700,
+   "total_tokens": 3090,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2387
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 214
+   }
+  },
+  {
+   "prompt_tokens": 2241,
+   "completion_tokens": 911,
+   "total_tokens": 3152,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 427
+   }
+  },
+  {
+   "prompt_tokens": 2355,
+   "completion_tokens": 446,
+   "total_tokens": 2801,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2352
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 115
+   }
+  },
+  {},
+  {},
+  {},
+  {
+   "prompt_tokens": 3134,
+   "completion_tokens": 899,
+   "total_tokens": 4033,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 3131
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 137
+   }
+  },
+  {
+   "prompt_tokens": 2499,
+   "completion_tokens": 857,
+   "total_tokens": 3356,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2496
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 208
+   }
+  },
+  {
+   "prompt_tokens": 3635,
+   "completion_tokens": 870,
+   "total_tokens": 4505,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 3632
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 180
+   }
+  },
+  {
+   "prompt_tokens": 2932,
+   "completion_tokens": 776,
+   "total_tokens": 3708,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2929
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 175
+   }
+  },
+  {
+   "prompt_tokens": 2851,
+   "completion_tokens": 518,
+   "total_tokens": 3369,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 130
+   }
+  },
+  {
+   "prompt_tokens": 2986,
+   "completion_tokens": 832,
+   "total_tokens": 3818,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2983
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 329
+   }
+  },
+  {
+   "prompt_tokens": 3165,
+   "completion_tokens": 936,
+   "total_tokens": 4101,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 3162
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 192
+   }
+  },
+  {
+   "prompt_tokens": 3114,
+   "completion_tokens": 1275,
+   "total_tokens": 4389,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 3111
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 409
+   }
+  },
+  {
+   "prompt_tokens": 2474,
+   "completion_tokens": 557,
+   "total_tokens": 3031,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2471
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 187
+   }
+  },
+  {
+   "prompt_tokens": 2734,
+   "completion_tokens": 1027,
+   "total_tokens": 3761,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2731
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 283
+   }
+  },
+  {
+   "prompt_tokens": 3397,
+   "completion_tokens": 970,
+   "total_tokens": 4367,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 3394
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 431
+   }
+  },
+  {
+   "prompt_tokens": 2934,
+   "completion_tokens": 996,
+   "total_tokens": 3930,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2931
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 252
+   }
+  },
+  {
+   "prompt_tokens": 3389,
+   "completion_tokens": 993,
+   "total_tokens": 4382,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 3386
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 186
+   }
+  },
+  {
+   "prompt_tokens": 2695,
+   "completion_tokens": 703,
+   "total_tokens": 3398,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2692
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 237
+   }
+  },
+  {
+   "prompt_tokens": 2909,
+   "completion_tokens": 794,
+   "total_tokens": 3703,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2906
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 219
+   }
+  },
+  {
+   "prompt_tokens": 2680,
+   "completion_tokens": 900,
+   "total_tokens": 3580,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2677
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 238
+   }
+  },
+  {
+   "prompt_tokens": 3170,
+   "completion_tokens": 925,
+   "total_tokens": 4095,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 3167
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 154
+   }
+  },
+  {},
+  {},
+  {
+   "prompt_tokens": 2285,
+   "completion_tokens": 810,
+   "total_tokens": 3095,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2282
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 269
+   }
+  },
+  {
+   "prompt_tokens": 2554,
+   "completion_tokens": 824,
+   "total_tokens": 3378,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2551
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 388
+   }
+  },
+  {
+   "prompt_tokens": 2117,
+   "completion_tokens": 359,
+   "total_tokens": 2476,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2114
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 149
+   }
+  },
+  {
+   "prompt_tokens": 2094,
+   "completion_tokens": 669,
+   "total_tokens": 2763,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2091
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 160
+   }
+  },
+  {
+   "prompt_tokens": 2112,
+   "completion_tokens": 759,
+   "total_tokens": 2871,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2109
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 155
+   }
+  },
+  {
+   "prompt_tokens": 2274,
+   "completion_tokens": 491,
+   "total_tokens": 2765,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2271
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 126
+   }
+  },
+  {
+   "prompt_tokens": 2302,
+   "completion_tokens": 653,
+   "total_tokens": 2955,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2299
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 59
+   }
+  },
+  {
+   "prompt_tokens": 2841,
+   "completion_tokens": 1060,
+   "total_tokens": 3901,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2838
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 397
+   }
+  },
+  {
+   "prompt_tokens": 2081,
+   "completion_tokens": 473,
+   "total_tokens": 2554,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2078
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "prompt_tokens": 2333,
+   "completion_tokens": 456,
+   "total_tokens": 2789,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2330
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 83
+   }
+  },
+  {
+   "prompt_tokens": 2284,
+   "completion_tokens": 642,
+   "total_tokens": 2926,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_creation_tokens": 2281
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 127
+   }
+  }
+ ]
+}

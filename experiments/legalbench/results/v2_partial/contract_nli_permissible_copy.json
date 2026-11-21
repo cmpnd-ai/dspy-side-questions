@@ -1,0 +1,2827 @@
+{
+ "task": "contract_nli_permissible_copy",
+ "n": 87,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 38,
+   "n_val": 20,
+   "n_test": 29,
+   "seconds": 910,
+   "jev_calls": 1354,
+   "teacher_calls": 31,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"operative_copying_rule\",\n    \"instructions\": \"Does `text` contain a rule governing the act of making copies or reproductions of confidential information?\",\n    \"true\": \"Includes permission, prohibition, or restrictions on making copies.\",\n    \"false\": \"Merely mentioning copies in a definition or specifying how existing copies must be treated does not count.\"\n  },\n  {\n    \"name\": \"copying_requires_consent\",\n    \"instructions\": \"Does `text` make copying confidential information subject to separate approval or consent from the disclosing party?\",\n    \"true\": \"Includes prohibitions on copying without consent and requirements that copying be specifically authorized.\",\n    \"false\": \"Consent requirements concerning only use or disclosure do not count.\"\n  },\n  {\n    \"name\": \"copying_prohibition\",\n    \"instructions\": \"Does `text` express a prohibition against copying or reproducing confidential information?\",\n    \"true\": \"A prohibition counts even when it has an exception.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"affirmative_copying_authorization\",\n    \"instructions\": \"Does `text` use affirmative wording to authorize copying or reproduction of confidential information?\",\n    \"true\": \"Includes wording that copies may be made or that information may be reproduced within stated limits.\",\n    \"false\": \"A prohibition with an exception, or a statement about what happens if copies are made, is not affirmative wording.\"\n  },\n  {\n    \"name\": \"purpose_based_copying_limit\",\n    \"instructions\": \"Does `text` tie copying or reproduction to what is needed for the agreement's purpose, a contemplated transaction, or performance of contractual obligations?\",\n    \"true\": \"\",\n    \"false\": \"A purpose limitation applying only to use or disclosure does not count.\"\n  },\n  {\n    \"name\": \"copies_for_authorized_people\",\n    \"instructions\": \"Does `text` identify employees, representatives, affiliates, or other authorized people as recipients for whom copies may be made?\",\n    \"true\": \"The provision must concern making copies for those people, not merely sharing information with them.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"copies_receive_confidential_status\",\n    \"instructions\": \"Does `text` expressly state that copies made of confidential information also constitute confidential information?\",\n    \"true\": \"Includes an express extension of confidential status to copies.\",\n    \"false\": \"A requirement to put a confidential legend on copies, by itself, does not count.\"\n  },\n  {\n    \"name\": \"copy_marking_requirement\",\n    \"instructions\": \"Does `text` require copies to carry or preserve confidentiality legends or ownership markings?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"definition_of_protected_material\",\n    \"instructions\": \"Does `text` define which information or materials fall within the agreement's confidential or proprietary information?\",\n    \"true\": \"Includes definitions covering recipient-created notes, analyses, copies, or other derivative materials.\",\n    \"false\": \"\"\n  }\n]",
+    "[\n  {\n    \"name\": \"copying_addressed\",\n    \"instructions\": \"Does `text` explicitly mention making copies, reproducing, duplicating, or reprinting protected information?\",\n    \"true\": \"Includes passive references to reproduction and references to copies already made.\",\n    \"false\": \"Use, access, disclosure, or preparing analyses alone does not count as an explicit reference to copying.\"\n  },\n  {\n    \"name\": \"copying_prohibition\",\n    \"instructions\": \"Does `text` impose a prohibition on copying or reproducing protected information?\",\n    \"true\": \"Includes prohibitions qualified by exceptions or consent requirements.\",\n    \"false\": \"A requirement to protect or mark copies, without a prohibition on making them, does not count.\"\n  },\n  {\n    \"name\": \"copying_requires_consent\",\n    \"instructions\": \"Does `text` require written consent or approval for copying protected information?\",\n    \"true\": \"Includes a prohibition on copying without written authorization, even if other copying exceptions also appear.\",\n    \"false\": \"Consent requirements applying only to disclosure or use do not count.\"\n  },\n  {\n    \"name\": \"purpose_based_copying_exception\",\n    \"instructions\": \"Does `text` identify carrying out an agreement-related purpose as a permitted reason to copy or reproduce protected information?\",\n    \"true\": \"Includes exceptions to copying prohibitions for a business purpose, transaction, contractual obligation, or the intent of the agreement.\",\n    \"false\": \"A purpose limitation on use alone does not count.\"\n  },\n  {\n    \"name\": \"copies_for_authorized_people\",\n    \"instructions\": \"Does `text` provide an exception for making copies needed by authorized people?\",\n    \"true\": \"Includes copies for employees, representatives, affiliates, or permitted reviewers.\",\n    \"false\": \"Permission to disclose information to these people without mentioning copies does not count.\"\n  },\n  {\n    \"name\": \"copies_receive_confidential_status\",\n    \"instructions\": \"Does `text` state that copies made by a receiving party also constitute Confidential Information?\",\n    \"true\": \"Includes conditional statements about copies if made and definitions expressly including recipient-made copies.\",\n    \"false\": \"A requirement merely to place a confidentiality legend on copies does not establish this property.\"\n  },\n  {\n    \"name\": \"copy_marking_requirement\",\n    \"instructions\": \"Does `text` require confidentiality or ownership markings on copies to be added or preserved?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"definition_of_protected_material\",\n    \"instructions\": \"Does `text` define what material qualifies as Confidential Information or Proprietary Information?\",\n    \"true\": \"Includes definitions covering copies, notes, analyses, or other derivative materials.\",\n    \"false\": \"A standalone operational requirement governing copying is not itself a definition.\"\n  },\n  {\n    \"name\": \"affirmative_copying_language\",\n    \"instructions\": \"Does `text` use affirmative language authorizing or directing the receiving party to copy or reproduce protected information?\",\n    \"true\": \"Includes wording that copies may be made or that information shall be reproduced to an allowed extent.\",\n    \"false\": \"A prohibition with an exception, a reference to existing copies, or a marking requirement alone does not count.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"purpose_based_copying_exception\",\n    \"instructions\": \"Does `text` identify carrying out an agreement-related purpose as a permitted reason to copy or reproduce protected information?\",\n    \"true\": \"Includes exceptions to copying prohibitions for a business purpose, transaction, contractual obligation, or the intent of the agreement.\",\n    \"false\": \"A purpose limitation on use alone does not count.\"\n  },\n  {\n    \"name\": \"copies_receive_confidential_status\",\n    \"instructions\": \"Does `text` state that copies made by a receiving party also constitute Confidential Information?\",\n    \"true\": \"Includes conditional statements about copies if made and definitions expressly including recipient-made copies.\",\n    \"false\": \"A requirement merely to place a confidentiality legend on copies does not establish this property.\"\n  },\n  {\n    \"name\": \"separate_authorization_route\",\n    \"instructions\": \"Does `text` present obtaining the disclosing party's authorization as the sole stated route for making copies?\",\n    \"true\": \"A restriction against copying without approval counts when no independent copying exception is stated in the supplied clause.\",\n    \"false\": \"An independent exception for purpose-related copying, internal review, or electronic storage makes the answer No. Approval governing only use or disclosure also does not count.\"\n  },\n  {\n    \"name\": \"conditional_treatment_of_resulting_copie\",\n    \"instructions\": \"Does `text` state what obligations apply if a party makes copies of the other party's protected information?\",\n    \"true\": \"Includes conditional treatment of resulting copies as confidential or requirements governing their handling or markings.\",\n    \"false\": \"A definition merely listing copies among protected materials does not count.\"\n  },\n  {\n    \"name\": \"copying_for_internal_recipients\",\n    \"instructions\": \"Does `text` identify internal sharing or review by permitted people as a reason copies may be made?\",\n    \"true\": \"Includes copying for personnel, affiliates, advisers, or other authorized reviewers, including exceptions phrased within a prohibition.\",\n    \"false\": \"Permission to share or disclose information without a reference to making copies does not count.\"\n  },\n  {\n    \"name\": \"broad_recipient_materials_definition\",\n    \"instructions\": \"Does `text` define protected information to include materials prepared by the receiving party from the disclosed information?\",\n    \"true\": \"Includes definitions covering recipient-prepared notes, analyses, summaries, compilations, or copies.\",\n    \"false\": \"A standalone provision declaring that resulting copies remain confidential is not itself a definition of recipient-prepared materials.\"\n  },\n  {\n    \"name\": \"marking_resulting_copies\",\n    \"instructions\": \"Does `text` direct a party to identify or mark copies as confidential or as belonging to the disclosing party?\",\n    \"true\": \"Includes adding legends and preserving existing confidentiality or ownership markings on copies.\",\n    \"false\": \"Requirements to identify original disclosures as confidential do not count.\"\n  },\n  {\n    \"name\": \"copying_as_positive_limited_activity\",\n    \"instructions\": \"Does `text` describe reproduction as an activity the receiving party may or shall perform to a specified permitted extent?\",\n    \"true\": \"Includes a positive direction that information be reproduced only to an extent needed for contractual obligations.\",\n    \"false\": \"A sentence framed as a ban on copying with an exception does not count as a positive direction.\"\n  },\n  {\n    \"name\": \"copying_within_general_conduct_ban\",\n    \"instructions\": \"Does `text` place copying within a shared restriction covering other conduct such as publication, disclosure, or use?\",\n    \"true\": \"Copying must be expressly included among the activities governed by the same restriction.\",\n    \"false\": \"A copying-specific restriction listing only forms of reproduction, such as duplication or reprinting, does not count.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8,
+    0.85,
+    0.9,
+    0.9
+   ],
+   "questions": [
+    {
+     "name": "purpose_based_copying_exception",
+     "instructions": "Does `text` identify carrying out an agreement-related purpose as a permitted reason to copy or reproduce protected information?",
+     "true": "Includes exceptions to copying prohibitions for a business purpose, transaction, contractual obligation, or the intent of the agreement.",
+     "false": "A purpose limitation on use alone does not count."
+    },
+    {
+     "name": "copies_receive_confidential_status",
+     "instructions": "Does `text` state that copies made by a receiving party also constitute Confidential Information?",
+     "true": "Includes conditional statements about copies if made and definitions expressly including recipient-made copies.",
+     "false": "A requirement merely to place a confidentiality legend on copies does not establish this property."
+    },
+    {
+     "name": "copy_marking_requirement",
+     "instructions": "Does `text` require confidentiality or ownership markings on copies to be added or preserved?",
+     "true": "",
+     "false": ""
+    }
+   ],
+   "weights": [
+    0.355922284763827,
+    0.7738968435048472,
+    0.0010515913949563514
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.1702194300568607,
+      -0.17444769843715355,
+      0.355922284763827,
+      0.7738968435048472,
+      0.0010515913949563514
+     ],
+     [
+      -0.1702194300568607,
+      0.17444769843715355,
+      -0.355922284763827,
+      -0.7738968435048472,
+      -0.0010515913949563514
+     ]
+    ],
+    "intercept": [
+     -0.5533449389933978,
+     0.5533449389933978
+    ]
+   },
+   "test_acc": {
+    "raw": 0.896551724137931,
+    "baseline": 0.9310344827586207,
+    "final": 0.9655172413793104
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 38,
+   "n_val": 20,
+   "n_test": 29,
+   "seconds": 907,
+   "jev_calls": 1352,
+   "teacher_calls": 32,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"copying_action\",\n    \"instructions\": \"Does `text` expressly refer to making copies, copying, reproducing, duplicating, or reprinting information?\",\n    \"true\": \"The text names an act of reproduction, including a prohibition on that act.\",\n    \"false\": \"Merely mentioning existing copies, documents, or derivative materials does not count.\"\n  },\n  {\n    \"name\": \"affirmative_reproduction_wording\",\n    \"instructions\": \"Does `text` describe making or reproducing copies in affirmative wording, such as a party making copies or information being reproduced?\",\n    \"true\": \"Includes conditional wording about what happens if a party makes copies, and affirmative wording limiting reproduction to a stated extent.\",\n    \"false\": \"A reproduction reference governed only by \\u201cshall not,\\u201d \\u201cneither,\\u201d \\u201crefrain,\\u201d or a similar prohibition does not count.\"\n  },\n  {\n    \"name\": \"copies_receive_confidential_treatment\",\n    \"instructions\": \"Does `text` specify that copies made by a receiving party are confidential or must carry confidentiality markings?\",\n    \"true\": \"Includes assigning confidential status to copies if they are made and requiring markings on newly made copies.\",\n    \"false\": \"A general definition listing copies or a ban on removing notices from copies received from the discloser does not count.\"\n  },\n  {\n    \"name\": \"separate_approval_condition\",\n    \"instructions\": \"Does `text` make copying subject to separate consent, authorization, or approval?\",\n    \"true\": \"Includes prior written consent, specific authorization, and approval by a committee or another governing agreement.\",\n    \"false\": \"A purpose-based limit alone is not separate approval.\"\n  },\n  {\n    \"name\": \"external_provision_exception\",\n    \"instructions\": \"Does `text` refer to another clause or agreement as a source of exceptions to a copying restriction?\",\n    \"true\": \"Includes references to numbered clauses, another governing agreement, or matters otherwise permitted elsewhere in the agreement.\",\n    \"false\": \"Simply naming the purpose or intent of the agreement does not count.\"\n  },\n  {\n    \"name\": \"necessary_reproduction\",\n    \"instructions\": \"Does `text` limit copying or reproduction to what is needed to accomplish a stated purpose or obligation?\",\n    \"true\": \"The permitted extent of reproduction is tied to necessity, reasonable requirements, or fulfillment of obligations.\",\n    \"false\": \"Merely saying \\u201cin connection with\\u201d a transaction or restricting general use to a project does not establish necessity.\"\n  },\n  {\n    \"name\": \"copying_in_mixed_restriction\",\n    \"instructions\": \"Does `text` place copying or reproduction in the same restriction as using, disclosing, supplying, or distributing information?\",\n    \"true\": \"Copying and at least one other information-handling activity share a restrictive instruction.\",\n    \"false\": \"A copying-specific restriction followed by a separate marking duty does not count.\"\n  },\n  {\n    \"name\": \"copy_retention_permission\",\n    \"instructions\": \"Does `text` expressly allow the receiving party to keep or retain a copy of confidential information?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"return_or_destruction_duty\",\n    \"instructions\": \"Does `text` require the receiving party to return, destroy, erase, or delete confidential materials or their copies?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"prohibitory_reproduction_wording\",\n    \"instructions\": \"Does `text` state a prohibition against copying or reproducing confidential information?\",\n    \"true\": \"Includes prohibitions qualified by exceptions, consent requirements, or purpose limitations.\",\n    \"false\": \"A positive instruction to make copies only to a limited extent is not itself prohibitory wording.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.9,
+    0.95
+   ],
+   "questions": [
+    {
+     "name": "affirmative_reproduction_wording",
+     "instructions": "Does `text` describe making or reproducing copies in affirmative wording, such as a party making copies or information being reproduced?",
+     "true": "Includes conditional wording about what happens if a party makes copies, and affirmative wording limiting reproduction to a stated extent.",
+     "false": "A reproduction reference governed only by \u201cshall not,\u201d \u201cneither,\u201d \u201crefrain,\u201d or a similar prohibition does not count."
+    },
+    {
+     "name": "necessary_reproduction",
+     "instructions": "Does `text` limit copying or reproduction to what is needed to accomplish a stated purpose or obligation?",
+     "true": "The permitted extent of reproduction is tied to necessity, reasonable requirements, or fulfillment of obligations.",
+     "false": "Merely saying \u201cin connection with\u201d a transaction or restricting general use to a project does not establish necessity."
+    }
+   ],
+   "weights": [
+    2.1422943007330506,
+    0.15827459471590583
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.14827122260996872,
+      -0.24707185970795142,
+      2.1422943007330506,
+      0.15827459471590583
+     ],
+     [
+      -0.14827122260996872,
+      0.24707185970795142,
+      -2.1422943007330506,
+      -0.15827459471590583
+     ]
+    ],
+    "intercept": [
+     -1.123015365986128,
+     1.123015365986128
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7241379310344828,
+    "baseline": 0.7241379310344828,
+    "final": 0.896551724137931
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 38,
+   "n_val": 20,
+   "n_test": 29,
+   "seconds": 1080,
+   "jev_calls": 1352,
+   "teacher_calls": 32,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"copy_creation_language\",\n    \"instructions\": \"Does `text` expressly address making copies, reproducing, or duplicating information?\",\n    \"true\": \"Includes copying restrictions and permissions, as well as references to automatically generated copies.\",\n    \"false\": \"Merely mentioning existing copies, disclosure, use, or return of documents does not count.\"\n  },\n  {\n    \"name\": \"separate_copying_consent\",\n    \"instructions\": \"Does `text` require the disclosing party's separate consent or approval before the recipient may copy or reproduce information?\",\n    \"true\": \"Includes prohibitions phrased as copying only with consent, unless authorized, or without prior written approval.\",\n    \"false\": \"A copying exception based solely on the agreement's purpose or an operational need does not count as separate consent.\"\n  },\n  {\n    \"name\": \"purpose_based_copying_exception\",\n    \"instructions\": \"Does `text` expressly make an exception to copying restrictions for copies needed to carry out the agreement's purpose or the recipient's work?\",\n    \"true\": \"Includes necessary copying for evaluation, a permitted business relationship, or personnel who need the information.\",\n    \"false\": \"A general permission to use or disclose information for a purpose, without addressing copying or reproduction, does not count.\"\n  },\n  {\n    \"name\": \"affirmative_reproduction_right\",\n    \"instructions\": \"Does `text` contain an affirmative statement that a recipient may make copies or is free to reproduce supplied material?\",\n    \"true\": \"Includes a positive copying instruction subject to limits and a stated freedom to reproduce feedback.\",\n    \"false\": \"A prohibition qualified by an exception is not itself an affirmative statement for this question.\"\n  },\n  {\n    \"name\": \"external_exception_reference\",\n    \"instructions\": \"Does `text` refer to other clauses or agreements as the source of exceptions to a copying or reproduction restriction?\",\n    \"true\": \"The provision points elsewhere for exceptions, whether or not it also contains other permissions.\",\n    \"false\": \"A reference only to the agreement's purpose does not count.\"\n  },\n  {\n    \"name\": \"copying_prohibition\",\n    \"instructions\": \"Does `text` expressly prohibit or direct the recipient to refrain from copying or reproducing information?\",\n    \"true\": \"Count prohibitions even when they contain exceptions or consent qualifications.\",\n    \"false\": \"Restrictions solely on sharing existing copies do not count.\"\n  },\n  {\n    \"name\": \"authorization_formality\",\n    \"instructions\": \"Does `text` make a stated copying authorization dependent on signing or executing an approval statement?\",\n    \"true\": \"The text describes a signature or execution step needed to activate the authorization.\",\n    \"false\": \"A generic requirement for prior written consent, without an approval statement to execute, does not count.\"\n  },\n  {\n    \"name\": \"technical_copying_exception\",\n    \"instructions\": \"Does `text` expressly allow copies arising from electronic storage, communications, backups, or printing for review?\",\n    \"true\": \"Includes statements that these copies are exempt from a copying prohibition or do not breach it.\",\n    \"false\": \"Merely listing electronic information as confidential does not count.\"\n  },\n  {\n    \"name\": \"duties_for_created_copies\",\n    \"instructions\": \"Does `text` specify confidentiality treatment or marking requirements for copies the recipient makes?\",\n    \"true\": \"Examples include marking newly made copies confidential or making them subject to the agreement's protections.\",\n    \"false\": \"General confidentiality duties or restrictions on altering notices on copies received from the discloser do not count.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.9,
+    1.0
+   ],
+   "questions": [
+    {
+     "name": "separate_copying_consent",
+     "instructions": "Does `text` require the disclosing party's separate consent or approval before the recipient may copy or reproduce information?",
+     "true": "Includes prohibitions phrased as copying only with consent, unless authorized, or without prior written approval.",
+     "false": "A copying exception based solely on the agreement's purpose or an operational need does not count as separate consent."
+    },
+    {
+     "name": "purpose_based_copying_exception",
+     "instructions": "Does `text` expressly make an exception to copying restrictions for copies needed to carry out the agreement's purpose or the recipient's work?",
+     "true": "Includes necessary copying for evaluation, a permitted business relationship, or personnel who need the information.",
+     "false": "A general permission to use or disclose information for a purpose, without addressing copying or reproduction, does not count."
+    }
+   ],
+   "weights": [
+    0.04126563986482072,
+    1.4590209179908935
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.23349655581028872,
+      -0.1008868107366537,
+      -0.04126563986482072,
+      1.4590209179908935
+     ],
+     [
+      -0.23349655581028872,
+      0.1008868107366537,
+      0.04126563986482072,
+      -1.4590209179908935
+     ]
+    ],
+    "intercept": [
+     -0.8322376416335345,
+     0.8322376416335345
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7931034482758621,
+    "baseline": 0.8620689655172413,
+    "final": 0.896551724137931
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "0",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9510584575205947,
+    0.04894154247940522
+   ],
+   "final": [
+    0.9623927400877024,
+    0.037607259912297526
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9510584575205947,
+    0.04894154247940522
+   ],
+   "final": [
+    0.9854196600710207,
+    0.014580339928979329
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9510584575205947,
+    0.04894154247940522
+   ],
+   "final": [
+    0.950202621267195,
+    0.049797378732805035
+   ]
+  },
+  {
+   "index": "14",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.5236862982612338,
+    0.4763137017387663
+   ],
+   "final": [
+    0.5310055567312544,
+    0.4689944432687457
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7408155527479744,
+    0.2591844472520256
+   ],
+   "final": [
+    0.7527607329324527,
+    0.24723926706754734
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.7408155527479744,
+    0.2591844472520256
+   ],
+   "final": [
+    0.7453711903832145,
+    0.2546288096167855
+   ]
+  },
+  {
+   "index": "19",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.017551927992265907,
+    0.982448072007734
+   ]
+  },
+  {
+   "index": "20",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.2906454039849094,
+    0.7093545960150905
+   ],
+   "final": [
+    0.28483994468470003,
+    0.7151600553152999
+   ]
+  },
+  {
+   "index": "24",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.46778617930953464,
+    0.5322138206904654
+   ],
+   "final": [
+    0.3608415541110943,
+    0.6391584458889057
+   ]
+  },
+  {
+   "index": "25",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.016738769651336027,
+    0.9832612303486641
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.529138454885065,
+    0.47086154511493494
+   ],
+   "final": [
+    0.4025063423165081,
+    0.5974936576834918
+   ]
+  },
+  {
+   "index": "41",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.12859603636573888,
+    0.8714039636342612
+   ],
+   "final": [
+    0.09748276113620624,
+    0.9025172388637939
+   ]
+  },
+  {
+   "index": "42",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.17732921817931113,
+    0.8226707818206889
+   ],
+   "final": [
+    0.14158925115829765,
+    0.8584107488417023
+   ]
+  },
+  {
+   "index": "48",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.01504522754117714,
+    0.9849547724588228
+   ]
+  },
+  {
+   "index": "51",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.015932628519996956,
+    0.984067371480003
+   ]
+  },
+  {
+   "index": "52",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.015860427322920777,
+    0.9841395726770792
+   ]
+  },
+  {
+   "index": "53",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.17732921817931113,
+    0.8226707818206889
+   ],
+   "final": [
+    0.12924317354864323,
+    0.8707568264513567
+   ]
+  },
+  {
+   "index": "55",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.10017989268439365,
+    0.8998201073156065
+   ],
+   "final": [
+    0.07381968842734249,
+    0.9261803115726575
+   ]
+  },
+  {
+   "index": "59",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.01527663945147235,
+    0.9847233605485277
+   ]
+  },
+  {
+   "index": "62",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.10017989268439365,
+    0.8998201073156065
+   ],
+   "final": [
+    0.07040310850583735,
+    0.9295968914941626
+   ]
+  },
+  {
+   "index": "63",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.5406033299499554,
+    0.45939667005004453
+   ],
+   "final": [
+    0.5210529404231631,
+    0.47894705957683703
+   ]
+  },
+  {
+   "index": "64",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.2806138941387739,
+    0.7193861058612261
+   ],
+   "final": [
+    0.18246436442283484,
+    0.8175356355771651
+   ]
+  },
+  {
+   "index": "67",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.14842178987278584,
+    0.8515782101272142
+   ],
+   "final": [
+    0.10583068329788406,
+    0.894169316702116
+   ]
+  },
+  {
+   "index": "68",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.01527663945147235,
+    0.9847233605485277
+   ]
+  },
+  {
+   "index": "70",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.34657330199179,
+    0.6534266980082101
+   ],
+   "final": [
+    0.48367804204399334,
+    0.5163219579560067
+   ]
+  },
+  {
+   "index": "75",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.015276323067363777,
+    0.9847236769326362
+   ]
+  },
+  {
+   "index": "76",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.30016550162882516,
+    0.6998344983711748
+   ],
+   "final": [
+    0.21646404951069886,
+    0.7835359504893012
+   ]
+  },
+  {
+   "index": "78",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.12859603636573888,
+    0.8714039636342612
+   ],
+   "final": [
+    0.09266107154935882,
+    0.9073389284506412
+   ]
+  },
+  {
+   "index": "86",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.017178428967809974,
+    0.9828215710321899
+   ],
+   "final": [
+    0.015277272239042284,
+    0.9847227277609577
+   ]
+  },
+  {
+   "index": "3",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8398501131600369,
+    0.16014988683996312
+   ],
+   "final": [
+    0.9642669215277123,
+    0.03573307847228762
+   ]
+  },
+  {
+   "index": "4",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842162457247505,
+    0.015783754275249477
+   ],
+   "final": [
+    0.9946361094223238,
+    0.005363890577676091
+   ]
+  },
+  {
+   "index": "5",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842162457247505,
+    0.015783754275249477
+   ],
+   "final": [
+    0.9844553917298847,
+    0.01554460827011528
+   ]
+  },
+  {
+   "index": "12",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842162457247505,
+    0.015783754275249477
+   ],
+   "final": [
+    0.9917647567188745,
+    0.008235243281125472
+   ]
+  },
+  {
+   "index": "13",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8792071075463376,
+    0.12079289245366245
+   ],
+   "final": [
+    0.8853731884655268,
+    0.11462681153447317
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.8120030786881012,
+    0.18799692131189893
+   ],
+   "final": [
+    0.8673640383657373,
+    0.1326359616342627
+   ]
+  },
+  {
+   "index": "18",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.5723777181097733,
+    0.4276222818902267
+   ],
+   "final": [
+    0.19524405433819417,
+    0.8047559456618057
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9842162457247505,
+    0.015783754275249477
+   ],
+   "final": [
+    0.9837353579771944,
+    0.016264642022805656
+   ]
+  },
+  {
+   "index": "23",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.6175723202305375,
+    0.38242767976946246
+   ],
+   "final": [
+    0.25430396327163124,
+    0.7456960367283687
+   ]
+  },
+  {
+   "index": "26",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8792071075463376,
+    0.12079289245366245
+   ],
+   "final": [
+    0.9849832192518445,
+    0.015016780748155496
+   ]
+  },
+  {
+   "index": "31",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.5327992574404888,
+    0.46720074255951116
+   ],
+   "final": [
+    0.17408791258529152,
+    0.8259120874147086
+   ]
+  },
+  {
+   "index": "32",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.6828632092334415,
+    0.31713679076655854
+   ],
+   "final": [
+    0.29498422226969795,
+    0.7050157777303021
+   ]
+  },
+  {
+   "index": "33",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.00821746517610891,
+    0.991782534823891
+   ]
+  },
+  {
+   "index": "34",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.6476421307360616,
+    0.3523578692639385
+   ],
+   "final": [
+    0.2982037345897355,
+    0.7017962654102646
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.00821746517610891,
+    0.991782534823891
+   ]
+  },
+  {
+   "index": "40",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.007524041668119725,
+    0.9924759583318803
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.10005211261720129,
+    0.8999478873827987
+   ],
+   "final": [
+    0.03918751440824905,
+    0.9608124855917508
+   ]
+  },
+  {
+   "index": "44",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.6397311020844694,
+    0.3602688979155307
+   ],
+   "final": [
+    0.9070431935086761,
+    0.09295680649132383
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.007850835894986918,
+    0.9921491641050131
+   ]
+  },
+  {
+   "index": "54",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.007925152620222737,
+    0.9920748473797772
+   ]
+  },
+  {
+   "index": "56",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.007595288611210914,
+    0.9924047113887892
+   ]
+  },
+  {
+   "index": "60",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.00821746517610891,
+    0.991782534823891
+   ]
+  },
+  {
+   "index": "66",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.007850835894986918,
+    0.9921491641050131
+   ]
+  },
+  {
+   "index": "71",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.00810128318932909,
+    0.991898716810671
+   ]
+  },
+  {
+   "index": "79",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.18025190327195328,
+    0.8197480967280467
+   ],
+   "final": [
+    0.07199867019888001,
+    0.92800132980112
+   ]
+  },
+  {
+   "index": "80",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.10005211261720129,
+    0.8999478873827987
+   ],
+   "final": [
+    0.04108165673229913,
+    0.958918343267701
+   ]
+  },
+  {
+   "index": "81",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.007850835894986918,
+    0.9921491641050131
+   ]
+  },
+  {
+   "index": "82",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.00787553099704206,
+    0.9921244690029578
+   ]
+  },
+  {
+   "index": "83",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0067771367913439995,
+    0.993222863208656
+   ],
+   "final": [
+    0.008191706732575244,
+    0.9918082932674248
+   ]
+  },
+  {
+   "index": "1",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.6194875533050156,
+    0.3805124466949844
+   ],
+   "final": [
+    0.40611772183783973,
+    0.5938822781621602
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8145736610448898,
+    0.18542633895511026
+   ],
+   "final": [
+    0.8837104564918395,
+    0.11628954350816038
+   ]
+  },
+  {
+   "index": "7",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.11879034576794069,
+    0.8812096542320593
+   ],
+   "final": [
+    0.07551503999327712,
+    0.9244849600067229
+   ]
+  },
+  {
+   "index": "8",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6966364091539633,
+    0.30336359084603665
+   ],
+   "final": [
+    0.8261920112645075,
+    0.17380798873549258
+   ]
+  },
+  {
+   "index": "10",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.972570178546555,
+    0.027429821453445004
+   ],
+   "final": [
+    0.9534829426447756,
+    0.046517057355224434
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.972570178546555,
+    0.027429821453445004
+   ],
+   "final": [
+    0.948063817111075,
+    0.051936182888924945
+   ]
+  },
+  {
+   "index": "22",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6966364091539633,
+    0.30336359084603665
+   ],
+   "final": [
+    0.27540251722599746,
+    0.7245974827740025
+   ]
+  },
+  {
+   "index": "27",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.6966364091539633,
+    0.30336359084603665
+   ],
+   "final": [
+    0.3093150168741479,
+    0.6906849831258521
+   ]
+  },
+  {
+   "index": "28",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007140475133240841,
+    0.9992859524866761
+   ],
+   "final": [
+    0.002685541585259206,
+    0.9973144584147408
+   ]
+  },
+  {
+   "index": "30",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007140475133240841,
+    0.9992859524866761
+   ],
+   "final": [
+    0.0026966165955377725,
+    0.9973033834044622
+   ]
+  },
+  {
+   "index": "35",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.4116042775732151,
+    0.588395722426785
+   ],
+   "final": [
+    0.17681260829735362,
+    0.8231873917026463
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.8145736610448898,
+    0.18542633895511026
+   ],
+   "final": [
+    0.8776659676870785,
+    0.1223340323129215
+   ]
+  },
+  {
+   "index": "38",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.4237877981342597,
+    0.5762122018657403
+   ],
+   "final": [
+    0.1707071041140217,
+    0.8292928958859782
+   ]
+  },
+  {
+   "index": "39",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.2391928225955112,
+    0.7608071774044888
+   ],
+   "final": [
+    0.20670436102606762,
+    0.7932956389739324
+   ]
+  },
+  {
+   "index": "45",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.052181549437943994,
+    0.947818450562056
+   ],
+   "final": [
+    0.04407267389242079,
+    0.9559273261075794
+   ]
+  },
+  {
+   "index": "46",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03200859279259536,
+    0.9679914072074046
+   ],
+   "final": [
+    0.032200383303305255,
+    0.9677996166966947
+   ]
+  },
+  {
+   "index": "49",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.019564623918866833,
+    0.9804353760811333
+   ],
+   "final": [
+    0.023439468336860884,
+    0.9765605316631392
+   ]
+  },
+  {
+   "index": "50",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007140475133240841,
+    0.9992859524866761
+   ],
+   "final": [
+    0.002785397297152945,
+    0.997214602702847
+   ]
+  },
+  {
+   "index": "57",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03200859279259536,
+    0.9679914072074046
+   ],
+   "final": [
+    0.03794565016670989,
+    0.9620543498332901
+   ]
+  },
+  {
+   "index": "58",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.06102027670554058,
+    0.9389797232944593
+   ],
+   "final": [
+    0.04999028900183085,
+    0.9500097109981692
+   ]
+  },
+  {
+   "index": "61",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.052181549437943994,
+    0.947818450562056
+   ],
+   "final": [
+    0.041999683680822755,
+    0.9580003163191774
+   ]
+  },
+  {
+   "index": "65",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.11879034576794069,
+    0.8812096542320593
+   ],
+   "final": [
+    0.07551503999327712,
+    0.9244849600067229
+   ]
+  },
+  {
+   "index": "69",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007140475133240841,
+    0.9992859524866761
+   ],
+   "final": [
+    0.002785397297152945,
+    0.997214602702847
+   ]
+  },
+  {
+   "index": "72",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.11879034576794069,
+    0.8812096542320593
+   ],
+   "final": [
+    0.07551503999327712,
+    0.9244849600067229
+   ]
+  },
+  {
+   "index": "73",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007140475133240841,
+    0.9992859524866761
+   ],
+   "final": [
+    0.0027055093898688243,
+    0.9972944906101311
+   ]
+  },
+  {
+   "index": "74",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.17154193209503976,
+    0.8284580679049603
+   ],
+   "final": [
+    0.09638830371010501,
+    0.9036116962898949
+   ]
+  },
+  {
+   "index": "77",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007140475133240841,
+    0.9992859524866761
+   ],
+   "final": [
+    0.002785397297152945,
+    0.997214602702847
+   ]
+  },
+  {
+   "index": "84",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    0.0007140475133240841,
+    0.9992859524866761
+   ],
+   "final": [
+    0.0026988370574825508,
+    0.9973011629425174
+   ]
+  },
+  {
+   "index": "85",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.019564623918866833,
+    0.9804353760811333
+   ],
+   "final": [
+    0.02347728099091753,
+    0.9765227190090825
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 3386730,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 7947,
+   "completion_tokens": 1432,
+   "total_tokens": 9379,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6301
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 210
+   }
+  },
+  {
+   "prompt_tokens": 7947,
+   "completion_tokens": 1336,
+   "total_tokens": 9283,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6301
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 141
+   }
+  },
+  {
+   "prompt_tokens": 13070,
+   "completion_tokens": 1562,
+   "total_tokens": 14632,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 250
+   }
+  },
+  {
+   "prompt_tokens": 13070,
+   "completion_tokens": 1566,
+   "total_tokens": 14636,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 338
+   }
+  },
+  {
+   "prompt_tokens": 13070,
+   "completion_tokens": 1443,
+   "total_tokens": 14513,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 322
+   }
+  },
+  {
+   "prompt_tokens": 7947,
+   "completion_tokens": 1338,
+   "total_tokens": 9285,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6301
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 151
+   }
+  },
+  {
+   "prompt_tokens": 13110,
+   "completion_tokens": 1549,
+   "total_tokens": 14659,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 200
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1565,
+   "total_tokens": 15449,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 419
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1684,
+   "total_tokens": 15568,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 359
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1652,
+   "total_tokens": 15536,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 474
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1760,
+   "total_tokens": 15644,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 342
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1719,
+   "total_tokens": 15603,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 395
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1639,
+   "total_tokens": 15523,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 319
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1865,
+   "total_tokens": 15749,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 414
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1797,
+   "total_tokens": 15681,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 329
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1959,
+   "total_tokens": 15843,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1813,
+   "total_tokens": 15697,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 471
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1707,
+   "total_tokens": 15591,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 293
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1761,
+   "total_tokens": 15645,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 341
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1654,
+   "total_tokens": 15538,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 467
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 2013,
+   "total_tokens": 15897,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1669,
+   "total_tokens": 15553,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 366
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1702,
+   "total_tokens": 15586,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 235
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1683,
+   "total_tokens": 15567,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 277
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1559,
+   "total_tokens": 15443,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 291
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1795,
+   "total_tokens": 15679,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 482
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1605,
+   "total_tokens": 15489,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 280
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1732,
+   "total_tokens": 15616,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 463
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1478,
+   "total_tokens": 15362,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 247
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1697,
+   "total_tokens": 15581,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13884,
+   "completion_tokens": 1688,
+   "total_tokens": 15572,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 217
+   }
+  },
+  {
+   "prompt_tokens": 8164,
+   "completion_tokens": 1360,
+   "total_tokens": 9524,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6518
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 91
+   }
+  },
+  {
+   "prompt_tokens": 8164,
+   "completion_tokens": 1501,
+   "total_tokens": 9665,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6518
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 101
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1474,
+   "total_tokens": 15660,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 259
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1508,
+   "total_tokens": 15694,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 163
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1750,
+   "total_tokens": 15936,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 408
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1399,
+   "total_tokens": 15585,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 281
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1475,
+   "total_tokens": 15661,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 296
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1516,
+   "total_tokens": 15702,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 360
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1434,
+   "total_tokens": 15620,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 330
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1311,
+   "total_tokens": 15497,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 293
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1723,
+   "total_tokens": 15909,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 492
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1262,
+   "total_tokens": 15448,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 177
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1460,
+   "total_tokens": 15646,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 222
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1508,
+   "total_tokens": 15694,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 277
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1454,
+   "total_tokens": 15640,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 324
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1458,
+   "total_tokens": 15644,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 341
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1460,
+   "total_tokens": 15646,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 297
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1547,
+   "total_tokens": 15733,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 287
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1619,
+   "total_tokens": 15805,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 488
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1467,
+   "total_tokens": 15653,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 320
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1526,
+   "total_tokens": 15712,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 386
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1738,
+   "total_tokens": 15924,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1397,
+   "total_tokens": 15583,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 364
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1430,
+   "total_tokens": 15616,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 226
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1564,
+   "total_tokens": 15750,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 334
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1483,
+   "total_tokens": 15669,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 384
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1751,
+   "total_tokens": 15937,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 452
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1631,
+   "total_tokens": 15817,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 427
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1426,
+   "total_tokens": 15612,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 214
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1482,
+   "total_tokens": 15668,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 203
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1461,
+   "total_tokens": 15647,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 217
+   }
+  },
+  {
+   "prompt_tokens": 14186,
+   "completion_tokens": 1377,
+   "total_tokens": 15563,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 12540
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 235
+   }
+  },
+  {
+   "prompt_tokens": 7703,
+   "completion_tokens": 1404,
+   "total_tokens": 9107,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 6057
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 103
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1646,
+   "total_tokens": 14484,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 311
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1513,
+   "total_tokens": 14351,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 394
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1418,
+   "total_tokens": 14256,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 195
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 2142,
+   "total_tokens": 14980,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 915
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1497,
+   "total_tokens": 14335,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 334
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1415,
+   "total_tokens": 14253,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 233
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1572,
+   "total_tokens": 14410,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 442
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1324,
+   "total_tokens": 14162,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 197
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1395,
+   "total_tokens": 14233,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 147
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1690,
+   "total_tokens": 14528,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1543,
+   "total_tokens": 14381,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 273
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1491,
+   "total_tokens": 14329,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 251
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1464,
+   "total_tokens": 14302,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 181
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1510,
+   "total_tokens": 14348,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 275
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1452,
+   "total_tokens": 14290,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 293
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1791,
+   "total_tokens": 14629,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 404
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1492,
+   "total_tokens": 14330,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 366
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1794,
+   "total_tokens": 14632,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 486
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1480,
+   "total_tokens": 14318,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1593,
+   "total_tokens": 14431,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 294
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1597,
+   "total_tokens": 14435,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 382
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1357,
+   "total_tokens": 14195,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 141
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1376,
+   "total_tokens": 14214,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 181
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1409,
+   "total_tokens": 14247,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 367
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1429,
+   "total_tokens": 14267,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 208
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1624,
+   "total_tokens": 14462,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 249
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1536,
+   "total_tokens": 14374,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1626,
+   "total_tokens": 14464,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 471
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1528,
+   "total_tokens": 14366,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 168
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1618,
+   "total_tokens": 14456,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 467
+   }
+  },
+  {
+   "prompt_tokens": 12838,
+   "completion_tokens": 1595,
+   "total_tokens": 14433,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 397
+   }
+  }
+ ]
+}

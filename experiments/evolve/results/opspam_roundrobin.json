@@ -1,0 +1,75 @@
+{
+ "task": "opspam",
+ "rounds": 3,
+ "seconds": 172,
+ "scores": {
+  "student": 0.5734375,
+  "original_core_refit": 0.65,
+  "best_core_refit": 0.65,
+  "best_core_with_side": 0.7859375
+ },
+ "candidates": [
+  {
+   "core_question": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "n_side": 0,
+   "val": 0.58125,
+   "parents": [
+    null
+   ]
+  },
+  {
+   "core_question": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "n_side": 10,
+   "val": 0.78125,
+   "parents": [
+    0
+   ]
+  },
+  {
+   "core_question": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "n_side": 10,
+   "val": 0.80625,
+   "parents": [
+    0
+   ]
+  }
+ ],
+ "best": {
+  "side_questions": "[\n  {\n    \"name\": \"negative_evaluation\",\n    \"instructions\": \"Does `review` express an overall unfavorable opinion of the hotel?\",\n    \"true\": \"The writer's overall verdict is negative, including reviews that acknowledge some advantages.\",\n    \"false\": \"The overall verdict is positive, neutral, or genuinely mixed.\"\n  },\n  {\n    \"name\": \"physical_arrangement\",\n    \"instructions\": \"Does `review` describe a concrete spatial relationship involving the room, hotel facilities, or nearby surroundings?\",\n    \"true\": \"Examples include where a facility sits within the building, what a window faces, how rooms connect, or where a nearby stop is relative to the hotel.\",\n    \"false\": \"General statements about a central location, spacious rooms, or attractive views alone.\"\n  },\n  {\n    \"name\": \"practical_logistics\",\n    \"instructions\": \"Does `review` give specific practical information about using the hotel or getting around its neighborhood?\",\n    \"true\": \"Information such as access arrangements, service schedules, booking benefits, extra charges, transport choices, or a usable route.\",\n    \"false\": \"Broad claims that the hotel is convenient, affordable, or close to attractions without practical explanation.\"\n  },\n  {\n    \"name\": \"chronological_story\",\n    \"instructions\": \"Does `review` tell the stay as a chronological story, moving from one event to the next?\",\n    \"true\": \"The account progresses through events such as arrival, entering the room, dining, sleeping, and departure.\",\n    \"false\": \"The review mainly groups observations by subject or gives a compact overall assessment.\"\n  },\n  {\n    \"name\": \"travel_backstory\",\n    \"instructions\": \"Does `review` give background about the writer's traveling party or reason for visiting Chicago?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"rhetorical_emphasis\",\n    \"instructions\": \"Does `review` use dramatic comparisons, sarcasm, or sweeping claims to emphasize the hotel's quality?\",\n    \"true\": \"Figurative or argumentative emphasis, rather than ordinary words such as clean, comfortable, excellent, or disappointing.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"catalogue_of_failures\",\n    \"instructions\": \"Does `review` present a catalogue of separate things that went wrong across different aspects of the hotel?\",\n    \"true\": \"The criticism ranges across distinct areas such as food, maintenance, housekeeping, billing, and staff conduct.\",\n    \"false\": \"The complaint centers on a particular incident, recurring problem, or closely connected chain of consequences.\"\n  },\n  {\n    \"name\": \"procedural_staff_exchange\",\n    \"instructions\": \"Does `review` explain how a particular request or dispute was handled through an exchange with hotel staff?\",\n    \"true\": \"The account describes the staff's response or action concerning a specific request, rather than merely calling the staff helpful, rude, or slow.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"compressed_informal_style\",\n    \"instructions\": \"Does `review` use a compressed, note-like writing style with fragments or loosely joined observations?\",\n    \"true\": \"The style resembles quick personal notes, rather than a carefully developed narrative.\",\n    \"false\": \"Spelling mistakes alone do not qualify.\"\n  },\n  {\n    \"name\": \"personal_use_detail\",\n    \"instructions\": \"Does `review` describe how a particular hotel feature affected something the writer personally did?\",\n    \"true\": \"The feature has a concrete role in the writer's activity, comfort, plans, or workaround.\",\n    \"false\": \"An inventory of available amenities or general descriptions of their quality, without a personal use or consequence.\"\n  }\n]",
+  "core_question": "Was this hotel review written by someone who did not actually stay at the hotel?"
+ },
+ "rewrites": [
+  {
+   "from": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "side_questions": [
+    "- Does `review` use a compressed, note-like writing style with fragments or loosely joined observations? (A yes points toward Truthful; weight 3.53.)",
+    "    Yes if: The style resembles quick personal notes, rather than a carefully developed narrative.",
+    "    No if: Spelling mistakes alone do not qualify.",
+    "- Does `review` present a catalogue of separate things that went wrong across different aspects of the hotel? (A yes points toward Deceptive; weight 2.32.)",
+    "    Yes if: The criticism ranges across distinct areas such as food, maintenance, housekeeping, billing, and staff conduct.",
+    "    No if: The complaint centers on a particular incident, recurring problem, or closely connected chain of consequences.",
+    "- Does `review` give specific practical information about using the hotel or getting around its neighborhood? (A yes points toward Truthful; weight 1.44.)",
+    "    Yes if: Information such as access arrangements, service schedules, booking benefits, extra charges, transport choices, or a usable route.",
+    "    No if: Broad claims that the hotel is convenient, affordable, or close to attractions without practical explanation.",
+    "- Does `review` describe a concrete spatial relationship involving the room, hotel facilities, or nearby surroundings? (A yes points toward Truthful; weight 1.08.)",
+    "    Yes if: Examples include where a facility sits within the building, what a window faces, how rooms connect, or where a nearby stop is relative to the hotel.",
+    "    No if: General statements about a central location, spacious rooms, or attractive views alone.",
+    "- Does `review` tell the stay as a chronological story, moving from one event to the next? (A yes points toward Deceptive; weight 0.94.)",
+    "    Yes if: The account progresses through events such as arrival, entering the room, dining, sleeping, and departure.",
+    "    No if: The review mainly groups observations by subject or gives a compact overall assessment.",
+    "- Does `review` express an overall unfavorable opinion of the hotel? (A yes points toward Truthful; weight 0.77.)",
+    "    Yes if: The writer's overall verdict is negative, including reviews that acknowledge some advantages.",
+    "    No if: The overall verdict is positive, neutral, or genuinely mixed.",
+    "- Does `review` use dramatic comparisons, sarcasm, or sweeping claims to emphasize the hotel's quality? (A yes points toward Truthful; weight 0.65.)",
+    "    Yes if: Figurative or argumentative emphasis, rather than ordinary words such as clean, comfortable, excellent, or disappointing.",
+    "- Does `review` describe how a particular hotel feature affected something the writer personally did? (A yes points toward Deceptive; weight 0.55.)",
+    "    Yes if: The feature has a concrete role in the writer's activity, comfort, plans, or workaround.",
+    "    No if: An inventory of available amenities or general descriptions of their quality, without a personal use or consequence.",
+    "- Does `review` explain how a particular request or dispute was handled through an exchange with hotel staff? (A yes points toward Truthful; weight 0.47.)",
+    "    Yes if: The account describes the staff's response or action concerning a specific request, rather than merely calling the staff helpful, rude, or slow.",
+    "- Does `review` give background about the writer's traveling party or reason for visiting Chicago? (A yes points toward Deceptive; weight 0.00.)"
+   ],
+   "to": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the evidence rather than treating any single cue as decisive. Most strongly favor Truthful for compressed, note-like writing with fragments or loosely joined observations, not merely spelling mistakes. Strongly favor Deceptive for a catalogue of unrelated failures across distinct hotel aspects, rather than a focused complaint or connected chain of consequences. Favor Truthful for specific practical information about hotel use or neighborhood navigation and concrete spatial relationships involving rooms, facilities, or surroundings; vague praise of convenience, space, or views does not qualify. More modestly favor Deceptive for a chronological event-by-event story, and Truthful for an overall negative verdict or dramatic comparisons, sarcasm, or sweeping emphasis. Give slight weight toward Deceptive when a hotel feature is explicitly tied to the writer\u2019s activity, comfort, plans, or workaround, and toward Truthful when a specific request or dispute includes the staff\u2019s response or action. Do not use background about the traveling party or reason for visiting Chicago as evidence either way.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}"
+  }
+ ]
+}

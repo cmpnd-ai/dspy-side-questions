@@ -1,0 +1,2795 @@
+{
+ "task": "hearsay",
+ "n": 94,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 41,
+   "n_val": 21,
+   "n_test": 32,
+   "seconds": 1027,
+   "jev_calls": 1401,
+   "teacher_calls": 27,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"present_courtroom_communication\",\n    \"instructions\": \"Does `text` describe the relevant person making the offered assertion or gesture during the present courtroom proceedings?\",\n    \"true\": \"The offered communication itself occurs in court, including testimony or a courtroom gesture.\",\n    \"false\": \"A witness recounting someone else's earlier communication does not make that earlier communication a courtroom statement.\"\n  },\n  {\n    \"name\": \"prior_communication\",\n    \"instructions\": \"Does the evidence in `text` include a person's communication made outside the present courtroom proceedings?\",\n    \"true\": \"Includes spoken statements, writings, and communicative gestures made outside court.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"assertive_gesture\",\n    \"instructions\": \"Does `text` describe a bodily gesture used to communicate an answer or identification?\",\n    \"true\": \"Includes nodding, shaking the head, pointing at someone, or giving a thumbs-up as a communicative response.\",\n    \"false\": \"Ordinary physical actions that are not used to communicate an answer or identification fall outside this category.\"\n  },\n  {\n    \"name\": \"listener_effect\",\n    \"instructions\": \"Is the communication in `text` offered to show its effect on the person who received it?\",\n    \"true\": \"The issue concerns the recipient's notice, knowledge, emotional response, or subsequent behavior after receiving the communication.\",\n    \"false\": \"The communication is offered to establish what happened as described, or to establish something about its speaker rather than its recipient.\"\n  },\n  {\n    \"name\": \"topic_familiarity\",\n    \"instructions\": \"Is the communication in `text` offered as evidence that its speaker was aware of the subject being discussed?\",\n    \"true\": \"Discussing or referring to a subject supplies the evidence of awareness, regardless of whether the speaker's description or evaluation is accurate.\",\n    \"false\": \"An express claim to know, believe, or have experienced something is being accepted as an accurate report.\"\n  },\n  {\n    \"name\": \"express_mental_state_report\",\n    \"instructions\": \"Does the offered communication in `text` expressly report the communicator's own knowledge, belief, preference, desire, or intention?\",\n    \"true\": \"Includes direct self-reports and conventional answers to questions about the communicator's mental state.\",\n    \"false\": \"A mental state inferred only from a greeting, insult, confused action, or discussion of a subject is not an express self-report.\"\n  },\n  {\n    \"name\": \"truth_dependent_inference\",\n    \"instructions\": \"Does the offered inference in `text` rely on the communicator's description being accurate?\",\n    \"true\": \"The description may supply an intermediate fact, such as a past act, preference, or plan, from which the ultimate issue is inferred.\",\n    \"false\": \"The communication matters because it occurred or was received, even if its descriptive content is false.\"\n  },\n  {\n    \"name\": \"speech_as_event\",\n    \"instructions\": \"Is the occurrence of the communication itself in `text` the event or observable behavior offered as proof?\",\n    \"true\": \"Examples include proving that an identification occurred, that someone could speak, or that someone displayed a particular attitude through speaking.\",\n    \"false\": \"Merely reporting a statement is insufficient; its occurrence must itself supply the relevant evidence.\"\n  },\n  {\n    \"name\": \"nondeclarative_communication\",\n    \"instructions\": \"Does the offered communication in `text` take the form of a request, command, greeting, or congratulation?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"ordinary_conduct_evidence\",\n    \"instructions\": \"Does `text` offer a person's actions or circumstances as evidence apart from anything that person communicated?\",\n    \"true\": \"Includes employment history, practical activities, precautions, omissions, and other ordinary conduct.\",\n    \"false\": \"Speech, writing, and gestures intended to convey an answer are communications rather than ordinary conduct for this question.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"outside_court_assertion\",\n    \"instructions\": \"Does `text` describe an assertion made outside the current courtroom testimony?\",\n    \"true\": \"Include spoken statements, written statements, and gestures intended to communicate an answer. A witness's account of an earlier conversation includes an outside-court assertion.\",\n    \"false\": \"The only assertion is made during the current testimony, or the evidence describes conduct without an assertion.\"\n  },\n  {\n    \"name\": \"current_courtroom_statement\",\n    \"instructions\": \"Does `text` present a person's current courtroom words or gestures as the evidence?\",\n    \"true\": \"Include statements on examination and gestures made while testifying.\",\n    \"false\": \"An earlier statement merely repeated by a witness is not itself a current courtroom statement.\"\n  },\n  {\n    \"name\": \"effect_on_recipient\",\n    \"instructions\": \"Is the issue in `text` about how receiving a communication affected its recipient?\",\n    \"true\": \"Include the recipient's notice, knowledge, emotional reaction, or resulting behavior.\",\n    \"false\": \"A speaker describing their own knowledge is different from a recipient gaining knowledge through a communication.\"\n  },\n  {\n    \"name\": \"awareness_from_mentioning_subject\",\n    \"instructions\": \"Does `text` use a person's reference to a subject as evidence that the person was aware of that subject?\",\n    \"true\": \"The act of referring to the subject supplies the evidence of awareness, independently of the accuracy of what the person says about it.\",\n    \"false\": \"Exclude an express assertion that the person knew the particular fact at issue.\"\n  },\n  {\n    \"name\": \"state_of_mind_from_expressive_behavior\",\n    \"instructions\": \"Does `text` use a person's expressive behavior as circumstantial evidence of their attitude, belief, or confusion?\",\n    \"true\": \"Include requests, greetings, mistaken transactions, and remarks that reveal a mental state without expressly reporting that mental state.\",\n    \"false\": \"Exclude a person's direct declaration of their own belief, knowledge, intention, or preference.\"\n  },\n  {\n    \"name\": \"express_mental_state_report\",\n    \"instructions\": \"Does a statement in `text` explicitly describe the speaker's own knowledge, belief, intention, desire, preference, or mental condition?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"assertive_gesture\",\n    \"instructions\": \"Does `text` describe a gesture intended to communicate an answer or identify someone?\",\n    \"true\": \"Include nodding, shaking the head, pointing someone out, and conventional hand signals used as answers.\",\n    \"false\": \"Exclude ordinary physical activity that is merely observed.\"\n  },\n  {\n    \"name\": \"direct_content_match\",\n    \"instructions\": \"Does an assertion in `text` directly address the fact the evidence is offered to establish?\",\n    \"true\": \"Include an assertion affirming or denying the disputed fact, whether communicated through words, writing, or an intentional gesture.\",\n    \"false\": \"The assertion concerns a different fact, or its occurrence rather than its content supplies the relevant evidence.\"\n  },\n  {\n    \"name\": \"asserted_intermediate_fact\",\n    \"instructions\": \"Does `text` use an asserted event, condition, or plan as a factual premise for inferring the fact at issue?\",\n    \"true\": \"The asserted content supplies an intermediate premise, such as past conduct supporting an inference about competence or a stated plan supporting an inference about later conduct.\",\n    \"false\": \"Exclude evidence whose relevance comes only from someone speaking, hearing the statement, or displaying a reaction.\"\n  },\n  {\n    \"name\": \"written_communication\",\n    \"instructions\": \"Does `text` offer a written communication or document as evidence?\",\n    \"true\": \"Include reports, correspondence, online posts, cards, and signs.\",\n    \"false\": \"Merely mentioning a document as the subject of an oral conversation does not qualify.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"communication_in_court\",\n    \"instructions\": \"Does `text` place the relevant statement or communicative gesture in the current courtroom proceeding?\",\n    \"true\": \"The person makes the statement or gesture while testifying, answering courtroom questioning, or addressing the jury.\",\n    \"false\": \"A witness recounting an earlier communication does not make that earlier communication an in-court statement.\"\n  },\n  {\n    \"name\": \"assertion_in_words\",\n    \"instructions\": \"Does the evidence in `text` include spoken or written words presenting something as a fact, opinion, belief, or intention?\",\n    \"true\": \"Includes personal evaluations, descriptions of plans, and factual premises conveyed through a message.\",\n    \"false\": \"Mere actions or requests conveying no factual proposition do not qualify.\"\n  },\n  {\n    \"name\": \"assertive_gesture\",\n    \"instructions\": \"Does `text` describe a gesture used to communicate an answer or identify someone?\",\n    \"true\": \"Includes nodding, shaking the head, pointing, or giving a hand signal as a communicative response.\",\n    \"false\": \"Ordinary physical activity that merely allows an observer to infer something does not qualify.\"\n  },\n  {\n    \"name\": \"asserted_content_as_evidence\",\n    \"instructions\": \"Does `text` use the content of a communication as an accurate account of something relevant to the issue being proved?\",\n    \"true\": \"Includes relying on an asserted fact, preference, or plan as an intermediate step toward proving the ultimate issue.\",\n    \"false\": \"A communication used only because it was made or heard does not qualify.\"\n  },\n  {\n    \"name\": \"effect_on_recipient\",\n    \"instructions\": \"Is the communication in `text` offered to explain its recipient's knowledge, feelings, or behavior?\",\n    \"true\": \"The relevant person receives the communication, and receiving it helps explain that person's subsequent state or response.\",\n    \"false\": \"The speaker describing the speaker's own knowledge or feelings is a different situation.\"\n  },\n  {\n    \"name\": \"incidental_speaker_state\",\n    \"instructions\": \"Does `text` use what someone says as an indirect clue to that speaker's awareness or attitude?\",\n    \"true\": \"The subject matter, wording, or tone reveals awareness or attitude incidentally, rather than expressly reporting the very state being proved.\",\n    \"false\": \"An explicit claim that the speaker knows, believes, likes, or intends the relevant thing does not qualify merely because it concerns a mental state.\"\n  },\n  {\n    \"name\": \"express_self_report\",\n    \"instructions\": \"Does the communication in `text` expressly describe the speaker's own condition, knowledge, preference, intention, or status?\",\n    \"true\": \"Includes a direct verbal self-description or a gesture answering a question about the person's own state.\",\n    \"false\": \"Merely discussing a subject does not expressly assert familiarity with it.\"\n  },\n  {\n    \"name\": \"communication_as_event\",\n    \"instructions\": \"Does `text` offer the occurrence of a communication itself as the relevant event or behavior?\",\n    \"true\": \"Examples include showing that someone spoke, made an identification, or performed a verbal act, rather than establishing the accuracy of its content.\",\n    \"false\": \"Merely introducing a statement into evidence does not qualify when its factual content supplies the proof.\"\n  },\n  {\n    \"name\": \"request_or_social_act\",\n    \"instructions\": \"Does the communication in `text` take the form of a request, demand, question, or social greeting?\",\n    \"true\": \"Classify the form of the communication even if it also conveys an implied factual premise.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"ordinary_conduct_evidence\",\n    \"instructions\": \"Does `text` offer a person's ordinary actions or circumstances as evidence, apart from any message the person intended to convey?\",\n    \"true\": \"Includes work history, practical activities, omissions, and physical behavior used as circumstantial evidence.\",\n    \"false\": \"An intentional answer conveyed through a gesture is a message, not merely ordinary conduct.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"direct_content_match\",\n    \"instructions\": \"Does an assertion in `text` directly address the fact the evidence is offered to establish?\",\n    \"true\": \"Include an assertion affirming or denying the disputed fact, whether communicated through words, writing, or an intentional gesture.\",\n    \"false\": \"The assertion concerns a different fact, or its occurrence rather than its content supplies the relevant evidence.\"\n  },\n  {\n    \"name\": \"recipient_response_at_issue\",\n    \"instructions\": \"Is the fact to be proved in `text` the recipient's response to receiving information?\",\n    \"true\": \"Include becoming informed, receiving notice, feeling provoked, or acting in response to a communication.\",\n    \"false\": \"Exclude the speaker's own knowledge or condition and proof that the event described in the communication actually happened.\"\n  },\n  {\n    \"name\": \"awareness_from_subject_mention\",\n    \"instructions\": \"Is merely mentioning a subject the evidence in `text` for the speaker's awareness of that subject?\",\n    \"true\": \"The reference itself shows awareness; the speaker's description or evaluation of the subject could be inaccurate.\",\n    \"false\": \"Exclude relying on a person's express report of knowledge, experience, or preference as a factual premise.\"\n  },\n  {\n    \"name\": \"explicit_self_report\",\n    \"instructions\": \"Does the communication in `text` expressly report the communicator's own mental state?\",\n    \"true\": \"Include express reports of knowledge, belief, intention, desire, preference, or sanity. A gesture answering a question about such a state counts as an express report.\",\n    \"false\": \"Exclude a mental state inferred merely from a request, greeting, criticism of someone else, or mistaken action.\"\n  },\n  {\n    \"name\": \"request_or_social_expression\",\n    \"instructions\": \"Does `text` offer a request or conventional social expression as evidence?\",\n    \"true\": \"Include orders, demands, greetings, congratulations, and good wishes.\",\n    \"false\": \"An express factual description of what someone wants, believes, or plans is a report rather than a request.\"\n  },\n  {\n    \"name\": \"gesture_as_answer\",\n    \"instructions\": \"Does `text` describe a bodily gesture used to communicate an answer?\",\n    \"true\": \"Include an affirmative or negative head movement, a conventional hand signal, or pointing out a person in response to an inquiry.\",\n    \"false\": \"Exclude ordinary physical conduct from which an observer draws an inference.\"\n  },\n  {\n    \"name\": \"assertion_originates_in_testimony\",\n    \"instructions\": \"Does `text` describe the offered assertion as being made during the person's courtroom testimony?\",\n    \"true\": \"Include answers on examination, statements to the jury, and gestures made while testifying.\",\n    \"false\": \"A witness recounting an earlier conversation or gesture is presenting an assertion originating outside the current testimony.\"\n  },\n  {\n    \"name\": \"reported_fact_as_inferential_premise\",\n    \"instructions\": \"Does `text` rely on a fact reported in a communication as a premise for inferring a different fact?\",\n    \"true\": \"Include relying on reported past conduct, a stated intention, a reported preference, or a described physical condition to infer another fact.\",\n    \"false\": \"Exclude conduct described directly by the input without anyone reporting it. Also exclude inferences based solely on the occurrence of speaking or receiving a message.\"\n  },\n  {\n    \"name\": \"communication_occurrence_at_issue\",\n    \"instructions\": \"Does `text` use the occurrence of a communication itself as evidence of the fact at issue?\",\n    \"true\": \"Include showing that someone could speak, that an identification was made, or that a communication took place. Accuracy of the communicated account is separate from that use.\",\n    \"false\": \"Exclude using an identification to establish who actually committed an act, or using a reported condition to establish that the condition existed.\"\n  },\n  {\n    \"name\": \"ordinary_conduct_evidence\",\n    \"instructions\": \"Does `text` offer a person's ordinary activity as evidence?\",\n    \"true\": \"Include work history, physical actions, performance, preparation, and practical choices presented as observed facts.\",\n    \"false\": \"Exclude speech, writing, and gestures intended to convey an answer. A person's statement describing their activity is a communication, rather than direct evidence of ordinary activity.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"out_of_court_communication\",\n    \"instructions\": \"Does `text` describe a communication made outside the present courtroom testimony?\",\n    \"true\": \"Include earlier conversations, writings, and communicative gestures, even when a witness now reports them in court.\",\n    \"false\": \"The only communication described occurs during the present courtroom testimony, or no communication is described.\"\n  },\n  {\n    \"name\": \"factual_assertion\",\n    \"instructions\": \"Does the evidence in `text` include a communication that presents something as a fact?\",\n    \"true\": \"Include assertions about feelings, intentions, opinions, or beliefs, and gestures conveying a factual answer.\",\n    \"false\": \"Mere requests, greetings, performances, and ordinary actions do not by themselves present something as a fact.\"\n  },\n  {\n    \"name\": \"accuracy_of_message\",\n    \"instructions\": \"Does the proposed use of the evidence in `text` rely on the accuracy of a claim conveyed by the communication?\",\n    \"true\": \"The claim may be an intermediate premise rather than the ultimate fact being proved.\",\n    \"false\": \"The occurrence of the communication supplies the evidence regardless of whether its claims are accurate.\"\n  },\n  {\n    \"name\": \"effect_on_recipient\",\n    \"instructions\": \"Is the issue in `text` about a recipient's reaction to information communicated to that recipient?\",\n    \"true\": \"Include notice, awareness, emotional responses, and subsequent behavior caused by hearing or reading the message.\",\n    \"false\": \"A speaker describing their own knowledge or feelings is not, by itself, evidence of a recipient's reaction.\"\n  },\n  {\n    \"name\": \"incidental_mental_state\",\n    \"instructions\": \"Does `text` use a person's choice of words or behavior as an indirect clue to that person's awareness, attitude, or confusion?\",\n    \"true\": \"The mental state is inferred from how the person speaks or acts rather than accepted from an explicit report of that mental state.\",\n    \"false\": \"A direct statement that the person knows, believes, wants, or feels something is an explicit report instead.\"\n  },\n  {\n    \"name\": \"explicit_self_report\",\n    \"instructions\": \"Does a communication in `text` explicitly describe the communicator's own knowledge, belief, desire, intention, preference, or condition?\",\n    \"true\": \"Include conventional gestures directly answering a question about the communicator's knowledge or condition.\",\n    \"false\": \"Merely mentioning a subject does not explicitly describe the communicator's awareness of it.\"\n  },\n  {\n    \"name\": \"occurrence_of_communication\",\n    \"instructions\": \"Is the fact to be proved in `text` established by the person's act of communicating itself?\",\n    \"true\": \"Examples include showing that a person was alive when speaking or that an identification was made.\",\n    \"false\": \"Using an identification to prove the identified person's responsibility relies on the message rather than merely its occurrence.\"\n  },\n  {\n    \"name\": \"assertive_gesture\",\n    \"instructions\": \"Does `text` describe a gesture used to convey an answer or identify someone?\",\n    \"true\": \"Include nodding, shaking the head, pointing, and conventional hand signals used as messages.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"nonassertive_social_communication\",\n    \"instructions\": \"Does `text` describe a request, demand, greeting, or congratulatory message?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"ordinary_conduct_evidence\",\n    \"instructions\": \"Does `text` offer a person's ordinary actions or history as evidence of the issue?\",\n    \"true\": \"Include observed behavior, work history, performance, and practical activities.\",\n    \"false\": \"Merely recounting a person's factual statement or an answering gesture is not ordinary-action evidence for this question.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"present_courtroom_communication\",\n    \"instructions\": \"Does `text` explicitly place the relevant person's statement or gesture during testimony in the present trial?\",\n    \"true\": \"The relevant communication itself occurs on the stand, during examination, or directly to the court or jury.\",\n    \"false\": \"A witness recounting someone else's earlier communication does not place that earlier communication in the present trial.\"\n  },\n  {\n    \"name\": \"factual_assertion\",\n    \"instructions\": \"Does the evidence described in `text` include a person's communication that represents something as a fact?\",\n    \"true\": \"Include statements of belief, preference, intention, or opinion, written assertions, and gestures intended as factual answers.\",\n    \"false\": \"Mere actions, pure requests, and commands do not by themselves represent something as a fact.\"\n  },\n  {\n    \"name\": \"listener_effect\",\n    \"instructions\": \"Is the communication in `text` offered to show its effect on the person who received it?\",\n    \"true\": \"Examples include giving the recipient notice, provoking the recipient, or explaining the recipient's resulting belief or behavior.\",\n    \"false\": \"A statement offered to establish the event it describes, or the speaker's own condition, is not an effect-on-the-recipient use.\"\n  },\n  {\n    \"name\": \"incidental_speaker_awareness\",\n    \"instructions\": \"Does `text` use a person's discussion of a subject as circumstantial evidence that the person was aware of that subject?\",\n    \"true\": \"Awareness is inferred from the person bringing up or discussing the subject, rather than from an explicit assertion that they knew about it.\",\n    \"false\": \"An express self-report of knowledge or belief is not merely incidental evidence from discussing a subject.\"\n  },\n  {\n    \"name\": \"express_self_report\",\n    \"instructions\": \"Does the relevant communication in `text` expressly report the speaker's own knowledge, belief, preference, intention, or condition?\",\n    \"true\": \"Include a deliberate gesture answering a question about the person's own state.\",\n    \"false\": \"Exclude a mental state inferred only from remarks about another subject.\"\n  },\n  {\n    \"name\": \"asserted_fact_matches_issue\",\n    \"instructions\": \"Does the relevant communication in `text` assert the same fact that the evidence is offered to establish?\",\n    \"true\": \"The factual message of the words or gesture directly answers the stated issue, including an affirmative or negative answer.\",\n    \"false\": \"A statement about an event offered only to show notice, the ability to speak, or an attitude toward someone does not assert the same fact as that purpose.\"\n  },\n  {\n    \"name\": \"communicative_gesture\",\n    \"instructions\": \"Does `text` describe a deliberate gesture used to communicate an answer or identification?\",\n    \"true\": \"Include nodding, shaking the head, pointing someone out, or giving a conventional hand signal.\",\n    \"false\": \"Exclude ordinary actions that merely allow an observer to infer something.\"\n  },\n  {\n    \"name\": \"communication_as_event\",\n    \"instructions\": \"Is the issue stated in `text` about what the act of communicating itself reveals, rather than whether the described events actually happened?\",\n    \"true\": \"Include speech showing that someone was alive, remarks displaying hostility or confusion, and a gesture offered to show that an identification occurred.\",\n    \"false\": \"Exclude reliance on the speaker's factual account or direct self-description as accurate.\"\n  },\n  {\n    \"name\": \"request_or_social_expression\",\n    \"instructions\": \"Does the relevant communication in `text` take the form of a request, command, greeting, or congratulatory expression?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"ordinary_conduct_evidence\",\n    \"instructions\": \"Does `text` offer a person's ordinary actions or history as evidence of the issue?\",\n    \"true\": \"Include work history, past performance, practical behavior, and participation in activities.\",\n    \"false\": \"Exclude evidence consisting solely of what the person said, wrote, or deliberately signaled as an assertion.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"direct_content_match\",\n    \"instructions\": \"Does an assertion in `text` directly address the fact the evidence is offered to establish?\",\n    \"true\": \"Include an assertion affirming or denying the disputed fact, whether communicated through words, writing, or an intentional gesture.\",\n    \"false\": \"The assertion concerns a different fact, or its occurrence rather than its content supplies the relevant evidence.\"\n  },\n  {\n    \"name\": \"recipient_response_at_issue\",\n    \"instructions\": \"Is the issue to be proved in `text` the recipient's response to receiving a communication?\",\n    \"true\": \"Include being alerted, gaining notice, becoming upset or provoked, and taking action because of the communication.\",\n    \"false\": \"Exclude the speaker reporting their own knowledge or feelings. Also exclude using the communication to prove that the event it describes actually happened.\"\n  },\n  {\n    \"name\": \"reference_demonstrates_familiarity\",\n    \"instructions\": \"Does `text` offer a person's mention of a subject as evidence of that person's familiarity with the subject?\",\n    \"true\": \"The person's ability to refer to or discuss the subject supplies the inference of familiarity.\",\n    \"false\": \"An explicit statement that the person knew a particular fact is a report of knowledge, rather than familiarity inferred merely from mentioning the subject.\"\n  },\n  {\n    \"name\": \"explicit_mental_state_content\",\n    \"instructions\": \"Does the communication in `text` expressly report the communicator's own mental state?\",\n    \"true\": \"Include express reports of knowledge, belief, desire, intention, preference, or sanity. Include a conventional yes-or-no gesture answering a question about such a state.\",\n    \"false\": \"Exclude mental states inferred only from making a request, choosing a recipient, offering a greeting, or commenting on another subject. A narrator's description of someone's mental state is not itself a report by that person.\"\n  },\n  {\n    \"name\": \"request_greeting_or_demand\",\n    \"instructions\": \"Does `text` describe a communication functioning as a request, greeting, or demand?\",\n    \"true\": \"Include placing an order, offering congratulations, and asking someone to take action.\",\n    \"false\": \"A declarative report of a wish or plan is not automatically a request.\"\n  },\n  {\n    \"name\": \"earlier_gestural_answer\",\n    \"instructions\": \"Does `text` describe a gesture used as an answer during an encounter outside the current trial testimony?\",\n    \"true\": \"Include nodding, shaking the head, or giving a conventional hand signal in response to a question.\",\n    \"false\": \"Exclude gestures made while testifying at the current trial and movements that merely accompany ordinary activity.\"\n  },\n  {\n    \"name\": \"evidence_given_on_stand\",\n    \"instructions\": \"Does `text` explicitly place the evidentiary statement or gesture during testimony at the current trial?\",\n    \"true\": \"Include examination, cross-examination, redirect, and answering or gesturing to the jury from the witness stand.\",\n    \"false\": \"Testimony recounting an earlier conversation does not place that earlier conversation at the current trial.\"\n  },\n  {\n    \"name\": \"reported_fact_supports_inference\",\n    \"instructions\": \"Does `text` use a fact reported by a communicator as an intermediate premise for proving a different fact?\",\n    \"true\": \"Examples include relying on reported past conduct to infer competence, a reported plan to infer later conduct, or reported resemblance to infer a relationship.\",\n    \"false\": \"Exclude background facts supplied only by the narrator. Exclude inferences that depend merely on someone speaking, hearing words, or mentioning a subject.\"\n  },\n  {\n    \"name\": \"communication_occurrence_as_evidence\",\n    \"instructions\": \"Does `text` offer the occurrence of a communicative act itself as evidence of the issue?\",\n    \"true\": \"Include proving that someone made an identification, that someone could speak at the relevant time, or that particular words were uttered.\",\n    \"false\": \"Using an identification to establish the identified person's responsibility relies on its content, rather than merely its occurrence.\"\n  },\n  {\n    \"name\": \"mental_state_inferred_from_behavior\",\n    \"instructions\": \"Does `text` use a person's behavior as circumstantial evidence of that person's mental state?\",\n    \"true\": \"Include inferring confusion from a mistaken transaction, belief from a greeting, or hostility from an insult.\",\n    \"false\": \"Exclude merely accepting the person's explicit description of their own mental state, including an intentional yes-or-no answer about that state.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"direct_content_match\",\n    \"instructions\": \"Does an assertion in `text` directly address the fact the evidence is offered to establish?\",\n    \"true\": \"Include an assertion affirming or denying the disputed fact, whether communicated through words, writing, or an intentional gesture.\",\n    \"false\": \"The assertion concerns a different fact, or its occurrence rather than its content supplies the relevant evidence.\"\n  },\n  {\n    \"name\": \"explicit_self_description\",\n    \"instructions\": \"Does a person in `text` expressly communicate their own mental state?\",\n    \"true\": \"Include reporting one's knowledge, belief, intention, desire, preference, or sanity. An intentional gesture answering a question about one's mental state also qualifies.\",\n    \"false\": \"Merely mentioning something, criticizing someone, placing an order, or giving a greeting does not expressly describe one's mental state.\"\n  },\n  {\n    \"name\": \"incidental_familiarity\",\n    \"instructions\": \"Does `text` offer someone's mention of a subject as evidence of their familiarity with that subject?\",\n    \"true\": \"The reference itself indicates awareness, regardless of whether the person's description of the subject is accurate.\",\n    \"false\": \"An express claim of knowledge or a stated personal preference supplies asserted content rather than merely an incidental reference.\"\n  },\n  {\n    \"name\": \"recipient_response\",\n    \"instructions\": \"Is the offered purpose in `text` to establish the recipient's response to a communication?\",\n    \"true\": \"Include the recipient becoming informed, suspicious, frightened, angry, or motivated to act because of what they heard or read.\",\n    \"false\": \"A speaker describing their own knowledge is not a recipient's response. Neither is using a report to establish that the reported event happened.\"\n  },\n  {\n    \"name\": \"communicative_social_act\",\n    \"instructions\": \"Does `text` describe a communication that performs a request, demand, greeting, or congratulation?\",\n    \"true\": \"Include communications whose function is to order something, seek action, or offer a social acknowledgment.\",\n    \"false\": \"A declarative report of a desire or plan is distinct from making a request.\"\n  },\n  {\n    \"name\": \"answer_to_factual_question\",\n    \"instructions\": \"Does `text` describe someone giving an answer to a factual question?\",\n    \"true\": \"Include spoken answers and intentional signals such as nodding, shaking the head, pointing, or giving a conventional hand sign.\",\n    \"false\": \"A spontaneous action or a request is not an answer merely because it reveals something about the actor.\"\n  },\n  {\n    \"name\": \"reported_fact_as_inferential_premise\",\n    \"instructions\": \"Does the offered inference in `text` use something a person reports as a factual premise for a further conclusion?\",\n    \"true\": \"Include relying on reported conduct, resemblance, preferences, or plans to infer another fact. The reasoning takes the reported content as accurate.\",\n    \"false\": \"Exclude directly observed activities and reasoning based only on a person's choice to speak or a listener's reaction.\"\n  },\n  {\n    \"name\": \"observed_activity\",\n    \"instructions\": \"Does `text` offer a person's observed physical activity as evidence?\",\n    \"true\": \"Include activities such as traveling, working, performing, or operating equipment.\",\n    \"false\": \"Exclude gestures intended as factual answers and a person's verbal or written account of an activity.\"\n  },\n  {\n    \"name\": \"communication_occurrence_as_evidence\",\n    \"instructions\": \"Does the issue stated in `text` concern what the act of communicating itself demonstrates?\",\n    \"true\": \"Include whether someone made an identification, was capable of speaking, or displayed an attitude through their words. The act supplies the evidence independently of the accuracy of the message.\",\n    \"false\": \"Exclude using an identification to establish the identified person's responsibility, or using a self-description to establish the condition described.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.7619047619047619,
+    0.7619047619047619,
+    0.8571428571428571,
+    0.7619047619047619,
+    0.7619047619047619,
+    0.8095238095238095,
+    0.8095238095238095,
+    0.7619047619047619,
+    0.7619047619047619
+   ],
+   "questions": [
+    {
+     "name": "direct_content_match",
+     "instructions": "Does an assertion in `text` directly address the fact the evidence is offered to establish?",
+     "true": "Include an assertion affirming or denying the disputed fact, whether communicated through words, writing, or an intentional gesture.",
+     "false": "The assertion concerns a different fact, or its occurrence rather than its content supplies the relevant evidence."
+    }
+   ],
+   "weights": [
+    0.7177536226504845
+   ],
+   "combiner": {
+    "coef": [
+     [
+      1.157090724760633,
+      -0.09029577210895105,
+      0.7177536226504845
+     ],
+     [
+      -1.157090724760633,
+      0.09029577210895105,
+      -0.7177536226504845
+     ]
+    ],
+    "intercept": [
+     0.7575213063127271,
+     -0.7575213063127271
+    ]
+   },
+   "test_acc": {
+    "raw": 0.6875,
+    "baseline": 0.75,
+    "final": 0.75
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 42,
+   "n_val": 21,
+   "n_test": 31,
+   "seconds": 1235,
+   "jev_calls": 1343,
+   "teacher_calls": 28,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"outside_court_communication\",\n    \"instructions\": \"Does `text` describe a communication made outside the current court proceeding?\",\n    \"true\": \"Include earlier conversations, emails, documents, displayed messages, and communicative gestures, even when a witness reports them during trial.\",\n    \"false\": \"The evidence consists only of current courtroom testimony, a courtroom demonstration, or conduct with no apparent communicative message.\"\n  },\n  {\n    \"name\": \"current_courtroom_evidence\",\n    \"instructions\": \"Does `text` explicitly present the evidence as something a witness says or creates while testifying in the current proceeding?\",\n    \"true\": \"Include testimony on examination, statements to the jury, and drawings made on the stand. A witness may also mention earlier events or words.\",\n    \"false\": \"A prior communication is simply introduced as evidence, without explicit presentation as current courtroom testimony or a courtroom demonstration.\"\n  },\n  {\n    \"name\": \"notice_to_recipient\",\n    \"instructions\": \"Is the communication in `text` offered to show that its recipient received information or a warning?\",\n    \"true\": \"The relevant inference concerns the recipient's awareness after receiving the communication.\",\n    \"false\": \"The communication is offered to establish the speaker's own claimed knowledge, or to establish that the reported event actually occurred.\"\n  },\n  {\n    \"name\": \"circumstances_of_communication\",\n    \"instructions\": \"Is the issue in `text` about the occurrence or circumstances of a communicative act?\",\n    \"true\": \"Examples include whether a conversation occurred, whether someone made an identification, or whether the speaker was present at the place of the conversation.\",\n    \"false\": \"The issue concerns whether the message accurately describes an event, condition, or identity.\"\n  },\n  {\n    \"name\": \"incidental_familiarity\",\n    \"instructions\": \"Is the communication in `text` offered as evidence that the speaker was familiar with a person or subject mentioned in the communication?\",\n    \"true\": \"The speaker's discussion itself suggests familiarity, independently of whether the speaker's description or evaluation is correct.\",\n    \"false\": \"The speaker expressly claims prior exposure, knowledge, or experience, and that claim supplies the evidence of familiarity.\"\n  },\n  {\n    \"name\": \"expressive_reaction\",\n    \"instructions\": \"Does the communication in `text` express praise, criticism, or an emotional reaction?\",\n    \"true\": \"Include evaluative opinions and figurative emotional outbursts.\",\n    \"false\": \"A straightforward report of an event or a literal declaration of a condition, intention, or preference is not enough by itself.\"\n  },\n  {\n    \"name\": \"explicit_mental_state_claim\",\n    \"instructions\": \"Does the communication in `text` explicitly declare the communicator's own knowledge, intention, preference, or mental condition?\",\n    \"true\": \"Include direct claims about what the communicator knows, plans, likes, believes, or feels.\",\n    \"false\": \"Mere discussion of a subject, praise of another person, or an emotional outburst does not count unless it expressly describes the communicator's own state.\"\n  },\n  {\n    \"name\": \"accuracy_of_message\",\n    \"instructions\": \"Does the evidentiary inference described in `text` require accepting the communication's message as accurate?\",\n    \"true\": \"Include a message used as a factual premise for a further inference, even when its wording does not exactly match the ultimate issue.\",\n    \"false\": \"The inference rests on the communication's occurrence, its effect on someone, or its expressive character regardless of its accuracy.\"\n  },\n  {\n    \"name\": \"party_own_communication\",\n    \"instructions\": \"Does `text` offer a litigant's own communication as evidence against that litigant?\",\n    \"true\": \"Include communications by a defendant or by a representative speaking for a corporation involved in the dispute.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"symbolic_assertion\",\n    \"instructions\": \"Does `text` describe a gesture or displayed message that communicates a person's position or answer?\",\n    \"true\": \"Include pointing to identify something, signaling a condition, and displaying slogans as an endorsement.\",\n    \"false\": \"Ordinary behavior and possession of a decorative or cultural object do not count unless presented as communicating a position or answer.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"outside_court_communication\",\n    \"instructions\": \"Does `text` present a communication made outside the current courtroom testimony as part of the offered evidence?\",\n    \"true\": \"Include earlier speech recounted by a witness, correspondence, documents, and communicative gestures.\",\n    \"false\": \"Current testimony alone, physical conditions, and ordinary actions do not count as outside-court communications.\"\n  },\n  {\n    \"name\": \"current_testimony_only\",\n    \"instructions\": \"In `text`, is the relevant assertion made directly during the current trial testimony?\",\n    \"true\": \"The witness asserts the relevant fact on the stand, including through a drawing made while testifying.\",\n    \"false\": \"A witness merely recounting an earlier assertion does not make that earlier assertion a current-trial assertion.\"\n  },\n  {\n    \"name\": \"content_used_as_factual_premise\",\n    \"instructions\": \"Does the inference offered in `text` use the content of a communication as a true factual premise?\",\n    \"true\": \"Include indirect inferences that rely on the communicated information being accurate, even when the statement does not expressly assert the ultimate issue.\",\n    \"false\": \"The inference relies only on the communication's occurrence, delivery, or expressive character.\"\n  },\n  {\n    \"name\": \"relevance_despite_false_content\",\n    \"instructions\": \"Would the communication described in `text` still support the stated purpose if its factual content were false?\",\n    \"true\": \"Its occurrence would still provide the relevant evidence, such as evidence of contact, notice, confusion, or an emotional reaction.\",\n    \"false\": \"Falsity would remove the factual premise needed for the offered inference.\"\n  },\n  {\n    \"name\": \"listener_effect\",\n    \"instructions\": \"Is the communication in `text` offered to show its effect on the person who received it?\",\n    \"true\": \"Include notice, awareness, emotional reactions, and explanations of the recipient's subsequent behavior.\",\n    \"false\": \"A person's later claim that they previously received information is not itself the original communication to that person.\"\n  },\n  {\n    \"name\": \"incidental_speaker_evidence\",\n    \"instructions\": \"Does `text` use the speaker's choice of words or topic as circumstantial evidence of something about the speaker?\",\n    \"true\": \"The words incidentally reveal familiarity, presence, confusion, emotion, or attitude, rather than expressly reporting the fact being inferred.\",\n    \"false\": \"The speaker explicitly describes the relevant personal state or activity, and that description supplies the evidence.\"\n  },\n  {\n    \"name\": \"explicit_personal_state_report\",\n    \"instructions\": \"Does a communication in `text` explicitly describe the communicator's own mental or physical state?\",\n    \"true\": \"Include direct reports of knowledge, intentions, preferences, feelings, beliefs, or bodily condition.\",\n    \"false\": \"A state inferred only from the subject matter, tone, or expressive wording of a remark is not explicitly described.\"\n  },\n  {\n    \"name\": \"plans_and_future_activity\",\n    \"instructions\": \"Does a communication in `text` describe intended or anticipated future activity?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"symbolic_assertion\",\n    \"instructions\": \"Does `text` describe a gesture or displayed symbol that communicates a factual claim or position?\",\n    \"true\": \"Include pointing as identification, gestures answering a question, and displayed slogans expressing a position.\",\n    \"false\": \"Ordinary behavior and decorative material are not included merely because an observer can draw an inference from them.\"\n  },\n  {\n    \"name\": \"noncommunicative_evidence\",\n    \"instructions\": \"Does the offered evidence in `text` consist of observed behavior or a condition rather than a person's message?\",\n    \"true\": \"Include actions, habits, physical characteristics, and medical conditions presented as facts.\",\n    \"false\": \"A quotation, document, diagnostic report, or deliberate communicative gesture is a message rather than merely an observed condition.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8095238095238095,
+    0.8571428571428571,
+    0.8571428571428571
+   ],
+   "questions": [
+    {
+     "name": "expressive_reaction",
+     "instructions": "Does the communication in `text` express praise, criticism, or an emotional reaction?",
+     "true": "Include evaluative opinions and figurative emotional outbursts.",
+     "false": "A straightforward report of an event or a literal declaration of a condition, intention, or preference is not enough by itself."
+    },
+    {
+     "name": "accuracy_of_message",
+     "instructions": "Does the evidentiary inference described in `text` require accepting the communication's message as accurate?",
+     "true": "Include a message used as a factual premise for a further inference, even when its wording does not exactly match the ultimate issue.",
+     "false": "The inference rests on the communication's occurrence, its effect on someone, or its expressive character regardless of its accuracy."
+    },
+    {
+     "name": "party_own_communication",
+     "instructions": "Does `text` offer a litigant's own communication as evidence against that litigant?",
+     "true": "Include communications by a defendant or by a representative speaking for a corporation involved in the dispute.",
+     "false": ""
+    }
+   ],
+   "weights": [
+    0.3857668278125681,
+    1.1184114123233584,
+    0.06816110414780571
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.5209216431995287,
+      -0.0,
+      -0.3857668278125681,
+      1.1184114123233584,
+      0.06816110414780571
+     ],
+     [
+      -0.5209216431995287,
+      0.0,
+      0.3857668278125681,
+      -1.1184114123233584,
+      -0.06816110414780571
+     ]
+    ],
+    "intercept": [
+     0.05591182930644751,
+     -0.05591182930644751
+    ]
+   },
+   "test_acc": {
+    "raw": 0.8709677419354839,
+    "baseline": 0.9032258064516129,
+    "final": 0.9032258064516129
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 42,
+   "n_val": 21,
+   "n_test": 31,
+   "seconds": 1264,
+   "jev_calls": 1312,
+   "teacher_calls": 29,
+   "candidates": [
+    "[]"
+   ],
+   "val_scores": [
+    0.7619047619047619
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      0.7550508931275876,
+      -0.06250822844549794
+     ],
+     [
+      -0.7550508931275876,
+      0.06250822844549794
+     ]
+    ],
+    "intercept": [
+     0.9402350332410453,
+     -0.9402350332410453
+    ]
+   },
+   "test_acc": {
+    "raw": 0.8709677419354839,
+    "baseline": 0.7741935483870968,
+    "final": 0.7741935483870968
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "0",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.01574807770451646,
+    0.9842519222954834
+   ],
+   "final": [
+    0.008296790798999067,
+    0.9917032092010009
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    6.482761525848444e-09,
+    0.9999999935172383
+   ],
+   "final": [
+    2.6680020705247433e-09,
+    0.999999997331998
+   ]
+  },
+  {
+   "index": "3",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    6.482761525848444e-09,
+    0.9999999935172383
+   ],
+   "final": [
+    2.785410115801764e-09,
+    0.9999999972145899
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.01038816956930939,
+    0.9896118304306906
+   ],
+   "final": [
+    0.0057661317919929485,
+    0.9942338682080071
+   ]
+  },
+  {
+   "index": "12",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.807792107564472,
+    0.19220789243552797
+   ],
+   "final": [
+    0.6678238638220568,
+    0.3321761361779432
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.003218629242736392,
+    0.9967813707572637
+   ],
+   "final": [
+    0.0014469524973489542,
+    0.9985530475026512
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.0002571475199347246,
+    0.9997428524800652
+   ],
+   "final": [
+    0.00013492444912266739,
+    0.9998650755508772
+   ]
+  },
+  {
+   "index": "28",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.03020607772293708,
+    0.969793922277063
+   ],
+   "final": [
+    0.015632720711480103,
+    0.9843672792885199
+   ]
+  },
+  {
+   "index": "30",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.03932252788623082,
+    0.9606774721137691
+   ],
+   "final": [
+    0.05184310658227445,
+    0.9481568934177255
+   ]
+  },
+  {
+   "index": "31",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.006231156124763409,
+    0.9937688438752367
+   ],
+   "final": [
+    0.009893041579071941,
+    0.990106958420928
+   ]
+  },
+  {
+   "index": "32",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.04968117202981208,
+    0.9503188279701879
+   ],
+   "final": [
+    0.06361429273198516,
+    0.936385707268015
+   ]
+  },
+  {
+   "index": "34",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9499711986631644,
+    0.05002880133683561
+   ],
+   "final": [
+    0.9675264513438705,
+    0.03247354865612955
+   ]
+  },
+  {
+   "index": "38",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9499711986631644,
+    0.05002880133683561
+   ],
+   "final": [
+    0.9600359644067105,
+    0.03996403559328951
+   ]
+  },
+  {
+   "index": "40",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.8970704327065392,
+    0.10292956729346074
+   ],
+   "final": [
+    0.8970583182239308,
+    0.10294168177606927
+   ]
+  },
+  {
+   "index": "41",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.8326186328432253,
+    0.1673813671567747
+   ],
+   "final": [
+    0.886411596169414,
+    0.11358840383058612
+   ]
+  },
+  {
+   "index": "42",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.76,
+    0.24
+   ],
+   "baseline": [
+    0.8814713724414289,
+    0.11852862755857099
+   ],
+   "final": [
+    0.8083195225400863,
+    0.1916804774599138
+   ]
+  },
+  {
+   "index": "50",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.2686194289877364,
+    0.7313805710122636
+   ],
+   "final": [
+    0.27911826865468226,
+    0.7208817313453177
+   ]
+  },
+  {
+   "index": "52",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.10270373682897044,
+    0.8972962631710295
+   ],
+   "final": [
+    0.14875294277874163,
+    0.8512470572212583
+   ]
+  },
+  {
+   "index": "53",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.06125043549896877,
+    0.9387495645010312
+   ],
+   "final": [
+    0.030557635242018644,
+    0.9694423647579813
+   ]
+  },
+  {
+   "index": "54",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.5173910444491131,
+    0.4826089555508869
+   ],
+   "final": [
+    0.3617730035101466,
+    0.6382269964898534
+   ]
+  },
+  {
+   "index": "63",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.8206550268977832,
+    0.17934497310221675
+   ],
+   "final": [
+    0.8732495561165907,
+    0.1267504438834092
+   ]
+  },
+  {
+   "index": "64",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.48283719349579984,
+    0.5171628065042002
+   ],
+   "final": [
+    0.5601881477842996,
+    0.4398118522157003
+   ]
+  },
+  {
+   "index": "65",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.8894949369845939,
+    0.11050506301540598
+   ],
+   "final": [
+    0.8566449977682659,
+    0.14335500223173417
+   ]
+  },
+  {
+   "index": "68",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.13524941531230805,
+    0.8647505846876918
+   ],
+   "final": [
+    0.1344930981870421,
+    0.8655069018129579
+   ]
+  },
+  {
+   "index": "71",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.5500753285924708,
+    0.4499246714075293
+   ],
+   "final": [
+    0.6707509923817887,
+    0.32924900761821135
+   ]
+  },
+  {
+   "index": "77",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.9042525716006671,
+    0.09574742839933298
+   ],
+   "final": [
+    0.8864028089364774,
+    0.1135971910635226
+   ]
+  },
+  {
+   "index": "78",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.8933352801559141,
+    0.10666471984408593
+   ],
+   "final": [
+    0.9123253330862491,
+    0.08767466691375095
+   ]
+  },
+  {
+   "index": "82",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.20891785758886963,
+    0.7910821424111303
+   ],
+   "final": [
+    0.11653704194446575,
+    0.8834629580555343
+   ]
+  },
+  {
+   "index": "83",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.04968117202981208,
+    0.9503188279701879
+   ],
+   "final": [
+    0.029101606913707286,
+    0.9708983930862927
+   ]
+  },
+  {
+   "index": "84",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.56,
+    0.44
+   ],
+   "baseline": [
+    0.7629629305677067,
+    0.23703706943229336
+   ],
+   "final": [
+    0.7730947554442369,
+    0.22690524455576322
+   ]
+  },
+  {
+   "index": "86",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.9110973927968224,
+    0.08890260720317757
+   ],
+   "final": [
+    0.9030896005925878,
+    0.09691039940741215
+   ]
+  },
+  {
+   "index": "92",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.006231156124763409,
+    0.9937688438752367
+   ],
+   "final": [
+    0.003204364251028306,
+    0.9967956357489718
+   ]
+  },
+  {
+   "index": "4",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.4854898693855132,
+    0.5145101306144868
+   ],
+   "final": [
+    0.3998444224856434,
+    0.6001555775143567
+   ]
+  },
+  {
+   "index": "7",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.030641308521449105,
+    0.9693586914785509
+   ],
+   "final": [
+    0.027401197806614586,
+    0.9725988021933853
+   ]
+  },
+  {
+   "index": "10",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.07243968891122483,
+    0.9275603110887751
+   ],
+   "final": [
+    0.06664066095999974,
+    0.9333593390400002
+   ]
+  },
+  {
+   "index": "13",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.1420538231971254e-05,
+    0.999968579461768
+   ],
+   "final": [
+    0.0001093467840082972,
+    0.9998906532159917
+   ]
+  },
+  {
+   "index": "14",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    3.1420538231971254e-05,
+    0.999968579461768
+   ],
+   "final": [
+    9.048242167177819e-05,
+    0.9999095175783282
+   ]
+  },
+  {
+   "index": "18",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.030641308521449105,
+    0.9693586914785509
+   ],
+   "final": [
+    0.027659152995892562,
+    0.9723408470041075
+   ]
+  },
+  {
+   "index": "19",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.07243968891122483,
+    0.9275603110887751
+   ],
+   "final": [
+    0.12179311165464934,
+    0.8782068883453507
+   ]
+  },
+  {
+   "index": "22",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.07243968891122483,
+    0.9275603110887751
+   ],
+   "final": [
+    0.043853347714783754,
+    0.9561466522852162
+   ]
+  },
+  {
+   "index": "26",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.32282067898449296,
+    0.6771793210155072
+   ],
+   "final": [
+    0.5168962252833184,
+    0.4831037747166816
+   ]
+  },
+  {
+   "index": "27",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.07243968891122483,
+    0.9275603110887751
+   ],
+   "final": [
+    0.07009725678392667,
+    0.9299027432160732
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.050921924375721545,
+    0.9490780756242785
+   ],
+   "final": [
+    0.05663879802795465,
+    0.9433612019720453
+   ]
+  },
+  {
+   "index": "35",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.8389561420361563,
+    0.16104385796384377
+   ],
+   "final": [
+    0.9066492055760791,
+    0.09335079442392104
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.7190333140853044,
+    0.28096668591469554
+   ],
+   "final": [
+    0.8261955040575593,
+    0.17380449594244068
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.7190333140853044,
+    0.28096668591469554
+   ],
+   "final": [
+    0.8390560245980517,
+    0.16094397540194838
+   ]
+  },
+  {
+   "index": "39",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.37,
+    0.63
+   ],
+   "baseline": [
+    0.5873666703545563,
+    0.4126333296454438
+   ],
+   "final": [
+    0.4522257650942781,
+    0.5477742349057219
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.7902223935772605,
+    0.2097776064227395
+   ],
+   "final": [
+    0.7282940611729107,
+    0.2717059388270892
+   ]
+  },
+  {
+   "index": "45",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.75,
+    0.25
+   ],
+   "baseline": [
+    0.781612429233296,
+    0.21838757076670415
+   ],
+   "final": [
+    0.8648150046341891,
+    0.13518499536581083
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.17,
+    0.83
+   ],
+   "baseline": [
+    0.3403509776725186,
+    0.6596490223274813
+   ],
+   "final": [
+    0.15379682799005287,
+    0.8462031720099471
+   ]
+  },
+  {
+   "index": "55",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.812868799713907,
+    0.18713120028609287
+   ],
+   "final": [
+    0.8649971695881192,
+    0.13500283041188066
+   ]
+  },
+  {
+   "index": "59",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.812868799713907,
+    0.18713120028609287
+   ],
+   "final": [
+    0.8118331836695915,
+    0.18816681633040855
+   ]
+  },
+  {
+   "index": "60",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.8151267180028459,
+    0.18487328199715403
+   ],
+   "final": [
+    0.8539777297101058,
+    0.14602227028989426
+   ]
+  },
+  {
+   "index": "61",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.41938673573447677,
+    0.5806132642655233
+   ],
+   "final": [
+    0.5441594496155695,
+    0.45584055038443044
+   ]
+  },
+  {
+   "index": "62",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.5696877381596944,
+    0.4303122618403057
+   ],
+   "final": [
+    0.604947595245663,
+    0.3950524047543371
+   ]
+  },
+  {
+   "index": "66",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.8353624543498183,
+    0.1646375456501818
+   ],
+   "final": [
+    0.8311999745946888,
+    0.1688000254053113
+   ]
+  },
+  {
+   "index": "67",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8316285590911316,
+    0.16837144090886838
+   ],
+   "final": [
+    0.9017367225998643,
+    0.09826327740013573
+   ]
+  },
+  {
+   "index": "76",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.7190333140853044,
+    0.28096668591469554
+   ],
+   "final": [
+    0.4544652690274395,
+    0.5455347309725604
+   ]
+  },
+  {
+   "index": "79",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.6117849249232825,
+    0.38821507507671743
+   ],
+   "final": [
+    0.6515174732390293,
+    0.3484825267609707
+   ]
+  },
+  {
+   "index": "80",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.41938673573447677,
+    0.5806132642655233
+   ],
+   "final": [
+    0.14211016011035976,
+    0.8578898398896403
+   ]
+  },
+  {
+   "index": "81",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.09460806047607678,
+    0.9053919395239232
+   ],
+   "final": [
+    0.05976831521778914,
+    0.9402316847822109
+   ]
+  },
+  {
+   "index": "88",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.40468179351777117,
+    0.5953182064822288
+   ],
+   "final": [
+    0.16359057677456054,
+    0.8364094232254394
+   ]
+  },
+  {
+   "index": "89",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.3736492252809462,
+    0.6263507747190539
+   ],
+   "final": [
+    0.15944748861472555,
+    0.8405525113852744
+   ]
+  },
+  {
+   "index": "1",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.006227401841872758,
+    0.9937725981581272
+   ],
+   "final": [
+    0.006227401841872758,
+    0.9937725981581272
+   ]
+  },
+  {
+   "index": "5",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.0,
+    1.0
+   ],
+   "baseline": [
+    5.974038728710187e-06,
+    0.9999940259612713
+   ],
+   "final": [
+    5.974038728710187e-06,
+    0.9999940259612713
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.1703009332623771,
+    0.8296990667376228
+   ],
+   "final": [
+    0.1703009332623771,
+    0.8296990667376228
+   ]
+  },
+  {
+   "index": "8",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.006227401841872758,
+    0.9937725981581272
+   ],
+   "final": [
+    0.006227401841872758,
+    0.9937725981581272
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.048556296328928876,
+    0.9514437036710711
+   ],
+   "final": [
+    0.048556296328928876,
+    0.9514437036710711
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.10657525654727058,
+    0.8934247434527294
+   ],
+   "final": [
+    0.10657525654727058,
+    0.8934247434527294
+   ]
+  },
+  {
+   "index": "20",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.006227401841872758,
+    0.9937725981581272
+   ],
+   "final": [
+    0.006227401841872758,
+    0.9937725981581272
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.017557558954683257,
+    0.9824424410453166
+   ],
+   "final": [
+    0.017557558954683257,
+    0.9824424410453166
+   ]
+  },
+  {
+   "index": "23",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.6456629248996056,
+    0.35433707510039436
+   ],
+   "final": [
+    0.6456629248996056,
+    0.35433707510039436
+   ]
+  },
+  {
+   "index": "24",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.048556296328928876,
+    0.9514437036710711
+   ],
+   "final": [
+    0.048556296328928876,
+    0.9514437036710711
+   ]
+  },
+  {
+   "index": "25",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.017557558954683257,
+    0.9824424410453166
+   ],
+   "final": [
+    0.017557558954683257,
+    0.9824424410453166
+   ]
+  },
+  {
+   "index": "33",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.8636899225497894,
+    0.13631007745021073
+   ],
+   "final": [
+    0.8636899225497894,
+    0.13631007745021073
+   ]
+  },
+  {
+   "index": "44",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.820248131926933,
+    0.17975186807306706
+   ],
+   "final": [
+    0.820248131926933,
+    0.17975186807306706
+   ]
+  },
+  {
+   "index": "46",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.860640170114411,
+    0.13935982988558915
+   ],
+   "final": [
+    0.860640170114411,
+    0.13935982988558915
+   ]
+  },
+  {
+   "index": "48",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.7571511062552385,
+    0.2428488937447615
+   ],
+   "final": [
+    0.7571511062552385,
+    0.2428488937447615
+   ]
+  },
+  {
+   "index": "49",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.860640170114411,
+    0.13935982988558915
+   ],
+   "final": [
+    0.860640170114411,
+    0.13935982988558915
+   ]
+  },
+  {
+   "index": "51",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7870186579736085,
+    0.21298134202639157
+   ],
+   "final": [
+    0.7870186579736085,
+    0.21298134202639157
+   ]
+  },
+  {
+   "index": "56",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.8480788529380692,
+    0.1519211470619308
+   ],
+   "final": [
+    0.8480788529380692,
+    0.1519211470619308
+   ]
+  },
+  {
+   "index": "57",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.8787278274533383,
+    0.12127217254666163
+   ],
+   "final": [
+    0.8787278274533383,
+    0.12127217254666163
+   ]
+  },
+  {
+   "index": "58",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.6544269177555602,
+    0.34557308224443994
+   ],
+   "final": [
+    0.6544269177555602,
+    0.34557308224443994
+   ]
+  },
+  {
+   "index": "69",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.47100627237410714,
+    0.5289937276258929
+   ],
+   "final": [
+    0.47100627237410714,
+    0.5289937276258929
+   ]
+  },
+  {
+   "index": "70",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7870186579736085,
+    0.21298134202639157
+   ],
+   "final": [
+    0.7870186579736085,
+    0.21298134202639157
+   ]
+  },
+  {
+   "index": "72",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.29,
+    0.71
+   ],
+   "baseline": [
+    0.5134894046051206,
+    0.48651059539487945
+   ],
+   "final": [
+    0.5134894046051206,
+    0.48651059539487945
+   ]
+  },
+  {
+   "index": "73",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.44,
+    0.56
+   ],
+   "baseline": [
+    0.6711062505134473,
+    0.32889374948655276
+   ],
+   "final": [
+    0.6711062505134473,
+    0.32889374948655276
+   ]
+  },
+  {
+   "index": "74",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.10657525654727058,
+    0.8934247434527294
+   ],
+   "final": [
+    0.10657525654727058,
+    0.8934247434527294
+   ]
+  },
+  {
+   "index": "75",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.72,
+    0.28
+   ],
+   "baseline": [
+    0.8239783340796923,
+    0.17602166592030763
+   ],
+   "final": [
+    0.8239783340796923,
+    0.17602166592030763
+   ]
+  },
+  {
+   "index": "85",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.6366004733770743,
+    0.3633995266229257
+   ],
+   "final": [
+    0.6366004733770743,
+    0.3633995266229257
+   ]
+  },
+  {
+   "index": "87",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.6366004733770743,
+    0.3633995266229257
+   ],
+   "final": [
+    0.6366004733770743,
+    0.3633995266229257
+   ]
+  },
+  {
+   "index": "90",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.6629042333428699,
+    0.33709576665713015
+   ],
+   "final": [
+    0.6629042333428699,
+    0.33709576665713015
+   ]
+  },
+  {
+   "index": "91",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.8448227733768154,
+    0.15517722662318453
+   ],
+   "final": [
+    0.8448227733768154,
+    0.15517722662318453
+   ]
+  },
+  {
+   "index": "94",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.5,
+    0.5
+   ],
+   "baseline": [
+    0.7151240242915281,
+    0.2848759757084719
+   ],
+   "final": [
+    0.7151240242915281,
+    0.2848759757084719
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 3956641,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 6671,
+   "completion_tokens": 1698,
+   "total_tokens": 8369,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 214
+   }
+  },
+  {
+   "prompt_tokens": 6671,
+   "completion_tokens": 1699,
+   "total_tokens": 8370,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 207
+   }
+  },
+  {
+   "prompt_tokens": 6671,
+   "completion_tokens": 2403,
+   "total_tokens": 9074,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 896
+   }
+  },
+  {
+   "prompt_tokens": 6671,
+   "completion_tokens": 1933,
+   "total_tokens": 8604,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 446
+   }
+  },
+  {
+   "prompt_tokens": 6671,
+   "completion_tokens": 1696,
+   "total_tokens": 8367,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 311
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1904,
+   "total_tokens": 14862,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 340
+   }
+  },
+  {
+   "prompt_tokens": 6671,
+   "completion_tokens": 1617,
+   "total_tokens": 8288,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 160
+   }
+  },
+  {
+   "prompt_tokens": 6671,
+   "completion_tokens": 1992,
+   "total_tokens": 8663,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 422
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 1893,
+   "total_tokens": 14641,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 367
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 2041,
+   "total_tokens": 14999,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 1852,
+   "total_tokens": 14600,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 347
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 1974,
+   "total_tokens": 14722,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 1955,
+   "total_tokens": 14703,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 499
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1708,
+   "total_tokens": 14666,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 205
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 1984,
+   "total_tokens": 14732,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 2368,
+   "total_tokens": 15116,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 941
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1946,
+   "total_tokens": 14904,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 392
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1892,
+   "total_tokens": 14850,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 342
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 1939,
+   "total_tokens": 14687,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 482
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 2098,
+   "total_tokens": 15056,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12748,
+   "completion_tokens": 1977,
+   "total_tokens": 14725,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11102
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1712,
+   "total_tokens": 14670,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 175
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1906,
+   "total_tokens": 14864,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 316
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 2065,
+   "total_tokens": 15023,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 476
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 2086,
+   "total_tokens": 15044,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1960,
+   "total_tokens": 14918,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 413
+   }
+  },
+  {
+   "prompt_tokens": 12958,
+   "completion_tokens": 1885,
+   "total_tokens": 14843,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 505
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1900,
+   "total_tokens": 8756,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 331
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1978,
+   "total_tokens": 8834,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1963,
+   "total_tokens": 8819,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 359
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1957,
+   "total_tokens": 8813,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 485
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1915,
+   "total_tokens": 8771,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 2492,
+   "total_tokens": 9348,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 873
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 2065,
+   "total_tokens": 15337,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 2105,
+   "total_tokens": 15377,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 598
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1980,
+   "total_tokens": 8836,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1981,
+   "total_tokens": 8837,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 2219,
+   "total_tokens": 9075,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 832
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 2418,
+   "total_tokens": 9274,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 914
+   }
+  },
+  {
+   "prompt_tokens": 6856,
+   "completion_tokens": 1844,
+   "total_tokens": 8700,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5210
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 377
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 1838,
+   "total_tokens": 15110,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 276
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 2000,
+   "total_tokens": 15272,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13333,
+   "completion_tokens": 1952,
+   "total_tokens": 15285,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11687
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13333,
+   "completion_tokens": 2019,
+   "total_tokens": 15352,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11687
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 501
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 2460,
+   "total_tokens": 15732,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 934
+   }
+  },
+  {
+   "prompt_tokens": 13333,
+   "completion_tokens": 2331,
+   "total_tokens": 15664,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11687
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 814
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 1903,
+   "total_tokens": 15175,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 404
+   }
+  },
+  {
+   "prompt_tokens": 13333,
+   "completion_tokens": 2047,
+   "total_tokens": 15380,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11687
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 2070,
+   "total_tokens": 15342,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 2063,
+   "total_tokens": 15335,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 1957,
+   "total_tokens": 15229,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 405
+   }
+  },
+  {
+   "prompt_tokens": 13333,
+   "completion_tokens": 1970,
+   "total_tokens": 15303,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11687
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 489
+   }
+  },
+  {
+   "prompt_tokens": 13272,
+   "completion_tokens": 1820,
+   "total_tokens": 15092,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 302
+   }
+  },
+  {
+   "prompt_tokens": 13333,
+   "completion_tokens": 2094,
+   "total_tokens": 15427,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11687
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 13333,
+   "completion_tokens": 1994,
+   "total_tokens": 15327,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 11687
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 421
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1671,
+   "total_tokens": 8475,
+   "prompt_tokens_details": {
+    "cached_tokens": 6801,
+    "cache_creation_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 321
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1763,
+   "total_tokens": 8567,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 379
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1884,
+   "total_tokens": 8688,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 441
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1810,
+   "total_tokens": 8614,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 280
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1580,
+   "total_tokens": 8384,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 266
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1895,
+   "total_tokens": 8699,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 423
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1684,
+   "total_tokens": 8488,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 228
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1834,
+   "total_tokens": 8638,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 446
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1985,
+   "total_tokens": 8789,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1814,
+   "total_tokens": 8618,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 375
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1869,
+   "total_tokens": 8673,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 364
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1679,
+   "total_tokens": 8483,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 220
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1794,
+   "total_tokens": 8598,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 332
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1596,
+   "total_tokens": 8400,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 191
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1541,
+   "total_tokens": 8345,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 236
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1832,
+   "total_tokens": 8636,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 390
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1920,
+   "total_tokens": 8724,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 390
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1883,
+   "total_tokens": 8687,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 450
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1578,
+   "total_tokens": 8382,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 257
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1781,
+   "total_tokens": 8585,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 270
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1979,
+   "total_tokens": 8783,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 490
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1926,
+   "total_tokens": 8730,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1752,
+   "total_tokens": 8556,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 381
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1795,
+   "total_tokens": 8599,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 331
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1745,
+   "total_tokens": 8549,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 433
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1701,
+   "total_tokens": 8505,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 288
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1752,
+   "total_tokens": 8556,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 419
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1716,
+   "total_tokens": 8520,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 269
+   }
+  },
+  {
+   "prompt_tokens": 6804,
+   "completion_tokens": 1728,
+   "total_tokens": 8532,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 5158
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 419
+   }
+  }
+ ]
+}

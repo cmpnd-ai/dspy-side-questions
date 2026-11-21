@@ -1,0 +1,483 @@
+{
+ "task": "learned_hands_consumer",
+ "runs": [
+  {
+   "arm": "base",
+   "rep": 0,
+   "test": 0.9411764705882353,
+   "C": 3.0,
+   "n": 10,
+   "kept": 8,
+   "pair_agreement": 0.718,
+   "matches_reader": 0.69,
+   "yes_rate": 0.192,
+   "questions": [
+    {
+     "question": "Is the legal problem in `text` about the rights or obligations of someone renting their home?",
+     "weight": 1.891
+    },
+    {
+     "question": "Does `text` describe a dispute about an account or bill for household electricity, gas, water, or sewer service?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a problem with buying or selling a physical product?",
+     "weight": 1.291
+    },
+    {
+     "question": "Does `text` describe a dispute over a provider's handling of a paid service?",
+     "weight": 0.319
+    },
+    {
+     "question": "Does `text` describe a problem involving access to funds or the handling of a financial transaction?",
+     "weight": 0.798
+    },
+    {
+     "question": "Is someone in `text` seeking to collect, recover, or challenge money that another person or organization allegedly owes?",
+     "weight": 0.155
+    },
+    {
+     "question": "Is insurance coverage or an insurer's handling of a claim an issue the author asks about in `text`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the author of `text` seek help with tax withholding, tax reporting, or money owed to a tax authority?",
+     "weight": 0.563
+    },
+    {
+     "question": "Is the legal problem in `text` about someone's rights as an employee?",
+     "weight": 0.575
+    },
+    {
+     "question": "Is the author of `text` asking whether conduct can lead to criminal charges, fines, or licensing discipline?",
+     "weight": 1.004
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_10",
+   "rep": 0,
+   "test": 0.8235294117647058,
+   "C": 3.0,
+   "n": 10,
+   "kept": 8,
+   "pair_agreement": 0.733,
+   "matches_reader": 0.62,
+   "yes_rate": 0.17,
+   "questions": [
+    {
+     "question": "Does `text` describe a legal issue involving money allegedly owed to a creditor or debt collector?",
+     "weight": 0.37
+    },
+    {
+     "question": "Does `text` describe a problem with insurance coverage, premiums, claims, or payouts?",
+     "weight": 0.387
+    },
+    {
+     "question": "Does `text` describe a dispute about a product someone bought?",
+     "weight": 3.776
+    },
+    {
+     "question": "Does `text` describe a complaint that a paid service was performed inadequately or not performed at all?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute about the terms or enforceability of an agreement to buy or sell goods or services?",
+     "weight": 0.204
+    },
+    {
+     "question": "Does `text` describe a legal issue involving taxes?",
+     "weight": 0.658
+    },
+    {
+     "question": "Does `text` describe a problem involving a bank, payment provider, or investment account?",
+     "weight": 2.67
+    },
+    {
+     "question": "Does `text` describe someone losing money or facing financial liability because of an alleged scam or fraud?",
+     "weight": 1.233
+    },
+    {
+     "question": "Does `text` describe a dispute between private individuals over repayment of money lent or expenses shared?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute over whether a bill, fee, or purchase charge is valid or correctly calculated?",
+     "weight": 0.453
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_30",
+   "rep": 0,
+   "test": 0.8431372549019608,
+   "C": 3.0,
+   "n": 30,
+   "kept": 15,
+   "pair_agreement": 0.854,
+   "matches_reader": 0.693,
+   "yes_rate": 0.084,
+   "questions": [
+    {
+     "question": "Does `text` describe a legal concern about attempts to collect a debt?",
+     "weight": 0.026
+    },
+    {
+     "question": "Does `text` describe a dispute over the terms or repayment of borrowed money?",
+     "weight": 2.581
+    },
+    {
+     "question": "Does `text` raise a legal concern about information on a credit report?",
+     "weight": 0.04
+    },
+    {
+     "question": "Does `text` ask about bankruptcy as a way to address financial obligations?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute about a bank's handling of an account or transaction?",
+     "weight": 1.468
+    },
+    {
+     "question": "Does `text` seek help over a financial transaction the poster did not authorize?",
+     "weight": 0.243
+    },
+    {
+     "question": "Does `text` seek help recovering money lost through a scam?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` dispute financial liability created through misuse of someone's identity?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` ask whether an insurance policy covers a particular loss or event?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute over an insurer's handling of a claim?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute about the administration of an insurance policy, such as its premiums or cancellation?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` seek a remedy for a purchased product that is defective or unsafe?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a purchase that did not match the seller's description or promises?",
+     "weight": 0.002
+    },
+    {
+     "question": "Does `text` describe paying for goods that were not delivered as agreed?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute over obtaining a refund for a purchase?",
+     "weight": 2.12
+    },
+    {
+     "question": "Does `text` ask about enforcing a warranty or product guarantee?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute about the quality of a paid service?",
+     "weight": 0.775
+    },
+    {
+     "question": "Does `text` describe a provider failing to perform a service that was paid for?",
+     "weight": 0.393
+    },
+    {
+     "question": "Does `text` challenge the correctness of a bill or fee charged to a customer?",
+     "weight": 1.061
+    },
+    {
+     "question": "Does `text` describe difficulty ending a subscription or recurring paid membership?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` ask whether a commercial or personal financial agreement is legally enforceable?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a party failing to fulfill an obligation under a commercial or personal financial agreement?",
+     "weight": 0.872
+    },
+    {
+     "question": "Does `text` ask about the right to withdraw from a purchase or service agreement?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` ask about a legal obligation to report or pay taxes?",
+     "weight": 0.932
+    },
+    {
+     "question": "Does `text` describe a dispute with a tax authority?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a legal dispute arising from buying or financing a vehicle?",
+     "weight": 1.609
+    },
+    {
+     "question": "Does `text` seek help disputing a charge for medical care?",
+     "weight": 1.237
+    },
+    {
+     "question": "Does `text` describe a legal dispute about an investment or investment service?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` seek help recovering money another individual agreed to pay?",
+     "weight": 0.434
+    },
+    {
+     "question": "Does `text` discuss using small claims court to resolve a dispute about a paid service?",
+     "weight": 0.0
+    }
+   ]
+  },
+  {
+   "arm": "base",
+   "rep": 1,
+   "test": 0.9215686274509803,
+   "C": 1.0,
+   "n": 10,
+   "kept": 5,
+   "pair_agreement": 0.676,
+   "matches_reader": 0.663,
+   "yes_rate": 0.199,
+   "questions": [
+    {
+     "question": "Is the dispute in `text` about rights or obligations under a residential tenancy?",
+     "weight": 1.178
+    },
+    {
+     "question": "Does `text` raise an issue about ownership or use rights in land?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a legal problem arising from buying or selling a physical product?",
+     "weight": 0.311
+    },
+    {
+     "question": "Does `text` describe a complaint about how a paid service was provided?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` seek help with banking, borrowing, debt repayment, investments, or taxes?",
+     "weight": 0.633
+    },
+    {
+     "question": "Does `text` ask about an insurance company's coverage or payment obligations?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute over who may keep, take, sell, or access financial assets or valuable possessions?",
+     "weight": 0.145
+    },
+    {
+     "question": "Does the legal issue in `text` arise from dealings between a business and its customer?",
+     "weight": 1.089
+    },
+    {
+     "question": "Is the requested help in `text` about a government investigation, penalty, or restriction?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` seek help with child custody, visitation, or child-support proceedings?",
+     "weight": 0.0
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_10",
+   "rep": 1,
+   "test": 0.8333333333333334,
+   "C": 1.0,
+   "n": 10,
+   "kept": 6,
+   "pair_agreement": 0.699,
+   "matches_reader": 0.595,
+   "yes_rate": 0.214,
+   "questions": [
+    {
+     "question": "Does `text` describe a legal issue about owing, collecting, or repaying a debt?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute involving a bank account or payment transaction?",
+     "weight": 0.691
+    },
+    {
+     "question": "Does `text` describe a legal issue involving insurance coverage or an insurance claim?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a problem with the condition, safety, or performance of a purchased product?",
+     "weight": 0.285
+    },
+    {
+     "question": "Does `text` describe a dispute over a seller fulfilling or reversing a purchase?",
+     "weight": 0.65
+    },
+    {
+     "question": "Does `text` ask about the validity, interpretation, or enforcement of a contract?",
+     "weight": 0.17
+    },
+    {
+     "question": "Does `text` describe a legal issue concerning taxes?",
+     "weight": 0.379
+    },
+    {
+     "question": "Does `text` describe a dispute over the quality or completion of a paid service?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `text` describe a dispute about whether a bill, fee, or charge is correct or authorized?",
+     "weight": 0.623
+    },
+    {
+     "question": "Does `text` describe someone seeking a financial remedy after losing money through a scam or deceptive transaction?",
+     "weight": 0.0
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_30",
+   "rep": 1,
+   "test": 0.8137254901960784,
+   "C": 10.0,
+   "n": 30,
+   "kept": 20,
+   "pair_agreement": 0.858,
+   "matches_reader": 0.7,
+   "yes_rate": 0.082,
+   "questions": [
+    {
+     "question": "Does the post in `text` raise a legal issue about efforts to collect a debt?",
+     "weight": 0.011
+    },
+    {
+     "question": "Does the post in `text` concern a dispute over the terms or repayment of a loan?",
+     "weight": 3.4
+    },
+    {
+     "question": "Does the post in `text` concern the accuracy or legality of information on a credit report?",
+     "weight": 0.234
+    },
+    {
+     "question": "Does the post in `text` describe a dispute about a bank's handling of an account?",
+     "weight": 1.777
+    },
+    {
+     "question": "Does the post in `text` concern whether a charge on a bill is valid?",
+     "weight": 0.32
+    },
+    {
+     "question": "Does the post in `text` seek help with a financial transaction made without the account holder's authorization?",
+     "weight": 3.652
+    },
+    {
+     "question": "Does the post in `text` concern losing money through a scam?",
+     "weight": 2.224
+    },
+    {
+     "question": "Does the post in `text` concern recovering money personally lent to someone?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern using bankruptcy to address debts?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern seizure of money or property to satisfy a consumer debt?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern whether an insurance policy covers a particular loss or expense?",
+     "weight": 0.936
+    },
+    {
+     "question": "Does the post in `text` challenge how an insurer handled a claim?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern a dispute over the insurer's administration of an insurance policy?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern a purchased product that is defective?",
+     "weight": 0.037
+    },
+    {
+     "question": "Does the post in `text` concern goods that differ from what the seller represented?",
+     "weight": 0.034
+    },
+    {
+     "question": "Does the post in `text` concern a seller's failure to deliver purchased goods?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern a dispute over a refund for a purchase?",
+     "weight": 3.07
+    },
+    {
+     "question": "Does the post in `text` concern rights under a product warranty?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern a dispute over the purchase or lease of a vehicle?",
+     "weight": 3.423
+    },
+    {
+     "question": "Does the post in `text` concern the quality of a service someone paid for?",
+     "weight": 1.256
+    },
+    {
+     "question": "Does the post in `text` concern a provider's failure to perform a paid service?",
+     "weight": 1.031
+    },
+    {
+     "question": "Does the post in `text` concern a dispute over work performed by a repair professional?",
+     "weight": 0.562
+    },
+    {
+     "question": "Does the post in `text` concern difficulty canceling a paid subscription or membership?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` ask whether a contract is legally binding?",
+     "weight": 1.639
+    },
+    {
+     "question": "Does the post in `text` concern a party's failure to fulfill a contractual obligation?",
+     "weight": 2.05
+    },
+    {
+     "question": "Does the post in `text` ask about the legal consequences of ending a contract early?",
+     "weight": 0.651
+    },
+    {
+     "question": "Does the post in `text` concern whether someone owes a tax?",
+     "weight": 1.319
+    },
+    {
+     "question": "Does the post in `text` concern compliance with tax filing requirements?",
+     "weight": 0.72
+    },
+    {
+     "question": "Does the post in `text` describe a dispute with a tax authority?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the post in `text` concern using small claims court to resolve a dispute about the quality of a service?",
+     "weight": 0.0
+    }
+   ]
+  }
+ ]
+}

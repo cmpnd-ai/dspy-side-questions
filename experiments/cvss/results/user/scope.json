@@ -1,0 +1,1149 @@
+{
+ "metric": "scope",
+ "report": {
+  "chosen": "refit_core_only",
+  "check": {
+   "examples": 100,
+   "student": 0.77,
+   "refit_core_only": 0.97,
+   "side_questions": 0.97,
+   "metric": "mean of metric"
+  },
+  "questions": [],
+  "weights": [],
+  "accepted_candidates": 1,
+  "val_scores": [
+   0.97,
+   0.98
+  ],
+  "decision_calls": 2000
+ },
+ "returned": "SideQuestion",
+ "seconds": 127,
+ "accuracy": {
+  "student": 0.780952380952381,
+  "program": 0.9714285714285714
+ },
+ "macro_f1": {
+  "student": 0.7600357710651828,
+  "program": 0.9616601752677703
+ },
+ "ci": [
+  0.13809523809523805,
+  0.24761904761904763
+ ],
+ "teacher_usage": [
+  {
+   "prompt_tokens": 13601,
+   "completion_tokens": 1625,
+   "total_tokens": 15226,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 11964
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 313
+   }
+  },
+  {
+   "prompt_tokens": 19656,
+   "completion_tokens": 1614,
+   "total_tokens": 21270,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 18019
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 103
+   }
+  },
+  {
+   "prompt_tokens": 21771,
+   "completion_tokens": 1584,
+   "total_tokens": 23355,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 20134
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 266
+   }
+  }
+ ],
+ "test": [
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "U",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "U",
+   "student": "C",
+   "program": "U"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  },
+  {
+   "y": "C",
+   "student": "C",
+   "program": "C"
+  }
+ ],
+ "cost": {
+  "calls": 40,
+  "student": {
+   "questions": 1,
+   "median_seconds": 0.08,
+   "p90_seconds": 0.121,
+   "prompt_tokens": 473.2,
+   "completion_tokens": 31.0,
+   "cost_usd": 1.987335e-05
+  },
+  "program": {
+   "questions": 1,
+   "median_seconds": 0.076,
+   "p90_seconds": 0.127,
+   "prompt_tokens": 473.2,
+   "completion_tokens": 31.0,
+   "cost_usd": 1.987335e-05
+  },
+  "ratio": {
+   "questions": 1.0,
+   "median_seconds": 0.95,
+   "cost_usd": 1.0
+  }
+ }
+}

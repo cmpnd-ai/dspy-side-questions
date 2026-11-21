@@ -1,0 +1,24 @@
+opspam: train 640, test 640; 10 questions; metric accuracy
+  plain             0.573   vs plain +0.000 [+0.000, +0.000]
+  plain_refit       0.658   vs plain +0.084 [+0.037, +0.130]
+  angles            0.552   vs plain -0.022 [-0.039, -0.006]
+  angles_refit      0.634   vs plain +0.061 [+0.012, +0.109]
+  angles_dir        0.650   vs plain +0.077 [+0.050, +0.105]
+  angles_dir_refit  0.744   vs plain +0.170 [+0.120, +0.217]
+  program           0.794   vs plain +0.220 [+0.172, +0.264]
+  cost angles       1 questions  tokens in 623 -> 829  1.33x cost  1.05x time
+  cost angles_dir   1 questions  tokens in 623 -> 919  1.48x cost  0.99x time
+  cost program     11 questions  tokens in 623 -> 1421  2.28x cost  1.04x time
+Decide whether an online hotel review is a genuine guest review or a fake one.
+
+Consider these questions about the item when you answer:
+- Does `review` give an unfavorable overall assessment of the hotel? (A yes points toward Deceptive.)
+- Does `review` identify a specific booking channel or rewards program used to arrange the stay? (A yes points toward Truthful.)
+- Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else? (A yes points toward Truthful.)
+- Does `review` acknowledge a concrete feature that goes against its overall verdict? (A yes points toward Truthful.)
+- Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next? (A yes points toward Deceptive.)
+- Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location? (A yes points toward Deceptive.)
+- Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size? (A yes points toward Deceptive.)
+- Does `review` use a compressed, conversational writing style resembling a quick personal message? (A yes points toward Truthful.)
+- Does `review` compare this experience with the author's own previous hotel experiences? (A yes points toward Truthful.)
+- Is the way hotel employees treated the reviewer a central subject of `review`? (A yes points toward Truthful.)

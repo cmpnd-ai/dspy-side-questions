@@ -1,0 +1,78 @@
+{
+ "benchmark": "opspam",
+ "arm": "flex",
+ "program_name": "opspam-gepa-flex-smoke",
+ "train": 20,
+ "val": 5,
+ "test": 5,
+ "plain": {
+  "accuracy": 0.0,
+  "per_field": {
+   "verdict": 0.0
+  },
+  "predictions": [
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   }
+  ]
+ },
+ "gepa": {
+  "accuracy": 1.0,
+  "per_field": {
+   "verdict": 1.0
+  },
+  "predictions": [
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   }
+  ],
+  "optimization": {
+   "seconds": 30,
+   "teacher_calls": 1,
+   "teacher_cost_usd": 0.0386235,
+   "jev_cost_usd": 0.0
+  },
+  "program": "class ReviewAuthenticity(dspy.Signature):\n    \"\"\"Classify the authorship of a hotel review, not whether its complaints are\n    reasonable. Both genuine and fabricated reviews can be negative, detailed,\n    grammatically imperfect, emotionally expressive, or balanced.\n\n    Distinguish remembered experience from a plausible composition about a hotel.\n    Fabricated reviews often build a self-contained story around expectations,\n    disappointment, and a concluding recommendation. They may introduce a trip\n    occasion, describe generic hotel failures, and repeatedly contrast the price\n    or reputation with poor service. A short inventory of stock complaints can\n    serve the same purpose as a long dramatic narrative.\n\n    Do not treat first-person narration, exact prices, waiting times, room types,\n    quoted conversations, sensory descriptions, or a concession that something\n    was nice as verification. These are easy to invent. Even an ordinary,\n    internally consistent complaint can be fabricated; implausibility is not\n    required.\n\n    Favor genuine authorship when details feel incidentally remembered and\n    constrain the account: distinctive physical layout, practical hotel\n    procedures, contextual comparisons, qualified observations, or particular\n    interactions whose consequences are explained rather than merely asserted.\n    Evaluate how details fit together, not their quantity. Genuine reviews may\n    also be brief or angry, and a real guest can experience several failures.\n    Neither sentiment nor any single stylistic feature determines the label.\n    Use the overall balance of grounded observation versus generic,\n    rhetorically assembled experience. Do not assume the review is genuine\n    simply because the described events could have happened.\n    \"\"\"\n\n    review: str = dspy.InputField(desc=\"The hotel review whose authorship is being assessed.\")\n    verdict: Choice[\n        ('Deceptive', 'Fabricated by someone who did not stay at the hotel.'),\n        ('Truthful', 'Written by a real guest about an actual stay.')\n    ] = dspy.OutputField(\n        desc=\"Which origin better explains the writing: Deceptive, a composed account using plausible hotel experiences and complaints, or Truthful, a report grounded in a particular guest's remembered stay? Assess authorship rather than accepting narrated incidents as evidence that they happened.\"\n    )\n\n\nclass StringSignatureModule(dspy.Module):\n    def __init__(self):\n        super().__init__()\n        self.predict = dspy.Predict(ReviewAuthenticity)\n\n    def forward(self, **inputs):\n        result = self.predict(review=inputs[\"review\"])\n        return dspy.Prediction(verdict=result.verdict)"
+ },
+ "gepa_reanchor": {
+  "error": "ValueError: The student must contain at least one Predict with a decision output."
+ },
+ "inference": {
+  "plain": {
+   "calls": 4,
+   "median_seconds": 0.47919500048737973,
+   "cost_usd": 2.4569999999999997e-05,
+   "jev_calls_per_call": 1.0
+  },
+  "gepa": {
+   "calls": 4,
+   "median_seconds": 0.44836064556147903,
+   "cost_usd": 3.8892e-05,
+   "jev_calls_per_call": 1.0
+  }
+ }
+}

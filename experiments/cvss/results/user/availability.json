@@ -1,0 +1,1198 @@
+{
+ "metric": "availability",
+ "report": {
+  "chosen": "side_questions",
+  "check": {
+   "examples": 100,
+   "student": 0.69,
+   "refit_core_only": 0.83,
+   "side_questions": 0.89,
+   "metric": "mean of metric"
+  },
+  "questions": [
+   {
+    "name": "native_execution",
+    "instructions": "Does `description` identify the ability to execute attacker-controlled code or operating-system commands on the affected host?",
+    "true": "Include command injection, native code execution, kernel code execution, and file uploads explicitly described as enabling remote code execution.",
+    "false": "Browser JavaScript, HTML injection, and SQL queries alone do not count."
+   },
+   {
+    "name": "memory_safety_fault",
+    "instructions": "Does `description` identify an invalid memory access or memory-corruption flaw?",
+    "true": "Include buffer overflows, out-of-bounds accesses, use-after-free, double free, and type confusion.",
+    "false": "A side channel or disclosure of uninitialized data alone does not count as an invalid memory access or memory-corruption flaw."
+   },
+   {
+    "name": "database_injection",
+    "instructions": "Does `description` identify SQL injection as the vulnerability?",
+    "true": "",
+    "false": ""
+   },
+   {
+    "name": "privilege_escalation",
+    "instructions": "Does `description` identify escalation of privilege as a possible result of exploitation?",
+    "true": "Include becoming an administrator or gaining higher execution privileges.",
+    "false": "Merely requiring administrator or System privileges to attempt exploitation does not itself count as gaining privileges."
+   },
+   {
+    "name": "authentication_compromise",
+    "instructions": "Does `description` identify a weakness in authentication that allows an attacker to act as another user or access protected services?",
+    "true": "Include failed token validation, authentication bypass, and exposed or hard-coded authentication credentials or secrets.",
+    "false": "A permission-check failure alone, without an authentication weakness, does not count."
+   },
+   {
+    "name": "request_forgery",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitation method?",
+    "true": "Include CSRF mentioned as an alternative route to exploiting another flaw.",
+    "false": ""
+   },
+   {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` identify injection of script or HTML that executes in a user's browser?",
+    "true": "Include stored and reflected cross-site scripting, even when the script can perform actions using the victim's account.",
+    "false": "Code executed by the server or operating system is a different property."
+   },
+   {
+    "name": "information_exposure",
+    "instructions": "Does `description` identify reading or revealing protected information as a result of exploitation?",
+    "true": "Include sensitive database contents, arbitrary file reads, leaked memory, and responses that reveal internal information.",
+    "false": "Unauthorized access to an account alone does not count unless information exposure is also described."
+   }
+  ],
+  "weights": [
+   2.571642102315156,
+   2.030366270279507,
+   1.9173469627391329,
+   2.173057091559725,
+   0.6617081851878426,
+   1.5905333197592952,
+   4.006999424083382,
+   1.962897233297768
+  ],
+  "accepted_candidates": 3,
+  "val_scores": [
+   0.85,
+   0.93,
+   0.89,
+   0.9
+  ],
+  "decision_calls": 2200
+ },
+ "returned": "SideQuestion",
+ "seconds": 105,
+ "accuracy": {
+  "student": 0.7428571428571429,
+  "program": 0.919047619047619
+ },
+ "macro_f1": {
+  "student": 0.5484922484922484,
+  "program": 0.6211092246745897
+ },
+ "ci": [
+  0.11892857142857134,
+  0.2333333333333334
+ ],
+ "teacher_usage": [
+  {},
+  {
+   "prompt_tokens": 12778,
+   "completion_tokens": 1622,
+   "total_tokens": 14400,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 11141
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 330
+   }
+  },
+  {
+   "prompt_tokens": 23169,
+   "completion_tokens": 1578,
+   "total_tokens": 24747,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 21532
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 218
+   }
+  }
+ ],
+ "test": [
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "L",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "L",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "L",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "L",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "L",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "L",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "L",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "H",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "H",
+   "student": "H",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "H",
+   "student": "N",
+   "program": "H"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  }
+ ],
+ "cost": {
+  "calls": 40,
+  "student": {
+   "questions": 1,
+   "median_seconds": 0.069,
+   "p90_seconds": 0.127,
+   "prompt_tokens": 469.2,
+   "completion_tokens": 38.0,
+   "cost_usd": 1.970535e-05
+  },
+  "program": {
+   "questions": 9,
+   "median_seconds": 0.079,
+   "p90_seconds": 0.134,
+   "prompt_tokens": 999.2,
+   "completion_tokens": 193.0,
+   "cost_usd": 4.1965350000000006e-05
+  },
+  "ratio": {
+   "questions": 9.0,
+   "median_seconds": 1.14,
+   "cost_usd": 2.13
+  }
+ }
+}

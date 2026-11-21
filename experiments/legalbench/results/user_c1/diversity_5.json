@@ -1,0 +1,537 @@
+{
+ "task": "diversity_5",
+ "report": {
+  "chosen": "refit_core_only",
+  "check": {
+   "examples": 33,
+   "student": 0.8787878787878788,
+   "refit_core_only": 1.0,
+   "side_questions": null,
+   "metric": "mean of metric"
+  },
+  "questions": [],
+  "weights": [],
+  "accepted_candidates": 0,
+  "val_scores": [
+   0.9696969696969697
+  ],
+  "decision_calls": 330
+ },
+ "returned": "SideQuestion",
+ "seconds": 1,
+ "teacher_usage": [
+  {}
+ ],
+ "test": [
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  }
+ ]
+}

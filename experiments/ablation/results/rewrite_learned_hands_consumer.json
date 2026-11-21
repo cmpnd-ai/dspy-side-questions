@@ -1,0 +1,98 @@
+{
+ "task": "learned_hands_consumer",
+ "metric": "accuracy",
+ "core_question": "Does the post discuss issues people face regarding money, insurance, consumer goods and contracts, taxes, and small claims about quality of service?",
+ "new_core_question": "Does the post concern money, insurance, taxes, consumer goods or contracts, or small claims about service quality\u2014including financial accounts, loans, investments, credit reports, bankruptcy or debt collection; business communications with customers; purchase deposits, cancellations or refunds; or money one private individual should return to another\u2014rather than primarily a residential rental or shared household expense dispute, billing or account setup with a household water/sewer/electricity/gas/trash provider, protection against identity misuse, or driving and parking enforcement? Treat telephone, internet and television subscriptions, vacation bookings, vehicle purchases, defects, repairs and insurance payments as potentially included consumer issues, not as excluded utility, rental or traffic matters. Answer Yes or No.",
+ "side_questions": [
+  "- Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses? (A yes points toward No; weight 1.96.)",
+  "    Yes if: Includes rent, security deposits, rental repairs, lease renewal or termination, eviction, and utility expenses shared with other occupants.",
+  "    No if: A vacation booking or a dispute about ownership of a home alone does not count.",
+  "- Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider? (A yes points toward No; weight 1.23.)",
+  "    Yes if: Includes back-billing, startup charges, and threatened disconnection by these providers.",
+  "    No if: Telephone, internet, and television subscriptions do not count.",
+  "- Does `text` ask how to protect someone against misuse of their identity or personal identifying information? (A yes points toward No; weight 1.10.)",
+  "    Yes if: Includes concern that someone may use a Social Security number to open accounts, and requests for preventive credit alerts or freezes.",
+  "    No if: An ordinary disagreement over an acknowledged loan or authorized account transaction does not count.",
+  "- Does `text` seek help with enforcement of rules about driving or parking a vehicle? (A yes points toward No; weight 1.06.)",
+  "    Yes if: Includes towing, wheel clamps, parking permits, traffic citations, and restrictions on a driver's license, including enforcement by private parking operators.",
+  "    No if: Vehicle purchases, mechanical defects, repair bills, and insurance payments alone do not count.",
+  "- Does `text` seek help with a financial account, loan, investment, or collection of a financial debt? (A yes points toward Yes; weight 1.05.)",
+  "    Yes if: Includes credit cards, student loans, banking, investment funds, credit reports, bankruptcy, and debt collectors.",
+  "    No if: An unpaid purchase price, rent payment, or wage alone does not count as a financial account or loan.",
+  "- Does `text` question how a business handles communications with its customers? (A yes points toward Yes; weight 1.04.)",
+  "    Yes if: Includes customer-service calls, recording conversations, responses to complaints, and information given about customer accounts.",
+  "    No if: Communications solely between an employer and employee or a landlord and residential tenant do not count.",
+  "- Does `text` ask about returning money already paid in connection with a purchase or agreement? (A yes points toward Yes; weight 0.69.)",
+  "    Yes if: Includes deposits, cancellation refunds, disputed deductions from a refund, and whether accepting a partial refund settles the dispute.",
+  "    No if: A request to pay an outstanding bill or compensate a new injury alone does not count.",
+  "- Does `text` describe one private individual being asked to return money that belongs to another individual? (A yes points toward Yes; weight 0.34.)",
+  "    Yes if: Includes personal loans, mistaken transfers, duplicate payments, and money taken from a shared payment account.",
+  "    No if: Rent owed to a landlord, employment wages, and child or spousal support alone do not count."
+ ],
+ "arms": {
+  "plain": {
+   "score": 0.7254901960784313,
+   "vs_plain_refit": -0.0490196078431373,
+   "ci": [
+    -0.1568627450980392,
+    0.05882352941176472
+   ]
+  },
+  "plain_refit": {
+   "score": 0.7745098039215687,
+   "vs_plain_refit": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "rewritten": {
+   "score": 0.8529411764705882,
+   "vs_plain_refit": 0.07843137254901955,
+   "ci": [
+    -0.019607843137254943,
+    0.17647058823529416
+   ]
+  },
+  "rewritten_refit": {
+   "score": 0.8627450980392157,
+   "vs_plain_refit": 0.08823529411764708,
+   "ci": [
+    -0.009803921568627416,
+    0.18627450980392146
+   ]
+  },
+  "program": {
+   "score": 0.9019607843137255,
+   "vs_plain_refit": 0.12745098039215685,
+   "ci": [
+    0.0490196078431373,
+    0.20588235294117652
+   ]
+  }
+ },
+ "cost": {
+  "calls": 40,
+  "student": {
+   "questions": 1,
+   "median_seconds": 0.07,
+   "p90_seconds": 0.109,
+   "prompt_tokens": 652.6,
+   "completion_tokens": 31.0,
+   "cost_usd": 2.74113e-05
+  },
+  "program": {
+   "questions": 1,
+   "median_seconds": 0.073,
+   "p90_seconds": 0.126,
+   "prompt_tokens": 771.6,
+   "completion_tokens": 31.0,
+   "cost_usd": 3.2409299999999995e-05
+  },
+  "ratio": {
+   "questions": 1.0,
+   "median_seconds": 1.04,
+   "cost_usd": 1.18
+  }
+ }
+}

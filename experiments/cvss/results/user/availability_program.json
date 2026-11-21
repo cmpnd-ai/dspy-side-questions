@@ -1,0 +1,194 @@
+{
+  "questions": [
+    {
+      "name": "native_execution",
+      "instructions": "Does `description` identify the ability to execute attacker-controlled code or operating-system commands on the affected host?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include command injection, native code execution, kernel code execution, and file uploads explicitly described as enabling remote code execution.",
+        "false": "Browser JavaScript, HTML injection, and SQL queries alone do not count."
+      }
+    },
+    {
+      "name": "memory_safety_fault",
+      "instructions": "Does `description` identify an invalid memory access or memory-corruption flaw?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include buffer overflows, out-of-bounds accesses, use-after-free, double free, and type confusion.",
+        "false": "A side channel or disclosure of uninitialized data alone does not count as an invalid memory access or memory-corruption flaw."
+      }
+    },
+    {
+      "name": "database_injection",
+      "instructions": "Does `description` identify SQL injection as the vulnerability?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "privilege_escalation",
+      "instructions": "Does `description` identify escalation of privilege as a possible result of exploitation?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include becoming an administrator or gaining higher execution privileges.",
+        "false": "Merely requiring administrator or System privileges to attempt exploitation does not itself count as gaining privileges."
+      }
+    },
+    {
+      "name": "authentication_compromise",
+      "instructions": "Does `description` identify a weakness in authentication that allows an attacker to act as another user or access protected services?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include failed token validation, authentication bypass, and exposed or hard-coded authentication credentials or secrets.",
+        "false": "A permission-check failure alone, without an authentication weakness, does not count."
+      }
+    },
+    {
+      "name": "request_forgery",
+      "instructions": "Does `description` identify cross-site request forgery as an exploitation method?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include CSRF mentioned as an alternative route to exploiting another flaw."
+      }
+    },
+    {
+      "name": "browser_script_injection",
+      "instructions": "Does `description` identify injection of script or HTML that executes in a user's browser?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include stored and reflected cross-site scripting, even when the script can perform actions using the victim's account.",
+        "false": "Code executed by the server or operating system is a different property."
+      }
+    },
+    {
+      "name": "information_exposure",
+      "instructions": "Does `description` identify reading or revealing protected information as a result of exploitation?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include sensitive database contents, arbitrary file reads, leaked memory, and responses that reveal internal information.",
+        "false": "Unauthorized access to an account alone does not count unless information exposure is also described."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.0,
+        0.0,
+        -0.08183550846219866,
+        0.0,
+        0.0,
+        0.0,
+        -0.2509282544860139,
+        0.0,
+        0.0,
+        4.006999424083382,
+        1.962897233297768
+      ],
+      [
+        0.0,
+        0.9066333938501199,
+        0.087251339130933,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.7508014227504456,
+        0.0,
+        0.0,
+        2.571642102315156,
+        2.030366270279507,
+        1.9173469627391329,
+        2.173057091559725,
+        0.6617081851878426,
+        1.5905333197592952,
+        -1.2288930735332622,
+        0.0
+      ]
+    ],
+    "intercept": [
+      0.6100706454292009,
+      -0.6686247156235388,
+      0.05855407019469368
+    ],
+    "n_core": 3,
+    "n_side": 8,
+    "n_levels": 0,
+    "knots": []
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the CVSS v3.1 base metrics of a software vulnerability from its description.",
+      "fields": [
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "Availability:",
+          "description": "How much can the attacker disrupt the availability of the component?"
+        },
+        {
+          "prefix": "Native Execution:",
+          "description": "Does `description` identify the ability to execute attacker-controlled code or operating-system commands on the affected host?"
+        },
+        {
+          "prefix": "Memory Safety Fault:",
+          "description": "Does `description` identify an invalid memory access or memory-corruption flaw?"
+        },
+        {
+          "prefix": "Database Injection:",
+          "description": "Does `description` identify SQL injection as the vulnerability?"
+        },
+        {
+          "prefix": "Privilege Escalation:",
+          "description": "Does `description` identify escalation of privilege as a possible result of exploitation?"
+        },
+        {
+          "prefix": "Authentication Compromise:",
+          "description": "Does `description` identify a weakness in authentication that allows an attacker to act as another user or access protected services?"
+        },
+        {
+          "prefix": "Request Forgery:",
+          "description": "Does `description` identify cross-site request forgery as an exploitation method?"
+        },
+        {
+          "prefix": "Browser Script Injection:",
+          "description": "Does `description` identify injection of script or HTML that executes in a user's browser?"
+        },
+        {
+          "prefix": "Information Exposure:",
+          "description": "Does `description` identify reading or revealing protected information as a result of exploitation?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

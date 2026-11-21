@@ -1,0 +1,210 @@
+Iteration 0: Base program full valset score: 0.605 over 200 / 200 examples
+Iteration 1: Selected program 0 score: 0.605
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "source_material",
+    "instructions": "Does `prompt` supply source material for the response to summarize, rewrite, reorganize, or answer questions about?",
+    "true": "The prompt includes the material to be processed, such as a passage, facts, review, or social media post.",
+    "false": "The prompt requests an answer or composition without supplying source material."
+  },
+  {
+    "name": "creative_composition",
+    "instructions": "Does `prompt` ask for imaginative writing, such as a story, poem, fictional conversation, or performance in a character's voice?",
+    "true": "Include requests to transform supplied material into an imaginative scene or character voice.",
+    "false": "Ordinary summaries, informational explanations, and factual questions fall here."
+  },
+  {
+    "name": "borrowed_wording",
+    "instructions": "Does `response` reuse whole clauses or sentences from source material in `prompt` with only small changes?",
+    "true": "Substantial phrasing is carried over; repeating names or necessary technical terms alone does not qualify.",
+    "false": "The response substantially rephrases the material, or the prompt supplies no source material."
+  },
+  {
+    "name": "source_tracking_paraphrase",
+    "instructions": "Does `response` follow a supplied passage closely from point to point while replacing its wording with more elaborate expressions?",
+    "true": "The response reads like a sentence-by-sentence or passage-by-passage stylistic recasting.",
+    "false": "The response selects and reorganizes ideas, mainly copies the wording, or has no supplied passage to recast."
+  },
+  {
+    "name": "awkward_expression",
+    "instructions": "Does `response` contain any conspicuously awkward grammar or word choice?",
+    "true": "Include strained sentence construction, mismatched words, or an expression that sounds accidentally malformed. Unusual creative imagery alone does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "repeated_ideas",
+    "instructions": "Does `response` repeat an idea after that idea has already been clearly stated?",
+    "true": "Include redundant explanations and repeated narrative reactions. A requested refrain or repetition of a necessary name alone does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "generic_closing",
+    "instructions": "Does `response` end with a broad takeaway, reassurance, or uplifting reflection?",
+    "true": "The ending generalizes the answer into a lesson, encouragement, or positive reflection, rather than simply providing the final requested fact or event.",
+    "false": ""
+  },
+  {
+    "name": "distinctive_added_details",
+    "instructions": "Does `response` introduce concrete details that give the writing a distinctive individual flavor beyond what `prompt` supplies?",
+    "true": "Examples include a particular physical observation, an unexpected joke, a revealing character habit, or an unusual invented title. Generic descriptive adjectives alone do not qualify.",
+    "false": ""
+  },
+  {
+    "name": "direct_extraction",
+    "instructions": "Is `response` a compact factual answer that directly retrieves information from material supplied in `prompt`?",
+    "true": "The response mainly gives the requested fact or facts, rather than summarizing the passage generally or adding an explanation.",
+    "false": ""
+  },
+  {
+    "name": "source_relationship_error",
+    "instructions": "Does `response` change a relationship explicitly stated in source material supplied in `prompt`?",
+    "true": "Include assigning a role to the wrong person, reversing someone's position, or presenting a cost as a saving. Merely omitting a detail does not qualify.",
+    "false": "The stated relationships are preserved, or the prompt supplies no source material."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 30.0 -> 32.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.63.
+Iteration 1: Valset score for new program: 0.63 (coverage 200 / 200)
+Iteration 1: Val aggregate for new program: 0.63
+Iteration 1: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 0.0, 16: 0.0, 17: 1.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 0.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 0.0, 33: 1.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 0.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 0.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 0.0, 49: 1.0, 50: 0.0, 51: 0.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 0.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 0.0, 66: 0.0, 67: 1.0, 68: 1.0, 69: 0.0, 70: 0.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 0.0, 81: 1.0, 82: 1.0, 83: 0.0, 84: 1.0, 85: 0.0, 86: 1.0, 87: 1.0, 88: 0.0, 89: 0.0, 90: 1.0, 91: 0.0, 92: 0.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0, 100: 1.0, 101: 1.0, 102: 0.0, 103: 0.0, 104: 1.0, 105: 1.0, 106: 1.0, 107: 1.0, 108: 0.0, 109: 1.0, 110: 1.0, 111: 0.0, 112: 1.0, 113: 0.0, 114: 1.0, 115: 0.0, 116: 0.0, 117: 1.0, 118: 0.0, 119: 0.0, 120: 0.0, 121: 1.0, 122: 1.0, 123: 0.0, 124: 1.0, 125: 0.0, 126: 1.0, 127: 0.0, 128: 1.0, 129: 0.0, 130: 1.0, 131: 0.0, 132: 0.0, 133: 1.0, 134: 1.0, 135: 0.0, 136: 1.0, 137: 1.0, 138: 0.0, 139: 1.0, 140: 1.0, 141: 1.0, 142: 1.0, 143: 1.0, 144: 0.0, 145: 1.0, 146: 0.0, 147: 0.0, 148: 1.0, 149: 1.0, 150: 1.0, 151: 1.0, 152: 0.0, 153: 0.0, 154: 0.0, 155: 0.0, 156: 1.0, 157: 1.0, 158: 1.0, 159: 1.0, 160: 1.0, 161: 1.0, 162: 1.0, 163: 0.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 1.0, 168: 0.0, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 1.0, 174: 0.0, 175: 1.0, 176: 1.0, 177: 1.0, 178: 0.0, 179: 1.0, 180: 1.0, 181: 1.0, 182: 1.0, 183: 0.0, 184: 1.0, 185: 1.0, 186: 0.0, 187: 0.0, 188: 0.0, 189: 1.0, 190: 0.0, 191: 0.0, 192: 1.0, 193: 1.0, 194: 1.0, 195: 1.0, 196: 0.0, 197: 0.0, 198: 1.0, 199: 1.0}
+Iteration 1: New valset pareto front scores: {0: 0.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 0.0, 17: 1.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 0.0, 33: 1.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 0.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 0.0, 49: 1.0, 50: 0.0, 51: 0.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 0.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 0.0, 66: 0.0, 67: 1.0, 68: 1.0, 69: 0.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 0.0, 81: 1.0, 82: 1.0, 83: 0.0, 84: 1.0, 85: 0.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 0.0, 90: 1.0, 91: 0.0, 92: 0.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0, 100: 1.0, 101: 1.0, 102: 0.0, 103: 0.0, 104: 1.0, 105: 1.0, 106: 1.0, 107: 1.0, 108: 0.0, 109: 1.0, 110: 1.0, 111: 0.0, 112: 1.0, 113: 0.0, 114: 1.0, 115: 1.0, 116: 0.0, 117: 1.0, 118: 0.0, 119: 0.0, 120: 0.0, 121: 1.0, 122: 1.0, 123: 0.0, 124: 1.0, 125: 0.0, 126: 1.0, 127: 0.0, 128: 1.0, 129: 0.0, 130: 1.0, 131: 0.0, 132: 0.0, 133: 1.0, 134: 1.0, 135: 0.0, 136: 1.0, 137: 1.0, 138: 0.0, 139: 1.0, 140: 1.0, 141: 1.0, 142: 1.0, 143: 1.0, 144: 0.0, 145: 1.0, 146: 1.0, 147: 1.0, 148: 1.0, 149: 1.0, 150: 1.0, 151: 1.0, 152: 1.0, 153: 0.0, 154: 0.0, 155: 0.0, 156: 1.0, 157: 1.0, 158: 1.0, 159: 1.0, 160: 1.0, 161: 1.0, 162: 1.0, 163: 0.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 1.0, 168: 0.0, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 1.0, 174: 0.0, 175: 1.0, 176: 1.0, 177: 1.0, 178: 1.0, 179: 1.0, 180: 1.0, 181: 1.0, 182: 1.0, 183: 0.0, 184: 1.0, 185: 1.0, 186: 0.0, 187: 0.0, 188: 0.0, 189: 1.0, 190: 0.0, 191: 0.0, 192: 1.0, 193: 1.0, 194: 1.0, 195: 1.0, 196: 1.0, 197: 0.0, 198: 1.0, 199: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.695
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0}, 2: {1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {0, 1}, 11: {0, 1}, 12: {0, 1}, 13: {0, 1}, 14: {0, 1}, 15: {0}, 16: {0, 1}, 17: {0, 1}, 18: {0, 1}, 19: {0, 1}, 20: {0, 1}, 21: {0, 1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {0, 1}, 26: {1}, 27: {0}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {0, 1}, 36: {0, 1}, 37: {0, 1}, 38: {0}, 39: {0, 1}, 40: {0, 1}, 41: {0, 1}, 42: {0, 1}, 43: {0, 1}, 44: {0, 1}, 45: {0, 1}, 46: {0, 1}, 47: {0, 1}, 48: {0, 1}, 49: {0, 1}, 50: {0, 1}, 51: {0, 1}, 52: {0, 1}, 53: {1}, 54: {1}, 55: {0, 1}, 56: {1}, 57: {0, 1}, 58: {1}, 59: {0, 1}, 60: {0, 1}, 61: {0, 1}, 62: {0, 1}, 63: {0, 1}, 64: {0, 1}, 65: {0, 1}, 66: {0, 1}, 67: {1}, 68: {1}, 69: {0, 1}, 70: {0}, 71: {0, 1}, 72: {0, 1}, 73: {0}, 74: {1}, 75: {0, 1}, 76: {0, 1}, 77: {0, 1}, 78: {0, 1}, 79: {0, 1}, 80: {0, 1}, 81: {0, 1}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0, 1}, 86: {0, 1}, 87: {0, 1}, 88: {0}, 89: {0, 1}, 90: {0, 1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {0, 1}, 95: {0, 1}, 96: {1}, 97: {0, 1}, 98: {0, 1}, 99: {0, 1}, 100: {0, 1}, 101: {0, 1}, 102: {0, 1}, 103: {0, 1}, 104: {0, 1}, 105: {0, 1}, 106: {0, 1}, 107: {0, 1}, 108: {0, 1}, 109: {0, 1}, 110: {0, 1}, 111: {0, 1}, 112: {0, 1}, 113: {0, 1}, 114: {0, 1}, 115: {0}, 116: {0, 1}, 117: {0, 1}, 118: {0, 1}, 119: {0, 1}, 120: {0, 1}, 121: {0, 1}, 122: {0, 1}, 123: {0, 1}, 124: {0, 1}, 125: {0, 1}, 126: {1}, 127: {0, 1}, 128: {0, 1}, 129: {0, 1}, 130: {0, 1}, 131: {0, 1}, 132: {0, 1}, 133: {0, 1}, 134: {1}, 135: {0, 1}, 136: {0, 1}, 137: {0, 1}, 138: {0, 1}, 139: {0, 1}, 140: {0, 1}, 141: {0, 1}, 142: {0, 1}, 143: {1}, 144: {0, 1}, 145: {0, 1}, 146: {0}, 147: {0}, 148: {0, 1}, 149: {1}, 150: {0, 1}, 151: {0, 1}, 152: {0}, 153: {0, 1}, 154: {0, 1}, 155: {0, 1}, 156: {0, 1}, 157: {0, 1}, 158: {0, 1}, 159: {0, 1}, 160: {0, 1}, 161: {0, 1}, 162: {0, 1}, 163: {0, 1}, 164: {0, 1}, 165: {0, 1}, 166: {0, 1}, 167: {0, 1}, 168: {0, 1}, 169: {0, 1}, 170: {1}, 171: {0, 1}, 172: {0, 1}, 173: {1}, 174: {0, 1}, 175: {0, 1}, 176: {0, 1}, 177: {0, 1}, 178: {0}, 179: {0, 1}, 180: {1}, 181: {1}, 182: {0, 1}, 183: {0, 1}, 184: {0, 1}, 185: {0, 1}, 186: {0, 1}, 187: {0, 1}, 188: {0, 1}, 189: {0, 1}, 190: {0, 1}, 191: {0, 1}, 192: {0, 1}, 193: {0, 1}, 194: {0, 1}, 195: {0, 1}, 196: {0}, 197: {0, 1}, 198: {0, 1}, 199: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 0.63
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.63
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 0.63
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "creative_composition",
+    "instructions": "Does `prompt` ask for imaginative writing, such as a story, poem, fictional conversation, or performance in a character's voice?",
+    "true": "Include requests to transform supplied material into an imaginative scene or character voice.",
+    "false": "Ordinary summaries, informational explanations, and factual questions fall here."
+  },
+  {
+    "name": "source_tracking_paraphrase",
+    "instructions": "Does `response` follow a supplied passage closely from point to point while replacing its wording with more elaborate expressions?",
+    "true": "The response reads like a sentence-by-sentence or passage-by-passage stylistic recasting.",
+    "false": "The response selects and reorganizes ideas, mainly copies the wording, or has no supplied passage to recast."
+  },
+  {
+    "name": "awkward_expression",
+    "instructions": "Does `response` contain any conspicuously awkward grammar or word choice?",
+    "true": "Include strained sentence construction, mismatched words, or an expression that sounds accidentally malformed. Unusual creative imagery alone does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "repeated_ideas",
+    "instructions": "Does `response` repeat an idea after that idea has already been clearly stated?",
+    "true": "Include redundant explanations and repeated narrative reactions. A requested refrain or repetition of a necessary name alone does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "distinctive_added_details",
+    "instructions": "Does `response` introduce concrete details that give the writing a distinctive individual flavor beyond what `prompt` supplies?",
+    "true": "Examples include a particular physical observation, an unexpected joke, a revealing character habit, or an unusual invented title. Generic descriptive adjectives alone do not qualify.",
+    "false": ""
+  },
+  {
+    "name": "source_fact_distortion",
+    "instructions": "Does `response` misrepresent any factual detail explicitly supplied in `prompt`?",
+    "true": "Include incorrect attribution, changed events, and altered factual relationships. Judge against the supplied text rather than outside knowledge.",
+    "false": "Omissions, explicitly requested fictional changes, and requested reversals of opinion or sentiment do not qualify. Answer no when the prompt supplies no relevant facts."
+  },
+  {
+    "name": "reference_style",
+    "instructions": "Does `response` present its answer in an impersonal, reference-book style?",
+    "true": "The response states facts, definitions, or explanations in a neutral expository voice. Even a brief factual sentence can qualify.",
+    "false": "Personal reactions, fictional scenes, letters, and conversational advice do not qualify merely because they contain facts."
+  },
+  {
+    "name": "surface_editing_errors",
+    "instructions": "Does `response` contain any visible spelling, punctuation, or formatting slips?",
+    "true": "Include misspellings, missing spaces, accidentally repeated letters, unmatched formatting markers, or inconsistent list punctuation. Deliberate informal spelling and poetic line breaks do not qualify.",
+    "false": "Awkward meaning or grammar alone does not qualify."
+  },
+  {
+    "name": "reusable_template",
+    "instructions": "Does `response` use a generic organizational framework that could be reused for a different topic with small substitutions?",
+    "true": "Examples include an introductory restatement followed by uniformly developed sections and a recap, or a letter whose body consists largely of standard-purpose paragraphs.",
+    "false": "A greeting, numbered list, or other format requested by the prompt is not sufficient by itself."
+  },
+  {
+    "name": "stock_expressive_language",
+    "instructions": "Does `response` use stock expressive language to create emotion or atmosphere?",
+    "true": "Include familiar poetic imagery, ready-made expressions of peace or renewal, sweeping praise, and conventional statements about life's lessons.",
+    "false": "Plain factual prose and concrete sensory observations do not qualify merely because they are fluent or descriptive."
+  }
+]
+Iteration 2: New subsample score 35.0 is not better than old score 35.0, skipping
+Iteration 3: Selected program 1 score: 0.63
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "creative_composition",
+    "instructions": "Does `prompt` ask for imaginative writing, such as a story, poem, fictional conversation, or performance in a character's voice?",
+    "true": "Include requests to transform supplied material into an imaginative scene or character voice.",
+    "false": "Ordinary summaries, informational explanations, and factual questions fall here."
+  },
+  {
+    "name": "borrowed_wording",
+    "instructions": "Does `response` reuse whole clauses or sentences from source material in `prompt` with only small changes?",
+    "true": "Substantial phrasing is carried over; repeating names or necessary technical terms alone does not qualify.",
+    "false": "The response substantially rephrases the material, or the prompt supplies no source material."
+  },
+  {
+    "name": "source_tracking_paraphrase",
+    "instructions": "Does `response` follow a supplied passage closely from point to point while replacing its wording with more elaborate expressions?",
+    "true": "The response reads like a sentence-by-sentence or passage-by-passage stylistic recasting.",
+    "false": "The response selects and reorganizes ideas, mainly copies the wording, or has no supplied passage to recast."
+  },
+  {
+    "name": "awkward_expression",
+    "instructions": "Does `response` contain any conspicuously awkward grammar or word choice?",
+    "true": "Include strained sentence construction, mismatched words, or an expression that sounds accidentally malformed. Unusual creative imagery alone does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "repeated_ideas",
+    "instructions": "Does `response` repeat an idea after that idea has already been clearly stated?",
+    "true": "Include redundant explanations and repeated narrative reactions. A requested refrain or repetition of a necessary name alone does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "distinctive_added_details",
+    "instructions": "Does `response` introduce concrete details that give the writing a distinctive individual flavor beyond what `prompt` supplies?",
+    "true": "Examples include a particular physical observation, an unexpected joke, a revealing character habit, or an unusual invented title. Generic descriptive adjectives alone do not qualify.",
+    "false": ""
+  },
+  {
+    "name": "source_relationship_error",
+    "instructions": "Does `response` change a relationship explicitly stated in source material supplied in `prompt`?",
+    "true": "Include assigning a role to the wrong person, reversing someone's position, or presenting a cost as a saving. Merely omitting a detail does not qualify.",
+    "false": "The stated relationships are preserved, or the prompt supplies no source material."
+  },
+  {
+    "name": "unsupported_factual_additions",
+    "instructions": "Does `response` present any factual claim about the real world that goes beyond information supplied in `prompt`?",
+    "true": "Include added background facts, explanations, asserted consequences, and claims about the strength of evidence. The claim need not be false.",
+    "false": "Purely fictional inventions, ordinary greetings, and restatements of supplied information do not qualify."
+  },
+  {
+    "name": "content_instruction_mismatch",
+    "instructions": "Does `response` leave any explicit content request in `prompt` unfulfilled?",
+    "true": "Include an unanswered question, an omitted requested topic, or a missing requested character. A response cut off before completing the requested content also qualifies.",
+    "false": "Judge requested content rather than word limits, sentence counts, dates, or formatting."
+  },
+  {
+    "name": "mechanical_editing_slips",
+    "instructions": "Does `response` contain any visible spelling, capitalization, or punctuation error?",
+    "true": "Include misspelled names, accidental capitalization, mismatched quotation marks, and stray punctuation. Deliberate dialect, expressive typography, and unfamiliar technical terms alone do not qualify.",
+    "false": ""
+  }
+]
+Iteration 3: New subsample score 37.0 is not better than old score 37.0, skipping
+expert_edited: train 800, val 400, test 600; 153s; 3 teacher calls
+returned: SideQuestion (refit_core_only); check: {'examples': 200, 'student': 0.5, 'refit_core_only': 0.62, 'side_questions': 0.62, 'metric': 'mean of metric'}
+  student  test accuracy 0.502  {'Closed QA': 0.523, 'Generation': 0.5, 'Open QA': 0.5, 'Rewrite': 0.5, 'Summarize': 0.5}
+  program  test accuracy 0.610  {'Closed QA': 0.659, 'Generation': 0.669, 'Open QA': 0.575, 'Rewrite': 0.556, 'Summarize': 0.638}
+  program - student: +0.108 [+0.050, +0.167]

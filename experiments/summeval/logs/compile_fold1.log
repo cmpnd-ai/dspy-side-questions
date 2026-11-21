@@ -1,0 +1,217 @@
+Iteration 0: Base program full valset score: 0.9203192532589118 over 176 / 176 examples
+Iteration 1: Selected program 0 score: 0.9203192532589118
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "changed_actor",
+    "instructions": "Does `summary` assign an action to a different participant from the one identified in `document`?",
+    "true": "An explicit name, description, or grammatical subject changes who performed the action.",
+    "false": "Participants retain their source roles, even when names are shortened or omitted."
+  },
+  {
+    "name": "misleading_pronoun",
+    "instructions": "Does any pronoun in `summary` appear to refer to someone other than the person who performed the corresponding action in `document`?",
+    "true": "The summary's local wording points to the wrong antecedent, even if the intended participant can be guessed from the document.",
+    "false": "Pronouns have compatible antecedents, or the summary contains no personal pronouns."
+  },
+  {
+    "name": "altered_concrete_detail",
+    "instructions": "Does `summary` replace a concrete object, location, or instrument from `document` with something serving a different role?",
+    "true": "The replacement changes a factual relationship, such as the means used to perform an action or the place where it occurred.",
+    "false": "The wording uses a synonym, a broader compatible description, or preserves the original detail."
+  },
+  {
+    "name": "central_event_conflict",
+    "instructions": "Does `summary` describe the central event as happening differently from the account in `document`?",
+    "true": "The summary changes what occurred, how it occurred, or its outcome.",
+    "false": "The central event agrees with the document, including when the summary gives fewer details."
+  },
+  {
+    "name": "added_evaluation",
+    "instructions": "Does `summary` add an assessment of someone's performance, behavior, or emotional state that is absent from `document`?",
+    "true": "The assessment must be absent from the source; an assessment explicitly expressed in the document counts as supported.",
+    "false": "The assessments are source-backed, or the summary contains no such assessment."
+  },
+  {
+    "name": "changed_certainty",
+    "instructions": "Does `summary` present a claim more definitively than `document` presents it?",
+    "true": "For example, an allegation becomes an established act, a person's belief becomes an unqualified fact, or a proposed action becomes a completed action.",
+    "false": "The summary preserves the source's degree of commitment, including through compatible paraphrases."
+  },
+  {
+    "name": "broken_sentence_meaning",
+    "instructions": "Does `summary` contain a phrase whose literal meaning is semantically incoherent?",
+    "true": "The words form an implausible relationship between concepts, rather than merely exhibiting unusual punctuation, capitalization, or missing articles.",
+    "false": "The phrases express coherent relationships despite any surface writing errors."
+  },
+  {
+    "name": "source_matching_clauses",
+    "instructions": "Is `summary` composed mainly of clauses that also appear in `document` with essentially the same wording?",
+    "true": "Ignore capitalization, punctuation, spacing, and minor grammatical cleanup. Clauses appearing in captions count.",
+    "false": "Most of the summary is newly phrased or contains materially rewritten clauses."
+  },
+  {
+    "name": "compatible_compression",
+    "instructions": "Does `summary` express any source-backed statement in a shorter or more general form than `document`?",
+    "true": "The compression preserves the underlying claim. Omitting background or using a broader compatible description qualifies.",
+    "false": "Statements are reproduced at similar specificity, or the changed wording introduces a different claim."
+  },
+  {
+    "name": "unfinished_proposition",
+    "instructions": "Does `summary` contain a sentence that stops before completing the proposition it introduces?",
+    "true": "A required complement or conclusion is missing, leaving the asserted relationship unfinished.",
+    "false": "The propositions are complete, even if articles, context, or optional details are omitted."
+  }
+]
+Iteration 1: New subsample score 28.204568021559222 is not better than old score 28.269930564758706, skipping
+Iteration 2: Selected program 0 score: 0.9203192532589118
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "source_wording_retained",
+    "instructions": "Does `summary` primarily use clauses copied from `document`, with only small wording changes or omissions?",
+    "true": "Most of the summary retains the source's actual phrasing, rather than merely discussing the same topic.",
+    "false": ""
+  },
+  {
+    "name": "missing_reference",
+    "instructions": "Does `summary` contain a reference whose subject matter is identifiable in `document` but omitted from `summary`?",
+    "true": "Include references to claims, events, or people for which the summary leaves out the needed antecedent. An ordinary pronoun with a clear antecedent in the summary does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "repeated_information",
+    "instructions": "Does `summary` repeat the same factual information in separate clauses or sentences?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "damaged_sentence_structure",
+    "instructions": "Does `summary` contain a grammatically incomplete or broken sentence?",
+    "true": "Include unfinished clauses and awkwardly joined fragments. Ignore lowercasing, token spacing, and punctuation conventions alone.",
+    "false": ""
+  },
+  {
+    "name": "changed_participant_relationship",
+    "instructions": "Does `summary` assign an action or relationship to a different participant than `document` does?",
+    "true": "Include changing who did something, who received an action, or the person or organization targeted by an action. A shortened but still unambiguous name does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "strengthened_certainty",
+    "instructions": "Does `summary` present as established fact something that `document` presents only as an allegation, possibility, prediction, or opinion?",
+    "true": "A qualifying phrase elsewhere in the same summary passage can preserve the source's uncertainty.",
+    "false": ""
+  },
+  {
+    "name": "added_editorial_material",
+    "instructions": "Does `summary` add a reader-directed instruction or publication credit that is absent from `document`?",
+    "true": "Include added invitations to visit another publication or follow a link. Merely naming a publication already cited in the document does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "altered_event_status",
+    "instructions": "Does `summary` change the reported stage of an event from the stage described in `document`?",
+    "true": "Examples include presenting a proposed deal as completed, an expected appearance as having occurred, or a past event as an ongoing one. Ignore harmless tense variation that preserves the event's status.",
+    "false": ""
+  },
+  {
+    "name": "unsupported_descriptive_attribute",
+    "instructions": "Does `summary` give a person, place, or object a descriptive attribute that `document` does not support?",
+    "true": "Consider attributes such as occupation, nationality, physical features, condition, or location. Assess the meaning rather than spelling or formatting.",
+    "false": ""
+  },
+  {
+    "name": "changed_explanation",
+    "instructions": "Does `summary` give a reason or explanation for an event that differs from the explanation in `document`?",
+    "true": "Include inventing a motive or converting mere association into causation. A shortened explanation that preserves the source's meaning does not qualify.",
+    "false": ""
+  }
+]
+Iteration 2: Accepted candidate (subsample score 27.774221452713228 -> 27.833292079818655); running full eval.
+Iteration 2: Valset score for new program: 0.9202212950171234 (coverage 176 / 176)
+Iteration 2: Val aggregate for new program: 0.9202212950171234
+Iteration 2: Individual valset scores for new program: {0: 0.8147888589597747, 1: 0.8883608404677085, 2: 0.9974600667341749, 3: 0.9220741063410799, 4: 1.0, 5: 1.0, 6: 0.9988345712272351, 7: 1.0, 8: 0.8333333333333333, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.9706150484174363, 13: 0.9351544615065444, 14: 0.8525942437442986, 15: 1.0, 16: 0.5137024886869515, 17: 0.9975342151296993, 18: 0.9977120375781037, 19: 0.9986030992392058, 20: 0.9928579510682748, 21: 0.9978621876816919, 22: 0.985720303042747, 23: 1.0, 24: 0.32024481629651014, 25: 0.913044461248941, 26: 0.9957572083866203, 27: 0.9377524497375223, 28: 0.9987639421821065, 29: 0.979977823336908, 30: 0.793770953899057, 31: 0.8883530574611463, 32: 0.7434025905351527, 33: 0.9913934218181218, 34: 1.0, 35: 0.9914156630239919, 36: 1.0, 37: 0.9941227021426267, 38: 1.0, 39: 1.0, 40: 0.8480939845939525, 41: 0.9972704206394274, 42: 1.0, 43: 0.9987809063755907, 44: 1.0, 45: 0.9010788916689845, 46: 0.677354606316521, 47: 0.983746421885283, 48: 0.6684532387437264, 49: 0.6158815622716259, 50: 0.77871787525326, 51: 0.77871787525326, 52: 0.7968572110927, 53: 0.7815613316234302, 54: 0.77871787525326, 55: 1.0, 56: 0.9629584743165545, 57: 0.9372475450953683, 58: 0.77871787525326, 59: 0.8781694337158023, 60: 0.8750551483215773, 61: 0.278206678944548, 62: 0.9166666666666667, 63: 0.831093788661339, 64: 0.577984202650507, 65: 0.9678435013289899, 66: 0.9836282491630461, 67: 0.9829412331199661, 68: 0.9832948024429743, 69: 0.9761646356149003, 70: 0.9946763103407875, 71: 0.5702391083926113, 72: 0.5801211339703267, 73: 1.0, 74: 0.9779497214773716, 75: 0.9798757037122767, 76: 0.7326747043869691, 77: 1.0, 78: 0.9569856192070861, 79: 0.9909986933161017, 80: 0.8329695928141663, 81: 0.9529265970731103, 82: 0.9641816034303009, 83: 0.9650675744446967, 84: 0.9790825987411582, 85: 1.0, 86: 0.9794685435225651, 87: 0.9992913687411566, 88: 0.8333333333333333, 89: 1.0, 90: 0.963725663142983, 91: 0.9801296219195411, 92: 1.0, 93: 0.9645569826196522, 94: 0.9857449195935383, 95: 0.4943585746989918, 96: 0.9443178369634975, 97: 0.969375334861924, 98: 0.9520237402055975, 99: 0.9658881855668928, 100: 0.991683732215061, 101: 0.993189806032511, 102: 1.0, 103: 0.9987807766343285, 104: 0.687745035412847, 105: 0.8044829087611792, 106: 1.0, 107: 1.0, 108: 0.9134069125812174, 109: 0.9260429894054198, 110: 0.8937501333297185, 111: 0.9349175236617335, 112: 0.9134194616906429, 113: 0.9805558683856935, 114: 0.9831928558388345, 115: 0.9746392041493144, 116: 0.9895420502505322, 117: 0.9960965742727833, 118: 0.9703840507449311, 119: 1.0, 120: 0.97774935031632, 121: 0.9168736023343583, 122: 0.9705052918124227, 123: 0.9849906295312674, 124: 1.0, 125: 1.0, 126: 1.0, 127: 0.9982502649734103, 128: 0.953687665647781, 129: 1.0, 130: 1.0, 131: 1.0, 132: 0.4932675101431332, 133: 1.0, 134: 1.0, 135: 0.9996587011204712, 136: 1.0, 137: 0.9954486082288553, 138: 1.0, 139: 1.0, 140: 0.9974403093503997, 141: 0.9836552260169011, 142: 1.0, 143: 1.0, 144: 0.7945457272993235, 145: 0.6661075111527124, 146: 0.9983670994932451, 147: 0.9719818558280092, 148: 0.9828794848659078, 149: 0.9981833752665693, 150: 0.9898399102011437, 151: 0.9551508581239379, 152: 1.0, 153: 0.8336676339934984, 154: 0.9980960731532142, 155: 0.9983670994932451, 156: 0.9809187057781276, 157: 1.0, 158: 0.7005620229449713, 159: 0.5905816876450517, 160: 0.6274492611587802, 161: 1.0, 162: 1.0, 163: 1.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 0.9876331547875615, 168: 0.6168505561765731, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 0.9355896631271251, 174: 1.0, 175: 0.8184447937125312}
+Iteration 2: New valset pareto front scores: {0: 0.8785830089209847, 1: 0.8883608404677085, 2: 0.9974600667341749, 3: 0.9237628240677, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 0.8821264201190193, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.9706150484174363, 13: 0.9538140948097672, 14: 0.8938737269007725, 15: 1.0, 16: 0.5708225664235492, 17: 0.9975342151296993, 18: 1.0, 19: 0.9986030992392058, 20: 0.9929038425989667, 21: 1.0, 22: 0.985720303042747, 23: 1.0, 24: 0.32024481629651014, 25: 0.913044461248941, 26: 0.9957572083866203, 27: 0.982886752351611, 28: 0.9987639421821065, 29: 0.979977823336908, 30: 0.8344635242092862, 31: 0.9291774335764509, 32: 0.749053174498008, 33: 1.0, 34: 1.0, 35: 0.9979123877226446, 36: 1.0, 37: 0.9979123877226446, 38: 1.0, 39: 1.0, 40: 0.9769419776253516, 41: 0.9979123877226446, 42: 1.0, 43: 0.9987809063755907, 44: 1.0, 45: 0.9010788916689845, 46: 0.7124253156730054, 47: 0.9954081151608057, 48: 0.7367968942975675, 49: 0.6222715034468035, 50: 0.77871787525326, 51: 0.77871787525326, 52: 0.7968572110927, 53: 0.7815613316234302, 54: 0.77871787525326, 55: 1.0, 56: 0.9629584743165545, 57: 0.9372475450953683, 58: 0.77871787525326, 59: 0.8781694337158023, 60: 0.8750551483215773, 61: 0.278206678944548, 62: 0.9166666666666667, 63: 0.831093788661339, 64: 0.577984202650507, 65: 0.9678435013289899, 66: 0.98539102491345, 67: 0.9829412331199661, 68: 0.9832948024429743, 69: 0.9761646356149003, 70: 1.0, 71: 0.8000748553373683, 72: 0.6721130638736492, 73: 1.0, 74: 0.9779497214773716, 75: 0.9798757037122767, 76: 0.7524936766624285, 77: 1.0, 78: 0.9569856192070861, 79: 0.9909986933161017, 80: 0.8387797305403158, 81: 0.9653568444187384, 82: 0.9753739346660941, 83: 0.9803824797897722, 84: 0.9878952974752888, 85: 1.0, 86: 0.9853910249134501, 87: 0.9992913687411566, 88: 0.8333333333333333, 89: 1.0, 90: 0.9803824797897722, 91: 0.9878952974752888, 92: 1.0, 93: 0.9728696621042553, 94: 0.9857449195935383, 95: 0.49500205077573256, 96: 0.953365646827052, 97: 0.969375334861924, 98: 0.9578440267332217, 99: 0.9658881855668928, 100: 0.9954081151608057, 101: 0.993189806032511, 102: 1.0, 103: 1.0, 104: 0.7210789201338856, 105: 0.8276218535175967, 106: 1.0, 107: 1.0, 108: 0.9134069125812174, 109: 0.9260429894054198, 110: 0.9184680045364468, 111: 0.9359979124693193, 112: 0.9134194616906429, 113: 0.9903995700371279, 114: 0.9878952974752888, 115: 0.9878952974752889, 116: 0.9903995700371279, 117: 0.9960965742727833, 118: 0.9778782072279332, 119: 1.0, 120: 0.97774935031632, 121: 0.9168736023343583, 122: 0.9803824797897722, 123: 0.9878952974752888, 124: 1.0, 125: 1.0, 126: 1.0, 127: 0.9982502649734103, 128: 0.9837624565182203, 129: 1.0, 130: 1.0, 131: 1.0, 132: 0.4932675101431332, 133: 1.0, 134: 1.0, 135: 0.9996587011204712, 136: 1.0, 137: 0.9954486082288553, 138: 1.0, 139: 1.0, 140: 1.0, 141: 0.9853910249134501, 142: 1.0, 143: 1.0, 144: 0.7945457272993235, 145: 0.7399723138532338, 146: 0.9983670994932451, 147: 0.9719818558280092, 148: 0.9828794848659078, 149: 0.9981833752665693, 150: 0.9898399102011437, 151: 0.9551508581239379, 152: 1.0, 153: 0.8429337632962054, 154: 1.0, 155: 0.9983670994932451, 156: 0.9809187057781276, 157: 1.0, 158: 0.7131176544656536, 159: 0.6548270467507097, 160: 0.639801411379676, 161: 1.0, 162: 1.0, 163: 1.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 0.9876331547875615, 168: 0.7190019037559408, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 0.9588226399334452, 174: 1.0, 175: 0.8752030321925367}
+Iteration 2: Valset pareto front aggregate score: 0.9294396870211323
+Iteration 2: Updated valset pareto front programs: {0: {0}, 1: {1}, 2: {1}, 3: {0}, 4: {0, 1}, 5: {0, 1}, 6: {0}, 7: {0, 1}, 8: {0}, 9: {0, 1}, 10: {0, 1}, 11: {0, 1}, 12: {1}, 13: {0}, 14: {0}, 15: {1}, 16: {0}, 17: {1}, 18: {0}, 19: {1}, 20: {0}, 21: {0}, 22: {1}, 23: {0, 1}, 24: {1}, 25: {1}, 26: {1}, 27: {0}, 28: {1}, 29: {1}, 30: {0}, 31: {0}, 32: {0}, 33: {0}, 34: {0, 1}, 35: {0}, 36: {0, 1}, 37: {0}, 38: {0, 1}, 39: {0, 1}, 40: {0}, 41: {0}, 42: {1}, 43: {1}, 44: {0, 1}, 45: {1}, 46: {0}, 47: {0}, 48: {0}, 49: {0}, 50: {1}, 51: {1}, 52: {1}, 53: {1}, 54: {1}, 55: {0, 1}, 56: {1}, 57: {1}, 58: {1}, 59: {1}, 60: {1}, 61: {1}, 62: {0, 1}, 63: {1}, 64: {1}, 65: {1}, 66: {0}, 67: {1}, 68: {1}, 69: {1}, 70: {0}, 71: {0}, 72: {0}, 73: {0, 1}, 74: {1}, 75: {1}, 76: {0}, 77: {0, 1}, 78: {1}, 79: {1}, 80: {0}, 81: {0}, 82: {0}, 83: {0}, 84: {0}, 85: {0, 1}, 86: {0}, 87: {1}, 88: {0, 1}, 89: {0, 1}, 90: {0}, 91: {0}, 92: {1}, 93: {0}, 94: {1}, 95: {0}, 96: {0}, 97: {1}, 98: {0}, 99: {1}, 100: {0}, 101: {1}, 102: {0, 1}, 103: {0}, 104: {0}, 105: {0}, 106: {1}, 107: {1}, 108: {1}, 109: {1}, 110: {0}, 111: {0}, 112: {1}, 113: {0}, 114: {0}, 115: {0}, 116: {0}, 117: {1}, 118: {0}, 119: {0, 1}, 120: {1}, 121: {1}, 122: {0}, 123: {0}, 124: {1}, 125: {0, 1}, 126: {0, 1}, 127: {1}, 128: {0}, 129: {0, 1}, 130: {0, 1}, 131: {0, 1}, 132: {1}, 133: {0, 1}, 134: {0, 1}, 135: {1}, 136: {0, 1}, 137: {1}, 138: {0, 1}, 139: {0, 1}, 140: {0}, 141: {0}, 142: {0, 1}, 143: {1}, 144: {1}, 145: {0}, 146: {1}, 147: {1}, 148: {1}, 149: {1}, 150: {1}, 151: {1}, 152: {0, 1}, 153: {0}, 154: {0}, 155: {1}, 156: {1}, 157: {1}, 158: {0}, 159: {0}, 160: {0}, 161: {0, 1}, 162: {0, 1}, 163: {1}, 164: {0, 1}, 165: {1}, 166: {0, 1}, 167: {1}, 168: {0}, 169: {0, 1}, 170: {0, 1}, 171: {0, 1}, 172: {0, 1}, 173: {0}, 174: {0, 1}, 175: {0}}
+Iteration 2: Best valset aggregate score so far: 0.9203192532589118
+Iteration 2: Best program as per aggregate score on valset: 0
+Iteration 2: Best score on valset: 0.9203192532589118
+Iteration 2: Linear pareto front program index: 0
+Iteration 2: New program candidate index: 1
+Iteration 3: Selected program 1 score: 0.9202212950171234
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "changed_participant_relationship",
+    "instructions": "Does `summary` assign an action or relationship to a different participant than `document` does?",
+    "true": "Include changing who acted, who received an action, or who was targeted. A shortened but unambiguous name does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "unsupported_descriptive_attribute",
+    "instructions": "Does `summary` give a person, place, or object a descriptive attribute that `document` does not support?",
+    "true": "Consider occupation, nationality, physical features, condition, or location. Ignore spelling and formatting differences that preserve identity and meaning.",
+    "false": ""
+  },
+  {
+    "name": "preserved_central_event",
+    "instructions": "Does `summary` accurately describe the central event or situation reported in `document`?",
+    "true": "The main reported development is accurately represented even if secondary clauses contain mistakes or awkward wording.",
+    "false": "The central development is omitted or materially misrepresented."
+  },
+  {
+    "name": "independently_supported_clauses",
+    "instructions": "Does `summary` contain a complete factual clause that is directly supported by a passage in `document`?",
+    "true": "The clause preserves the source's subject and assertion. Matching isolated words or names is insufficient.",
+    "false": ""
+  },
+  {
+    "name": "caption_supported_content",
+    "instructions": "Does `summary` include factual content supported by an image caption in `document`?",
+    "true": "Include caption-like descriptions embedded in the article text, whether or not the main narrative also supports the content.",
+    "false": ""
+  },
+  {
+    "name": "broken_sentence_structure",
+    "instructions": "Does `summary` contain a grammatically unfinished or awkwardly joined clause?",
+    "true": "Include missing sentence components and merged fragments. Lowercasing, token spacing, and punctuation conventions alone do not qualify.",
+    "false": ""
+  },
+  {
+    "name": "ancillary_publication_content",
+    "instructions": "Does `summary` contain a reader-directed instruction or publication credit?",
+    "true": "Include navigation prompts, invitations to read related coverage, and contributor credits. Ordinary reporting attributed to a publication does not qualify.",
+    "false": ""
+  },
+  {
+    "name": "explicitly_qualified_claim",
+    "instructions": "Does `summary` explicitly mark a claim as someone's allegation, belief, expectation, or conditional possibility?",
+    "true": "The qualification must appear in the summary itself, such as an accusation attributed to a person or a prediction presented as an expectation.",
+    "false": ""
+  },
+  {
+    "name": "altered_event_status",
+    "instructions": "Does `summary` change the reported stage of an event from the stage described in `document`?",
+    "true": "Include presenting a proposal as completed, an expected appearance as already occurring, or a historical achievement as belonging to an upcoming event. Ignore harmless tense variation.",
+    "false": ""
+  },
+  {
+    "name": "merged_source_assertions",
+    "instructions": "Does `summary` join material from separate passages in `document` into a new factual relationship?",
+    "true": "The joining creates a connection absent from the source, such as making separately mentioned people joint actors. Merely placing supported facts next to each other does not qualify.",
+    "false": ""
+  }
+]
+Iteration 3: Accepted candidate (subsample score 28.48541874553092 -> 28.63507920022492); running full eval.
+Iteration 3: Found a better program on the valset with score 0.9224634370994633.
+Iteration 3: Valset score for new program: 0.9224634370994633 (coverage 176 / 176)
+Iteration 3: Val aggregate for new program: 0.9224634370994633
+Iteration 3: Individual valset scores for new program: {0: 0.8318404910972419, 1: 0.8956648717175392, 2: 0.989787928926422, 3: 0.93961329247657, 4: 1.0, 5: 1.0, 6: 0.979874037182781, 7: 0.9663811185430449, 8: 0.8333333333333333, 9: 1.0, 10: 1.0, 11: 0.9964658452430019, 12: 0.9666580243158266, 13: 0.935910350395424, 14: 0.8536199463247931, 15: 0.9819304405054511, 16: 0.5074584286030299, 17: 0.9858065935094278, 18: 0.9898977601391977, 19: 0.9875944861186897, 20: 0.9835276468796325, 21: 0.9875431493844176, 22: 0.9745833130512832, 23: 1.0, 24: 0.268452614602416, 25: 0.9233566563783893, 26: 0.9806364597317259, 27: 0.8865476523265741, 28: 0.9919437343455692, 29: 0.9873639102833803, 30: 0.7610703819030584, 31: 0.9118485576356724, 32: 0.7370724375383744, 33: 0.9928581062983058, 34: 0.9659620108133095, 35: 0.9908570767304007, 36: 0.9589131512241345, 37: 1.0, 38: 0.9999585973173353, 39: 0.9733099989792364, 40: 0.9172212651418045, 41: 0.9928401291370671, 42: 0.9660553778145335, 43: 0.9982393567500051, 44: 0.9562882577164895, 45: 0.871997120963318, 46: 0.7123940730714611, 47: 1.0, 48: 0.6201036632779494, 49: 0.665474831486921, 50: 0.8470108009455656, 51: 0.8470108009455656, 52: 0.8173856211460236, 53: 0.8152819630668751, 54: 0.8470108009455656, 55: 1.0, 56: 0.9714688205791705, 57: 0.9409320734180753, 58: 0.8470108009455656, 59: 0.9122780819270209, 60: 0.8982204980281745, 61: 0.2596061242044413, 62: 0.9184325028456801, 63: 0.8901512921722824, 64: 0.5477118904917888, 65: 0.9591484636669377, 66: 0.9774705836638363, 67: 0.9714593536994051, 68: 0.9753026209766144, 69: 0.9726228662764317, 70: 0.9980163011484803, 71: 0.6679363101087088, 72: 0.6008799629196273, 73: 1.0, 74: 0.9706287978956655, 75: 0.9814661853918052, 76: 0.750223167482602, 77: 0.9988920548475995, 78: 0.98602533269904, 79: 0.9858199909993216, 80: 0.841363013040239, 81: 0.966791868304785, 82: 0.9834673906519825, 83: 0.9837804418419251, 84: 0.995214334421101, 85: 1.0, 86: 0.9908295818932603, 87: 0.9906137237821377, 88: 0.8377916647847033, 89: 1.0, 90: 0.9820569162662096, 91: 0.9888656964168777, 92: 1.0, 93: 0.9797794641522646, 94: 0.9559304325228021, 95: 0.5175258899464912, 96: 0.9046028962846081, 97: 0.9891065955057018, 98: 0.9879323393448258, 99: 0.9868724365919713, 100: 1.0, 101: 1.0, 102: 1.0, 103: 1.0, 104: 0.6656475666814203, 105: 0.8542017099524252, 106: 1.0, 107: 1.0, 108: 0.9249103638613154, 109: 0.9544023735420682, 110: 0.932042963556109, 111: 0.9433948005280227, 112: 0.9083437805801063, 113: 0.9907618687598301, 114: 0.9874405715708037, 115: 0.9827488605754376, 116: 0.9874779334683047, 117: 0.9887521380472029, 118: 0.9800185508459149, 119: 0.9775727035543822, 120: 0.9453673867888827, 121: 0.9150738474983248, 122: 0.9794014527243039, 123: 0.983788248468774, 124: 1.0, 125: 0.9631133528063645, 126: 0.9726790047511774, 127: 0.975887591410873, 128: 0.9592343992133525, 129: 1.0, 130: 1.0, 131: 1.0, 132: 0.4959084313751836, 133: 1.0, 134: 1.0, 135: 1.0, 136: 1.0, 137: 0.9943505416871946, 138: 1.0, 139: 1.0, 140: 0.997455001154921, 141: 1.0, 142: 0.9720372088471291, 143: 1.0, 144: 0.791554758165665, 145: 0.6888283237054069, 146: 1.0, 147: 0.9354629302466394, 148: 0.9888617531712894, 149: 0.9995414172727943, 150: 0.9854299425596529, 151: 0.9497598201744224, 152: 0.9951651748698144, 153: 0.8333333333333333, 154: 1.0, 155: 1.0, 156: 0.992998695790582, 157: 0.9883495769722747, 158: 0.6988602929474551, 159: 0.5751003198594068, 160: 0.6192024806913783, 161: 1.0, 162: 1.0, 163: 1.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 0.98959660772968, 168: 0.6815710563219024, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 0.9375720197556389, 174: 1.0, 175: 0.8141785452840862}
+Iteration 3: New valset pareto front scores: {0: 0.8785830089209847, 1: 0.8956648717175392, 2: 0.9974600667341749, 3: 0.93961329247657, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 0.8821264201190193, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.9706150484174363, 13: 0.9538140948097672, 14: 0.8938737269007725, 15: 1.0, 16: 0.5708225664235492, 17: 0.9975342151296993, 18: 1.0, 19: 0.9986030992392058, 20: 0.9929038425989667, 21: 1.0, 22: 0.985720303042747, 23: 1.0, 24: 0.32024481629651014, 25: 0.9233566563783893, 26: 0.9957572083866203, 27: 0.982886752351611, 28: 0.9987639421821065, 29: 0.9873639102833803, 30: 0.8344635242092862, 31: 0.9291774335764509, 32: 0.749053174498008, 33: 1.0, 34: 1.0, 35: 0.9979123877226446, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 0.9769419776253516, 41: 0.9979123877226446, 42: 1.0, 43: 0.9987809063755907, 44: 1.0, 45: 0.9010788916689845, 46: 0.7124253156730054, 47: 1.0, 48: 0.7367968942975675, 49: 0.665474831486921, 50: 0.8470108009455656, 51: 0.8470108009455656, 52: 0.8173856211460236, 53: 0.8152819630668751, 54: 0.8470108009455656, 55: 1.0, 56: 0.9714688205791705, 57: 0.9409320734180753, 58: 0.8470108009455656, 59: 0.9122780819270209, 60: 0.8982204980281745, 61: 0.278206678944548, 62: 0.9184325028456801, 63: 0.8901512921722824, 64: 0.577984202650507, 65: 0.9678435013289899, 66: 0.98539102491345, 67: 0.9829412331199661, 68: 0.9832948024429743, 69: 0.9761646356149003, 70: 1.0, 71: 0.8000748553373683, 72: 0.6721130638736492, 73: 1.0, 74: 0.9779497214773716, 75: 0.9814661853918052, 76: 0.7524936766624285, 77: 1.0, 78: 0.98602533269904, 79: 0.9909986933161017, 80: 0.841363013040239, 81: 0.966791868304785, 82: 0.9834673906519825, 83: 0.9837804418419251, 84: 0.995214334421101, 85: 1.0, 86: 0.9908295818932603, 87: 0.9992913687411566, 88: 0.8377916647847033, 89: 1.0, 90: 0.9820569162662096, 91: 0.9888656964168777, 92: 1.0, 93: 0.9797794641522646, 94: 0.9857449195935383, 95: 0.5175258899464912, 96: 0.953365646827052, 97: 0.9891065955057018, 98: 0.9879323393448258, 99: 0.9868724365919713, 100: 1.0, 101: 1.0, 102: 1.0, 103: 1.0, 104: 0.7210789201338856, 105: 0.8542017099524252, 106: 1.0, 107: 1.0, 108: 0.9249103638613154, 109: 0.9544023735420682, 110: 0.932042963556109, 111: 0.9433948005280227, 112: 0.9134194616906429, 113: 0.9907618687598301, 114: 0.9878952974752888, 115: 0.9878952974752889, 116: 0.9903995700371279, 117: 0.9960965742727833, 118: 0.9800185508459149, 119: 1.0, 120: 0.97774935031632, 121: 0.9168736023343583, 122: 0.9803824797897722, 123: 0.9878952974752888, 124: 1.0, 125: 1.0, 126: 1.0, 127: 0.9982502649734103, 128: 0.9837624565182203, 129: 1.0, 130: 1.0, 131: 1.0, 132: 0.4959084313751836, 133: 1.0, 134: 1.0, 135: 1.0, 136: 1.0, 137: 0.9954486082288553, 138: 1.0, 139: 1.0, 140: 1.0, 141: 1.0, 142: 1.0, 143: 1.0, 144: 0.7945457272993235, 145: 0.7399723138532338, 146: 1.0, 147: 0.9719818558280092, 148: 0.9888617531712894, 149: 0.9995414172727943, 150: 0.9898399102011437, 151: 0.9551508581239379, 152: 1.0, 153: 0.8429337632962054, 154: 1.0, 155: 1.0, 156: 0.992998695790582, 157: 1.0, 158: 0.7131176544656536, 159: 0.6548270467507097, 160: 0.639801411379676, 161: 1.0, 162: 1.0, 163: 1.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 0.98959660772968, 168: 0.7190019037559408, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 0.9588226399334452, 174: 1.0, 175: 0.8752030321925367}
+Iteration 3: Valset pareto front aggregate score: 0.934316088832469
+Iteration 3: Updated valset pareto front programs: {0: {0}, 1: {2}, 2: {1}, 3: {2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0}, 7: {0, 1}, 8: {0}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0, 1}, 12: {1}, 13: {0}, 14: {0}, 15: {1}, 16: {0}, 17: {1}, 18: {0}, 19: {1}, 20: {0}, 21: {0}, 22: {1}, 23: {0, 1, 2}, 24: {1}, 25: {2}, 26: {1}, 27: {0}, 28: {1}, 29: {2}, 30: {0}, 31: {0}, 32: {0}, 33: {0}, 34: {0, 1}, 35: {0}, 36: {0, 1}, 37: {2}, 38: {0, 1}, 39: {0, 1}, 40: {0}, 41: {0}, 42: {1}, 43: {1}, 44: {0, 1}, 45: {1}, 46: {0}, 47: {2}, 48: {0}, 49: {2}, 50: {2}, 51: {2}, 52: {2}, 53: {2}, 54: {2}, 55: {0, 1, 2}, 56: {2}, 57: {2}, 58: {2}, 59: {2}, 60: {2}, 61: {1}, 62: {2}, 63: {2}, 64: {1}, 65: {1}, 66: {0}, 67: {1}, 68: {1}, 69: {1}, 70: {0}, 71: {0}, 72: {0}, 73: {0, 1, 2}, 74: {1}, 75: {2}, 76: {0}, 77: {0, 1}, 78: {2}, 79: {1}, 80: {2}, 81: {2}, 82: {2}, 83: {2}, 84: {2}, 85: {0, 1, 2}, 86: {2}, 87: {1}, 88: {2}, 89: {0, 1, 2}, 90: {2}, 91: {2}, 92: {1, 2}, 93: {2}, 94: {1}, 95: {2}, 96: {0}, 97: {2}, 98: {2}, 99: {2}, 100: {2}, 101: {2}, 102: {0, 1, 2}, 103: {0, 2}, 104: {0}, 105: {2}, 106: {1, 2}, 107: {1, 2}, 108: {2}, 109: {2}, 110: {2}, 111: {2}, 112: {1}, 113: {2}, 114: {0}, 115: {0}, 116: {0}, 117: {1}, 118: {2}, 119: {0, 1}, 120: {1}, 121: {1}, 122: {0}, 123: {0}, 124: {1, 2}, 125: {0, 1}, 126: {0, 1}, 127: {1}, 128: {0}, 129: {0, 1, 2}, 130: {0, 1, 2}, 131: {0, 1, 2}, 132: {2}, 133: {0, 1, 2}, 134: {0, 1, 2}, 135: {2}, 136: {0, 1, 2}, 137: {1}, 138: {0, 1, 2}, 139: {0, 1, 2}, 140: {0}, 141: {2}, 142: {0, 1}, 143: {1, 2}, 144: {1}, 145: {0}, 146: {2}, 147: {1}, 148: {2}, 149: {2}, 150: {1}, 151: {1}, 152: {0, 1}, 153: {0}, 154: {0, 2}, 155: {2}, 156: {2}, 157: {1}, 158: {0}, 159: {0}, 160: {0}, 161: {0, 1, 2}, 162: {0, 1, 2}, 163: {1, 2}, 164: {0, 1, 2}, 165: {1, 2}, 166: {0, 1, 2}, 167: {2}, 168: {0}, 169: {0, 1, 2}, 170: {0, 1, 2}, 171: {0, 1, 2}, 172: {0, 1, 2}, 173: {0}, 174: {0, 1, 2}, 175: {0}}
+Iteration 3: Best valset aggregate score so far: 0.9224634370994633
+Iteration 3: Best program as per aggregate score on valset: 2
+Iteration 3: Best score on valset: 0.9224634370994633
+Iteration 3: Linear pareto front program index: 2
+Iteration 3: New program candidate index: 2
+fold 1 DONE 140s returned=SideQuestion check={'examples': 176, 'student': 0.6321536401557231, 'refit_core_only': 0.6561718995494787, 'side_questions': 0.6341840136156474, 'metric': 'dataset_metric'} teacher=3

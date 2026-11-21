@@ -1,0 +1,1215 @@
+{
+ "metric": "user_interaction",
+ "report": {
+  "chosen": "side_questions",
+  "check": {
+   "examples": 100,
+   "student": 0.87,
+   "refit_core_only": 0.87,
+   "side_questions": 0.97,
+   "metric": "mean of metric"
+  },
+  "questions": [
+   {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` describe cross-site scripting or attacker-supplied JavaScript being injected into web content?",
+    "true": "Include stored and reflected XSS, including cases where the description omits who views the content.",
+    "false": "Server-side command execution or SQL injection alone does not count."
+   },
+   {
+    "name": "csrf_mechanism",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitation mechanism?",
+    "true": "Include an optional CSRF route as well as a vulnerability described primarily as CSRF.",
+    "false": ""
+   },
+   {
+    "name": "direct_server_exploit",
+    "instructions": "Does `description` describe an attacker directly compromising server-side data or execution through a crafted request?",
+    "true": "Examples include directly extracting database records, modifying settings, reading server files, or executing operating-system commands.",
+    "false": "Merely planting browser scripts or inducing a victim to send the request does not count."
+   },
+   {
+    "name": "local_attacker_operations",
+    "instructions": "Does `description` place the attacker on the affected system with the ability to perform local operations?",
+    "true": "Include local access, local privilege escalation, and attacks through locally executed code or system calls.",
+    "false": "A remote attacker merely having a website account does not establish local system access."
+   },
+   {
+    "name": "attacker_account_privileges",
+    "instructions": "Does `description` require the attacker to hold an authenticated account or an assigned permission level?",
+    "true": "Include subscriber, editor, administrator, and other authenticated attacker roles.",
+    "false": "A victim being logged in does not by itself count as the attacker having an account."
+   },
+   {
+    "name": "victim_action_explicit",
+    "instructions": "Does `description` explicitly describe a victim taking an action that triggers the attack?",
+    "true": "Include viewing an injected page, following a link, opening a malicious file, or approving a malicious operation.",
+    "false": "Actions taken only to patch or mitigate the vulnerability do not count."
+   },
+   {
+    "name": "file_content_processing",
+    "instructions": "Does `description` involve processing a crafted file or media object?",
+    "true": "Include documents, images, audio, video, archives, and packet capture files, even when file processing is only one possible attack route.",
+    "false": "Source-code filenames and patch locations alone do not count."
+   },
+   {
+    "name": "application_to_operating_system",
+    "instructions": "Does `description` identify an application as the entity that can exploit the operating system to gain elevated execution privileges?",
+    "true": "Include descriptions stating that an app can execute code with kernel privileges.",
+    "false": "A vulnerable web application or a generic kernel bug alone does not count."
+   },
+   {
+    "name": "automatic_structured_input",
+    "instructions": "Does `description` locate the flaw in software parsing structured input such as XML, protocol fields, or serialized data?",
+    "true": "Include library and backend parsers even when the description leaves input delivery unspecified.",
+    "false": "Input escaping for HTML output and SQL query construction alone do not count as structured-input parsing here."
+   }
+  ],
+  "weights": [
+   4.819366069737886,
+   1.489109106390385,
+   1.224636811232077,
+   1.0976558597466104,
+   1.8007797201993132,
+   0.07817743715414303,
+   0.6109939120141524,
+   5.819172468880897,
+   0.07261870876482122
+  ],
+  "accepted_candidates": 2,
+  "val_scores": [
+   0.93,
+   0.97,
+   0.97
+  ],
+  "decision_calls": 2100
+ },
+ "returned": "SideQuestion",
+ "seconds": 143,
+ "accuracy": {
+  "student": 0.9428571428571428,
+  "program": 0.9619047619047619
+ },
+ "macro_f1": {
+  "student": 0.9388111888111889,
+  "program": 0.9585185185185185
+ },
+ "ci": [
+  -0.014404761904761955,
+  0.05714285714285716
+ ],
+ "teacher_usage": [
+  {
+   "prompt_tokens": 13594,
+   "completion_tokens": 1588,
+   "total_tokens": 15182,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 11957
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 215
+   }
+  },
+  {
+   "prompt_tokens": 11700,
+   "completion_tokens": 1577,
+   "total_tokens": 13277,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 10063
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 162
+   }
+  },
+  {
+   "prompt_tokens": 22072,
+   "completion_tokens": 1546,
+   "total_tokens": 23618,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 20435
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 273
+   }
+  }
+ ],
+ "test": [
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "N",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "N",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "N",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "N",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "N",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "R",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "N",
+   "student": "N",
+   "program": "N"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  },
+  {
+   "y": "R",
+   "student": "R",
+   "program": "R"
+  }
+ ],
+ "cost": {
+  "calls": 40,
+  "student": {
+   "questions": 1,
+   "median_seconds": 0.064,
+   "p90_seconds": 0.135,
+   "prompt_tokens": 465.2,
+   "completion_tokens": 35.0,
+   "cost_usd": 1.953735e-05
+  },
+  "program": {
+   "questions": 10,
+   "median_seconds": 0.081,
+   "p90_seconds": 0.127,
+   "prompt_tokens": 1118.2,
+   "completion_tokens": 215.0,
+   "cost_usd": 4.696335e-05
+  },
+  "ratio": {
+   "questions": 10.0,
+   "median_seconds": 1.27,
+   "cost_usd": 2.4
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "task": "circl",
+ "metric": "QWK",
+ "questions": [
+  "Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability?",
+  "Do `title` or `description` describe the attacker being able to run arbitrary programs, operating-system commands, or server-side code?",
+  "Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information?",
+  "Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources?",
+  "Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable?",
+  "Is the vulnerable component identified in `title` or `description` part of an operating-system kernel, device firmware, or enforcement of application isolation?"
+ ],
+ "directions": [
+  "lower severity",
+  "higher severity",
+  "lower severity",
+  "higher severity",
+  "higher severity",
+  "higher severity"
+ ],
+ "arms": {
+  "plain": {
+   "score": 0.4066901408450704,
+   "vs_plain": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "plain_refit": {
+   "score": 0.5054151624548737,
+   "vs_plain": 0.09872502160980334,
+   "ci": [
+    0.04119008001930937,
+    0.15505878121660818
+   ]
+  },
+  "angles": {
+   "score": 0.4858156028368794,
+   "vs_plain": 0.07912546199180903,
+   "ci": [
+    0.03629773862721013,
+    0.12178706069375357
+   ]
+  },
+  "angles_refit": {
+   "score": 0.5295202952029521,
+   "vs_plain": 0.1228301543578817,
+   "ci": [
+    0.06795239966198953,
+    0.1795280037875503
+   ]
+  },
+  "angles_dir": {
+   "score": 0.4655797101449275,
+   "vs_plain": 0.058889569299857114,
+   "ci": [
+    0.015108982154449573,
+    0.10375120341279535
+   ]
+  },
+  "angles_dir_refit": {
+   "score": 0.5112781954887218,
+   "vs_plain": 0.1045880546436514,
+   "ci": [
+    0.04834398673877257,
+    0.16230217870276853
+   ]
+  },
+  "program": {
+   "score": 0.5320284697508897,
+   "vs_plain": 0.1253383289058193,
+   "ci": [
+    0.06259973163675737,
+    0.18439666105789412
+   ]
+  }
+ },
+ "cost": {
+  "angles": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.069,
+    "p90_seconds": 0.116,
+    "prompt_tokens": 567.5,
+    "completion_tokens": 17.0,
+    "cost_usd": 2.38371e-05
+   },
+   "program": {
+    "questions": 1,
+    "median_seconds": 0.068,
+    "p90_seconds": 0.146,
+    "prompt_tokens": 731.5,
+    "completion_tokens": 17.0,
+    "cost_usd": 3.07251e-05
+   },
+   "ratio": {
+    "questions": 1.0,
+    "median_seconds": 0.99,
+    "cost_usd": 1.29
+   }
+  },
+  "angles_dir": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.069,
+    "p90_seconds": 0.138,
+    "prompt_tokens": 567.5,
+    "completion_tokens": 17.0,
+    "cost_usd": 2.38371e-05
+   },
+   "program": {
+    "questions": 1,
+    "median_seconds": 0.068,
+    "p90_seconds": 0.116,
+    "prompt_tokens": 779.5,
+    "completion_tokens": 17.0,
+    "cost_usd": 3.27411e-05
+   },
+   "ratio": {
+    "questions": 1.0,
+    "median_seconds": 0.99,
+    "cost_usd": 1.37
+   }
+  },
+  "program": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.066,
+    "p90_seconds": 0.112,
+    "prompt_tokens": 567.5,
+    "completion_tokens": 17.0,
+    "cost_usd": 2.38371e-05
+   },
+   "program": {
+    "questions": 7,
+    "median_seconds": 0.074,
+    "p90_seconds": 0.134,
+    "prompt_tokens": 1131.5,
+    "completion_tokens": 142.0,
+    "cost_usd": 4.75251e-05
+   },
+   "ratio": {
+    "questions": 7.0,
+    "median_seconds": 1.12,
+    "cost_usd": 1.99
+   }
+  }
+ }
+}

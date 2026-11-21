@@ -1,0 +1,6 @@
+helpsteer2: 100 items, 5 questions in one call; median 0.09s per call
+  helpfulness          labels [8, 9, 22, 32, 29]     qwk raw 0.440  refit 0.252  majority 0.000  spearman 0.536
+  correctness          labels [5, 12, 16, 35, 32]    qwk raw 0.312  refit 0.080  majority 0.000  spearman 0.322
+  coherence            labels [0, 1, 5, 27, 67]      qwk raw 0.178  refit 0.000  majority 0.000  spearman 0.268
+  complexity           labels [3, 29, 57, 10, 1]     qwk raw 0.424  refit 0.000  majority 0.000  spearman 0.604
+  verbosity            labels [6, 18, 59, 14, 3]     qwk raw 0.582  refit 0.439  majority 0.000  spearman 0.648

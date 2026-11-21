@@ -1,0 +1,4269 @@
+{
+ "benchmark": "cvss",
+ "arm": "flex",
+ "program_name": "cvss-gepa-flex",
+ "train": 400,
+ "val": 200,
+ "test": 210,
+ "plain": {
+  "accuracy": 0.763095238095238,
+  "per_field": {
+   "attack_vector": 0.8714285714285714,
+   "attack_complexity": 0.819047619047619,
+   "privileges_required": 0.7,
+   "user_interaction": 0.9285714285714286,
+   "scope": 0.7904761904761904,
+   "confidentiality": 0.5047619047619047,
+   "integrity": 0.7523809523809524,
+   "availability": 0.7380952380952381
+  },
+  "predictions": [
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "A",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "A",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "A",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "L"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "H",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "H",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "A",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   }
+  ]
+ },
+ "gepa": {
+  "accuracy": 0.9017857142857143,
+  "per_field": {
+   "attack_vector": 0.9095238095238095,
+   "attack_complexity": 0.9523809523809523,
+   "privileges_required": 0.819047619047619,
+   "user_interaction": 0.9428571428571428,
+   "scope": 0.9571428571428572,
+   "confidentiality": 0.8523809523809524,
+   "integrity": 0.9,
+   "availability": 0.8809523809523809
+  },
+  "predictions": [
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "A",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "A",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "N",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "A",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "N",
+    "integrity": "N",
+    "availability": "H"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "N",
+    "scope": "C",
+    "confidentiality": "N",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "N",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "L",
+    "attack_complexity": "L",
+    "privileges_required": "H",
+    "user_interaction": "N",
+    "scope": "U",
+    "confidentiality": "H",
+    "integrity": "H",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "U",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   },
+   {
+    "attack_vector": "N",
+    "attack_complexity": "L",
+    "privileges_required": "L",
+    "user_interaction": "R",
+    "scope": "C",
+    "confidentiality": "L",
+    "integrity": "L",
+    "availability": "N"
+   }
+  ],
+  "optimization": {
+   "seconds": 427,
+   "lm_calls": {
+    "typesafe:jev-latest": {
+     "calls": 2420,
+     "cost_usd": 0.14557418400000044
+    },
+    "openai/gpt-6.1-sol": {
+     "calls": 3,
+     "cost_usd": 0.43418020000000007
+    }
+   }
+  },
+  "program": "class ExploitMetrics(dspy.Signature):\n    \"\"\"Rate CVSS v3.1 exploitability for the vulnerable version, not the patched version.\n    Assess the attacker's initial access, not privileges gained after exploitation.\n    Choose the direct exploitation path when the description also mentions an optional\n    CSRF delivery path. Do not combine prerequisites from alternative attack paths.\n    Authentication does not make a web attack local. Creating payloads, knowing public\n    object identifiers, using several crafted requests, and selecting a vulnerable\n    configuration ordinarily remain low complexity. A configuration defining which\n    installations are affected is not itself an exploitation obstacle.\n    Infer ordinary access requirements from the operation: posting account-owned\n    content, editing application records, or uploading case attachments generally\n    needs a basic account even when the short description omits 'authenticated'.\n    Do not invent administrative authorization merely from a product or function name.\n    \"\"\"\n\n    description: str = dspy.InputField()\n    attack_vector: Choice[\n        ('N', 'Network: remote service, web application, API, protocol packets, or remotely supplied input.'),\n        ('A', 'Adjacent: exploitation restricted to a shared network or comparable nearby communications domain.'),\n        ('L', 'Local: local process, system call, local session, or explicitly opening a file in a desktop application.'),\n        ('P', 'Physical: exploitation actually requires physical manipulation of the device.')\n    ] = dspy.OutputField(desc=(\n        \"How is the vulnerable operation reached? Web administration and authenticated HTTP \"\n        \"are Network. Kernel netlink, socket diagnostics, and io_uring interfaces invoked \"\n        \"by local processes are Local, despite networking terminology in their names. \"\n        \"Packet injection is Network even if opening a capture file is an alternative. \"\n        \"Do not assume Physical solely because the product is hardware or vehicle firmware.\"\n    ))\n    attack_complexity: Choice[\n        ('L', 'Low: an attacker can deliberately construct and repeat the triggering input or actions.'),\n        ('H', 'High: a substantial unpredictable obstacle outside attacker control must be overcome.')\n    ] = dspy.OutputField(desc=(\n        \"Does exploitation require a genuine uncontrollable obstacle? Default to Low. \"\n        \"Specially crafted packets/files, account roles, victim clicks, compile-time options, \"\n        \"multisite settings, disabled escaping, known attachment IDs, and complex implementation \"\n        \"details do not alone establish High. A concurrency bug in a patch narrative is not \"\n        \"enough unless successful exploitation actually requires winning a difficult timing window.\"\n    ))\n    privileges_required: Choice[\n        ('N', 'None: no prior authorized account or privileges on the vulnerable component.'),\n        ('L', 'Low: ordinary authenticated access, content editing, or an unprivileged local process.'),\n        ('H', 'High: administrative, system, or comparably powerful control is required before exploitation.')\n    ] = dspy.OutputField(desc=(\n        \"What authorization must the attacker possess before exploiting the selected path? \"\n        \"Explicit unauthenticated access means None. Subscriber, contributor, ordinary editor, \"\n        \"job configuration, and account-owned content generally mean Low; administrator and \"\n        \"'System execution privileges needed' mean High. Distinguish ordinary content editing \"\n        \"from powerful server-management permissions such as installing executable plugins or \"\n        \"using administrative command utilities. Local kernel interfaces generally require Low. \"\n        \"A victim administrator's privileges in CSRF are not attacker privileges. \"\n        \"For an authentication bypass, do not count the authorization being bypassed.\"\n    ))\n    user_interaction: Choice[\n        ('N', 'None: the attacker can trigger exploitation without another person acting.'),\n        ('R', 'Required: another person must view attacker content, follow a link, open a file, or run an app.')\n    ] = dspy.OutputField(desc=(\n        \"Must a person other than the attacker act? Stored and reflected XSS require a victim \"\n        \"to render the payload, including XSS submitted by administrators. Standalone CSRF \"\n        \"and malicious redirects require interaction. Direct SQL or command injection does not \"\n        \"require interaction merely because optional CSRF exploitation is also mentioned. \"\n        \"The attacker's own local actions are not interaction. A malicious app delivered for \"\n        \"a user to run can require interaction; an already authorized local process making \"\n        \"system calls does not. Packet processing can be automatic.\"\n    ))\n\n\nclass ImpactMetrics(dspy.Signature):\n    \"\"\"Rate CVSS v3.1 scope and impacts from the vulnerability's actual capabilities.\n    Include the natural consequences of successful exploitation, not just the single\n    consequence explicitly named. Arbitrary code/OS command execution, executable file\n    upload, arbitrary plugin installation, exploitable buffer writes, and memory corruption\n    ordinarily imply high confidentiality, integrity, and availability impact.\n    Kernel bug reports need more discrimination: a diagnostic use-after-free or double-free\n    with only a crash established is normally availability High, confidentiality None,\n    integrity None; do not automatically assume every kernel lifetime bug yields code execution.\n    Conversely, disclosure of sensitive kernel memory or private user data can be High\n    confidentiality even if the leaked region is small.\n    Ordinary browser XSS has the conventional limited impact profile: confidentiality Low,\n    integrity Low, availability None. 'Arbitrary JavaScript' means browser script, not arbitrary\n    server code execution. Do not inflate this profile merely because script could act as a\n    victim or because the description mentions becoming administrator.\n    For unqualified SQL injection, assume database compromise including destructive queries;\n    when the description confines the capability to extracting information, score it as a\n    disclosure instead of inventing writes or service destruction.\n    Use worst credible application impact for broad authentication/authorization bypass,\n    hard-coded access credentials, or unconstrained privileged CSRF. Explicit narrow\n    consequences such as changing a few settings or reading files should remain narrow.\n    \"\"\"\n\n    description: str = dspy.InputField()\n    scope: Choice[\n        ('U', 'Unchanged: the vulnerable security authority still governs the affected resources.'),\n        ('C', 'Changed: exploitation crosses into an independently enforced security authority.')\n    ] = dspy.OutputField(desc=(\n        \"Does exploitation cross a security authority, rather than simply reach another \"\n        \"function, process, privilege level, account, database, or OS resource? Default to \"\n        \"Unchanged. Kernel privilege escalation, root execution, SQL injection, application \"\n        \"account takeover, credential compromise, and CSRF are ordinarily Unchanged. \"\n        \"Direct web XSS affecting a victim browser and malicious external redirects are \"\n        \"Changed, as are explicit sandbox/VM escapes and GPU isolation breaches between \"\n        \"independent users. HTTP header injection/cache poisoning is not automatically \"\n        \"Changed just because XSS appears among possible follow-on attacks.\"\n    ))\n    confidentiality: Choice[\n        ('N', 'None: no reading or disclosure capability is established or naturally implied.'),\n        ('L', 'Low: limited browser-origin exposure or a genuinely limited noncritical disclosure.'),\n        ('H', 'High: sensitive private data, secrets, arbitrary files, memory contents, or broad read access.')\n    ] = dspy.OutputField(desc=(\n        \"How serious is information exposure? Browser XSS, session-related header injection, \"\n        \"and malicious redirects normally imply Low, not None or High. Arbitrary execution \"\n        \"and broad compromise imply High even if the report only says execution or privilege \"\n        \"escalation. Health/personal data, sensitive kernel memory, victim memory pages, \"\n        \"and unrestricted internal-state disclosure can be High without leaking every byte. \"\n        \"Pure crashes and narrowly described settings modification imply None. For broad \"\n        \"privileged CSRF with no stated limiting action, consider full account/application \"\n        \"compromise rather than assuming the attacker can only write.\"\n    ))\n    integrity: Choice[\n        ('N', 'None: disclosure-only or crash-only; no supported modification capability.'),\n        ('L', 'Low: limited browser-origin actions, content alteration, or bounded settings modification.'),\n        ('H', 'High: arbitrary execution, broad data changes, account takeover, or serious control compromise.')\n    ] = dspy.OutputField(desc=(\n        \"What modification capability follows from exploitation? Ordinary stored/reflected \"\n        \"XSS and header injection are Low, even when arbitrary scripts are injected. \"\n        \"A CSRF confined to a few settings is Low; unconstrained privileged CSRF can be High. \"\n        \"General SQL injection, arbitrary code execution, credential-based control, and \"\n        \"account impersonation normally imply High. A SQL injection described specifically \"\n        \"as sensitive-information extraction, an out-of-bounds read, or a diagnostic kernel \"\n        \"crash does not by itself imply modification.\"\n    ))\n    availability: Choice[\n        ('N', 'None: no meaningful service disruption is supported.'),\n        ('L', 'Low: explicitly limited degradation or partial interruption.'),\n        ('H', 'High: crash, denial of service, destructive control, or full loss of the affected service.')\n    ] = dspy.OutputField(desc=(\n        \"Can exploitation deny access to the affected component? A crash or denial of \"\n        \"service normally means High, even if restart is possible. Arbitrary code/command \"\n        \"execution, executable upload, unrestricted SQL injection, hard-coded privileged \"\n        \"credentials, and broad administrative compromise normally imply High through \"\n        \"destructive control. Kernel invalid-memory-access crashes also imply High. \"\n        \"Ordinary XSS, redirects, information-only SQL injection, file disclosure, and \"\n        \"limited settings changes normally imply None. Do not assume browser script \"\n        \"provides server-wide denial of service.\"\n    ))\n\n\nclass StringSignatureModule(dspy.Module):\n    def __init__(self):\n        super().__init__()\n        self.exploit = dspy.Predict(ExploitMetrics)\n        self.impact = dspy.Predict(ImpactMetrics)\n\n    def forward(self, **inputs):\n        exploit = self.exploit(description=inputs[\"description\"])\n        impact = self.impact(description=inputs[\"description\"])\n        return dspy.Prediction(\n            attack_vector=exploit.attack_vector,\n            attack_complexity=exploit.attack_complexity,\n            privileges_required=exploit.privileges_required,\n            user_interaction=exploit.user_interaction,\n            scope=impact.scope,\n            confidentiality=impact.confidentiality,\n            integrity=impact.integrity,\n            availability=impact.availability,\n        )"
+ },
+ "gepa_reanchor": {
+  "error": "ValueError: The student must contain at least one Predict with a decision output."
+ },
+ "inference": {
+  "plain": {
+   "calls": 40,
+   "median_seconds": 0.5139943750109524,
+   "cost_usd": 4.7761349999999996e-05,
+   "jev_calls_per_call": 1.0
+  },
+  "gepa": {
+   "calls": 40,
+   "median_seconds": 0.5581292499555275,
+   "cost_usd": 0.00011236469999999999,
+   "jev_calls_per_call": 2.0
+  }
+ }
+}

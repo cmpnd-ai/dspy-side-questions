@@ -1,0 +1,12 @@
+opspam rep 0 base: jev answers side questions, test 0.802
+opspam rep 0 base: luna answers side questions, test 0.769
+  agree 0.94  yes jev 0.15 luna 0.17  weight jev -1.44 luna -0.72  Does `review` describe a specific spatial relationship between the hotel and a named nearb
+  agree 0.90  yes jev 0.17 luna 0.24  weight jev -0.65 luna -0.69  Does `review` offer a concrete tip about how a future guest could handle some part of the 
+  agree 0.89  yes jev 0.28 luna 0.25  weight jev -0.41 luna -0.36  Does `review` describe where a particular feature is positioned within the hotel or guest 
+  agree 0.89  yes jev 0.08 luna 0.17  weight jev -1.30 luna -0.58  Does `review` explain a particular mechanism or procedure involved in using a hotel servic
+  agree 0.96  yes jev 0.13 luna 0.13  weight jev -0.94 luna -0.70  Does `review` identify a particular booking intermediary, rate program, or reservation res
+  agree 0.92  yes jev 0.21 luna 0.19  weight jev +0.20 luna +0.07  Does `review` explain the writer's thoughts or decision-making about choosing the hotel be
+  agree 0.90  yes jev 0.26 luna 0.15  weight jev +0.29 luna +0.15  Does `review` explicitly judge the experience against an expectation of luxury or upscale 
+  agree 0.96  yes jev 0.41 luna 0.40  weight jev -0.27 luna -0.20  Does `review` give both a favorable assessment and an unfavorable assessment of aspects of
+  agree 0.93  yes jev 0.42 luna 0.45  weight jev -0.00 luna -0.00  Does `review` mainly evaluate the hotel through broad praise or criticism?
+  agree 0.92  yes jev 0.41 luna 0.33  weight jev +1.74 luna +1.74  Does `review` use the hotel's full formal name in its prose?

@@ -1,0 +1,483 @@
+{
+ "task": "beemo_expert_edited",
+ "runs": [
+  {
+   "arm": "base",
+   "rep": 0,
+   "test": 0.6233333333333333,
+   "C": 0.3,
+   "n": 10,
+   "kept": 6,
+   "pair_agreement": 0.638,
+   "matches_reader": 0.73,
+   "yes_rate": 0.267,
+   "questions": [
+    {
+     "question": "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+     "weight": 0.069
+    },
+    {
+     "question": "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `response` add explanatory background beyond what is needed to fulfill the `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `response` repeat substantially the same idea in different wording?",
+     "weight": 0.483
+    },
+    {
+     "question": "Does the `response` open by announcing the kind of answer it is about to provide?",
+     "weight": 0.002
+    },
+    {
+     "question": "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the wording of the `response` convey an individualized speaking voice?",
+     "weight": 0.575
+    },
+    {
+     "question": "Does the `response` contain any noticeable grammatical or word-usage slips?",
+     "weight": 0.018
+    },
+    {
+     "question": "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+     "weight": 0.032
+    },
+    {
+     "question": "Does the `response` describe an important development mainly through broad labels rather than concrete details?",
+     "weight": 0.0
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_10",
+   "rep": 0,
+   "test": 0.6266666666666667,
+   "C": 1.0,
+   "n": 10,
+   "kept": 4,
+   "pair_agreement": 0.875,
+   "matches_reader": 0.927,
+   "yes_rate": 0.068,
+   "questions": [
+    {
+     "question": "Does `response` identify its own author as an AI or language model, outside any quotation or roleplay requested by `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` use stock assistant phrasing, such as \u201cCertainly!\u201d, \u201cLet's delve into,\u201d or \u201cI hope this helps,\u201d that is unnecessary for answering `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` impose a formal outline with headings or labeled sections even though `prompt` calls for a simple answer?",
+     "weight": 0.274
+    },
+    {
+     "question": "Does `response` repeat its main point without adding meaningful information?",
+     "weight": 0.565
+    },
+    {
+     "question": "Could most of `response` be reused unchanged for a substantially different `prompt` on the same broad topic?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` include a boilerplate disclaimer that is unnecessary for the request in `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` qualify its claims so heavily that it avoids giving the direct answer requested in `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Outside any fiction or persona requested in `prompt`, does `response` describe a specific event as something its author personally experienced?",
+     "weight": 0.199
+    },
+    {
+     "question": "Does `response` contain an unpolished mid-thought correction, such as revising a word or claim without rewriting the sentence?",
+     "weight": 0.152
+    },
+    {
+     "question": "Does `response` contain an apparent AI-generation artifact, such as an unfilled template slot or a leaked model-control token, that `prompt` did not request?",
+     "weight": 0.0
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_30",
+   "rep": 0,
+   "test": 0.6266666666666667,
+   "C": 1.0,
+   "n": 30,
+   "kept": 13,
+   "pair_agreement": 0.902,
+   "matches_reader": 0.942,
+   "yes_rate": 0.052,
+   "questions": [
+    {
+     "question": "Does `response` identify its own author as an AI, language model, or automated assistant outside quoted or fictional material?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` explain a limitation using model-specific concepts such as a training cutoff or lack of access to real-time information?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` use a standardized safety refusal that offers a safer alternative?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` begin with a generic service acknowledgment, such as \u201cCertainly!\u201d or \u201cI'd be happy to,\u201d that `prompt` did not request?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` end with a generic offer to provide more help that `prompt` did not request?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` spend its opening restating `prompt` rather than beginning the requested work?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` divide a simple request in `prompt` into more titled sections than the content appears to need?",
+     "weight": 0.523
+    },
+    {
+     "question": "Do the list entries in `response` repeatedly follow the same sentence-level template?",
+     "weight": 0.24
+    },
+    {
+     "question": "Does `response` include a concluding summary that merely repeats points already stated?",
+     "weight": 0.319
+    },
+    {
+     "question": "Does `response` repeatedly express the same substantive point in different words without adding information?",
+     "weight": 0.808
+    },
+    {
+     "question": "Does `response` use conspicuously repetitive transition phrases to connect its points?",
+     "weight": 0.28
+    },
+    {
+     "question": "Does `response` introduce a both-sides discussion where `prompt` calls for a straightforward factual answer?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` hedge routine, well-established facts so much that its wording becomes conspicuously noncommittal?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` give broadly reusable advice while leaving the distinctive circumstances in `prompt` unaddressed?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` claim to satisfy an explicit requirement in `prompt` that it visibly fails to satisfy?",
+     "weight": 0.315
+    },
+    {
+     "question": "Does `response` explain elementary background that the wording of `prompt` clearly indicates the requester already understands?",
+     "weight": 0.416
+    },
+    {
+     "question": "Does `response` contain a citation whose own details visibly contradict one another?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` confidently supply precise details that cannot be determined from the information in `prompt` when that information is necessary?",
+     "weight": 0.188
+    },
+    {
+     "question": "Does `response` use an emotional-validation statement that is poorly matched to the situation described in `prompt`?",
+     "weight": 0.227
+    },
+    {
+     "question": "Does `response` leave generic fill-in placeholders where `prompt` already supplied the needed information?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` contain exposed chat-role delimiters or model-control tokens that `prompt` did not ask it to reproduce?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` recount a specific personal experience as the author's own rather than as a hypothetical or requested fictional narrative?",
+     "weight": 0.214
+    },
+    {
+     "question": "Does `response` include incidental autobiographical details that are not needed to answer `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` use an unusual, context-specific analogy rather than a familiar stock comparison?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` include spontaneous wordplay tied to a specific detail of `prompt` when humor was not requested?",
+     "weight": 0.588
+    },
+    {
+     "question": "Does `response` contain apparent accidental typing slips rather than intentionally stylized spelling?",
+     "weight": 0.379
+    },
+    {
+     "question": "Does `response` visibly revise a thought mid-sentence in an informal way, such as \u201cwait, no\u201d?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` sustain a distinctive nonstandard dialect or register that `prompt` did not request?",
+     "weight": 0.621
+    },
+    {
+     "question": "Does `response` use unrequested conversational shorthand characteristic of a hastily written personal message?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` rely on a reference to shared personal context that is not explained in `prompt`?",
+     "weight": 0.0
+    }
+   ]
+  },
+  {
+   "arm": "base",
+   "rep": 1,
+   "test": 0.6133333333333333,
+   "C": 0.3,
+   "n": 10,
+   "kept": 5,
+   "pair_agreement": 0.651,
+   "matches_reader": 0.706,
+   "yes_rate": 0.321,
+   "questions": [
+    {
+     "question": "Does `prompt` supply a passage for the response to answer questions about, summarize, or transform?",
+     "weight": 0.055
+    },
+    {
+     "question": "Does `prompt` ask for creative or persuasive writing, such as a story, poem, script, personal message, advertisement, or promotional blurb?",
+     "weight": 0.1
+    },
+    {
+     "question": "Is `response` a compact answer that stops after supplying the information directly requested in `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` reuse substantial wording from the source passage in `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` introduce factual-sounding details that go beyond the information supplied in `prompt`?",
+     "weight": 0.09
+    },
+    {
+     "question": "Does `response` use broad praise or importance claims in place of concrete description?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` repeatedly use the same sentence or line pattern?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` contain noticeable accidental spelling, grammar, or punctuation errors in its own wording?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` convey an individualized speaker through distinctive observations or turns of phrase?",
+     "weight": 0.373
+    },
+    {
+     "question": "Does `response` end with a broad lesson, hopeful message, or statement of wider significance?",
+     "weight": 0.243
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_10",
+   "rep": 1,
+   "test": 0.6266666666666667,
+   "C": 1.0,
+   "n": 10,
+   "kept": 7,
+   "pair_agreement": 0.834,
+   "matches_reader": 0.901,
+   "yes_rate": 0.093,
+   "questions": [
+    {
+     "question": "Does the author of `response` explicitly identify themselves as an AI or language model, outside any quotation or fictional role requested by `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` use a stock assistant-style opening that announces willingness to help or restates the task before answering?",
+     "weight": 0.047
+    },
+    {
+     "question": "Does `response` impose a conspicuously uniform heading or list structure beyond what `prompt` requests?",
+     "weight": 0.079
+    },
+    {
+     "question": "Does `response` repeat the same substantive point in different words without adding meaningful information?",
+     "weight": 0.569
+    },
+    {
+     "question": "Does `response` turn a narrow request in `prompt` into a broader tutorial that was not requested?",
+     "weight": 0.165
+    },
+    {
+     "question": "Does `response` qualify its main conclusion with balancing caveats that are unnecessary for answering `prompt`?",
+     "weight": 0.298
+    },
+    {
+     "question": "Could the substantive content of `response` fit many different requests with only minor wording changes, despite specific details in `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` include a formulaic disclaimer about the author's capabilities or professional authority that is unnecessary for fulfilling `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `response` contain spontaneous-looking mid-sentence revisions characteristic of informal human writing rather than a style explicitly requested by `prompt`?",
+     "weight": 0.143
+    },
+    {
+     "question": "Does `response` describe a concrete personal memory with incidental details that were neither supplied nor requested by `prompt`?",
+     "weight": 0.445
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_30",
+   "rep": 1,
+   "test": 0.6083333333333333,
+   "C": 3.0,
+   "n": 30,
+   "kept": 25,
+   "pair_agreement": 0.891,
+   "matches_reader": 0.935,
+   "yes_rate": 0.06,
+   "questions": [
+    {
+     "question": "Does the `response` identify its speaker as an AI, language model, or automated assistant outside of quoted or fictional material?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `response` explain a limitation in terms of its training data, knowledge cutoff, or lack of access to external tools?",
+     "weight": 0.89
+    },
+    {
+     "question": "Does the `response` use a standardized safety refusal rather than address the specific circumstances of the `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `response` contain exposed assistant-role delimiters or special generation tokens that are not requested by the `prompt`?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `response` begin with a generic acceptance phrase that adds no substantive information to the answer?",
+     "weight": 0.089
+    },
+    {
+     "question": "Does the `response` restate the `prompt` at length before providing new information?",
+     "weight": 0.596
+    },
+    {
+     "question": "Does the `response` divide a simple request in the `prompt` into more titled sections than the answer appears to need?",
+     "weight": 1.072
+    },
+    {
+     "question": "Does the `response` end with a summary that merely repeats points already stated, without the `prompt` asking for a recap?",
+     "weight": 0.839
+    },
+    {
+     "question": "Does the `response` end by offering additional help that the `prompt` did not request?",
+     "weight": 0.185
+    },
+    {
+     "question": "Could most of the `response` be reused unchanged for substantially different prompts on the same broad topic?",
+     "weight": 0.038
+    },
+    {
+     "question": "Does the `response` explain elementary concepts that the `prompt` clearly assumes the reader already understands?",
+     "weight": 0.53
+    },
+    {
+     "question": "Does the `response` give competing viewpoints equal treatment even though the `prompt` asks for a definite position?",
+     "weight": 0.048
+    },
+    {
+     "question": "Does the `response` repeatedly qualify straightforward claims with caveats that are unnecessary for answering the `prompt`?",
+     "weight": 0.882
+    },
+    {
+     "question": "Does the `response` rely on polished abstract language in place of the concrete information requested by the `prompt`?",
+     "weight": 0.097
+    },
+    {
+     "question": "Does the `response` repeatedly use the same sentence template across its paragraphs or list entries?",
+     "weight": 0.328
+    },
+    {
+     "question": "Does the `response` maintain an unusually uniform level of polished prose across an otherwise casual or extended answer?",
+     "weight": 0.325
+    },
+    {
+     "question": "Does the `response` interpret an obviously figurative expression in the `prompt` literally?",
+     "weight": 0.049
+    },
+    {
+     "question": "Does the `response` repeat wording from the `prompt`'s writing instructions where it should instead provide the requested content?",
+     "weight": 0.276
+    },
+    {
+     "question": "Does the `response` present a concrete detail as supplied by the `prompt` even though that detail is absent from it?",
+     "weight": 0.775
+    },
+    {
+     "question": "Does the `response` confidently make claims that directly contradict each other?",
+     "weight": 0.013
+    },
+    {
+     "question": "Does the `response` contain unintentional-looking keyboard slips in otherwise understandable prose?",
+     "weight": 0.705
+    },
+    {
+     "question": "Does the `response` visibly correct an earlier word or thought in a spontaneous, conversational way?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `response` describe a specific first-person memory that the `prompt` neither supplies nor asks the writer to invent?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `response` spontaneously refer to the writer's immediate physical surroundings as part of answering the `prompt`?",
+     "weight": 0.256
+    },
+    {
+     "question": "Does the `response` have a distinctive individual voice beyond the style explicitly requested in the `prompt`?",
+     "weight": 1.984
+    },
+    {
+     "question": "Does the `response` naturally use informal shorthand that the `prompt` did not request?",
+     "weight": 0.157
+    },
+    {
+     "question": "Does the `response` provide practical, experience-based detail that goes beyond a standard textbook explanation of the `prompt`'s topic?",
+     "weight": 0.381
+    },
+    {
+     "question": "Does the `response` express a personal emotional reaction tied to a particular detail of the `prompt`, rather than generic empathy?",
+     "weight": 0.035
+    },
+    {
+     "question": "Does the `response` include an apparently spontaneous personal tangent unrelated to completing the `prompt`?",
+     "weight": 0.475
+    },
+    {
+     "question": "Does the `response` make a context-specific joke that depends on a subtle detail in the `prompt`, without being asked for humor?",
+     "weight": 0.482
+    }
+   ]
+  }
+ ]
+}

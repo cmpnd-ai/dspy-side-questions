@@ -1,0 +1,196 @@
+{
+  "questions": [
+    {
+      "name": "browser_script_injection",
+      "instructions": "Does `description` describe cross-site scripting or attacker-supplied JavaScript being injected into web content?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include stored and reflected XSS, including cases where the description omits who views the content.",
+        "false": "Server-side command execution or SQL injection alone does not count."
+      }
+    },
+    {
+      "name": "csrf_mechanism",
+      "instructions": "Does `description` identify cross-site request forgery as an exploitation mechanism?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include an optional CSRF route as well as a vulnerability described primarily as CSRF."
+      }
+    },
+    {
+      "name": "direct_server_exploit",
+      "instructions": "Does `description` describe an attacker directly compromising server-side data or execution through a crafted request?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Examples include directly extracting database records, modifying settings, reading server files, or executing operating-system commands.",
+        "false": "Merely planting browser scripts or inducing a victim to send the request does not count."
+      }
+    },
+    {
+      "name": "local_attacker_operations",
+      "instructions": "Does `description` place the attacker on the affected system with the ability to perform local operations?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include local access, local privilege escalation, and attacks through locally executed code or system calls.",
+        "false": "A remote attacker merely having a website account does not establish local system access."
+      }
+    },
+    {
+      "name": "attacker_account_privileges",
+      "instructions": "Does `description` require the attacker to hold an authenticated account or an assigned permission level?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include subscriber, editor, administrator, and other authenticated attacker roles.",
+        "false": "A victim being logged in does not by itself count as the attacker having an account."
+      }
+    },
+    {
+      "name": "victim_action_explicit",
+      "instructions": "Does `description` explicitly describe a victim taking an action that triggers the attack?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include viewing an injected page, following a link, opening a malicious file, or approving a malicious operation.",
+        "false": "Actions taken only to patch or mitigate the vulnerability do not count."
+      }
+    },
+    {
+      "name": "file_content_processing",
+      "instructions": "Does `description` involve processing a crafted file or media object?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include documents, images, audio, video, archives, and packet capture files, even when file processing is only one possible attack route.",
+        "false": "Source-code filenames and patch locations alone do not count."
+      }
+    },
+    {
+      "name": "application_to_operating_system",
+      "instructions": "Does `description` identify an application as the entity that can exploit the operating system to gain elevated execution privileges?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include descriptions stating that an app can execute code with kernel privileges.",
+        "false": "A vulnerable web application or a generic kernel bug alone does not count."
+      }
+    },
+    {
+      "name": "automatic_structured_input",
+      "instructions": "Does `description` locate the flaw in software parsing structured input such as XML, protocol fields, or serialized data?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include library and backend parsers even when the description leaves input delivery unspecified.",
+        "false": "Input escaping for HTML output and SQL query construction alone do not count as structured-input parsing here."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.47447460644211414,
+        -0.29337477113610855,
+        -4.819366069737886,
+        -1.489109106390385,
+        1.224636811232077,
+        1.0976558597466104,
+        1.8007797201993132,
+        -0.07817743715414303,
+        -0.6109939120141524,
+        -5.819172468880897,
+        -0.07261870876482122
+      ],
+      [
+        -0.47447460644211414,
+        0.29337477113610855,
+        4.819366069737886,
+        1.489109106390385,
+        -1.224636811232077,
+        -1.0976558597466104,
+        -1.8007797201993132,
+        0.07817743715414303,
+        0.6109939120141524,
+        5.819172468880897,
+        0.07261870876482122
+      ]
+    ],
+    "intercept": [
+      0.8060354472482817,
+      -0.8060354472482817
+    ],
+    "n_core": 2,
+    "n_side": 9,
+    "n_levels": 0,
+    "knots": []
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the CVSS v3.1 base metrics of a software vulnerability from its description.",
+      "fields": [
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "User Interaction:",
+          "description": "Must a user other than the attacker take an action for the attack to succeed?"
+        },
+        {
+          "prefix": "Browser Script Injection:",
+          "description": "Does `description` describe cross-site scripting or attacker-supplied JavaScript being injected into web content?"
+        },
+        {
+          "prefix": "Csrf Mechanism:",
+          "description": "Does `description` identify cross-site request forgery as an exploitation mechanism?"
+        },
+        {
+          "prefix": "Direct Server Exploit:",
+          "description": "Does `description` describe an attacker directly compromising server-side data or execution through a crafted request?"
+        },
+        {
+          "prefix": "Local Attacker Operations:",
+          "description": "Does `description` place the attacker on the affected system with the ability to perform local operations?"
+        },
+        {
+          "prefix": "Attacker Account Privileges:",
+          "description": "Does `description` require the attacker to hold an authenticated account or an assigned permission level?"
+        },
+        {
+          "prefix": "Victim Action Explicit:",
+          "description": "Does `description` explicitly describe a victim taking an action that triggers the attack?"
+        },
+        {
+          "prefix": "File Content Processing:",
+          "description": "Does `description` involve processing a crafted file or media object?"
+        },
+        {
+          "prefix": "Application To Operating System:",
+          "description": "Does `description` identify an application as the entity that can exploit the operating system to gain elevated execution privileges?"
+        },
+        {
+          "prefix": "Automatic Structured Input:",
+          "description": "Does `description` locate the flaw in software parsing structured input such as XML, protocol fields, or serialized data?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

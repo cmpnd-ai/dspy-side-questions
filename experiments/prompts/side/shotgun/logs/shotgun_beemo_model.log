@@ -1,0 +1,4 @@
+beemo_model rep 0 base     test 0.793  C=3.0  kept 10/10  mean |corr| 0.174  yes 0.215
+beemo_model rep 0 shotgun  test 0.775  C=3.0  kept 10/10  mean |corr| 0.201  yes 0.281
+beemo_model rep 1 base     test 0.788  C=10.0 kept 10/10  mean |corr| 0.212  yes 0.306
+beemo_model rep 1 shotgun  test 0.773  C=10.0 kept 9/10  mean |corr| 0.195  yes 0.31

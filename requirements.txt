@@ -1,0 +1,4 @@
+dspy==3.5.0
+scikit-learn>=1.8
+scipy
+numpy

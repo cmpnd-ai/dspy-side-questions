@@ -1,0 +1,222 @@
+{
+  "questions": [
+    {
+      "name": "browser_script_injection",
+      "instructions": "Does `description` identify cross-site scripting or injection of attacker-controlled HTML or JavaScript into web content?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include stored and reflected XSS, even when the description calls the result arbitrary code execution or privilege escalation.",
+        "false": "Server-side code execution alone does not count."
+      }
+    },
+    {
+      "name": "host_code_execution",
+      "instructions": "Does `description` say exploitation can execute attacker-controlled code or operating-system commands on the affected host?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include server-side scripts, executable uploads, command injection, and native code execution.",
+        "false": "JavaScript execution described as part of cross-site scripting does not count."
+      }
+    },
+    {
+      "name": "privilege_gain",
+      "instructions": "Does `description` state that exploitation can give the attacker higher privileges?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count an explicitly stated privilege-escalation outcome, including one attributed to XSS.",
+        "false": "An attacker needing administrator privileges before exploitation is not itself a privilege gain."
+      }
+    },
+    {
+      "name": "information_exposure",
+      "instructions": "Does `description` identify obtaining protected information as an outcome of exploitation?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include reading files, extracting database contents, viewing restricted records, and leaking memory."
+      }
+    },
+    {
+      "name": "service_disruption",
+      "instructions": "Does `description` identify a crash, denial of service, or exhaustion of resources as an outcome?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include kernel panics, NULL-pointer crashes, and unreleased resources."
+      }
+    },
+    {
+      "name": "memory_corruption",
+      "instructions": "Does `description` identify a memory-corruption defect such as a buffer overflow, out-of-bounds write, or use-after-free?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count the defect even if its exploitation consequences are unspecified.",
+        "false": "An out-of-bounds read, memory leak, or NULL-pointer dereference alone does not count."
+      }
+    },
+    {
+      "name": "sql_injection",
+      "instructions": "Does `description` identify SQL injection or attacker-controlled changes to a database query?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "cross_site_request_forgery",
+      "instructions": "Does `description` identify cross-site request forgery as the vulnerability?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count CSRF as the vulnerability being reported.",
+        "false": "Mentioning a CSRF token or check as background to another vulnerability does not count."
+      }
+    },
+    {
+      "name": "server_side_request_forgery",
+      "instructions": "Does `description` identify server-side request forgery or the ability to make the server send attacker-directed requests?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "explicit_data_changes",
+      "instructions": "Does `description` explicitly say that an attacker can alter stored data or a security-relevant setting?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include creating, replacing, deleting, or updating records, files, saved web content, permissions, or device security state.",
+        "false": "Merely supplying an input payload, reading data, or crashing a process does not count as an explicit stored-data or setting change."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        1.1157434326085263,
+        -0.2835679055346246,
+        0.0,
+        -0.4939918236967413,
+        -2.270014979752239,
+        0.0,
+        2.146367671265509,
+        1.7193906231417757,
+        0.028227269620716654,
+        0.22063541182735041,
+        0.0,
+        0.37986260872159033,
+        0.0
+      ],
+      [
+        -0.21245191540732555,
+        1.0187231124767226,
+        -0.38372170922130955,
+        6.8150199232419775,
+        0.0,
+        -1.065705507021673,
+        -3.980659003589437,
+        -0.7798524177026667,
+        -3.357602238226988,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.31244787111908295,
+        0.0,
+        0.8430952590397108,
+        0.8806698605885708,
+        0.0,
+        0.0,
+        0.0,
+        -0.3630373157155009,
+        1.6340403151438567,
+        -1.6750645723509339,
+        -0.3706497163227261
+      ]
+    ],
+    "intercept": [
+      -0.8480386438158147,
+      0.4729551492413727,
+      0.37508349457403306
+    ],
+    "n_core": 3,
+    "n_side": 10,
+    "n_levels": 0,
+    "knots": []
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the CVSS v3.1 base metrics of a software vulnerability from its description.",
+      "fields": [
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "Integrity:",
+          "description": "How much can the attacker modify?"
+        },
+        {
+          "prefix": "Browser Script Injection:",
+          "description": "Does `description` identify cross-site scripting or injection of attacker-controlled HTML or JavaScript into web content?"
+        },
+        {
+          "prefix": "Host Code Execution:",
+          "description": "Does `description` say exploitation can execute attacker-controlled code or operating-system commands on the affected host?"
+        },
+        {
+          "prefix": "Privilege Gain:",
+          "description": "Does `description` state that exploitation can give the attacker higher privileges?"
+        },
+        {
+          "prefix": "Information Exposure:",
+          "description": "Does `description` identify obtaining protected information as an outcome of exploitation?"
+        },
+        {
+          "prefix": "Service Disruption:",
+          "description": "Does `description` identify a crash, denial of service, or exhaustion of resources as an outcome?"
+        },
+        {
+          "prefix": "Memory Corruption:",
+          "description": "Does `description` identify a memory-corruption defect such as a buffer overflow, out-of-bounds write, or use-after-free?"
+        },
+        {
+          "prefix": "Sql Injection:",
+          "description": "Does `description` identify SQL injection or attacker-controlled changes to a database query?"
+        },
+        {
+          "prefix": "Cross Site Request Forgery:",
+          "description": "Does `description` identify cross-site request forgery as the vulnerability?"
+        },
+        {
+          "prefix": "Server Side Request Forgery:",
+          "description": "Does `description` identify server-side request forgery or the ability to make the server send attacker-directed requests?"
+        },
+        {
+          "prefix": "Explicit Data Changes:",
+          "description": "Does `description` explicitly say that an attacker can alter stored data or a security-relevant setting?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

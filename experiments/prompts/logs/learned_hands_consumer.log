@@ -1,0 +1,7 @@
+learned_hands_consumer: train 132, test 102; student 0.725, refitted core 0.775
+  rep 0 base    test 0.912  (5/10 questions kept)
+  rep 0 expert  test 0.912  (4/10 questions kept)
+  rep 0 split   test 0.922  (4/10 questions kept)
+  rep 1 base    test 0.912  (6/10 questions kept)
+  rep 1 expert  test 0.912  (6/10 questions kept)
+  rep 1 split   test 0.902  (5/10 questions kept)

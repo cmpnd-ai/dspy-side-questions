@@ -1,0 +1,468 @@
+Iteration 0: Base program full valset score: 0.83 over 100 / 100 examples
+Iteration 1: Selected program 0 score: 0.83
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "browser_content_injection",
+    "instructions": "Does `description` identify cross-site scripting or the injection of attacker-controlled JavaScript or HTML into a web page?",
+    "true": "Includes stored and reflected XSS, even when the injected script is called arbitrary code.",
+    "false": "Operating-system command execution or native code execution alone does not count."
+  },
+  {
+    "name": "forged_requests",
+    "instructions": "Does `description` identify cross-site request forgery (CSRF) as an exploitation method?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "sql_injection",
+    "instructions": "Does `description` identify SQL injection or attacker-controlled SQL queries?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "information_exposure",
+    "instructions": "Does `description` state that exploitation can reveal information to the attacker?",
+    "true": "Includes reading files, extracting database contents, leaking memory, and learning internal state.",
+    "false": "Merely accessing another account does not count unless information exposure is described."
+  },
+  {
+    "name": "unauthorized_authority",
+    "instructions": "Does `description` describe a weakness that lets an attacker assume an identity or exercise authority they are not entitled to?",
+    "true": "Includes account impersonation, unauthorized account access, authentication or authorization bypass, privilege escalation, and reusable embedded credentials granting protected access.",
+    "false": "A requirement that the attacker already possess an account or elevated privileges does not count."
+  },
+  {
+    "name": "system_code_execution",
+    "instructions": "Does `description` state that exploitation can execute attacker-chosen native code or operating-system commands?",
+    "true": "Includes command injection, remote code execution, and arbitrary code execution with kernel privileges.",
+    "false": "Browser JavaScript alone and memory corruption without a stated code-execution consequence do not count."
+  },
+  {
+    "name": "memory_corruption",
+    "instructions": "Does `description` identify a memory-corruption flaw such as a buffer overflow, out-of-bounds write, use-after-free, or double free?",
+    "true": "Includes stack and heap overflows and an explicit statement of memory corruption.",
+    "false": "An out-of-bounds read, information leak, or integer overflow without a stated memory-corruption consequence does not count."
+  },
+  {
+    "name": "kernel_component",
+    "instructions": "Is the vulnerable component in `description` part of an operating-system kernel?",
+    "true": "Includes kernel subsystems and kernel-mode drivers.",
+    "false": "Running an application on Linux or another operating system does not by itself count."
+  },
+  {
+    "name": "availability_consequence",
+    "instructions": "Does `description` state that exploitation can cause a crash, denial of service, or loss of availability?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "bounded_application_changes",
+    "instructions": "Does `description` explicitly describe attacker-made changes confined to particular application content or settings?",
+    "true": "Includes editing a particular feature's settings, altering displayed content, or redirecting a user to an attacker-selected URL.",
+    "false": "A named input parameter alone does not establish bounded changes. Arbitrary executable uploads, unrestricted database changes, and installing attacker-chosen software do not count."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 51.0 -> 55.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.93.
+Iteration 1: Valset score for new program: 0.93 (coverage 100 / 100)
+Iteration 1: Val aggregate for new program: 0.93
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 0.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 0.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.0, 71: 1.0, 72: 0.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 0.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 0.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 0.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 0.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.95
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {0, 1}, 11: {0, 1}, 12: {0, 1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {1}, 17: {0, 1}, 18: {0, 1}, 19: {0, 1}, 20: {0, 1}, 21: {0, 1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {0, 1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {0, 1}, 36: {0, 1}, 37: {0, 1}, 38: {0, 1}, 39: {0, 1}, 40: {1}, 41: {0, 1}, 42: {0, 1}, 43: {0, 1}, 44: {0, 1}, 45: {0, 1}, 46: {0, 1}, 47: {0, 1}, 48: {0, 1}, 49: {0, 1}, 50: {0, 1}, 51: {0, 1}, 52: {0, 1}, 53: {1}, 54: {1}, 55: {0, 1}, 56: {0, 1}, 57: {0, 1}, 58: {0, 1}, 59: {0, 1}, 60: {1}, 61: {1}, 62: {0, 1}, 63: {0, 1}, 64: {0, 1}, 65: {0, 1}, 66: {0, 1}, 67: {0, 1}, 68: {0, 1}, 69: {0, 1}, 70: {0}, 71: {0, 1}, 72: {0, 1}, 73: {0, 1}, 74: {1}, 75: {0, 1}, 76: {0, 1}, 77: {0, 1}, 78: {0, 1}, 79: {1}, 80: {0, 1}, 81: {1}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0}, 86: {0, 1}, 87: {0, 1}, 88: {0, 1}, 89: {1}, 90: {1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {0, 1}, 95: {0, 1}, 96: {1}, 97: {0, 1}, 98: {0, 1}, 99: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 0.93
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.93
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 0 score: 0.83
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` identify cross-site scripting or injection of attacker-controlled HTML or JavaScript into web content?",
+    "true": "Include stored and reflected XSS, even when the description calls the result arbitrary code execution or privilege escalation.",
+    "false": "Server-side code execution alone does not count."
+  },
+  {
+    "name": "host_code_execution",
+    "instructions": "Does `description` say exploitation can execute attacker-controlled code or operating-system commands on the affected host?",
+    "true": "Include server-side scripts, executable uploads, command injection, and native code execution.",
+    "false": "JavaScript execution described as part of cross-site scripting does not count."
+  },
+  {
+    "name": "privilege_gain",
+    "instructions": "Does `description` state that exploitation can give the attacker higher privileges?",
+    "true": "Count an explicitly stated privilege-escalation outcome, including one attributed to XSS.",
+    "false": "An attacker needing administrator privileges before exploitation is not itself a privilege gain."
+  },
+  {
+    "name": "information_exposure",
+    "instructions": "Does `description` identify obtaining protected information as an outcome of exploitation?",
+    "true": "Include reading files, extracting database contents, viewing restricted records, and leaking memory.",
+    "false": ""
+  },
+  {
+    "name": "service_disruption",
+    "instructions": "Does `description` identify a crash, denial of service, or exhaustion of resources as an outcome?",
+    "true": "Include kernel panics, NULL-pointer crashes, and unreleased resources.",
+    "false": ""
+  },
+  {
+    "name": "memory_corruption",
+    "instructions": "Does `description` identify a memory-corruption defect such as a buffer overflow, out-of-bounds write, or use-after-free?",
+    "true": "Count the defect even if its exploitation consequences are unspecified.",
+    "false": "An out-of-bounds read, memory leak, or NULL-pointer dereference alone does not count."
+  },
+  {
+    "name": "sql_injection",
+    "instructions": "Does `description` identify SQL injection or attacker-controlled changes to a database query?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "cross_site_request_forgery",
+    "instructions": "Does `description` identify cross-site request forgery as the vulnerability?",
+    "true": "Count CSRF as the vulnerability being reported.",
+    "false": "Mentioning a CSRF token or check as background to another vulnerability does not count."
+  },
+  {
+    "name": "server_side_request_forgery",
+    "instructions": "Does `description` identify server-side request forgery or the ability to make the server send attacker-directed requests?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "explicit_data_changes",
+    "instructions": "Does `description` explicitly say that an attacker can alter stored data or a security-relevant setting?",
+    "true": "Include creating, replacing, deleting, or updating records, files, saved web content, permissions, or device security state.",
+    "false": "Merely supplying an input payload, reading data, or crashing a process does not count as an explicit stored-data or setting change."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 47.0 -> 55.0); running full eval.
+Iteration 2: Found a better program on the valset with score 0.95.
+Iteration 2: Valset score for new program: 0.95 (coverage 100 / 100)
+Iteration 2: Val aggregate for new program: 0.95
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 0.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 0.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 0.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 0.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.96
+Iteration 2: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {0, 1, 2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0, 1, 2}, 12: {0, 1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {1, 2}, 17: {0, 1, 2}, 18: {0, 1, 2}, 19: {0, 1, 2}, 20: {0, 1, 2}, 21: {0, 1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {0, 1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {0, 1, 2}, 33: {0, 1, 2}, 34: {0, 1, 2}, 35: {0, 1, 2}, 36: {0, 1, 2}, 37: {0, 1, 2}, 38: {0, 1, 2}, 39: {0, 1, 2}, 40: {1, 2}, 41: {0, 1, 2}, 42: {0, 1, 2}, 43: {0, 1, 2}, 44: {0, 1, 2}, 45: {0, 1, 2}, 46: {0, 1, 2}, 47: {0, 1, 2}, 48: {0, 1, 2}, 49: {0, 1, 2}, 50: {0, 1, 2}, 51: {0, 1, 2}, 52: {0, 1, 2}, 53: {1, 2}, 54: {1, 2}, 55: {0, 1, 2}, 56: {0, 1, 2}, 57: {0, 1, 2}, 58: {0, 1, 2}, 59: {0, 1, 2}, 60: {1, 2}, 61: {1, 2}, 62: {0, 1, 2}, 63: {0, 1, 2}, 64: {0, 1, 2}, 65: {0, 1, 2}, 66: {0, 1, 2}, 67: {0, 1, 2}, 68: {0, 1, 2}, 69: {0, 1, 2}, 70: {0}, 71: {0, 1, 2}, 72: {2}, 73: {0, 1, 2}, 74: {1, 2}, 75: {0, 1, 2}, 76: {0, 1, 2}, 77: {0, 1, 2}, 78: {0, 1, 2}, 79: {1, 2}, 80: {0, 1, 2}, 81: {1, 2}, 82: {0, 1, 2}, 83: {0, 1, 2}, 84: {0, 1, 2}, 85: {0, 2}, 86: {0, 1, 2}, 87: {0, 1, 2}, 88: {0, 1, 2}, 89: {1, 2}, 90: {1, 2}, 91: {0, 1, 2}, 92: {0, 1, 2}, 93: {0, 1, 2}, 94: {0, 1, 2}, 95: {0, 1, 2}, 96: {1, 2}, 97: {0, 1, 2}, 98: {0, 1, 2}, 99: {0, 1, 2}}
+Iteration 2: Best valset aggregate score so far: 0.95
+Iteration 2: Best program as per aggregate score on valset: 2
+Iteration 2: Best score on valset: 0.95
+Iteration 2: Linear pareto front program index: 2
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 2 score: 0.95
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` identify cross-site scripting or injection of attacker-controlled HTML or JavaScript into web content?",
+    "true": "Include stored and reflected XSS, even when the description calls the result arbitrary code execution or privilege escalation.",
+    "false": "Server-side code execution alone does not count."
+  },
+  {
+    "name": "host_code_execution",
+    "instructions": "Does `description` say exploitation can execute attacker-controlled code or operating-system commands on the affected host?",
+    "true": "Include server-side scripts, executable uploads, command injection, and native code execution.",
+    "false": "JavaScript execution described as part of cross-site scripting does not count."
+  },
+  {
+    "name": "privilege_gain",
+    "instructions": "Does `description` state that exploitation can give the attacker higher privileges?",
+    "true": "Count an explicitly stated privilege-escalation outcome, including one attributed to XSS.",
+    "false": "An attacker needing administrator privileges before exploitation is not itself a privilege gain."
+  },
+  {
+    "name": "information_exposure",
+    "instructions": "Does `description` identify obtaining protected information as an outcome of exploitation?",
+    "true": "Include reading files, extracting database contents, viewing restricted records, and leaking memory.",
+    "false": ""
+  },
+  {
+    "name": "explicit_service_disruption",
+    "instructions": "Does `description` explicitly identify a crash, denial of service, or resource exhaustion as an exploitation outcome?",
+    "true": "Include a stated kernel panic, runtime crash, or resource leak that exhausts resources.",
+    "false": "A memory-safety defect alone does not count merely because such defects can cause crashes."
+  },
+  {
+    "name": "memory_corruption",
+    "instructions": "Does `description` identify a memory-corruption defect such as a buffer overflow, out-of-bounds write, or use-after-free?",
+    "true": "Count the defect even if its exploitation consequences are unspecified.",
+    "false": "An out-of-bounds read, memory leak, or NULL-pointer dereference alone does not count."
+  },
+  {
+    "name": "kernel_component",
+    "instructions": "Does `description` locate the vulnerability in an operating-system kernel or kernel driver?",
+    "true": "Include kernel subsystems, kernel modules, and device drivers running in the kernel.",
+    "false": "An ordinary application running on an operating system does not count."
+  },
+  {
+    "name": "database_command_control",
+    "instructions": "Does `description` say attacker input can change the structure or commands of a database query?",
+    "true": "Include SQL injection even when the description does not explicitly demonstrate changing database records.",
+    "false": "Supplying an ordinary search value or injecting browser scripts into displayed query results does not count."
+  },
+  {
+    "name": "cross_site_request_forgery",
+    "instructions": "Does `description` identify cross-site request forgery as the vulnerability?",
+    "true": "Count CSRF as the vulnerability being reported.",
+    "false": "Mentioning a CSRF token or check as background to another vulnerability does not count."
+  },
+  {
+    "name": "persistent_content_modification",
+    "instructions": "Does `description` identify unauthorized creation, replacement, or deletion of persistent data content?",
+    "true": "Include file writes or deletion, database record changes, and replacement of published page content.",
+    "false": "Changing application preferences, redirecting a request, controlling device movement, or submitting an input payload alone does not count."
+  }
+]
+Iteration 3: New subsample score 53.0 is not better than old score 53.0, skipping
+integrity: train 400, val 200, test 210; 149s; 3 teacher calls; train labels {'H': 178, 'L': 125, 'N': 97}
+  returned: SideQuestion (side_questions); check: {'examples': 100, 'student': 0.78, 'refit_core_only': 0.8, 'side_questions': 0.91, 'metric': 'mean of metric'}
+  student  accuracy 0.762  macro F1 0.741
+  program  accuracy 0.905  macro F1 0.904
+  program - student accuracy: +0.143 [+0.086, +0.205]
+    6.815  Does `description` identify cross-site scripting or injection of attacker-controlled HTML or JavaScript into web content?
+    2.270  Does `description` say exploitation can execute attacker-controlled code or operating-system commands on the affected host?
+    1.066  Does `description` state that exploitation can give the attacker higher privileges?
+    3.981  Does `description` identify obtaining protected information as an outcome of exploitation?
+    1.719  Does `description` identify a crash, denial of service, or exhaustion of resources as an outcome?
+    3.358  Does `description` identify a memory-corruption defect such as a buffer overflow, out-of-bounds write, or use-after-free?
+    0.363  Does `description` identify SQL injection or attacker-controlled changes to a database query?
+    1.634  Does `description` identify cross-site request forgery as the vulnerability?
+    1.675  Does `description` identify server-side request forgery or the ability to make the server send attacker-directed requests?
+    0.371  Does `description` explicitly say that an attacker can alter stored data or a security-relevant setting?
+  jev call, student:  1 questions  median 0.082s  p90 0.129s  tokens 469 in / 40 out  $0.020 per 1,000 calls
+  jev call, program: 11 questions  median 0.079s  p90 0.150s  tokens 1085 in / 234 out  $0.046 per 1,000 calls
+  program / student: 11x questions, 0.96x time, 2.31x cost
+Iteration 0: Base program full valset score: 0.93 over 100 / 100 examples
+Iteration 1: Selected program 0 score: 0.93
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` describe cross-site scripting or attacker-supplied JavaScript being injected into web content?",
+    "true": "Include stored and reflected XSS, including cases where the description omits who views the content.",
+    "false": "Server-side command execution or SQL injection alone does not count."
+  },
+  {
+    "name": "csrf_mechanism",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitation mechanism?",
+    "true": "Include an optional CSRF route as well as a vulnerability described primarily as CSRF.",
+    "false": ""
+  },
+  {
+    "name": "direct_server_exploit",
+    "instructions": "Does `description` describe an attacker directly compromising server-side data or execution through a crafted request?",
+    "true": "Examples include directly extracting database records, modifying settings, reading server files, or executing operating-system commands.",
+    "false": "Merely planting browser scripts or inducing a victim to send the request does not count."
+  },
+  {
+    "name": "local_attacker_operations",
+    "instructions": "Does `description` place the attacker on the affected system with the ability to perform local operations?",
+    "true": "Include local access, local privilege escalation, and attacks through locally executed code or system calls.",
+    "false": "A remote attacker merely having a website account does not establish local system access."
+  },
+  {
+    "name": "attacker_account_privileges",
+    "instructions": "Does `description` require the attacker to hold an authenticated account or an assigned permission level?",
+    "true": "Include subscriber, editor, administrator, and other authenticated attacker roles.",
+    "false": "A victim being logged in does not by itself count as the attacker having an account."
+  },
+  {
+    "name": "victim_action_explicit",
+    "instructions": "Does `description` explicitly describe a victim taking an action that triggers the attack?",
+    "true": "Include viewing an injected page, following a link, opening a malicious file, or approving a malicious operation.",
+    "false": "Actions taken only to patch or mitigate the vulnerability do not count."
+  },
+  {
+    "name": "file_content_processing",
+    "instructions": "Does `description` involve processing a crafted file or media object?",
+    "true": "Include documents, images, audio, video, archives, and packet capture files, even when file processing is only one possible attack route.",
+    "false": "Source-code filenames and patch locations alone do not count."
+  },
+  {
+    "name": "incoming_packet_trigger",
+    "instructions": "Does `description` describe triggering the vulnerability with incoming network packets or protocol messages?",
+    "true": "Include packet injection and malformed protocol exchanges processed by a running network component.",
+    "false": "Merely delivering a file or link over a network does not count."
+  },
+  {
+    "name": "application_to_operating_system",
+    "instructions": "Does `description` identify an application as the entity that can exploit the operating system to gain elevated execution privileges?",
+    "true": "Include descriptions stating that an app can execute code with kernel privileges.",
+    "false": "A vulnerable web application or a generic kernel bug alone does not count."
+  },
+  {
+    "name": "automatic_structured_input",
+    "instructions": "Does `description` locate the flaw in software parsing structured input such as XML, protocol fields, or serialized data?",
+    "true": "Include library and backend parsers even when the description leaves input delivery unspecified.",
+    "false": "Input escaping for HTML output and SQL query construction alone do not count as structured-input parsing here."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 50.0 -> 57.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.97.
+Iteration 1: Valset score for new program: 0.97 (coverage 100 / 100)
+Iteration 1: Val aggregate for new program: 0.97
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 0.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 0.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 0.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 0.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.98
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {0, 1}, 11: {0, 1}, 12: {0, 1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {0, 1}, 17: {0, 1}, 18: {0, 1}, 19: {0, 1}, 20: {0, 1}, 21: {1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {0, 1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {0, 1}, 36: {0, 1}, 37: {0, 1}, 38: {0, 1}, 39: {0, 1}, 40: {0, 1}, 41: {0, 1}, 42: {0, 1}, 43: {0, 1}, 44: {0, 1}, 45: {0, 1}, 46: {1}, 47: {0, 1}, 48: {0, 1}, 49: {0, 1}, 50: {0, 1}, 51: {0, 1}, 52: {1}, 53: {0, 1}, 54: {0, 1}, 55: {0, 1}, 56: {0, 1}, 57: {0, 1}, 58: {0, 1}, 59: {0, 1}, 60: {0, 1}, 61: {0, 1}, 62: {0, 1}, 63: {0, 1}, 64: {1}, 65: {1}, 66: {0, 1}, 67: {0, 1}, 68: {0, 1}, 69: {0, 1}, 70: {0, 1}, 71: {0, 1}, 72: {0, 1}, 73: {0}, 74: {0, 1}, 75: {0, 1}, 76: {0, 1}, 77: {0, 1}, 78: {0, 1}, 79: {0, 1}, 80: {0, 1}, 81: {0, 1}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0, 1}, 86: {0, 1}, 87: {0, 1}, 88: {0, 1}, 89: {0, 1}, 90: {0, 1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {0, 1}, 95: {0, 1}, 96: {0, 1}, 97: {0, 1}, 98: {0, 1}, 99: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 0.97
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.97
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 0 score: 0.93
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "cross_site_scripting",
+    "instructions": "Does `description` identify the vulnerability as cross-site scripting or XSS?",
+    "true": "Include stored, reflected, and DOM-based XSS, even when the payload enters through a header, API, log, or uploaded file.",
+    "false": ""
+  },
+  {
+    "name": "injected_web_content",
+    "instructions": "Does `description` say an attacker can inject HTML or JavaScript into content displayed by a website?",
+    "true": "Include malicious content saved in pages, popups, fields, or other website output.",
+    "false": "Code or commands executed only on the server do not count."
+  },
+  {
+    "name": "victim_web_activity",
+    "instructions": "Does `description` describe a victim triggering the payload by visiting a page, following a link, or viewing web content?",
+    "true": "Include ordinary browsing, logging in, or viewing logs when that activity exposes the victim to the payload.",
+    "false": "An attacker submitting their own request does not count."
+  },
+  {
+    "name": "victim_opens_artifact",
+    "instructions": "Does `description` describe someone being induced to open, import, install, or run an attacker-supplied file or software?",
+    "true": "The person consuming the artifact is a victim, not the attacker.",
+    "false": "Merely mentioning file processing, an upload, or a parser does not establish this."
+  },
+  {
+    "name": "cross_site_request_forgery",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitable vulnerability?",
+    "true": "",
+    "false": "A passing reference to a CSRF check or nonce, without identifying an exploitable forgery issue, does not count."
+  },
+  {
+    "name": "direct_service_exploitation",
+    "instructions": "Does `description` describe an attacker causing the harmful effect directly by sending input to a server, service, or device?",
+    "true": "Examples include retrieving protected data, executing server commands, altering a database, or crashing a service through attacker-sent input.",
+    "false": "Merely storing a browser payload for someone else to encounter does not count as directly causing its execution."
+  },
+  {
+    "name": "attacker_local_actions",
+    "instructions": "Does `description` describe the attacker using their own local account or code execution to trigger the vulnerability?",
+    "true": "Include a local low-privileged or privileged user acting as the attacker.",
+    "false": "A separate victim running attacker-supplied software does not count."
+  },
+  {
+    "name": "low_level_processing",
+    "instructions": "Does `description` locate the flaw in internal processing such as a library routine, memory operation, kernel path, or driver command handler?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "untrusted_deserialization",
+    "instructions": "Does `description` identify deserialization of untrusted data as the vulnerability?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "document_media_parser",
+    "instructions": "Does `description` locate the vulnerability in parsing or decoding a document, image, audio, or video format?",
+    "true": "Include format-specific readers and decoders, whether implemented in an application or a library.",
+    "false": "A product name referring to media, without a described parsing or decoding flaw, does not count."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 47.0 -> 58.0); running full eval.
+Iteration 2: Valset score for new program: 0.97 (coverage 100 / 100)
+Iteration 2: Val aggregate for new program: 0.97
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 0.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 0.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 0.0, 34: 1.0, 35: 1.0, 36: 1.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 0.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.98
+Iteration 2: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {0, 1, 2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0, 1, 2}, 12: {0, 1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {0, 1, 2}, 17: {0, 1, 2}, 18: {0, 1, 2}, 19: {0, 1, 2}, 20: {0, 1, 2}, 21: {1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {0, 1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {0, 1, 2}, 33: {0, 1, 2}, 34: {0, 1, 2}, 35: {0, 1, 2}, 36: {0, 1, 2}, 37: {0, 1, 2}, 38: {0, 1, 2}, 39: {0, 1, 2}, 40: {0, 1, 2}, 41: {0, 1, 2}, 42: {0, 1, 2}, 43: {0, 1, 2}, 44: {0, 1, 2}, 45: {0, 1, 2}, 46: {1, 2}, 47: {0, 1, 2}, 48: {0, 1, 2}, 49: {0, 1, 2}, 50: {0, 1, 2}, 51: {0, 1, 2}, 52: {1, 2}, 53: {0, 1, 2}, 54: {0, 1, 2}, 55: {0, 1, 2}, 56: {0, 1, 2}, 57: {0, 1, 2}, 58: {0, 1, 2}, 59: {0, 1, 2}, 60: {0, 1, 2}, 61: {0, 1, 2}, 62: {0, 1, 2}, 63: {0, 1, 2}, 64: {1, 2}, 65: {1, 2}, 66: {0, 1, 2}, 67: {0, 1, 2}, 68: {0, 1, 2}, 69: {0, 1, 2}, 70: {0, 1, 2}, 71: {0, 1, 2}, 72: {0, 1, 2}, 73: {0}, 74: {0, 1, 2}, 75: {0, 1, 2}, 76: {0, 1, 2}, 77: {0, 1, 2}, 78: {0, 1, 2}, 79: {0, 1, 2}, 80: {0, 1, 2}, 81: {0, 1, 2}, 82: {0, 1, 2}, 83: {0, 1, 2}, 84: {0, 1, 2}, 85: {0, 1, 2}, 86: {0, 1, 2}, 87: {0, 1, 2}, 88: {0, 1, 2}, 89: {0, 1, 2}, 90: {0, 1, 2}, 91: {0, 1, 2}, 92: {0, 1, 2}, 93: {0, 1, 2}, 94: {0, 1, 2}, 95: {0, 1, 2}, 96: {0, 1, 2}, 97: {0, 1, 2}, 98: {0, 1, 2}, 99: {0, 1, 2}}
+Iteration 2: Best valset aggregate score so far: 0.97
+Iteration 2: Best program as per aggregate score on valset: 1
+Iteration 2: Best score on valset: 0.97
+Iteration 2: Linear pareto front program index: 1
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 2 score: 0.97
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "cross_site_scripting",
+    "instructions": "Does `description` identify the vulnerability as cross-site scripting or XSS?",
+    "true": "Include stored, reflected, and DOM-based XSS, even when the payload enters through a header, API, log, or uploaded file.",
+    "false": ""
+  },
+  {
+    "name": "victim_opens_artifact",
+    "instructions": "Does `description` describe someone being induced to open, import, install, or run an attacker-supplied file or software?",
+    "true": "The person consuming the artifact is a victim, not the attacker.",
+    "false": "Merely mentioning file processing, an upload, or a parser does not establish this."
+  },
+  {
+    "name": "cross_site_request_forgery",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitable vulnerability?",
+    "true": "Include a reported CSRF vulnerability even if the vendor disputes the report.",
+    "false": "A passing reference to a CSRF check or nonce, without identifying a forgery issue, does not count."
+  },
+  {
+    "name": "attacker_local_actions",
+    "instructions": "Does `description` describe the attacker using their own local account or code execution to trigger the vulnerability?",
+    "true": "Include a local low-privileged or privileged user acting as the attacker.",
+    "false": "A separate victim running attacker-supplied software does not count."
+  },
+  {
+    "name": "untrusted_deserialization",
+    "instructions": "Does `description` identify deserialization of untrusted data as the vulnerability?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "file_processing_software",
+    "instructions": "Is the affected software in `description` a tool or library for reading, converting, editing, or rendering document or media files?",
+    "true": "Use the software's identifiable purpose, even when the report gives only an internal function name. Include PDF utilities, animation tools, image readers, and media converters.",
+    "false": "A web plugin that merely exports reports, a generic serialization library, or a browser's networking component does not count."
+  },
+  {
+    "name": "attacker_controlled_endpoint",
+    "instructions": "Does `description` describe an attacker impersonating a service or network to which a victim's client connects?",
+    "true": "Include rogue wireless networks and malicious servers posing as legitimate connection destinations.",
+    "false": "An attacker sending requests to the victim's listening service does not count."
+  },
+  {
+    "name": "active_document_content",
+    "instructions": "Does `description` identify executable content embedded in a document or exported file as the attack mechanism?",
+    "true": "Include spreadsheet formulas, document macros, embedded scripts, and commands activated when file content is interpreted.",
+    "false": "A malformed file causing memory corruption is a different mechanism."
+  },
+  {
+    "name": "kernel_or_driver",
+    "instructions": "Does `description` locate the vulnerability in an operating-system kernel or device driver?",
+    "true": "",
+    "false": "A database connector described as a driver does not count."
+  },
+  {
+    "name": "server_side_request_effect",
+    "instructions": "Does `description` describe attacker-controlled requests directly accessing or changing server-side resources?",
+    "true": "Include unauthorized downloads, configuration changes, database queries, server command execution, and uploading executable server files.",
+    "false": "Submitting content that only attacks a later viewer does not count. Requests made through a deceived victim's browser do not count."
+  }
+]
+Iteration 3: New subsample score 55.0 is not better than old score 55.0, skipping
+user_interaction: train 400, val 200, test 210; 143s; 3 teacher calls; train labels {'N': 241, 'R': 159}
+  returned: SideQuestion (side_questions); check: {'examples': 100, 'student': 0.87, 'refit_core_only': 0.87, 'side_questions': 0.97, 'metric': 'mean of metric'}
+  student  accuracy 0.943  macro F1 0.939
+  program  accuracy 0.962  macro F1 0.959
+  program - student accuracy: +0.019 [-0.014, +0.057]
+    4.819  Does `description` describe cross-site scripting or attacker-supplied JavaScript being injected into web content?
+    1.489  Does `description` identify cross-site request forgery as an exploitation mechanism?
+    1.225  Does `description` describe an attacker directly compromising server-side data or execution through a crafted request?
+    1.098  Does `description` place the attacker on the affected system with the ability to perform local operations?
+    1.801  Does `description` require the attacker to hold an authenticated account or an assigned permission level?
+    0.078  Does `description` explicitly describe a victim taking an action that triggers the attack?
+    0.611  Does `description` involve processing a crafted file or media object?
+    5.819  Does `description` identify an application as the entity that can exploit the operating system to gain elevated execution privileges?
+    0.073  Does `description` locate the flaw in software parsing structured input such as XML, protocol fields, or serialized data?
+  jev call, student:  1 questions  median 0.064s  p90 0.135s  tokens 465 in / 35 out  $0.020 per 1,000 calls
+  jev call, program: 10 questions  median 0.081s  p90 0.127s  tokens 1118 in / 215 out  $0.047 per 1,000 calls
+  program / student: 10x questions, 1.27x time, 2.4x cost

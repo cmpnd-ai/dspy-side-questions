@@ -1,0 +1,208 @@
+{
+  "questions": [
+    {
+      "name": "browser_script_execution",
+      "instructions": "Does `description` identify cross-site scripting or attacker-controlled JavaScript executing in another user's browser?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include stored and reflected XSS, including attacks requiring an administrator account or a victim to open a link.",
+        "false": "JavaScript mentioned only as an implementation language does not count."
+      }
+    },
+    {
+      "name": "memory_safety_error",
+      "instructions": "Does `description` identify a memory-safety error, such as a buffer overflow, out-of-bounds access, use-after-free, double free, or type confusion?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include integer overflows when the description connects them to memory corruption.",
+        "false": "Resource exhaustion or recursive expansion alone does not count as memory corruption."
+      }
+    },
+    {
+      "name": "kernel_context",
+      "instructions": "Is the vulnerable component described in `description` an operating-system kernel or kernel-level subsystem?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include kernel drivers, kernel networking code, and kernel memory management.",
+        "false": "An ordinary application running on an operating system does not count."
+      }
+    },
+    {
+      "name": "system_code_execution",
+      "instructions": "Does `description` say exploitation can run attacker-chosen code or operating-system commands on the affected system?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include command injection and uploads explicitly described as enabling remote code execution.",
+        "false": "Browser-only JavaScript execution and a crash alone do not count."
+      }
+    },
+    {
+      "name": "sql_injection",
+      "instructions": "Does `description` identify SQL injection or attacker-controlled database queries?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "expanded_account_access",
+      "instructions": "Does `description` identify exploitation that gives the attacker broader account or system privileges?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include privilege escalation, impersonating another account, authentication bypass, and gaining access to additional protected accounts.",
+        "false": "Privileges required before exploitation do not themselves count as privileges gained."
+      }
+    },
+    {
+      "name": "csrf",
+      "instructions": "Does `description` identify cross-site request forgery or forged requests carried out using a victim's logged-in session?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "application_data_changes",
+      "instructions": "Does `description` describe the attacker changing application data, content, or configuration settings?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include unauthorized updates and changes made through a forged request.",
+        "false": "Corruption of process memory alone does not count as changing application records or settings."
+      }
+    },
+    {
+      "name": "service_disruption",
+      "instructions": "Does `description` identify a crash, denial of service, or resource exhaustion as a consequence of exploitation?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include explicit statements that availability is affected.",
+        "false": "A debugging stack trace alone does not establish that denial of service is the described security consequence."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.4031007463680214,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7755350940250277,
+        -3.772493399377629,
+        -0.7117942014520589,
+        0.0,
+        0.0,
+        1.5369887795775237,
+        2.8162760412831616
+      ],
+      [
+        -0.07563246755758117,
+        0.03204628374275583,
+        -0.3169045837452935,
+        7.785062804440828,
+        -3.134024456607897,
+        -2.3430488088292942,
+        0.0,
+        0.0,
+        -0.32265811176234965,
+        -1.9124269822351085,
+        -0.1725648131529281,
+        -1.3370804567557093
+      ],
+      [
+        0.0,
+        -0.36080665973180903,
+        0.6025622522040947,
+        0.0,
+        1.4893230914607547,
+        0.0,
+        0.8180124576814369,
+        0.0,
+        0.16409280350082997,
+        1.9511235991148095,
+        0.0,
+        0.0
+      ]
+    ],
+    "intercept": [
+      -0.18634038016501617,
+      -0.9697694769410051,
+      1.1561098571059967
+    ],
+    "n_core": 3,
+    "n_side": 9,
+    "n_levels": 0,
+    "knots": []
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the CVSS v3.1 base metrics of a software vulnerability from its description.",
+      "fields": [
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "Confidentiality:",
+          "description": "How much information can the attacker read?"
+        },
+        {
+          "prefix": "Browser Script Execution:",
+          "description": "Does `description` identify cross-site scripting or attacker-controlled JavaScript executing in another user's browser?"
+        },
+        {
+          "prefix": "Memory Safety Error:",
+          "description": "Does `description` identify a memory-safety error, such as a buffer overflow, out-of-bounds access, use-after-free, double free, or type confusion?"
+        },
+        {
+          "prefix": "Kernel Context:",
+          "description": "Is the vulnerable component described in `description` an operating-system kernel or kernel-level subsystem?"
+        },
+        {
+          "prefix": "System Code Execution:",
+          "description": "Does `description` say exploitation can run attacker-chosen code or operating-system commands on the affected system?"
+        },
+        {
+          "prefix": "Sql Injection:",
+          "description": "Does `description` identify SQL injection or attacker-controlled database queries?"
+        },
+        {
+          "prefix": "Expanded Account Access:",
+          "description": "Does `description` identify exploitation that gives the attacker broader account or system privileges?"
+        },
+        {
+          "prefix": "Csrf:",
+          "description": "Does `description` identify cross-site request forgery or forged requests carried out using a victim's logged-in session?"
+        },
+        {
+          "prefix": "Application Data Changes:",
+          "description": "Does `description` describe the attacker changing application data, content, or configuration settings?"
+        },
+        {
+          "prefix": "Service Disruption:",
+          "description": "Does `description` identify a crash, denial of service, or resource exhaustion as a consequence of exploitation?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

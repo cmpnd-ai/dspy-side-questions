@@ -1,0 +1,119 @@
+{
+ "dataset": "helpsteer2",
+ "n": 100,
+ "questions": 5,
+ "median_seconds": 0.0914924144744873,
+ "mean_cost_usd": 4.742304e-05,
+ "fields": {
+  "helpfulness": {
+   "labels": [
+    8,
+    9,
+    22,
+    32,
+    29
+   ],
+   "raw": {
+    "qwk": 0.4396177237185057,
+    "exact": 0.24
+   },
+   "refit": {
+    "qwk": 0.25187969924812026,
+    "exact": 0.38
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.32
+   },
+   "spearman_expected": 0.5358614560796805
+  },
+  "correctness": {
+   "labels": [
+    5,
+    12,
+    16,
+    35,
+    32
+   ],
+   "raw": {
+    "qwk": 0.31163384390955506,
+    "exact": 0.39
+   },
+   "refit": {
+    "qwk": 0.08023664263264929,
+    "exact": 0.29
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.35
+   },
+   "spearman_expected": 0.32174490410850476
+  },
+  "coherence": {
+   "labels": [
+    0,
+    1,
+    5,
+    27,
+    67
+   ],
+   "raw": {
+    "qwk": 0.17808219178082185,
+    "exact": 0.72
+   },
+   "refit": {
+    "qwk": 0.0,
+    "exact": 0.67
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.67
+   },
+   "spearman_expected": 0.26775764207437913
+  },
+  "complexity": {
+   "labels": [
+    3,
+    29,
+    57,
+    10,
+    1
+   ],
+   "raw": {
+    "qwk": 0.4239473323275271,
+    "exact": 0.4
+   },
+   "refit": {
+    "qwk": 0.0,
+    "exact": 0.57
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.57
+   },
+   "spearman_expected": 0.6035845394869896
+  },
+  "verbosity": {
+   "labels": [
+    6,
+    18,
+    59,
+    14,
+    3
+   ],
+   "raw": {
+    "qwk": 0.5817120622568093,
+    "exact": 0.35
+   },
+   "refit": {
+    "qwk": 0.43933823529411775,
+    "exact": 0.63
+   },
+   "majority": {
+    "qwk": 0.0,
+    "exact": 0.59
+   },
+   "spearman_expected": 0.6475177757507035
+  }
+ }
+}

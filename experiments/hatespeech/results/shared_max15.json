@@ -1,0 +1,383 @@
+{
+ "seconds": 189,
+ "teacher_calls": 3,
+ "val_scores": [
+  0.9620624999999999,
+  0.9653125,
+  0.9636875
+ ],
+ "pool": [
+  {
+   "name": "individual_focus",
+   "instructions": "Does `text` direct criticism at a particular individual?",
+   "true": "Include an identifiable person addressed as \u201cyou\u201d or discussed as \u201che\u201d or \u201cshe,\u201d even if their name is absent.",
+   "false": "Criticism concerns only a group, institution, idea, or object."
+  },
+  {
+   "name": "conduct_beliefs_or_policy",
+   "instructions": "Does `text` criticize someone's conduct, beliefs, or policies?",
+   "true": "The comment objects to something people do, advocate, or believe. It can also contain identity-based abuse.",
+   "false": ""
+  },
+  {
+   "name": "group_generalization",
+   "instructions": "Does `text` attribute a shared trait or pattern of behavior to an identity group generally?",
+   "true": "Include implicit generalizations and stereotypes. A statement solely about a particular person's behavior does not qualify.",
+   "false": ""
+  },
+  {
+   "name": "identity_slur",
+   "instructions": "Does `text` use a derogatory identity label to refer to someone?",
+   "true": "Include labels conventionally used to demean race, ethnicity, religion, gender, sexuality, disability, or age. Merely mentioning a neutral identity label does not qualify.",
+   "false": ""
+  },
+  {
+   "name": "vulgar_expression",
+   "instructions": "Does `text` contain profanity or explicitly obscene wording?",
+   "true": "Include censored or abbreviated obscenities and explicit sexual vocabulary, regardless of whom the language concerns.",
+   "false": ""
+  },
+  {
+   "name": "humor_and_mockery",
+   "instructions": "Does `text` use a joke, sarcasm, or teasing to make its point?",
+   "true": "Include ironic praise and meme-style punchlines. The humor can be friendly or hostile.",
+   "false": ""
+  },
+  {
+   "name": "sexualized_portrayal",
+   "instructions": "Does `text` portray a person in terms of sexual activity, sexual availability, or intimate body parts?",
+   "true": "Include sexual fantasies and sexualized descriptions. A neutral mention of sexual orientation alone does not qualify.",
+   "false": ""
+  },
+  {
+   "name": "reduction_to_nonhuman_things",
+   "instructions": "Does `text` portray people as animals, objects, body parts, or tools for someone else's use?",
+   "true": "The portrayal must apply to the people themselves. Incidental animal references and ordinary descriptions of anatomy do not qualify.",
+   "false": ""
+  },
+  {
+   "name": "unequal_worth_or_standing",
+   "instructions": "Does `text` present identity as a basis for unequal human worth or rightful social standing?",
+   "true": "Include claims about who truly belongs, deserves privileges, or is inherently more worthy. Disliking someone's behavior alone does not qualify.",
+   "false": ""
+  },
+  {
+   "name": "exclusion_or_removal",
+   "instructions": "Does `text` advocate excluding people from a place, community, or opportunity?",
+   "true": "Include demands to leave a country, return elsewhere, or be barred from participation. Physical violence need not be involved.",
+   "false": ""
+  },
+  {
+   "name": "physical_harm_content",
+   "instructions": "Does `text` mention physical injury, armed attacks, killing, or suicide?",
+   "true": "Include past events, reports, warnings, hypotheticals, and proposals. This asks about the content mentioned, not whether the author approves.",
+   "false": "Figurative profanity and sexual slang alone do not qualify."
+  },
+  {
+   "name": "author_encourages_physical_attack",
+   "instructions": "Does the author of `text` encourage carrying out a physical attack?",
+   "true": "Include requests, proposals, and approving suggestions to assault, bomb, or kill people.",
+   "false": "Merely reporting an attack, discussing a hypothetical danger, or using sexual slang does not qualify."
+  },
+  {
+   "name": "collective_lethal_scope",
+   "instructions": "Does `text` describe lethal harm directed at a population collectively?",
+   "true": "Include bombing a country, massacres, and attempts to eliminate a community, whether reported or advocated.",
+   "false": "Individual assaults, nonlethal exclusion, and insults alone do not qualify."
+  },
+  {
+   "name": "attributed_viewpoint",
+   "instructions": "Does `text` attribute a hostile statement or attitude to someone other than the author?",
+   "true": "Include quotations, summaries of other people's comments, and descriptions of another person's prejudice. The author may agree or disagree with it.",
+   "false": ""
+  },
+  {
+   "name": "solidarity_and_protection",
+   "instructions": "Does `text` express support for an identity group's fair treatment or well-being?",
+   "true": "Include concern about mistreatment, calls for protection, and support for equal rights, even when the comment also expresses reservations.",
+   "false": "Merely mentioning a group or criticizing one of its opponents does not by itself establish support."
+  }
+ ],
+ "fields": {
+  "sentiment": {
+   "chosen": "plain",
+   "check": {
+    "plain": 0.8080153587712983,
+    "refit": 0.8041207196749856,
+    "side": 0.7932618683001531
+   },
+   "test_qwk": {
+    "plain": 0.8190302754381971,
+    "reanchor": 0.8538063985407465,
+    "side": 0.8190302754381971
+   },
+   "questions_used": [],
+   "test_labels": [
+    13,
+    27,
+    56,
+    84,
+    120
+   ]
+  },
+  "respect": {
+   "chosen": "plain",
+   "check": {
+    "plain": 0.843528578176665,
+    "refit": 0.8178373651996502,
+    "side": 0.8297973400886637
+   },
+   "test_qwk": {
+    "plain": 0.8251909753064487,
+    "reanchor": 0.8358640922967133,
+    "side": 0.8251909753064487
+   },
+   "questions_used": [],
+   "test_labels": [
+    17,
+    28,
+    67,
+    79,
+    109
+   ]
+  },
+  "insult": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.8189514483884129,
+    "refit": 0.8174931129476584,
+    "side": 0.8241052309574793
+   },
+   "test_qwk": {
+    "plain": 0.7664723032069971,
+    "reanchor": 0.7813868754602892,
+    "side": 0.7759264579143924
+   },
+   "questions_used": [
+    "individual_focus",
+    "conduct_beliefs_or_policy",
+    "group_generalization",
+    "identity_slur",
+    "vulgar_expression",
+    "reduction_to_nonhuman_things",
+    "unequal_worth_or_standing",
+    "physical_harm_content",
+    "collective_lethal_scope",
+    "attributed_viewpoint",
+    "solidarity_and_protection"
+   ],
+   "test_labels": [
+    31,
+    40,
+    56,
+    99,
+    74
+   ]
+  },
+  "humiliate": {
+   "chosen": "refit",
+   "check": {
+    "plain": 0.7162847069193476,
+    "refit": 0.7702385608134532,
+    "side": 0.7597965335342879
+   },
+   "test_qwk": {
+    "plain": 0.713353115727003,
+    "reanchor": 0.7199602780536247,
+    "side": 0.7042900919305415
+   },
+   "questions_used": [],
+   "test_labels": [
+    35,
+    52,
+    81,
+    92,
+    40
+   ]
+  },
+  "status": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.41889843355229917,
+    "refit": 0.4444444444444444,
+    "side": 0.4571428571428572
+   },
+   "test_qwk": {
+    "plain": 0.4915605976757056,
+    "reanchor": 0.5446265938069217,
+    "side": 0.5561594202898551
+   },
+   "questions_used": [
+    "identity_slur",
+    "reduction_to_nonhuman_things",
+    "author_encourages_physical_attack",
+    "attributed_viewpoint"
+   ],
+   "test_labels": [
+    0,
+    5,
+    151,
+    113,
+    31
+   ]
+  },
+  "dehumanize": {
+   "chosen": "refit",
+   "check": {
+    "plain": 0.6583143507972665,
+    "refit": 0.6648793565683646,
+    "side": 0.6580027359781122
+   },
+   "test_qwk": {
+    "plain": 0.653818869709151,
+    "reanchor": 0.6484304932735425,
+    "side": 0.6101080286047573
+   },
+   "questions_used": [],
+   "test_labels": [
+    50,
+    74,
+    121,
+    45,
+    10
+   ]
+  },
+  "violence": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.6743002544529262,
+    "refit": 0.6936416184971098,
+    "side": 0.7465564738292011
+   },
+   "test_qwk": {
+    "plain": 0.7385175079581628,
+    "reanchor": 0.7427794913828434,
+    "side": 0.7476542507819164
+   },
+   "questions_used": [
+    "conduct_beliefs_or_policy",
+    "vulgar_expression",
+    "humor_and_mockery",
+    "unequal_worth_or_standing",
+    "exclusion_or_removal",
+    "physical_harm_content",
+    "collective_lethal_scope",
+    "solidarity_and_protection"
+   ],
+   "test_labels": [
+    151,
+    95,
+    31,
+    13,
+    10
+   ]
+  },
+  "genocide": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.789362822538178,
+    "refit": 0.7914691943127963,
+    "side": 0.8199171618944714
+   },
+   "test_qwk": {
+    "plain": 0.560750446694461,
+    "reanchor": 0.5546497584541062,
+    "side": 0.6095988538681949
+   },
+   "questions_used": [
+    "individual_focus",
+    "conduct_beliefs_or_policy",
+    "group_generalization",
+    "identity_slur",
+    "vulgar_expression",
+    "humor_and_mockery",
+    "sexualized_portrayal",
+    "unequal_worth_or_standing",
+    "exclusion_or_removal",
+    "physical_harm_content",
+    "author_encourages_physical_attack",
+    "collective_lethal_scope",
+    "solidarity_and_protection"
+   ],
+   "test_labels": [
+    206,
+    71,
+    16,
+    5,
+    2
+   ]
+  },
+  "attack_defend": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.7000749812546863,
+    "refit": 0.7246443322625058,
+    "side": 0.7845390441368504
+   },
+   "test_qwk": {
+    "plain": 0.6587905270540001,
+    "reanchor": 0.679874365788838,
+    "side": 0.6986378430505886
+   },
+   "questions_used": [
+    "individual_focus",
+    "group_generalization",
+    "identity_slur",
+    "vulgar_expression",
+    "sexualized_portrayal",
+    "unequal_worth_or_standing",
+    "author_encourages_physical_attack",
+    "collective_lethal_scope",
+    "attributed_viewpoint",
+    "solidarity_and_protection"
+   ],
+   "test_labels": [
+    6,
+    34,
+    105,
+    111,
+    44
+   ]
+  },
+  "hatespeech": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.4961891228523446,
+    "refit": 0.5361083249749248,
+    "side": 0.708932144806258
+   },
+   "test_qwk": {
+    "plain": 0.400239050627508,
+    "reanchor": 0.439880507841673,
+    "side": 0.7529438491537617
+   },
+   "questions_used": [
+    "individual_focus",
+    "group_generalization",
+    "identity_slur",
+    "vulgar_expression"
+   ],
+   "test_labels": [
+    173,
+    70,
+    57
+   ]
+  }
+ },
+ "cost": {
+  "plain": {
+   "questions": 10,
+   "median_seconds": 0.10739766643382609,
+   "cost_usd": 4.574535e-05
+  },
+  "shared": {
+   "questions": 25,
+   "median_seconds": 0.15697629156056792,
+   "cost_usd": 8.661134999999999e-05
+  },
+  "ratio": {
+   "median_seconds": 1.46,
+   "cost_usd": 1.89
+  }
+ }
+}

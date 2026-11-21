@@ -1,0 +1,33 @@
+{
+ "task": "diversity_5",
+ "scores": {
+  "student": 0.8333333333333334,
+  "reanchor": 0.9705882352941176
+ },
+ "report": {
+  "train_score_before": 0.9015,
+  "train_score": 0.9924,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "answer",
+    "parameter": "weights",
+    "value": {
+     "Yes": 0.4,
+     "No": 1.0
+    },
+    "train_score": 0.9924,
+    "train_score_at_start": 0.9015,
+    "observed": {
+     "calls": 132,
+     "candidates": 79
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 0
+    },
+    "train_score_original": 0.9015
+   }
+  ]
+ }
+}

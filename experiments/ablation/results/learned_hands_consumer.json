@@ -1,0 +1,156 @@
+{
+ "task": "learned_hands_consumer",
+ "metric": "accuracy",
+ "questions": [
+  "Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?",
+  "Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?",
+  "Does `text` question how a business handles communications with its customers?",
+  "Does `text` seek help with enforcement of rules about driving or parking a vehicle?",
+  "Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider?",
+  "Does `text` ask how to protect someone against misuse of their identity or personal identifying information?",
+  "Does `text` describe one private individual being asked to return money that belongs to another individual?",
+  "Does `text` ask about returning money already paid in connection with a purchase or agreement?"
+ ],
+ "directions": [
+  "No",
+  "Yes",
+  "Yes",
+  "No",
+  "No",
+  "No",
+  "Yes",
+  "Yes"
+ ],
+ "arms": {
+  "plain": {
+   "score": 0.7254901960784313,
+   "vs_plain": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "plain_refit": {
+   "score": 0.7745098039215687,
+   "vs_plain": 0.0490196078431373,
+   "ci": [
+    -0.05882352941176472,
+    0.1568627450980392
+   ]
+  },
+  "angles": {
+   "score": 0.7254901960784313,
+   "vs_plain": 0.0,
+   "ci": [
+    -0.039215686274509776,
+    0.039215686274509776
+   ]
+  },
+  "angles_refit": {
+   "score": 0.8529411764705882,
+   "vs_plain": 0.12745098039215685,
+   "ci": [
+    0.02941176470588225,
+    0.23529411764705876
+   ]
+  },
+  "angles_dir": {
+   "score": 0.7647058823529411,
+   "vs_plain": 0.039215686274509776,
+   "ci": [
+    -0.009803921568627527,
+    0.0980392156862745
+   ]
+  },
+  "angles_dir_refit": {
+   "score": 0.8823529411764706,
+   "vs_plain": 0.1568627450980392,
+   "ci": [
+    0.0490196078431373,
+    0.2647058823529411
+   ]
+  },
+  "program": {
+   "score": 0.9019607843137255,
+   "vs_plain": 0.17647058823529416,
+   "ci": [
+    0.07843137254901966,
+    0.27450980392156854
+   ]
+  }
+ },
+ "cost": {
+  "angles": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.07,
+    "p90_seconds": 0.117,
+    "prompt_tokens": 652.6,
+    "completion_tokens": 31.0,
+    "cost_usd": 2.74113e-05
+   },
+   "program": {
+    "questions": 1,
+    "median_seconds": 0.075,
+    "p90_seconds": 0.152,
+    "prompt_tokens": 827.6,
+    "completion_tokens": 31.0,
+    "cost_usd": 3.4761299999999995e-05
+   },
+   "ratio": {
+    "questions": 1.0,
+    "median_seconds": 1.07,
+    "cost_usd": 1.27
+   }
+  },
+  "angles_dir": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.071,
+    "p90_seconds": 0.115,
+    "prompt_tokens": 652.6,
+    "completion_tokens": 31.0,
+    "cost_usd": 2.74113e-05
+   },
+   "program": {
+    "questions": 1,
+    "median_seconds": 0.073,
+    "p90_seconds": 0.124,
+    "prompt_tokens": 883.6,
+    "completion_tokens": 31.0,
+    "cost_usd": 3.71133e-05
+   },
+   "ratio": {
+    "questions": 1.0,
+    "median_seconds": 1.03,
+    "cost_usd": 1.35
+   }
+  },
+  "program": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.081,
+    "p90_seconds": 0.15,
+    "prompt_tokens": 652.6,
+    "completion_tokens": 31.0,
+    "cost_usd": 2.74113e-05
+   },
+   "program": {
+    "questions": 9,
+    "median_seconds": 0.086,
+    "p90_seconds": 0.161,
+    "prompt_tokens": 1304.7,
+    "completion_tokens": 204.0,
+    "cost_usd": 5.479529999999999e-05
+   },
+   "ratio": {
+    "questions": 9.0,
+    "median_seconds": 1.06,
+    "cost_usd": 2.0
+   }
+  }
+ }
+}

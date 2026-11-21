@@ -1,0 +1,4 @@
+learned_hands_consumer rep 0 base     test 0.912  C=1.0  kept 5/10  mean |corr| 0.139  yes 0.154
+learned_hands_consumer rep 0 shotgun  test 0.892  C=3.0  kept 9/10  mean |corr| 0.118  yes 0.115
+learned_hands_consumer rep 1 base     test 0.912  C=1.0  kept 6/10  mean |corr| 0.128  yes 0.168
+learned_hands_consumer rep 1 shotgun  test 0.892  C=1.0  kept 4/10  mean |corr| 0.206  yes 0.173

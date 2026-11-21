@@ -1,0 +1,33 @@
+{
+ "task": "ghostbuster",
+ "scores": {
+  "student": 0.5119760479041916,
+  "reanchor": 0.9670658682634731
+ },
+ "report": {
+  "train_score_before": 0.5113,
+  "train_score": 0.9527,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "author",
+    "parameter": "weights",
+    "value": {
+     "AI": 0.06,
+     "Human": 1.0
+    },
+    "train_score": 0.9527,
+    "train_score_at_start": 0.5113,
+    "observed": {
+     "calls": 888,
+     "candidates": 78
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 0
+    },
+    "train_score_original": 0.5113
+   }
+  ]
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "task": "opspam",
+ "metric": "accuracy",
+ "questions": [
+  "Does `review` give an unfavorable overall assessment of the hotel?",
+  "Does `review` identify a specific booking channel or rewards program used to arrange the stay?",
+  "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?",
+  "Does `review` acknowledge a concrete feature that goes against its overall verdict?",
+  "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?",
+  "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?",
+  "Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size?",
+  "Does `review` use a compressed, conversational writing style resembling a quick personal message?",
+  "Does `review` compare this experience with the author's own previous hotel experiences?",
+  "Is the way hotel employees treated the reviewer a central subject of `review`?"
+ ],
+ "directions": [
+  "Deceptive",
+  "Truthful",
+  "Truthful",
+  "Truthful",
+  "Deceptive",
+  "Deceptive",
+  "Deceptive",
+  "Truthful",
+  "Truthful",
+  "Truthful"
+ ],
+ "arms": {
+  "plain": {
+   "score": 0.5734375,
+   "vs_plain": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "plain_refit": {
+   "score": 0.6578125,
+   "vs_plain": 0.08437499999999998,
+   "ci": [
+    0.03749999999999998,
+    0.12968749999999996
+   ]
+  },
+  "angles": {
+   "score": 0.5515625,
+   "vs_plain": -0.02187500000000009,
+   "ci": [
+    -0.03910156249999999,
+    -0.006250000000000089
+   ]
+  },
+  "angles_refit": {
+   "score": 0.634375,
+   "vs_plain": 0.06093749999999998,
+   "ci": [
+    0.012499999999999956,
+    0.109375
+   ]
+  },
+  "angles_dir": {
+   "score": 0.65,
+   "vs_plain": 0.07656249999999998,
+   "ci": [
+    0.04999999999999993,
+    0.10468749999999993
+   ]
+  },
+  "angles_dir_refit": {
+   "score": 0.74375,
+   "vs_plain": 0.17031249999999998,
+   "ci": [
+    0.12031250000000004,
+    0.21718749999999998
+   ]
+  },
+  "program": {
+   "score": 0.79375,
+   "vs_plain": 0.2203124999999999,
+   "ci": [
+    0.171875,
+    0.2640625
+   ]
+  }
+ },
+ "cost": {
+  "angles": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.062,
+    "p90_seconds": 0.141,
+    "prompt_tokens": 623.1,
+    "completion_tokens": 38.0,
+    "cost_usd": 2.6171249999999994e-05
+   },
+   "program": {
+    "questions": 1,
+    "median_seconds": 0.065,
+    "p90_seconds": 0.146,
+    "prompt_tokens": 829.1,
+    "completion_tokens": 38.0,
+    "cost_usd": 3.482325e-05
+   },
+   "ratio": {
+    "questions": 1.0,
+    "median_seconds": 1.05,
+    "cost_usd": 1.33
+   }
+  },
+  "angles_dir": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.075,
+    "p90_seconds": 0.121,
+    "prompt_tokens": 623.1,
+    "completion_tokens": 38.0,
+    "cost_usd": 2.6171249999999994e-05
+   },
+   "program": {
+    "questions": 1,
+    "median_seconds": 0.074,
+    "p90_seconds": 0.135,
+    "prompt_tokens": 919.1,
+    "completion_tokens": 38.0,
+    "cost_usd": 3.860325e-05
+   },
+   "ratio": {
+    "questions": 1.0,
+    "median_seconds": 0.99,
+    "cost_usd": 1.48
+   }
+  },
+  "program": {
+   "calls": 40,
+   "student": {
+    "questions": 1,
+    "median_seconds": 0.071,
+    "p90_seconds": 0.133,
+    "prompt_tokens": 623.1,
+    "completion_tokens": 38.0,
+    "cost_usd": 2.6171249999999994e-05
+   },
+   "program": {
+    "questions": 11,
+    "median_seconds": 0.074,
+    "p90_seconds": 0.123,
+    "prompt_tokens": 1421.1,
+    "completion_tokens": 232.0,
+    "cost_usd": 5.968725e-05
+   },
+   "ratio": {
+    "questions": 11.0,
+    "median_seconds": 1.04,
+    "cost_usd": 2.28
+   }
+  }
+ }
+}

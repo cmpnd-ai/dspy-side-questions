@@ -1,0 +1,3385 @@
+{
+ "report": {
+  "chosen": "student",
+  "check": {
+   "examples": 128,
+   "student": 0.5417788053384756,
+   "refit_core_only": 0.5704454164494462,
+   "side_questions": 0.5296193500964838,
+   "metric": "dataset_metric"
+  },
+  "questions": [
+   {
+    "name": "opposite_event_outcome",
+    "instructions": "Does `summary` describe an event outcome that is opposite to the outcome reported in `document`?",
+    "true": "An event succeeds rather than fails, occurs rather than remains unrealized, or otherwise has a reversed outcome.",
+    "false": "A detail is omitted or phrased awkwardly without reversing the event's outcome."
+   },
+   {
+    "name": "changed_participant_or_object",
+    "instructions": "Does `summary` substitute a different participant or object for the one involved in an action in `document`?",
+    "true": "The summary assigns an action or role to the wrong person, group, or thing, including confusing an object with something associated with it.",
+    "false": "A shortened name or clear pronoun still refers to the same participant or object."
+   },
+   {
+    "name": "invented_quoted_speech",
+    "instructions": "Does `summary` attribute quoted words to a speaker that express something absent from that speaker's statements in `document`?",
+    "true": "The quotation introduces a new position, intention, or factual assertion.",
+    "false": "Differences are limited to punctuation, shortened quotations, or wording that preserves the documented statement's meaning."
+   },
+   {
+    "name": "peripheral_detail_change",
+    "instructions": "Does `summary` change a peripheral descriptive detail from `document`?",
+    "true": "A secondary detail such as appearance, clothing, or a method of communication is altered.",
+    "false": "The difference concerns the central action, its outcome, or who participated, rather than a peripheral description."
+   },
+   {
+    "name": "surface_language_defects",
+    "instructions": "Does `summary` contain broken grammar, sentence fragments, or corrupted wording?",
+    "true": "Include missing grammatical links, malformed phrases, and damaged words, regardless of whether the underlying factual meaning is recoverable.",
+    "false": "Lowercasing or unconventional punctuation alone does not qualify."
+   },
+   {
+    "name": "directly_preserved_passages",
+    "instructions": "Is `summary` composed mainly of passages preserved from `document`, allowing omissions and minor grammatical edits?",
+    "true": "The summary retains the document's clauses and their original factual associations.",
+    "false": "Shared names and topic words alone do not qualify when the summary constructs different assertions."
+   },
+   {
+    "name": "certainty_inflation",
+    "instructions": "Does `summary` present an uncertain claim in `document` as an established fact?",
+    "true": "A suspicion, allegation, prediction, or unconfirmed report becomes definite in the summary.",
+    "false": "Equivalent uncertainty remains clear from the summary's wording."
+   },
+   {
+    "name": "details_transferred_between_events",
+    "instructions": "Does `summary` attach a detail from one event in `document` to a different event?",
+    "true": "Information about a separate match, incident, transaction, or historical episode is reused as a detail of another event.",
+    "false": "The detail remains associated with its original event, even if the summary rearranges the reporting."
+   }
+  ],
+  "weights": [
+   -0.3673052135240124,
+   -0.23885620206205027,
+   -0.19690411302452357,
+   0.6777863352155696,
+   -0.09438393255377533,
+   1.4510744457244837,
+   0.5986614257484614,
+   -0.4268088582962228
+  ],
+  "accepted_candidates": 2,
+  "val_scores": [
+   0.9203310710605161,
+   0.92187363660166,
+   0.9216995402289184
+  ],
+  "decision_calls": 3751
+ },
+ "returned": "Predict",
+ "seconds": 134,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 18630,
+   "completion_tokens": 1612,
+   "total_tokens": 20242,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16984
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 207
+   }
+  },
+  {
+   "prompt_tokens": 24349,
+   "completion_tokens": 1931,
+   "total_tokens": 26280,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 22703
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 391
+   }
+  },
+  {
+   "prompt_tokens": 23551,
+   "completion_tokens": 1714,
+   "total_tokens": 25265,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 21905
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 233
+   }
+  }
+ ],
+ "rows": [
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 2.06,
+   "program": 2.06
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.77,
+   "program": 3.77
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 3.666666666666667,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.34,
+   "program": 3.34
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 1.0,
+   "student": 2.64,
+   "program": 2.64
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
+   "y": 3.333333333333333,
+   "student": 3.8099999999999996,
+   "program": 3.8099999999999996
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 1.3333333333333335,
+   "student": 1.65,
+   "program": 1.65
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.93,
+   "program": 3.93
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 3.666666666666667,
+   "student": 3.1100000000000003,
+   "program": 3.1100000000000003
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.84,
+   "program": 3.84
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.89,
+   "program": 3.89
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
+   "y": 3.666666666666667,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 0.0,
+   "student": 1.75,
+   "program": 1.75
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 3.333333333333333,
+   "student": 3.49,
+   "program": 3.49
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.43,
+   "program": 3.43
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 1.6666666666666665,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.6799999999999997,
+   "program": 3.6799999999999997
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 3.666666666666667,
+   "student": 0.38,
+   "program": 0.38
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 3.666666666666667,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 3.666666666666667,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 2.8699999999999997,
+   "program": 2.8699999999999997
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 4.0,
+   "student": 3.78,
+   "program": 3.78
+  },
+  {
+   "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
+   "y": 3.0,
+   "student": 3.87,
+   "program": 3.87
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 1.3333333333333335,
+   "student": 3.03,
+   "program": 3.03
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 3.666666666666667,
+   "student": 0.76,
+   "program": 0.76
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.61,
+   "program": 3.61
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 3.666666666666667,
+   "student": 3.77,
+   "program": 3.77
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 1.6666666666666665,
+   "student": 2.31,
+   "program": 2.31
+  },
+  {
+   "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
+   "y": 3.333333333333333,
+   "student": 3.03,
+   "program": 3.03
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 1.0,
+   "student": 2.29,
+   "program": 2.29
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.89,
+   "program": 3.89
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.4499999999999997,
+   "program": 3.4499999999999997
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 0.6666666666666667,
+   "student": 0.4,
+   "program": 0.4
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.37,
+   "program": 3.37
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 3.333333333333333,
+   "student": 3.7600000000000002,
+   "program": 3.7600000000000002
+  },
+  {
+   "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 2.7899999999999996,
+   "program": 2.7899999999999996
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 3.84,
+   "program": 3.84
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 3.75,
+   "program": 3.75
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 3.9000000000000004,
+   "program": 3.9000000000000004
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
+   "y": 4.0,
+   "student": 3.52,
+   "program": 3.52
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 1.3333333333333335,
+   "student": 1.38,
+   "program": 1.38
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.65,
+   "program": 3.65
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 3.333333333333333,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.65,
+   "program": 3.65
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 0.6666666666666667,
+   "student": 1.12,
+   "program": 1.12
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 3.666666666666667,
+   "student": 2.97,
+   "program": 2.97
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
+   "y": 4.0,
+   "student": 3.6999999999999997,
+   "program": 3.6999999999999997
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 0.33333333333333326,
+   "student": 1.3199999999999998,
+   "program": 1.3199999999999998
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 0.33333333333333326,
+   "student": 0.41000000000000003,
+   "program": 0.41000000000000003
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 3.333333333333333,
+   "student": 3.79,
+   "program": 3.79
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 2.83,
+   "program": 2.83
+  },
+  {
+   "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 2.86,
+   "program": 2.86
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 3.666666666666667,
+   "student": 3.87,
+   "program": 3.87
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 2.01,
+   "program": 2.01
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.13,
+   "program": 3.13
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 1.0,
+   "student": 0.33999999999999997,
+   "program": 0.33999999999999997
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 0.6666666666666667,
+   "student": 2.18,
+   "program": 2.18
+  },
+  {
+   "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
+   "y": 4.0,
+   "student": 3.17,
+   "program": 3.17
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 0.33333333333333326,
+   "student": 1.6600000000000001,
+   "program": 1.6600000000000001
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 2.0,
+   "student": 2.94,
+   "program": 2.94
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 1.0,
+   "student": 2.17,
+   "program": 2.17
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.26,
+   "program": 3.26
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
+   "y": 4.0,
+   "student": 2.87,
+   "program": 2.87
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 1.6666666666666665,
+   "student": 2.7,
+   "program": 2.7
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 2.47,
+   "program": 2.47
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 2.89,
+   "program": 2.89
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 2.89,
+   "program": 2.89
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 2.9699999999999998,
+   "program": 2.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 2.83,
+   "program": 2.83
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 2.89,
+   "program": 2.89
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 3.6,
+   "program": 3.6
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 3.57,
+   "program": 3.57
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 2.89,
+   "program": 2.89
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 3.29,
+   "program": 3.29
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 3.38,
+   "program": 3.38
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 1.0,
+   "student": 3.88,
+   "program": 3.88
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 3.666666666666667,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+   "y": 4.0,
+   "student": 3.11,
+   "program": 3.11
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 0.33333333333333326,
+   "student": 2.02,
+   "program": 2.02
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.48,
+   "program": 3.48
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 2.0,
+   "program": 2.0
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
+   "y": 4.0,
+   "student": 3.61,
+   "program": 3.61
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 2.24,
+   "program": 2.24
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 0.6666666666666667,
+   "student": 2.5100000000000002,
+   "program": 2.5100000000000002
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 2.92,
+   "program": 2.92
+  },
+  {
+   "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 0.6666666666666667,
+   "student": 2.46,
+   "program": 2.46
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 3.666666666666667,
+   "student": 3.62,
+   "program": 3.62
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 3.333333333333333,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.74,
+   "program": 3.74
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 1.0,
+   "student": 0.28,
+   "program": 0.28
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.8099999999999996,
+   "program": 3.8099999999999996
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
+   "y": 4.0,
+   "student": 3.2,
+   "program": 3.2
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 2.6666666666666665,
+   "student": 3.35,
+   "program": 3.35
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 0.33333333333333326,
+   "student": 3.5,
+   "program": 3.5
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 3.333333333333333,
+   "student": 2.4,
+   "program": 2.4
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.38,
+   "program": 3.38
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 1.9100000000000001,
+   "program": 1.9100000000000001
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 0.0,
+   "student": 0.8200000000000001,
+   "program": 0.8200000000000001
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 3.666666666666667,
+   "student": 3.5100000000000002,
+   "program": 3.5100000000000002
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.88,
+   "program": 3.88
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.62,
+   "program": 3.62
+  },
+  {
+   "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.36,
+   "program": 3.36
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.82,
+   "program": 3.82
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 3.666666666666667,
+   "student": 2.63,
+   "program": 2.63
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.82,
+   "program": 3.82
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.84,
+   "program": 3.84
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.86,
+   "program": 3.86
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.6,
+   "program": 3.6
+  },
+  {
+   "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.3000000000000003,
+   "program": 3.3000000000000003
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 0.6666666666666667,
+   "student": 0.55,
+   "program": 0.55
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.63,
+   "program": 3.63
+  },
+  {
+   "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 2.6666666666666665,
+   "student": 1.26,
+   "program": 1.26
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.72,
+   "program": 3.72
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 3.666666666666667,
+   "student": 3.9,
+   "program": 3.9
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 1.3333333333333335,
+   "student": 1.49,
+   "program": 1.49
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.4,
+   "program": 3.4
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
+   "y": 3.666666666666667,
+   "student": 2.78,
+   "program": 2.78
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 1.82,
+   "program": 1.82
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 3.666666666666667,
+   "student": 3.31,
+   "program": 3.31
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 1.0,
+   "student": 2.23,
+   "program": 2.23
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 1.6666666666666665,
+   "student": 3.0,
+   "program": 3.0
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.81,
+   "program": 3.81
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
+   "y": 4.0,
+   "student": 3.71,
+   "program": 3.71
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 1.8699999999999999,
+   "program": 1.8699999999999999
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 0.6666666666666667,
+   "student": 0.87,
+   "program": 0.87
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.69,
+   "program": 3.69
+  },
+  {
+   "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 0.6666666666666667,
+   "student": 1.2,
+   "program": 1.2
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 3.333333333333333,
+   "student": 0.8500000000000001,
+   "program": 0.8500000000000001
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 3.666666666666667,
+   "student": 3.2,
+   "program": 3.2
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.69,
+   "program": 3.69
+  },
+  {
+   "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 1.3333333333333335,
+   "student": 1.96,
+   "program": 1.96
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.84,
+   "program": 3.84
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.88,
+   "program": 3.88
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.9,
+   "program": 3.9
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 3.333333333333333,
+   "student": 2.81,
+   "program": 2.81
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 3.333333333333333,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.9,
+   "program": 3.9
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 4.0,
+   "student": 3.87,
+   "program": 3.87
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 3.333333333333333,
+   "student": 3.47,
+   "program": 3.47
+  },
+  {
+   "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
+   "y": 1.0,
+   "student": 3.0,
+   "program": 3.0
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.4699999999999998,
+   "program": 3.4699999999999998
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.83,
+   "program": 3.83
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.84,
+   "program": 3.84
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 0.33333333333333326,
+   "student": 2.8000000000000003,
+   "program": 2.8000000000000003
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.9200000000000004,
+   "program": 3.9200000000000004
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 2.7600000000000002,
+   "program": 2.7600000000000002
+  },
+  {
+   "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
+   "y": 4.0,
+   "student": 3.85,
+   "program": 3.85
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 2.6666666666666665,
+   "student": 2.0,
+   "program": 2.0
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.8299999999999996,
+   "program": 3.8299999999999996
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 0.6666666666666667,
+   "student": 0.53,
+   "program": 0.53
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.91,
+   "program": 3.91
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
+   "y": 4.0,
+   "student": 3.86,
+   "program": 3.86
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 3.666666666666667,
+   "student": 3.08,
+   "program": 3.08
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9299999999999997,
+   "program": 3.9299999999999997
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 0.33333333333333326,
+   "student": 1.54,
+   "program": 1.54
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.93,
+   "program": 3.93
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.8000000000000003,
+   "program": 3.8000000000000003
+  },
+  {
+   "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
+   "y": 4.0,
+   "student": 3.7800000000000002,
+   "program": 3.7800000000000002
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 0.6666666666666667,
+   "student": 1.6199999999999999,
+   "program": 1.6199999999999999
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.89,
+   "program": 3.89
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.88,
+   "program": 3.88
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 2.0,
+   "student": 0.26,
+   "program": 0.26
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.29,
+   "program": 3.29
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 0.6666666666666667,
+   "student": 0.9099999999999999,
+   "program": 0.9099999999999999
+  },
+  {
+   "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
+   "y": 1.6666666666666665,
+   "student": 2.71,
+   "program": 2.71
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 3.0,
+   "student": 3.87,
+   "program": 3.87
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 3.333333333333333,
+   "student": 3.74,
+   "program": 3.74
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 3.333333333333333,
+   "student": 2.95,
+   "program": 2.95
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.35,
+   "program": 3.35
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.7600000000000002,
+   "program": 3.7600000000000002
+  },
+  {
+   "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.67,
+   "program": 3.67
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.9000000000000004,
+   "program": 3.9000000000000004
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.93,
+   "program": 3.93
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.88,
+   "program": 3.88
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.89,
+   "program": 3.89
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.4600000000000004,
+   "program": 3.4600000000000004
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 3.666666666666667,
+   "student": 2.9,
+   "program": 2.9
+  },
+  {
+   "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
+   "y": 4.0,
+   "student": 3.67,
+   "program": 3.67
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 3.666666666666667,
+   "student": 3.21,
+   "program": 3.21
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.72,
+   "program": 3.72
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.89,
+   "program": 3.89
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 1.0,
+   "student": 0.21000000000000002,
+   "program": 0.21000000000000002
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.42,
+   "program": 3.42
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.31,
+   "program": 3.31
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 2.6666666666666665,
+   "student": 2.36,
+   "program": 2.36
+  },
+  {
+   "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.86,
+   "program": 3.86
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.3,
+   "program": 3.3
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 0.6666666666666667,
+   "student": 1.48,
+   "program": 1.48
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 4.0,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.64,
+   "program": 3.64
+  },
+  {
+   "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
+   "y": 4.0,
+   "student": 3.96,
+   "program": 3.96
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 2.54,
+   "program": 2.54
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9499999999999997,
+   "program": 3.9499999999999997
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.8499999999999996,
+   "program": 3.8499999999999996
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 0.33333333333333326,
+   "student": 1.44,
+   "program": 1.44
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 3.666666666666667,
+   "student": 3.8099999999999996,
+   "program": 3.8099999999999996
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
+   "y": 4.0,
+   "student": 3.48,
+   "program": 3.48
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 0.6666666666666667,
+   "student": 1.54,
+   "program": 1.54
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.9699999999999998,
+   "program": 3.9699999999999998
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.94,
+   "program": 3.94
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.17,
+   "program": 3.17
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 3.0,
+   "student": 3.22,
+   "program": 3.22
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 3.333333333333333,
+   "student": 2.94,
+   "program": 2.94
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 1.0899999999999999,
+   "program": 1.0899999999999999
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.3,
+   "program": 3.3
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 3.9899999999999998
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.17,
+   "program": 3.17
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 3.98,
+   "program": 3.98
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 3.666666666666667,
+   "student": 2.41,
+   "program": 2.41
+  },
+  {
+   "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
+   "y": 4.0,
+   "student": 2.51,
+   "program": 2.51
+  }
+ ]
+}

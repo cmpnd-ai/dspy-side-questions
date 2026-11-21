@@ -1,0 +1,40 @@
+{
+ "metric": "user_interaction",
+ "scores": {
+  "plain": {
+   "accuracy": 0.9428571428571428,
+   "macro_f1": 0.9388111888111889
+  },
+  "reanchor": {
+   "accuracy": 0.9428571428571428,
+   "macro_f1": 0.9388111888111889
+  },
+  "side_questions": {
+   "accuracy": 0.9619047619047619,
+   "macro_f1": 0.9585185185185185
+  }
+ },
+ "report": {
+  "train_score_before": 0.86,
+  "train_score": 0.86,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "user_interaction",
+    "parameter": "weights",
+    "train_score": 0.86,
+    "train_score_at_start": 0.86,
+    "observed": {
+     "calls": 400,
+     "candidates": 79
+    },
+    "fold_check": {
+     "passed": 0,
+     "failed": 2
+    },
+    "train_score_original": 0.86,
+    "skipped": "fitted behavior did not beat the original"
+   }
+  ]
+ }
+}

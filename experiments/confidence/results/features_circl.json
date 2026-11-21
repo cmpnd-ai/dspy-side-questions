@@ -1,0 +1,19 @@
+{
+ "task": "circl",
+ "questions": 6,
+ "test": 300,
+ "arms": {
+  "base": {
+   "score": 0.5412186379928315,
+   "C": 1.0,
+   "auc": 0.6379797345767575,
+   "nonzero_side": 6
+  },
+  "confidence": {
+   "score": 0.533210332103321,
+   "C": 1.0,
+   "auc": 0.624775824964132,
+   "nonzero_side": 6
+  }
+ }
+}

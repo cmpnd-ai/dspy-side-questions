@@ -1,0 +1,60 @@
+{
+  "questions": [],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        -0.0,
+        -3.026560279578267
+      ],
+      [
+        0.0,
+        3.026560279578267
+      ]
+    ],
+    "intercept": [
+      -3.5811899569470995,
+      3.5811899569470995
+    ],
+    "n_core": 2,
+    "n_side": 0,
+    "n_levels": 0
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Diversity jurisdiction exists when there is (1) complete diversity between plaintiffs and defendants, and (2) the amount-in-controversy (AIC) is greater than $75k.",
+      "fields": [
+        {
+          "prefix": "Text:",
+          "description": "A fact pattern describing a lawsuit."
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Is there diversity jurisdiction?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,5914 @@
+{
+ "task": "nys_judicial_ethics",
+ "n": 292,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 129,
+   "n_val": 65,
+   "n_test": 98,
+   "seconds": 851,
+   "jev_calls": 2971,
+   "teacher_calls": 19,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"mandatory_restriction\",\n    \"instructions\": \"Does `question` ask whether a judge is required to take a protective step, such as disclosure, disqualification, resignation, or vacating a decision?\",\n    \"true\": \"Include questions asking whether the step is obligatory. Exclude questions asking permission to continue presiding or participating.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"attenuated_relationship\",\n    \"instructions\": \"Does `question` describe a potential conflict arising from an indirect or remote social or professional connection?\",\n    \"true\": \"Include casual acquaintances, former colleagues, connections through court staff, and overlapping organizational memberships.\",\n    \"false\": \"A current attorney-client relationship involving the judge or spouse, a direct financial interest, or the judge's prior participation in the same case is not merely indirect or remote.\"\n  },\n  {\n    \"name\": \"part_time_civilian_position\",\n    \"instructions\": \"Does `question` concern a part-time judge holding an outside civilian job or public-service position?\",\n    \"true\": \"Include administrative adjudication, legal employment, technical work, and municipal committee service.\",\n    \"false\": \"Exclude positions exercising police powers and questions solely about full-time judges.\"\n  },\n  {\n    \"name\": \"professional_civic_service\",\n    \"instructions\": \"Does `question` concern service on the governing body or a committee of a professional or civic organization?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"committee_scope\",\n    \"instructions\": \"Does `question` ask the Committee to resolve a legal or administrative issue, review past conduct, or interpret another judge's actions?\",\n    \"true\": \"The requested answer is a determination by the Committee on such an issue.\",\n    \"false\": \"A request for ethical guidance about how the inquiring judge may proceed is not enough merely because it mentions a statute or court procedure.\"\n  },\n  {\n    \"name\": \"independent_adjudication\",\n    \"instructions\": \"Does `question` describe a judge acting on the judge's own legal determination made in a judicial proceeding?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"organizational_promotion\",\n    \"instructions\": \"Does `question` propose using the judge's identity, title, work, or official resources to promote an outside organization or cause?\",\n    \"true\": \"Include public attribution of a contribution, organizational publicity featuring the judge, and official communications supporting an outside cause.\",\n    \"false\": \"Mere attendance, membership, or internal organizational service does not by itself constitute promotion.\"\n  },\n  {\n    \"name\": \"investigative_or_advocacy_role\",\n    \"instructions\": \"Does `question` propose that a judicial official take an investigative or advocacy role beyond deciding matters presented to the court?\",\n    \"true\": \"Include directing an investigation, filing an advocacy brief, or advancing another person's substantive interests.\",\n    \"false\": \"Merely conveying objective facts, teaching, or deciding a legal question is not such a role.\"\n  },\n  {\n    \"name\": \"express_safeguards\",\n    \"instructions\": \"Does `question` expressly state a safeguard intended to preserve impartiality or limit interference with judicial duties?\",\n    \"true\": \"Examples include maintaining impartiality, avoiding active management, limiting participation, and complying with stated ethical guidelines.\",\n    \"false\": \"A generally worthwhile purpose alone is not an express safeguard.\"\n  },\n  {\n    \"name\": \"ordinary_personal_participation\",\n    \"instructions\": \"Does `question` concern a judge participating in an activity in an ordinary personal capacity?\",\n    \"true\": \"Include attending a social event, participating in research, expressing a personal view, or managing the judge's own affairs.\",\n    \"false\": \"Exclude acting as an organizational leader, legal representative, fundraiser, or official court spokesperson.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"mandatory_restriction\",\n    \"instructions\": \"Does `question` ask whether a judge is required to take a protective step, such as disclosure, disqualification, resignation, or vacating a decision?\",\n    \"true\": \"Include questions asking whether the step is obligatory.\",\n    \"false\": \"Exclude questions asking permission to continue presiding or participating.\"\n  },\n  {\n    \"name\": \"proposed_part_time_employment\",\n    \"instructions\": \"Does `question` ask permission for a part-time judge to hold an outside job or public-service position?\",\n    \"true\": \"The outside position itself is the proposed activity being evaluated.\",\n    \"false\": \"An existing outside position mentioned only as background to a recusal or disclosure inquiry does not qualify.\"\n  },\n  {\n    \"name\": \"police_agency_service\",\n    \"instructions\": \"Does `question` propose that a judge or court employee work for, or help administer, a law-enforcement agency?\",\n    \"true\": \"Include civilian employment and personnel selection for police, sheriff, prosecution, or corrections agencies.\",\n    \"false\": \"A relative\\u2019s employment, ordinary courtroom dealings with police, and independent emergency rescue work do not qualify.\"\n  },\n  {\n    \"name\": \"investigative_or_advocacy_role\",\n    \"instructions\": \"Does `question` propose that a judicial official take an investigative or advocacy role beyond deciding matters presented to the court?\",\n    \"true\": \"Include directing an investigation, filing an advocacy brief, or advancing another person\\u2019s substantive interests.\",\n    \"false\": \"Merely conveying objective facts, teaching, or deciding a legal question is not such a role.\"\n  },\n  {\n    \"name\": \"express_safeguards\",\n    \"instructions\": \"Does `question` expressly state a safeguard intended to preserve impartiality or limit interference with judicial duties?\",\n    \"true\": \"Examples include maintaining impartiality, avoiding active management, limiting participation, and complying with stated ethical guidelines.\",\n    \"false\": \"A generally worthwhile purpose alone is not an express safeguard.\"\n  },\n  {\n    \"name\": \"ordinary_personal_participation\",\n    \"instructions\": \"Does `question` concern a judge participating in an activity in an ordinary personal capacity?\",\n    \"true\": \"Include attending a social event, participating in research, expressing a personal view, or managing the judge\\u2019s own affairs.\",\n    \"false\": \"Exclude acting as an organizational leader, legal representative, fundraiser, or official court spokesperson.\"\n  },\n  {\n    \"name\": \"asks_whether_prohibited\",\n    \"instructions\": \"Does `question` ask whether the proposed conduct is prohibited?\",\n    \"true\": \"An affirmative answer would mean that the conduct is forbidden or impermissible.\",\n    \"false\": \"Questions asking whether conduct is allowed, or whether an affirmative protective step is required, do not qualify.\"\n  },\n  {\n    \"name\": \"political_activity\",\n    \"instructions\": \"Does `question` concern participation in political or election-campaign activity?\",\n    \"true\": \"Include campaign communications, fundraising, endorsements, campaign personnel, and political-party involvement.\",\n    \"false\": \"A case involving someone connected to the judge\\u2019s campaign is a presiding-conflict inquiry rather than participation in campaign activity.\"\n  },\n  {\n    \"name\": \"presiding_after_personal_professional_in\",\n    \"instructions\": \"Does `question` seek permission to preside in litigation connected to the judge\\u2019s own legal work or judicial-candidate screening?\",\n    \"true\": \"Include the judge\\u2019s earlier work as counsel in the matter, earlier representation of a litigant, and an appearing attorney\\u2019s participation in screening the judge as a candidate.\",\n    \"false\": \"Connections solely through court staff or relatives do not qualify. Questions asking whether disclosure or disqualification is mandatory are excluded.\"\n  },\n  {\n    \"name\": \"financial_administration\",\n    \"instructions\": \"Does `question` concern the administration of the judge\\u2019s own income, assets, or outstanding financial arrangements?\",\n    \"true\": \"Include income reporting, identifying payors, rental arrangements, disposing of existing assets, and settling fees or escrow from earlier work.\",\n    \"false\": \"Seeking a new paid position or using court appointments to benefit a financial associate does not qualify merely because money is involved.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.6923076923076923,
+    0.7230769230769231,
+    0.7538461538461538
+   ],
+   "questions": [
+    {
+     "name": "mandatory_restriction",
+     "instructions": "Does `question` ask whether a judge is required to take a protective step, such as disclosure, disqualification, resignation, or vacating a decision?",
+     "true": "Include questions asking whether the step is obligatory.",
+     "false": "Exclude questions asking permission to continue presiding or participating."
+    },
+    {
+     "name": "proposed_part_time_employment",
+     "instructions": "Does `question` ask permission for a part-time judge to hold an outside job or public-service position?",
+     "true": "The outside position itself is the proposed activity being evaluated.",
+     "false": "An existing outside position mentioned only as background to a recusal or disclosure inquiry does not qualify."
+    },
+    {
+     "name": "police_agency_service",
+     "instructions": "Does `question` propose that a judge or court employee work for, or help administer, a law-enforcement agency?",
+     "true": "Include civilian employment and personnel selection for police, sheriff, prosecution, or corrections agencies.",
+     "false": "A relative\u2019s employment, ordinary courtroom dealings with police, and independent emergency rescue work do not qualify."
+    },
+    {
+     "name": "investigative_or_advocacy_role",
+     "instructions": "Does `question` propose that a judicial official take an investigative or advocacy role beyond deciding matters presented to the court?",
+     "true": "Include directing an investigation, filing an advocacy brief, or advancing another person\u2019s substantive interests.",
+     "false": "Merely conveying objective facts, teaching, or deciding a legal question is not such a role."
+    },
+    {
+     "name": "express_safeguards",
+     "instructions": "Does `question` expressly state a safeguard intended to preserve impartiality or limit interference with judicial duties?",
+     "true": "Examples include maintaining impartiality, avoiding active management, limiting participation, and complying with stated ethical guidelines.",
+     "false": "A generally worthwhile purpose alone is not an express safeguard."
+    },
+    {
+     "name": "ordinary_personal_participation",
+     "instructions": "Does `question` concern a judge participating in an activity in an ordinary personal capacity?",
+     "true": "Include attending a social event, participating in research, expressing a personal view, or managing the judge\u2019s own affairs.",
+     "false": "Exclude acting as an organizational leader, legal representative, fundraiser, or official court spokesperson."
+    }
+   ],
+   "weights": [
+    0.4502276494404971,
+    0.8757017953416982,
+    0.5439168326162295,
+    0.5427924203736627,
+    0.7855886664020054,
+    0.3863606529796318
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.6172874532659558,
+      -0.13971652048662533,
+      -0.4502276494404971,
+      0.8757017953416982,
+      -0.5439168326162295,
+      -0.5427924203736627,
+      0.7855886664020054,
+      0.3863606529796318
+     ],
+     [
+      -0.6172874532659558,
+      0.13971652048662533,
+      0.4502276494404971,
+      -0.8757017953416982,
+      0.5439168326162295,
+      0.5427924203736627,
+      -0.7855886664020054,
+      -0.3863606529796318
+     ]
+    ],
+    "intercept": [
+     0.5178451334907134,
+     -0.5178451334907134
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7346938775510204,
+    "baseline": 0.7142857142857143,
+    "final": 0.7346938775510204
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 130,
+   "n_val": 65,
+   "n_test": 97,
+   "seconds": 761,
+   "jev_calls": 2989,
+   "teacher_calls": 17,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"restriction_or_duty_framing\",\n    \"instructions\": \"Does `question` ask whether a restriction or affirmative ethical duty applies, such as disqualification, reporting, insulation, or a prohibition?\",\n    \"true\": \"Includes asking whether conduct is prohibited or whether a judge must take protective action.\",\n    \"false\": \"Includes asking whether someone may engage in an activity or may proceed despite a possible restriction.\"\n  },\n  {\n    \"name\": \"part_time_outside_work\",\n    \"instructions\": \"Does `question` concern a part-time judge performing work outside the judicial role?\",\n    \"true\": \"Includes legal representation, municipal employment, administrative positions, and private employment.\",\n    \"false\": \"Merely presiding over cases or managing the judge's court does not count as outside work.\"\n  },\n  {\n    \"name\": \"continuing_client_services\",\n    \"instructions\": \"Does `question` concern a full-time judge performing legal services for a client after taking judicial office?\",\n    \"true\": \"Includes completing substantive work on an existing representation or settlement.\",\n    \"false\": \"Collecting already-earned fees, retaining a mailing address, or disposing of office belongings alone does not count.\"\n  },\n  {\n    \"name\": \"former_professional_relationship\",\n    \"instructions\": \"Does `question` describe a relationship from the judge's former legal practice?\",\n    \"true\": \"Includes former clients, former legal employers, prior representation, and obligations remaining from practice.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"public_promotion_or_advocacy\",\n    \"instructions\": \"Does `question` concern a judge promoting a person, organization, or public cause?\",\n    \"true\": \"Includes endorsements, recruitment, promotional publicity, character recommendations, demonstrations, and public policy advocacy.\",\n    \"false\": \"Mere membership, ordinary attendance, and neutral instruction do not by themselves count as promotion.\"\n  },\n  {\n    \"name\": \"neutral_information_or_administration\",\n    \"instructions\": \"Does `question` concern a factual, educational, or administrative activity?\",\n    \"true\": \"Includes providing objective information, teaching legal procedures, checking availability, distributing calendars, handling records, and maintaining administrative arrangements.\",\n    \"false\": \"Substantive legal representation, endorsements, and recommendations about a person's suitability are outside this category.\"\n  },\n  {\n    \"name\": \"individualized_connection_to_case\",\n    \"instructions\": \"Does `question` describe the judge's individualized connection to a particular party, attorney, or underlying legal matter?\",\n    \"true\": \"Includes personal or family relationships, representation, prosecution, pastoral assistance, and professional dealings with a specific party or attorney.\",\n    \"false\": \"Residence in the jurisdiction, general policy implementation, and indirect connections through a shared institution alone do not count.\"\n  },\n  {\n    \"name\": \"response_to_professional_misconduct\",\n    \"instructions\": \"Does `question` concern a judge's response to alleged misconduct by an attorney or another judge?\",\n    \"true\": \"Includes reporting, taking further action after a report, and deciding how misconduct affects dealings with the person involved.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"court_employee_conduct\",\n    \"instructions\": \"Does `question` concern conduct or assignments of court staff?\",\n    \"true\": \"Includes clerks, secretaries, and staff acting at a judge's direction.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"organizational_leadership\",\n    \"instructions\": \"Does `question` concern holding a leadership or governing position in an organization outside the court?\",\n    \"true\": \"Includes board membership, officer positions, committee chairs, and organizational leadership roles.\",\n    \"false\": \"Ordinary membership, attending an event, and employment without organizational leadership do not alone count.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"restriction_or_duty_framing\",\n    \"instructions\": \"Does `question` ask whether a restriction or affirmative ethical duty applies, such as disqualification, reporting, insulation, or a prohibition?\",\n    \"true\": \"Includes asking whether conduct is prohibited or whether a judge must take protective action.\",\n    \"false\": \"Includes asking whether someone may engage in an activity or may proceed despite a possible restriction.\"\n  },\n  {\n    \"name\": \"part_time_outside_work\",\n    \"instructions\": \"Does `question` concern a part-time judge performing work outside the judicial role?\",\n    \"true\": \"Includes legal representation, municipal employment, administrative positions, and private employment.\",\n    \"false\": \"Merely presiding over cases or managing the judge's court does not count as outside work.\"\n  },\n  {\n    \"name\": \"court_employee_conduct\",\n    \"instructions\": \"Does `question` concern conduct or assignments of court staff?\",\n    \"true\": \"Includes clerks, secretaries, and staff acting at a judge's direction.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"prior_participation_same_matter\",\n    \"instructions\": \"Does `question` describe prior professional involvement by the judge or a court employee in the particular matter now before the court?\",\n    \"true\": \"Includes legal work, prosecution, adjudication, or supervisory responsibility for the matter, even when described as limited.\",\n    \"false\": \"A former professional relationship with a person alone does not count unless involvement in the particular matter is described.\"\n  },\n  {\n    \"name\": \"relative_government_position\",\n    \"instructions\": \"Does `question` identify a government position held by the judge's spouse or another relative as the source of a possible conflict?\",\n    \"true\": \"Includes elected municipal office and positions in police departments or other government agencies.\",\n    \"false\": \"Employment by a private law firm or business does not count.\"\n  },\n  {\n    \"name\": \"relative_current_law_firm_employment\",\n    \"instructions\": \"Does `question` describe a judge's relative as currently working for a law firm involved in the proposed judicial action?\",\n    \"true\": \"Includes non-attorney employment and questions about appearances, appointments, or other benefits involving the firm.\",\n    \"false\": \"A completed internship or other employment explicitly described as ended does not count.\"\n  },\n  {\n    \"name\": \"educational_civic_legal_improvement\",\n    \"instructions\": \"Does the proposed activity in `question` involve education, community celebration, or improvement of the legal system?\",\n    \"true\": \"Includes teaching, research, school service, community events, and bar association projects concerning courts or legal practice.\",\n    \"false\": \"Ordinary adjudication and employment in enforcement or litigation do not count merely because they concern law.\"\n  },\n  {\n    \"name\": \"giving_personal_support\",\n    \"instructions\": \"Does `question` concern the judge giving personal support through a donation, ticket purchase, or reference?\",\n    \"true\": \"Includes charitable contributions, purchasing admission to a benefit, and providing a personal character reference.\",\n    \"false\": \"Requesting contributions from others or organizing solicitation does not itself count as giving personal support.\"\n  },\n  {\n    \"name\": \"enforcement_or_adversarial_function\",\n    \"instructions\": \"Does `question` concern a proposed role that performs law-enforcement or adversarial litigation functions?\",\n    \"true\": \"Includes policing, security enforcement, loss prevention, process service, legal representation, and communicating a prosecutor's plea offers.\",\n    \"false\": \"A person's law-enforcement title mentioned only as background to a family conflict does not count as a proposed role.\"\n  },\n  {\n    \"name\": \"committee_jurisdiction_issue\",\n    \"instructions\": \"Does `question` ask about the boundary of the Committee's advisory authority?\",\n    \"true\": \"Includes asking whether the Committee can address an issue or whether an issue is legal or administrative rather than ethical.\",\n    \"false\": \"An ordinary request for ethical permission does not count merely because it is addressed to the Committee.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"restriction_or_duty_framing\",\n    \"instructions\": \"Does `question` ask whether a restriction or affirmative ethical duty applies, such as disqualification, reporting, insulation, or a prohibition?\",\n    \"true\": \"Includes asking whether conduct is prohibited or whether a judge must take protective action.\",\n    \"false\": \"Includes asking whether someone may engage in an activity or may proceed despite a possible restriction.\"\n  },\n  {\n    \"name\": \"explicit_part_time_outside_work\",\n    \"instructions\": \"Does `question` identify a part-time, town, or village judge whose own proposed activity is work outside the judicial role?\",\n    \"true\": \"Includes private legal practice, private employment, and another municipal position held by that judge.\",\n    \"false\": \"Outside work by a spouse or court employee does not count. An unspecified judge's nonprofit activity alone does not establish part-time status.\"\n  },\n  {\n    \"name\": \"court_employee_conduct\",\n    \"instructions\": \"Does `question` concern conduct or assignments of court staff?\",\n    \"true\": \"Includes hiring, outside employment, staff relationships affecting assignments, and staff acting at a judge's direction.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"prior_participation_same_matter\",\n    \"instructions\": \"Does `question` describe the judge's prior professional participation in the underlying matter now coming before the judge?\",\n    \"true\": \"Includes participation as counsel, prosecutor, or an adjudicative official, even if described as limited or preliminary.\",\n    \"false\": \"A former client or colleague appearing in an unrelated matter does not by itself count.\"\n  },\n  {\n    \"name\": \"indirect_case_connection\",\n    \"instructions\": \"Does `question` describe a potential case conflict arising through an institutional or community connection rather than the judge's own involvement in the matter?\",\n    \"true\": \"Includes residence in an affected locality, a relative's general governmental position, and a court employee's relationship to a litigant.\",\n    \"false\": \"The judge's own prior work on the case, a relative's personal participation in it, and a relative's employment by appearing counsel are direct connections for this question.\"\n  },\n  {\n    \"name\": \"relative_current_law_firm_employment\",\n    \"instructions\": \"Does `question` describe a judge's relative currently working for a law firm involved in the proposed court appearance or appointment?\",\n    \"true\": \"Includes non-attorney employment.\",\n    \"false\": \"A completed internship or other ended employment does not count as current work.\"\n  },\n  {\n    \"name\": \"private_financial_or_business_affair\",\n    \"instructions\": \"Does `question` concern a private financial or business arrangement involving the judge or someone personally known to the judge?\",\n    \"true\": \"Includes banking references, allocation of earned legal fees, reimbursement, personal purchases, and personal donations.\",\n    \"false\": \"Court financial administration, campaign spending, and soliciting contributions from others do not count.\"\n  },\n  {\n    \"name\": \"soliciting_support\",\n    \"instructions\": \"Does `question` concern the judge personally seeking money, members, or endorsements from other people?\",\n    \"true\": \"Includes an organizational role with responsibility for recruiting members and personal efforts to obtain financial or political support.\",\n    \"false\": \"Making a personal contribution, buying a ticket, attending an event, and ordinary board service alone do not count.\"\n  },\n  {\n    \"name\": \"substantive_client_legal_work\",\n    \"instructions\": \"Does `question` concern the judge performing substantive legal work for a client while holding judicial office?\",\n    \"true\": \"Includes completing a settlement, representing a client, and undertaking legal work that generates new expenses.\",\n    \"false\": \"Collecting earned fees, arranging successor counsel's payment, maintaining a mailing address, and other administrative closure arrangements alone do not count.\"\n  },\n  {\n    \"name\": \"law_related_organization_or_program\",\n    \"instructions\": \"Does `question` concern participation in a bar association or a program devoted to improving the law, courts, or administration of justice?\",\n    \"true\": \"Includes organizational governance, educational writing, court-improvement committees, and participation in bar association events.\",\n    \"false\": \"An organization does not qualify merely because it employs lawyers or has litigation pending.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"restriction_or_duty_framing\",\n    \"instructions\": \"Does `question` ask whether an ethical restriction or affirmative duty applies?\",\n    \"true\": \"Includes asking whether conduct is prohibited, whether a judge must disclose or disqualify, or whether protective action is required.\",\n    \"false\": \"Asking whether an activity is permitted, including permission to proceed despite a possible conflict, does not count.\"\n  },\n  {\n    \"name\": \"court_employee_conduct\",\n    \"instructions\": \"Does `question` concern the employment, assignments, or activities of court personnel?\",\n    \"true\": \"Includes hiring staff, staff outside employment, staff testimony, and insulating a law clerk.\",\n    \"false\": \"An attorney appearing before the court is not court personnel merely because the judge appoints or compensates that attorney.\"\n  },\n  {\n    \"name\": \"private_personal_capacity\",\n    \"instructions\": \"Does `question` concern a judge acting in a private personal capacity?\",\n    \"true\": \"Includes helping a personal acquaintance, protecting the judge's own legal interests, and addressing the judge's personal residential or employment interests.\",\n    \"false\": \"Actions taken to benefit a litigant because of the judge's supervisory or adjudicative role do not count.\"\n  },\n  {\n    \"name\": \"substantive_client_representation\",\n    \"instructions\": \"Does `question` concern the judge performing substantive legal work for a client while serving as a judge?\",\n    \"true\": \"Includes completing a settlement, representing a client, prosecuting a matter, and providing legal assistance to a government client.\",\n    \"false\": \"Receiving earned fees, transferring a matter to successor counsel, or dividing an existing retainer alone does not count.\"\n  },\n  {\n    \"name\": \"former_practice_financial_arrangements\",\n    \"instructions\": \"Does `question` concern resolving financial arrangements from the judge's former law practice?\",\n    \"true\": \"Includes collecting earned compensation, reimbursing expenses, and allocating a retainer to successor counsel.\",\n    \"false\": \"Merely finishing legal work for a former client does not count unless the question also concerns the financial arrangement.\"\n  },\n  {\n    \"name\": \"soliciting_money_or_members\",\n    \"instructions\": \"Does `question` concern personally soliciting financial support or recruiting members for an organization?\",\n    \"true\": \"Includes accepting a role with responsibility for increasing membership and asking acquaintances to contribute funds.\",\n    \"false\": \"Making a donation, spending existing funds, ordinary organizational membership, and merely attending an event do not count.\"\n  },\n  {\n    \"name\": \"outside_organization_adversarial_activit\",\n    \"instructions\": \"Does `question` concern service with an outside organization engaged in litigation or advocacy over contested public policy?\",\n    \"true\": \"Includes an organization defending pending claims, a civil-liberties litigation organization, and a coalition advocating changes to laws or public policy.\",\n    \"false\": \"A professional association, religious institution, or civic group does not count solely because of its organizational identity.\"\n  },\n  {\n    \"name\": \"civic_educational_advisory_service\",\n    \"instructions\": \"Does `question` concern contributing expertise to a civic, educational, or research activity?\",\n    \"true\": \"Includes interviewing for a school district, advising on community safety, consulting on academic research, and observing community programming.\",\n    \"false\": \"Representing a legal client, soliciting support, and advocating a particular litigant's interests do not count as contributing expertise here.\"\n  },\n  {\n    \"name\": \"express_protective_conditions\",\n    \"instructions\": \"Does `question` expressly state a protective condition for the proposed activity?\",\n    \"true\": \"Includes an express assurance of impartiality, compliance with guidelines, observance of specified conditions, equal access, or avoidance of judicial-title use.\",\n    \"false\": \"A safeguard that could hypothetically be added, but is absent from the question, does not count.\"\n  },\n  {\n    \"name\": \"committee_legal_authority\",\n    \"instructions\": \"Does `question` ask the committee to determine the scope of a court's legal authority?\",\n    \"true\": \"Includes asking whether the committee can resolve the legality of a sentencing power, statutory charge, or procedural ruling.\",\n    \"false\": \"Ethical questions about who may preside, outside employment, disclosure, and personal conduct do not count merely because they mention a statute or court case.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"part_time_outside_work\",\n    \"instructions\": \"Does `question` concern a part-time judge undertaking employment or professional services outside the judge's own judicial position?\",\n    \"true\": \"Includes additional governmental or court employment, legal representation, consulting, and private employment. A town or village justice proposing such work counts.\",\n    \"false\": \"Personal favors, character references, recreational participation, and deciding cases in the judge's own court do not by themselves count.\"\n  },\n  {\n    \"name\": \"committee_legal_administrative_authority\",\n    \"instructions\": \"Does `question` ask whether the committee can resolve a question of legal authority or administrative policy?\",\n    \"true\": \"Includes requests for the committee to interpret staffing authority, governmental powers, personnel rules, or the legal creation of court positions.\",\n    \"false\": \"A request about the ethical propriety of a judge's proposed conduct does not count merely because the conduct concerns court administration.\"\n  },\n  {\n    \"name\": \"permission_to_preside_after_professional\",\n    \"instructions\": \"Does `question` ask permission for a judge to preside despite the judge's own previous professional involvement with the matter or a party?\",\n    \"true\": \"Includes prior service as counsel, a supervising attorney, an administrative adjudicator, or in-house counsel.\",\n    \"false\": \"Questions asking whether disqualification is required, and connections arising solely through relatives or acquaintances, are outside this category.\"\n  },\n  {\n    \"name\": \"required_disqualification_for_own_attorn\",\n    \"instructions\": \"Does `question` ask whether a judge must be disqualified because the judge previously worked on the same matter as an attorney?\",\n    \"true\": \"Personal participation and supervisory responsibility both count.\",\n    \"false\": \"Asking whether the judge may preside is a different framing and does not count here.\"\n  },\n  {\n    \"name\": \"required_recusal_for_indirect_connection\",\n    \"instructions\": \"Does `question` ask whether recusal, disclosure, or vacatur is required because of an indirect connection to the case?\",\n    \"true\": \"Includes connections through relatives' employment or public office, shared community residence, casual acquaintances, or an organization associated with the judge.\",\n    \"false\": \"The judge's own legal work on the matter, personal participation in the underlying events, or direct financial stake is not an indirect connection.\"\n  },\n  {\n    \"name\": \"outside_assistance_in_specific_proceedin\",\n    \"instructions\": \"Does `question` concern a judge providing a recommendation or private advice for use in a particular adjudicative or licensing proceeding outside the judge's assigned cases?\",\n    \"true\": \"Includes character recommendations for permit applications and private substantive advice to someone deciding a particular dispute.\",\n    \"false\": \"Ordinary employment references and general legal education do not count.\"\n  },\n  {\n    \"name\": \"promotional_use_of_judicial_identity\",\n    \"instructions\": \"Does `question` propose using the judge's name, title, image, or official stationery to promote someone else's event, organization, candidacy, or cause?\",\n    \"true\": \"Includes advertising the judge as an attraction, public endorsements, and advocacy presented through official judicial stationery.\",\n    \"false\": \"Merely attending, serving on a board, teaching, or campaigning for the judge's own election does not by itself count.\"\n  },\n  {\n    \"name\": \"personal_property_and_practice_transitio\",\n    \"instructions\": \"Does `question` concern a judge managing personal property or logistical arrangements associated with leaving a former professional practice?\",\n    \"true\": \"Includes transferring possessions, making personal gifts or donations, maintaining a mailing arrangement, and collecting previously earned compensation.\",\n    \"false\": \"Continuing substantive client representation and deciding cases involving former clients do not count.\"\n  },\n  {\n    \"name\": \"further_action_after_misconduct_report\",\n    \"instructions\": \"Does `question` ask whether a judge has additional ethical obligations after already reporting alleged professional misconduct to an appropriate authority?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"general_legal_education\",\n    \"instructions\": \"Does `question` concern providing general information about law or court procedures to an audience?\",\n    \"true\": \"Includes teaching, educational presentations, and explanatory legal writing for professional or public audiences.\",\n    \"false\": \"Private advice about a specific pending dispute, character recommendations, and promotional endorsements do not count.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"part_time_outside_work\",\n    \"instructions\": \"Does `question` concern a part-time judge performing work outside the judicial role?\",\n    \"true\": \"Includes legal representation, municipal employment, administrative positions, and private employment.\",\n    \"false\": \"Merely presiding over cases or managing the judge's court does not count as outside work.\"\n  },\n  {\n    \"name\": \"law_enforcement_function\",\n    \"instructions\": \"Does `question` concern someone performing a policing, prosecution, detention, or security function?\",\n    \"true\": \"Includes private loss-prevention work and outside employment with a police agency.\",\n    \"false\": \"Election administration, general municipal administration, and ordinary civic safety advice do not alone count.\"\n  },\n  {\n    \"name\": \"outside_work_reaches_own_court\",\n    \"instructions\": \"Does `question` describe outside work connected to matters that will be heard in the judge's own court?\",\n    \"true\": \"Includes representing clients there, serving process for its cases, and representing a municipality whose cases come before that court.\",\n    \"false\": \"Sharing a locality or judicial district alone is insufficient. A relative's employment is not the judge's outside work.\"\n  },\n  {\n    \"name\": \"substantive_client_work\",\n    \"instructions\": \"Does `question` concern the judge personally performing legal services for a client?\",\n    \"true\": \"Includes negotiating on a client's behalf and completing legal work remaining from an earlier representation.\",\n    \"false\": \"Past representation alone, collecting earned fees, retaining a mailbox, and disposing of personal belongings do not count.\"\n  },\n  {\n    \"name\": \"educational_civic_service\",\n    \"instructions\": \"Does `question` concern participation in an educational, research, civic, or professional-service activity?\",\n    \"true\": \"Includes teaching, research consultation, community programs, and service on school, municipal advisory, nonprofit, or bar association committees.\",\n    \"false\": \"A private client's legal representation and routine internal court operations do not alone count.\"\n  },\n  {\n    \"name\": \"private_personal_activity\",\n    \"instructions\": \"Does `question` concern a judge acting in a private personal capacity?\",\n    \"true\": \"Includes personal references, gifts, personal purchases, personal correspondence arrangements, and speaking about the judge's own private interests.\",\n    \"false\": \"Official court action, paid professional representation, and public organizational promotion do not by themselves count.\"\n  },\n  {\n    \"name\": \"solicitation_or_featured_publicity\",\n    \"instructions\": \"Does `question` concern using the judge personally to attract support for a person, organization, or event?\",\n    \"true\": \"Includes recruiting members, requesting contributions, endorsing candidates, and advertising the judge as a featured participant.\",\n    \"false\": \"Ordinary attendance, purchasing a ticket, private character references, and appearing in an event photograph do not alone count.\"\n  },\n  {\n    \"name\": \"mandatory_recusal_remote_connection\",\n    \"instructions\": \"Does `question` ask about mandatory disqualification, disclosure, or vacatur based on a past or indirect connection?\",\n    \"true\": \"Includes former acquaintances, completed employment, general program involvement, shared residency, and connections through an institution.\",\n    \"false\": \"A request for permission to preside is not itself a question asking whether protective action is mandatory. Current direct participation in the particular matter is outside this category.\"\n  },\n  {\n    \"name\": \"legal_authority_issue\",\n    \"instructions\": \"Does `question` ask about the legal powers or legal obligations of a court, municipality, or the Committee itself?\",\n    \"true\": \"Includes statutory allocation of authority, interpretation of binding law, and the Committee's jurisdiction to give an answer.\",\n    \"false\": \"A request for ethical permission to accept employment or participate in an activity does not count merely because a government entity is involved.\"\n  },\n  {\n    \"name\": \"close_family_case_connection\",\n    \"instructions\": \"Does `question` describe a connection between the judge's close family and a matter before the judge?\",\n    \"true\": \"Includes a spouse, former spouse, child, or grandchild connected to a party, appearing law firm, investigating officer, or governmental litigant.\",\n    \"false\": \"Relationships belonging only to court staff and connections involving only distant relatives do not count.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.7076923076923077,
+    0.7230769230769231,
+    0.676923076923077,
+    0.6615384615384615,
+    0.6461538461538462,
+    0.676923076923077,
+    0.6923076923076923
+   ],
+   "questions": [
+    {
+     "name": "restriction_or_duty_framing",
+     "instructions": "Does `question` ask whether a restriction or affirmative ethical duty applies, such as disqualification, reporting, insulation, or a prohibition?",
+     "true": "Includes asking whether conduct is prohibited or whether a judge must take protective action.",
+     "false": "Includes asking whether someone may engage in an activity or may proceed despite a possible restriction."
+    },
+    {
+     "name": "part_time_outside_work",
+     "instructions": "Does `question` concern a part-time judge performing work outside the judicial role?",
+     "true": "Includes legal representation, municipal employment, administrative positions, and private employment.",
+     "false": "Merely presiding over cases or managing the judge's court does not count as outside work."
+    },
+    {
+     "name": "public_promotion_or_advocacy",
+     "instructions": "Does `question` concern a judge promoting a person, organization, or public cause?",
+     "true": "Includes endorsements, recruitment, promotional publicity, character recommendations, demonstrations, and public policy advocacy.",
+     "false": "Mere membership, ordinary attendance, and neutral instruction do not by themselves count as promotion."
+    },
+    {
+     "name": "individualized_connection_to_case",
+     "instructions": "Does `question` describe the judge's individualized connection to a particular party, attorney, or underlying legal matter?",
+     "true": "Includes personal or family relationships, representation, prosecution, pastoral assistance, and professional dealings with a specific party or attorney.",
+     "false": "Residence in the jurisdiction, general policy implementation, and indirect connections through a shared institution alone do not count."
+    },
+    {
+     "name": "court_employee_conduct",
+     "instructions": "Does `question` concern conduct or assignments of court staff?",
+     "true": "Includes clerks, secretaries, and staff acting at a judge's direction.",
+     "false": ""
+    }
+   ],
+   "weights": [
+    0.04032108335455249,
+    0.21719561926988662,
+    0.04782678887331121,
+    0.048488456949291936,
+    0.07631011797055319
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.49143734621141294,
+      -0.4924090688975036,
+      -0.04032108335455249,
+      0.21719561926988662,
+      -0.04782678887331121,
+      0.048488456949291936,
+      0.07631011797055319
+     ],
+     [
+      -0.49143734621141294,
+      0.4924090688975036,
+      0.04032108335455249,
+      -0.21719561926988662,
+      0.04782678887331121,
+      -0.048488456949291936,
+      -0.07631011797055319
+     ]
+    ],
+    "intercept": [
+     0.3085173552128457,
+     -0.3085173552128457
+    ]
+   },
+   "test_acc": {
+    "raw": 0.6597938144329897,
+    "baseline": 0.6701030927835051,
+    "final": 0.6804123711340206
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 130,
+   "n_val": 65,
+   "n_test": 97,
+   "seconds": 825,
+   "jev_calls": 2924,
+   "teacher_calls": 17,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"affirmative_recusal_duty\",\n    \"instructions\": \"Does `question` ask whether the judge must disqualify or recuse themselves?\",\n    \"true\": \"The requested answer concerns an affirmative obligation to step aside.\",\n    \"false\": \"Includes questions asking permission to preside, avoid disqualification, or obtain remittal.\"\n  },\n  {\n    \"name\": \"attenuated_case_connection\",\n    \"instructions\": \"Does `question` describe a potential conflict whose connection to the particular proceeding is indirect, incidental, or confined to a former relationship?\",\n    \"true\": \"Examples include general residence in a jurisdiction, a relative's peripheral organizational position, unsolicited correspondence, or a past association unrelated to the present matter.\",\n    \"false\": \"A close relative's participation in the proceeding, the judge's prior work on the same matter, or a direct financial relationship is not merely incidental.\"\n  },\n  {\n    \"name\": \"judge_reported_attorney\",\n    \"instructions\": \"Does `question` state that the judge has reported an attorney for professional misconduct?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"legal_administrative_authority\",\n    \"instructions\": \"Does `question` concern who has legal or administrative authority to make a governmental or court-management decision?\",\n    \"true\": \"Includes statutory power over case dispositions, personnel authority, court organization, and administrative control of working hours.\",\n    \"false\": \"An ethical question about how a judge should exercise an acknowledged power is different.\"\n  },\n  {\n    \"name\": \"part_time_civilian_role\",\n    \"instructions\": \"Does `question` propose that a part-time judge undertake an outside civilian job or organizational office?\",\n    \"true\": \"Includes consulting, private employment, legal employment, and civic or veterans' organization offices.\",\n    \"false\": \"An actual police position or other law-enforcement office is not a civilian role for this question.\"\n  },\n  {\n    \"name\": \"private_personal_activity\",\n    \"instructions\": \"Does `question` concern a judge participating in an ordinary personal, social, artistic, or charitable activity?\",\n    \"true\": \"Includes personal references, gifts, social invitations, creative work, and charitable participation, even when ethical restrictions may ultimately apply.\",\n    \"false\": \"Official adjudication, campaign operations, paid outside employment, and recommendations made as part of court administration are different activities.\"\n  },\n  {\n    \"name\": \"fundraising_activity\",\n    \"instructions\": \"Does `question` involve soliciting contributions or participating in an event intended to raise funds?\",\n    \"true\": \"Includes judicial campaign contributions and charitable benefit performances.\",\n    \"false\": \"Giving a personal gift or donating one's own property alone does not count as soliciting contributions.\"\n  },\n  {\n    \"name\": \"concrete_serious_misconduct\",\n    \"instructions\": \"Does `question` describe concrete information suggesting serious professional misconduct by an attorney or another judge?\",\n    \"true\": \"Includes apparent prejudgment, ticket fixing, or an expressly stated substantial likelihood of a substantial professional violation.\",\n    \"false\": \"Mere allegations without personal knowledge and isolated inappropriate humor already addressed by the judge do not by themselves establish this property.\"\n  },\n  {\n    \"name\": \"past_or_transitional_connection\",\n    \"instructions\": \"Does `question` expressly place the relevant work, income, or relationship before the judge's current service or describe it as completed?\",\n    \"true\": \"Includes pre-bench earnings, winding up a prior appointment, former employment, and ended campaign or family relationships.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"electoral_political_context\",\n    \"instructions\": \"Does `question` involve elections, political parties, candidacy, or a politically contested public-policy issue?\",\n    \"true\": \"\",\n    \"false\": \"Routine interaction with government officials or employment by a government agency alone does not count.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"restriction_or_duty\",\n    \"instructions\": \"Does `question` ask whether an ethical prohibition, disqualification requirement, or other mandatory duty applies?\",\n    \"true\": \"An affirmative answer would establish a restriction or obligation, including a duty to disclose, report, investigate, or refrain from acting.\",\n    \"false\": \"The question instead asks permission to engage in conduct or asks about the Committee\\u2019s authority.\"\n  },\n  {\n    \"name\": \"advisory_authority\",\n    \"instructions\": \"Does `question` concern the boundaries of the Committee\\u2019s authority to give an advisory opinion?\",\n    \"true\": \"Includes requests to resolve legal issues, review completed conduct, assess another judge\\u2019s actions, or interpret judicial rulings.\",\n    \"false\": \"An ordinary request for prospective guidance about the inquirer\\u2019s own ethical conduct.\"\n  },\n  {\n    \"name\": \"part_time_legal_practice\",\n    \"instructions\": \"Does `question` concern a part-time judge acting as a lawyer for a client?\",\n    \"true\": \"Includes legal representation, legal advice, applications submitted for clients, and outside legal employment.\",\n    \"false\": \"The judge is acting judicially, doing nonlegal outside work, or handling affairs as a full-time judge.\"\n  },\n  {\n    \"name\": \"winding_down_prior_affairs\",\n    \"instructions\": \"Does `question` describe administrative steps to conclude professional or business affairs carried over from before the judge took office?\",\n    \"true\": \"Includes disposing of former practice materials, collecting earned fees, settling ownership interests, and completing ministerial remnants of earlier work.\",\n    \"false\": \"Includes undertaking new legal work or providing fresh substantive legal advice.\"\n  },\n  {\n    \"name\": \"institutional_law_enforcement_role\",\n    \"instructions\": \"Does `question` propose using court personnel or a judge\\u2019s outside employment to support policing, prosecution, or security enforcement?\",\n    \"true\": \"Includes overlapping court and police employment, investigative assistance, enforcement-related security work, and preparing information for law enforcement.\",\n    \"false\": \"Merely presiding over criminal cases or mentioning a police witness does not qualify.\"\n  },\n  {\n    \"name\": \"indirect_relationship_conflict\",\n    \"instructions\": \"Does `question` present a potential conflict based on a relative\\u2019s or acquaintance\\u2019s connection to an organization rather than that person\\u2019s involvement in the case?\",\n    \"true\": \"The connection runs through employment, organizational affiliation, or separate dealings.\",\n    \"false\": \"The relative or acquaintance is personally involved in the matter, or the conflict arises from the judge\\u2019s own participation.\"\n  },\n  {\n    \"name\": \"substantial_professional_loyalty\",\n    \"instructions\": \"Does `question` describe a professional relationship that could create personal loyalty between the judge and an attorney or party?\",\n    \"true\": \"Includes legal representation, assistance in defending the judge, and participation in evaluating the judge\\u2019s candidacy.\",\n    \"false\": \"Routine courtroom contact and ordinary social acquaintance alone do not qualify.\"\n  },\n  {\n    \"name\": \"ordinary_social_civic_participation\",\n    \"instructions\": \"Does `question` concern participation in a social, civic, charitable, educational, or professional-association activity?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"judicial_influence_for_private_benefit\",\n    \"instructions\": \"Does `question` propose using the judge\\u2019s official standing to advance a particular person\\u2019s or organization\\u2019s private interests?\",\n    \"true\": \"Includes personal endorsements, preferential appointments, promotional use of judicial status, and negotiated promises about future judicial decisions.\",\n    \"false\": \"Ordinary attendance, neutral public information, and routine professional services do not alone qualify.\"\n  },\n  {\n    \"name\": \"income_disclosure\",\n    \"instructions\": \"Does `question` concern reporting personal income on judicial financial disclosure reports?\",\n    \"true\": \"Includes filing income reports and amending earlier reports.\",\n    \"false\": \"Receiving compensation, spending campaign funds, and owning property alone do not qualify.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"restriction_or_duty\",\n    \"instructions\": \"Does `question` ask whether an ethical prohibition, disqualification requirement, or other mandatory duty applies?\",\n    \"true\": \"An affirmative answer would establish a restriction or obligation, including a duty to disclose, report, investigate, or refrain from acting.\",\n    \"false\": \"The question instead asks permission to engage in conduct or asks about the Committee\\u2019s authority.\"\n  },\n  {\n    \"name\": \"affirmative_committee_authority\",\n    \"instructions\": \"Does `question` ask whether deciding an issue is within the Committee\\u2019s advisory authority?\",\n    \"true\": \"The requested proposition is that the Committee has jurisdiction or authority to decide the issue.\",\n    \"false\": \"Includes questions asking whether an issue lies beyond the Committee\\u2019s authority, and ordinary requests for ethical guidance.\"\n  },\n  {\n    \"name\": \"outside_enforcement_employment\",\n    \"instructions\": \"Does `question` describe proposed employment with a police agency, prosecution office, or security operation?\",\n    \"true\": \"Includes clerical police employment and private loss-prevention work.\",\n    \"false\": \"Performing court duties, supplying court records, and holding an adjudicative position do not alone qualify.\"\n  },\n  {\n    \"name\": \"professional_relationship_recusal\",\n    \"instructions\": \"Does `question` concern disqualification arising from a professional relationship involving the judge?\",\n    \"true\": \"Includes relationships with clients, former colleagues, attorneys who supported the judge, and those attorneys\\u2019 firms.\",\n    \"false\": \"A proposed private contract promising future recusals is not itself a question about disqualification arising from a professional relationship.\"\n  },\n  {\n    \"name\": \"public_promotional_identification\",\n    \"instructions\": \"Does `question` propose identifying the judge in publicity promoting an organization, event, product, or service?\",\n    \"true\": \"Includes advertising the judge\\u2019s participation or publicizing the judge\\u2019s organizational role.\",\n    \"false\": \"Attendance, membership, or service alone does not qualify. Publicity for the judge\\u2019s own election campaign does not qualify.\"\n  },\n  {\n    \"name\": \"official_advocacy_or_commitment\",\n    \"instructions\": \"Does `question` propose committing a judge or court-affiliated body to a position in litigation?\",\n    \"true\": \"Includes filing advocacy briefs and making private agreements governing future judicial decisions or recusals.\",\n    \"false\": \"Neutral adjudication, routine court administration, and general discussion of legal-system improvements do not qualify.\"\n  },\n  {\n    \"name\": \"ministerial_administrative_task\",\n    \"instructions\": \"Does `question` describe a proposed task that is ministerial or administrative in nature?\",\n    \"true\": \"Examples include managing existing files, collecting earned fees, verifying deposits, documenting court records, and submitting nondiscretionary paperwork.\",\n    \"false\": \"Substantive legal advice, advocacy, discretionary adjudication, and taking a separate outside job do not qualify merely because paperwork is involved.\"\n  },\n  {\n    \"name\": \"lawyer_judge_court_appearance\",\n    \"instructions\": \"Does `question` concern a lawyer-judge appearing as an attorney before another judge?\",\n    \"true\": \"Includes questions about the appearance itself and conduct during the appearance.\",\n    \"false\": \"Out-of-court legal advice, negotiations, and administrative applications alone do not qualify.\"\n  },\n  {\n    \"name\": \"additional_adjudicative_role\",\n    \"instructions\": \"Does `question` propose that a part-time judge also serve in an adjudicative role outside their own court?\",\n    \"true\": \"An adjudicative role hears disputes or makes determinations, such as an administrative law judge or hearing officer.\",\n    \"false\": \"Municipal attorneys, administrative clerks, police employees, and security workers are not adjudicators.\"\n  },\n  {\n    \"name\": \"private_client_legal_services\",\n    \"instructions\": \"Does `question` propose that a part-time judge provide legal services for a client\\u2019s private affairs?\",\n    \"true\": \"Includes personal legal advice, family matters, private litigation, and property applications, even when the client holds public office.\",\n    \"false\": \"Representing a municipality in its governmental affairs and performing the judge\\u2019s official duties do not qualify.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"restriction_or_duty\",\n    \"instructions\": \"Does `question` ask whether an ethical prohibition, disqualification requirement, or other mandatory duty applies?\",\n    \"true\": \"An affirmative answer would establish a restriction or obligation, including a duty to disclose, report, investigate, or refrain from acting.\",\n    \"false\": \"The question instead asks permission to engage in conduct or asks about the Committee\\u2019s authority.\"\n  },\n  {\n    \"name\": \"advisory_authority\",\n    \"instructions\": \"Does `question` concern the boundaries of the Committee\\u2019s authority to give an advisory opinion?\",\n    \"true\": \"Includes requests to resolve legal issues, review completed conduct, assess another judge\\u2019s actions, or interpret judicial rulings.\",\n    \"false\": \"An ordinary request for prospective guidance about the inquirer\\u2019s own ethical conduct.\"\n  },\n  {\n    \"name\": \"institutional_law_enforcement_role\",\n    \"instructions\": \"Does `question` propose using court personnel or a judge\\u2019s outside employment to support policing, prosecution, or security enforcement?\",\n    \"true\": \"Includes overlapping court and police employment, investigative assistance, enforcement-related security work, and preparing information for law enforcement.\",\n    \"false\": \"Merely presiding over criminal cases or mentioning a police witness does not qualify.\"\n  },\n  {\n    \"name\": \"substantial_professional_loyalty\",\n    \"instructions\": \"Does `question` describe a professional relationship that could create personal loyalty between the judge and an attorney or party?\",\n    \"true\": \"Includes legal representation, assistance in defending the judge, and participation in evaluating the judge\\u2019s candidacy.\",\n    \"false\": \"Routine courtroom contact and ordinary social acquaintance alone do not qualify.\"\n  },\n  {\n    \"name\": \"court_operations_and_services\",\n    \"instructions\": \"Does the proposed activity in `question` concern the practical operation or improvement of courts or public-service programs?\",\n    \"true\": \"Includes establishing courts, administering adjudicative programs, providing procedural information, documenting court events, and observing or discussing service delivery.\",\n    \"false\": \"Deciding the merits of a particular case, promoting a private beneficiary, and advocating a litigation position do not alone qualify.\"\n  },\n  {\n    \"name\": \"handling_existing_materials\",\n    \"instructions\": \"Does the proposed activity in `question` involve handling documents, property, or administrative remnants from the judge\\u2019s former professional work?\",\n    \"true\": \"Includes transferring, disposing of, or completing administrative handling of existing materials. A proposal to give fresh legal advice does not qualify merely because it concerns an old client.\",\n    \"false\": \"New representation, substantive legal advice, and unrelated outside employment do not qualify.\"\n  },\n  {\n    \"name\": \"fundraising_activity\",\n    \"instructions\": \"Does `question` describe the proposed event or activity as raising money for an organization or cause?\",\n    \"true\": \"Includes benefit performances and charitable fundraising events, even when the judge\\u2019s name or title would be omitted from publicity.\",\n    \"false\": \"An ordinary celebration, wedding, or campaign expense does not qualify merely because money is spent.\"\n  },\n  {\n    \"name\": \"affirmative_endorsement_or_advocacy\",\n    \"instructions\": \"Does `question` propose that a judge or court affirmatively endorse someone\\u2019s qualifications or advocate an outside person\\u2019s or organization\\u2019s position?\",\n    \"true\": \"Includes award nominations, character references, promotional endorsements, and advocacy briefs. The endorsement may be private rather than public.\",\n    \"false\": \"Ordinary attendance, neutral information, private legal representation, and seeking the judge\\u2019s own electoral nomination do not alone qualify.\"\n  },\n  {\n    \"name\": \"lawyer_judge_court_appearance\",\n    \"instructions\": \"Does `question` propose that a lawyer-judge appear as an attorney before another judge?\",\n    \"true\": \"Includes appearances in the judge\\u2019s own court and appearances before other local judges.\",\n    \"false\": \"Giving advice or negotiating for a private client outside court does not alone qualify.\"\n  },\n  {\n    \"name\": \"own_electoral_process\",\n    \"instructions\": \"Does `question` concern participation in the judge\\u2019s or judicial candidate\\u2019s own electoral nomination or campaign process?\",\n    \"true\": \"Includes nomination meetings, campaign committees, campaign spending, and the campaign window period, including inquiries about seeking nonjudicial office.\",\n    \"false\": \"Political-policy discussions and judicial handling of election litigation do not qualify merely because they concern politics or elections.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"restriction_or_duty\",\n    \"instructions\": \"Does `question` ask whether an ethical prohibition, disqualification requirement, or other mandatory duty applies?\",\n    \"true\": \"An affirmative answer would establish a restriction or obligation, including a duty to disclose, report, investigate, or refrain from acting.\",\n    \"false\": \"The inquiry instead asks permission to engage in conduct or asks about the Committee's authority.\"\n  },\n  {\n    \"name\": \"committee_jurisdiction\",\n    \"instructions\": \"Does `question` ask whether the Committee can resolve a legal or administrative issue?\",\n    \"true\": \"The requested determination concerns the Committee's authority to answer, including legal powers, statutory interpretation, or allocation of administrative authority.\",\n    \"false\": \"A request for guidance about the inquiring judge's ethical obligations, including reporting another person's misconduct, is not itself a jurisdiction question.\"\n  },\n  {\n    \"name\": \"operational_enforcement_support\",\n    \"instructions\": \"Does `question` propose operational assistance to police, prosecution, or security enforcement?\",\n    \"true\": \"Includes employment within an enforcement organization, investigating suspected wrongdoing, or assembling information for enforcement purposes.\",\n    \"false\": \"Merely certifying facts in an already prepared document, performing ordinary court duties, or discussing general prevention strategies does not qualify.\"\n  },\n  {\n    \"name\": \"substantial_professional_loyalty\",\n    \"instructions\": \"Does `question` describe a professional relationship that could create personal loyalty between the judge and an attorney or party?\",\n    \"true\": \"Includes legal representation, assistance in defending the judge, and participation in evaluating the judge's candidacy.\",\n    \"false\": \"Routine courtroom contact and ordinary social acquaintance alone do not qualify.\"\n  },\n  {\n    \"name\": \"part_time_private_legal_work\",\n    \"instructions\": \"Does `question` concern a part-time judge providing legal services outside their judicial role?\",\n    \"true\": \"Includes private representation, legal advice, negotiations, and employment as a defense attorney or municipal attorney.\",\n    \"false\": \"Full-time judges winding down a practice and judges acting solely in their judicial capacity do not qualify.\"\n  },\n  {\n    \"name\": \"restricted_appearance_forum\",\n    \"instructions\": \"Does `question` propose a lawyer-judge's court appearance in their own court or before another part-time lawyer-judge in the same county?\",\n    \"true\": \"The proposed forum falls within either specified category.\",\n    \"false\": \"An appearance before a full-time judge in another court, or advice and negotiations outside court, does not qualify.\"\n  },\n  {\n    \"name\": \"soliciting_financial_support\",\n    \"instructions\": \"Does `question` propose soliciting financial contributions for a campaign, organization, or cause?\",\n    \"true\": \"Includes solicitation by the judge, a candidate, or a proposed fundraising intermediary.\",\n    \"false\": \"Spending existing campaign funds, receiving earned compensation, donating one's own property, and ordinary campaign publicity do not alone qualify.\"\n  },\n  {\n    \"name\": \"judicial_institution_litigation_advocacy\",\n    \"instructions\": \"Does `question` propose advocacy for a position in litigation by a judge or a court-sponsored body acting in an official capacity?\",\n    \"true\": \"Includes amicus submissions by court-sponsored committees and judicial recommendations of a litigant's substantive defense.\",\n    \"false\": \"Private legal representation by a part-time lawyer-judge, neutral legal education, and personal references outside litigation do not qualify.\"\n  },\n  {\n    \"name\": \"ordinary_personal_participation\",\n    \"instructions\": \"Does `question` propose an ordinary personal courtesy or social activity by the judge?\",\n    \"true\": \"Includes attending celebrations, giving a personal character reference, and making a private gift.\",\n    \"false\": \"Official advocacy, professional legal services, solicitation of contributions, and promotion of an employer's business interests do not qualify.\"\n  },\n  {\n    \"name\": \"limited_basis_for_ethical_duty\",\n    \"instructions\": \"Does `question` explicitly describe the factual basis for a proposed ethical duty as indirect or unverified?\",\n    \"true\": \"Includes unsolicited allegations, lack of personal knowledge, an institutional connection without operational involvement, and a relative's absence from the proceeding.\",\n    \"false\": \"Direct involvement in the matter, personal professional assistance to the judge, and identified public conduct suggesting prejudgment do not qualify merely because their ethical consequences are uncertain.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.6615384615384615,
+    0.6461538461538462,
+    0.7076923076923077,
+    0.6923076923076923,
+    0.7076923076923077,
+    0.7230769230769231
+   ],
+   "questions": [
+    {
+     "name": "restriction_or_duty",
+     "instructions": "Does `question` ask whether an ethical prohibition, disqualification requirement, or other mandatory duty applies?",
+     "true": "An affirmative answer would establish a restriction or obligation, including a duty to disclose, report, investigate, or refrain from acting.",
+     "false": "The inquiry instead asks permission to engage in conduct or asks about the Committee's authority."
+    },
+    {
+     "name": "committee_jurisdiction",
+     "instructions": "Does `question` ask whether the Committee can resolve a legal or administrative issue?",
+     "true": "The requested determination concerns the Committee's authority to answer, including legal powers, statutory interpretation, or allocation of administrative authority.",
+     "false": "A request for guidance about the inquiring judge's ethical obligations, including reporting another person's misconduct, is not itself a jurisdiction question."
+    },
+    {
+     "name": "operational_enforcement_support",
+     "instructions": "Does `question` propose operational assistance to police, prosecution, or security enforcement?",
+     "true": "Includes employment within an enforcement organization, investigating suspected wrongdoing, or assembling information for enforcement purposes.",
+     "false": "Merely certifying facts in an already prepared document, performing ordinary court duties, or discussing general prevention strategies does not qualify."
+    },
+    {
+     "name": "substantial_professional_loyalty",
+     "instructions": "Does `question` describe a professional relationship that could create personal loyalty between the judge and an attorney or party?",
+     "true": "Includes legal representation, assistance in defending the judge, and participation in evaluating the judge's candidacy.",
+     "false": "Routine courtroom contact and ordinary social acquaintance alone do not qualify."
+    },
+    {
+     "name": "restricted_appearance_forum",
+     "instructions": "Does `question` propose a lawyer-judge's court appearance in their own court or before another part-time lawyer-judge in the same county?",
+     "true": "The proposed forum falls within either specified category.",
+     "false": "An appearance before a full-time judge in another court, or advice and negotiations outside court, does not qualify."
+    },
+    {
+     "name": "soliciting_financial_support",
+     "instructions": "Does `question` propose soliciting financial contributions for a campaign, organization, or cause?",
+     "true": "Includes solicitation by the judge, a candidate, or a proposed fundraising intermediary.",
+     "false": "Spending existing campaign funds, receiving earned compensation, donating one's own property, and ordinary campaign publicity do not alone qualify."
+    }
+   ],
+   "weights": [
+    0.4647520510597067,
+    0.6851041242045196,
+    0.8840829112789497,
+    0.6570289886733836,
+    0.0087228934418129,
+    0.1192418244233608
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.6024922326235295,
+      -0.4627680519833154,
+      -0.4647520510597067,
+      -0.6851041242045196,
+      -0.8840829112789497,
+      0.6570289886733836,
+      -0.0087228934418129,
+      -0.1192418244233608
+     ],
+     [
+      -0.6024922326235295,
+      0.4627680519833154,
+      0.4647520510597067,
+      0.6851041242045196,
+      0.8840829112789497,
+      -0.6570289886733836,
+      0.0087228934418129,
+      0.1192418244233608
+     ]
+    ],
+    "intercept": [
+     0.6696516852521673,
+     -0.6696516852521673
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7010309278350515,
+    "baseline": 0.7216494845360825,
+    "final": 0.7422680412371134
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "1",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.7766734235065206,
+    0.2233265764934794
+   ],
+   "final": [
+    0.7355669197616109,
+    0.2644330802383891
+   ]
+  },
+  {
+   "index": "5",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.7677957925539873,
+    0.2322042074460127
+   ],
+   "final": [
+    0.7240386826912204,
+    0.27596131730877954
+   ]
+  },
+  {
+   "index": "7",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.17,
+    0.83
+   ],
+   "baseline": [
+    0.2983644583389742,
+    0.7016355416610258
+   ],
+   "final": [
+    0.2972281894325478,
+    0.7027718105674522
+   ]
+  },
+  {
+   "index": "12",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.1056932615682785,
+    0.8943067384317215
+   ],
+   "final": [
+    0.1299274531363699,
+    0.8700725468636301
+   ]
+  },
+  {
+   "index": "13",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.56,
+    0.44
+   ],
+   "baseline": [
+    0.7166626378773192,
+    0.2833373621226807
+   ],
+   "final": [
+    0.7102105617596506,
+    0.2897894382403494
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.8233805319242176,
+    0.17661946807578233
+   ],
+   "final": [
+    0.8473938609094807,
+    0.15260613909051934
+   ]
+  },
+  {
+   "index": "24",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.05031429285343806,
+    0.949685707146562
+   ],
+   "final": [
+    0.15445024070740546,
+    0.8455497592925946
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.8614285149757589,
+    0.13857148502424113
+   ],
+   "final": [
+    0.8414029982024979,
+    0.15859700179750222
+   ]
+  },
+  {
+   "index": "30",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.5064674594389506,
+    0.49353254056104945
+   ],
+   "final": [
+    0.29835921255058395,
+    0.701640787449416
+   ]
+  },
+  {
+   "index": "39",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.56,
+    0.44
+   ],
+   "baseline": [
+    0.7166626378773192,
+    0.2833373621226807
+   ],
+   "final": [
+    0.781054889003842,
+    0.21894511099615813
+   ]
+  },
+  {
+   "index": "40",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.8406898462460811,
+    0.15931015375391883
+   ],
+   "final": [
+    0.6494320757693507,
+    0.35056792423064936
+   ]
+  },
+  {
+   "index": "41",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.007252232408078311,
+    0.9927477675919216
+   ],
+   "final": [
+    0.004771293082493262,
+    0.9952287069175066
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.08652906950677625,
+    0.9134709304932238
+   ],
+   "final": [
+    0.10602625671011948,
+    0.8939737432898806
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.3,
+    0.7
+   ],
+   "baseline": [
+    0.4943071430839893,
+    0.5056928569160106
+   ],
+   "final": [
+    0.5888409124750037,
+    0.4111590875249963
+   ]
+  },
+  {
+   "index": "49",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.52,
+    0.48
+   ],
+   "baseline": [
+    0.6923074000541034,
+    0.3076925999458966
+   ],
+   "final": [
+    0.6250299978128434,
+    0.37497000218715654
+   ]
+  },
+  {
+   "index": "51",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.8372738079192739,
+    0.16272619208072608
+   ],
+   "final": [
+    0.8671790534613878,
+    0.13282094653861226
+   ]
+  },
+  {
+   "index": "54",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.6265572762695671,
+    0.37344272373043286
+   ],
+   "final": [
+    0.5599359028481231,
+    0.4400640971518769
+   ]
+  },
+  {
+   "index": "59",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.54,
+    0.46
+   ],
+   "baseline": [
+    0.7048088645510571,
+    0.295191135448943
+   ],
+   "final": [
+    0.5541794142162292,
+    0.4458205857837709
+   ]
+  },
+  {
+   "index": "61",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.72,
+    0.28
+   ],
+   "baseline": [
+    0.7933614206324625,
+    0.20663857936753746
+   ],
+   "final": [
+    0.7369437442850618,
+    0.26305625571493824
+   ]
+  },
+  {
+   "index": "63",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.4554885347943607,
+    0.5445114652056393
+   ],
+   "final": [
+    0.6489443193758335,
+    0.35105568062416653
+   ]
+  },
+  {
+   "index": "64",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.35012350912035567,
+    0.6498764908796443
+   ],
+   "final": [
+    0.5145273589292823,
+    0.4854726410707177
+   ]
+  },
+  {
+   "index": "67",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.7386165296248208,
+    0.2613834703751792
+   ],
+   "final": [
+    0.668459933679088,
+    0.331540066320912
+   ]
+  },
+  {
+   "index": "69",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.5407636568216377,
+    0.45923634317836226
+   ],
+   "final": [
+    0.4933075383237728,
+    0.5066924616762272
+   ]
+  },
+  {
+   "index": "76",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.33330470781847743,
+    0.6666952921815227
+   ],
+   "final": [
+    0.2867120314861254,
+    0.7132879685138747
+   ]
+  },
+  {
+   "index": "80",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.3979126404427767,
+    0.6020873595572234
+   ],
+   "final": [
+    0.24428868803776668,
+    0.7557113119622332
+   ]
+  },
+  {
+   "index": "91",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.12524860434236776,
+    0.8747513956576323
+   ],
+   "final": [
+    0.10735487408943424,
+    0.8926451259105658
+   ]
+  },
+  {
+   "index": "95",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.7386165296248208,
+    0.2613834703751792
+   ],
+   "final": [
+    0.7369569858738443,
+    0.26304301412615577
+   ]
+  },
+  {
+   "index": "97",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.4554885347943607,
+    0.5445114652056393
+   ],
+   "final": [
+    0.5037934891811244,
+    0.49620651081887557
+   ]
+  },
+  {
+   "index": "98",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.1846584322809593,
+    0.8153415677190406
+   ],
+   "final": [
+    0.204672234780945,
+    0.7953277652190549
+   ]
+  },
+  {
+   "index": "103",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.7585176415680378,
+    0.24148235843196228
+   ],
+   "final": [
+    0.8272286583724902,
+    0.17277134162750976
+   ]
+  },
+  {
+   "index": "108",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.8198192297739547,
+    0.18018077022604523
+   ],
+   "final": [
+    0.5911478246073876,
+    0.4088521753926124
+   ]
+  },
+  {
+   "index": "110",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.35012350912035567,
+    0.6498764908796443
+   ],
+   "final": [
+    0.21349679968932553,
+    0.7865032003106746
+   ]
+  },
+  {
+   "index": "113",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.20431830737141587,
+    0.795681692628584
+   ],
+   "final": [
+    0.17110079831910685,
+    0.8288992016808933
+   ]
+  },
+  {
+   "index": "116",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.5818097316039457,
+    0.4181902683960543
+   ],
+   "final": [
+    0.4323623382679065,
+    0.5676376617320934
+   ]
+  },
+  {
+   "index": "125",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.06797618964914759,
+    0.9320238103508524
+   ],
+   "final": [
+    0.18330760982792355,
+    0.8166923901720764
+   ]
+  },
+  {
+   "index": "127",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.7973347980215354,
+    0.20266520197846463
+   ],
+   "final": [
+    0.8339519993091962,
+    0.16604800069080378
+   ]
+  },
+  {
+   "index": "128",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.3979126404427767,
+    0.6020873595572234
+   ],
+   "final": [
+    0.23105984831970913,
+    0.768940151680291
+   ]
+  },
+  {
+   "index": "129",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.1056932615682785,
+    0.8943067384317215
+   ],
+   "final": [
+    0.08823385298318778,
+    0.9117661470168122
+   ]
+  },
+  {
+   "index": "131",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.75,
+    0.25
+   ],
+   "baseline": [
+    0.8050713537176998,
+    0.19492864628230028
+   ],
+   "final": [
+    0.8575041924689861,
+    0.14249580753101393
+   ]
+  },
+  {
+   "index": "132",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.42756039969787646,
+    0.5724396003021236
+   ],
+   "final": [
+    0.11090681272753997,
+    0.88909318727246
+   ]
+  },
+  {
+   "index": "135",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.5818097316039457,
+    0.4181902683960543
+   ],
+   "final": [
+    0.42722182240241224,
+    0.5727781775975878
+   ]
+  },
+  {
+   "index": "141",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.08652906950677625,
+    0.9134709304932238
+   ],
+   "final": [
+    0.15453084239901788,
+    0.8454691576009821
+   ]
+  },
+  {
+   "index": "144",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9452106587856973,
+    0.05478934121430264
+   ],
+   "final": [
+    0.9779678100417165,
+    0.022032189958283595
+   ]
+  },
+  {
+   "index": "145",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.03391081414858579,
+    0.9660891858514142
+   ],
+   "final": [
+    0.01624786891770892,
+    0.983752131082291
+   ]
+  },
+  {
+   "index": "146",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.05031429285343806,
+    0.949685707146562
+   ],
+   "final": [
+    0.016558300340260613,
+    0.9834416996597394
+   ]
+  },
+  {
+   "index": "152",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.8578710522326981,
+    0.14212894776730192
+   ],
+   "final": [
+    0.8773717942626506,
+    0.12262820573734959
+   ]
+  },
+  {
+   "index": "153",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.7893126171113266,
+    0.21068738288867342
+   ],
+   "final": [
+    0.6912427115841586,
+    0.3087572884158415
+   ]
+  },
+  {
+   "index": "154",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.47,
+    0.53
+   ],
+   "baseline": [
+    0.6578714539226094,
+    0.3421285460773907
+   ],
+   "final": [
+    0.6362314099084565,
+    0.36376859009154344
+   ]
+  },
+  {
+   "index": "157",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.5818097316039457,
+    0.4181902683960543
+   ],
+   "final": [
+    0.804925232396215,
+    0.19507476760378492
+   ]
+  },
+  {
+   "index": "158",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.6094615425448888,
+    0.3905384574551111
+   ],
+   "final": [
+    0.7304478200789659,
+    0.26955217992103414
+   ]
+  },
+  {
+   "index": "160",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.3,
+    0.7
+   ],
+   "baseline": [
+    0.4943071430839893,
+    0.5056928569160106
+   ],
+   "final": [
+    0.4836655895290983,
+    0.5163344104709018
+   ]
+  },
+  {
+   "index": "161",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.22376416495232734,
+    0.7762358350476726
+   ],
+   "final": [
+    0.1565946296193338,
+    0.8434053703806662
+   ]
+  },
+  {
+   "index": "163",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.56,
+    0.44
+   ],
+   "baseline": [
+    0.7166626378773192,
+    0.2833373621226807
+   ],
+   "final": [
+    0.7401259213220738,
+    0.2598740786779262
+   ]
+  },
+  {
+   "index": "175",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8728383829444112,
+    0.12716161705558884
+   ],
+   "final": [
+    0.9152738741771477,
+    0.08472612582285223
+   ]
+  },
+  {
+   "index": "176",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.722361819457805,
+    0.27763818054219513
+   ],
+   "final": [
+    0.625345883856948,
+    0.374654116143052
+   ]
+  },
+  {
+   "index": "184",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.44173559464646583,
+    0.5582644053535342
+   ],
+   "final": [
+    0.35070610124999085,
+    0.6492938987500091
+   ]
+  },
+  {
+   "index": "187",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.33330470781847743,
+    0.6666952921815227
+   ],
+   "final": [
+    0.2061148376013622,
+    0.7938851623986377
+   ]
+  },
+  {
+   "index": "194",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.22376416495232734,
+    0.7762358350476726
+   ],
+   "final": [
+    0.5419951389059374,
+    0.4580048610940625
+   ]
+  },
+  {
+   "index": "199",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.03391081414858579,
+    0.9660891858514142
+   ],
+   "final": [
+    0.012267628883727918,
+    0.987732371116272
+   ]
+  },
+  {
+   "index": "211",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.4554885347943607,
+    0.5445114652056393
+   ],
+   "final": [
+    0.30782746706054587,
+    0.692172532939454
+   ]
+  },
+  {
+   "index": "212",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.42756039969787646,
+    0.5724396003021236
+   ],
+   "final": [
+    0.22381261320855553,
+    0.7761873867914445
+   ]
+  },
+  {
+   "index": "213",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7537173961670439,
+    0.246282603832956
+   ],
+   "final": [
+    0.7157074918982975,
+    0.28429250810170253
+   ]
+  },
+  {
+   "index": "216",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.7386165296248208,
+    0.2613834703751792
+   ],
+   "final": [
+    0.8581010066408957,
+    0.14189899335910425
+   ]
+  },
+  {
+   "index": "219",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.8012367628900597,
+    0.1987632371099404
+   ],
+   "final": [
+    0.9224866821529891,
+    0.07751331784701103
+   ]
+  },
+  {
+   "index": "220",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.17,
+    0.83
+   ],
+   "baseline": [
+    0.2983644583389742,
+    0.7016355416610258
+   ],
+   "final": [
+    0.1675668225813927,
+    0.8324331774186073
+   ]
+  },
+  {
+   "index": "222",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.5064674594389506,
+    0.49353254056104945
+   ],
+   "final": [
+    0.4488614836512158,
+    0.5511385163487842
+   ]
+  },
+  {
+   "index": "223",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.007252232408078311,
+    0.9927477675919216
+   ],
+   "final": [
+    0.010586772709516851,
+    0.9894132272904832
+   ]
+  },
+  {
+   "index": "224",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.007252232408078311,
+    0.9927477675919216
+   ],
+   "final": [
+    0.01650025267994157,
+    0.9834997473200584
+   ]
+  },
+  {
+   "index": "225",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.6181368357547079,
+    0.381863164245292
+   ],
+   "final": [
+    0.5434967342324043,
+    0.45650326576759565
+   ]
+  },
+  {
+   "index": "227",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.5064674594389506,
+    0.49353254056104945
+   ],
+   "final": [
+    0.42687032717822593,
+    0.5731296728217741
+   ]
+  },
+  {
+   "index": "229",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.20431830737141587,
+    0.795681692628584
+   ],
+   "final": [
+    0.19234076041226242,
+    0.8076592395877377
+   ]
+  },
+  {
+   "index": "231",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.1056932615682785,
+    0.8943067384317215
+   ],
+   "final": [
+    0.03350173472828844,
+    0.9664982652717116
+   ]
+  },
+  {
+   "index": "232",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.03391081414858579,
+    0.9660891858514142
+   ],
+   "final": [
+    0.034641869681513573,
+    0.9653581303184865
+   ]
+  },
+  {
+   "index": "236",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.1056932615682785,
+    0.8943067384317215
+   ],
+   "final": [
+    0.07553437502142453,
+    0.9244656249785754
+   ]
+  },
+  {
+   "index": "237",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.8509299151130605,
+    0.14907008488693965
+   ],
+   "final": [
+    0.8944705313545277,
+    0.10552946864547233
+   ]
+  },
+  {
+   "index": "238",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.61,
+    0.39
+   ],
+   "baseline": [
+    0.7437716252217451,
+    0.25622837477825494
+   ],
+   "final": [
+    0.7173772282310004,
+    0.2826227717689997
+   ]
+  },
+  {
+   "index": "242",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.366498799014158,
+    0.633501200985842
+   ],
+   "final": [
+    0.5777942210525527,
+    0.4222057789474474
+   ]
+  },
+  {
+   "index": "246",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.7677957925539873,
+    0.2322042074460127
+   ],
+   "final": [
+    0.7026969324621029,
+    0.29730306753789726
+   ]
+  },
+  {
+   "index": "252",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.03391081414858579,
+    0.9660891858514142
+   ],
+   "final": [
+    0.02991202848067333,
+    0.9700879715193267
+   ]
+  },
+  {
+   "index": "256",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.366498799014158,
+    0.633501200985842
+   ],
+   "final": [
+    0.2771845086242189,
+    0.722815491375781
+   ]
+  },
+  {
+   "index": "258",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.6181368357547079,
+    0.381863164245292
+   ],
+   "final": [
+    0.42170995719431376,
+    0.5782900428056862
+   ]
+  },
+  {
+   "index": "260",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.59,
+    0.41
+   ],
+   "baseline": [
+    0.7333333365412441,
+    0.26666666345875595
+   ],
+   "final": [
+    0.5960876046060402,
+    0.4039123953939598
+   ]
+  },
+  {
+   "index": "261",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.722361819457805,
+    0.27763818054219513
+   ],
+   "final": [
+    0.6612265163417655,
+    0.3387734836582344
+   ]
+  },
+  {
+   "index": "262",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7537173961670439,
+    0.246282603832956
+   ],
+   "final": [
+    0.8024933031153769,
+    0.1975066968846231
+   ]
+  },
+  {
+   "index": "263",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.37,
+    0.63
+   ],
+   "baseline": [
+    0.5720168718126599,
+    0.4279831281873401
+   ],
+   "final": [
+    0.2717422493870474,
+    0.7282577506129526
+   ]
+  },
+  {
+   "index": "269",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.7279168791828474,
+    0.27208312081715247
+   ],
+   "final": [
+    0.5813822434519698,
+    0.4186177565480302
+   ]
+  },
+  {
+   "index": "274",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.1056932615682785,
+    0.8943067384317215
+   ],
+   "final": [
+    0.12140812592968256,
+    0.8785918740703175
+   ]
+  },
+  {
+   "index": "276",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.8372738079192739,
+    0.16272619208072608
+   ],
+   "final": [
+    0.8850876161178158,
+    0.11491238388218405
+   ]
+  },
+  {
+   "index": "277",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.6181368357547079,
+    0.381863164245292
+   ],
+   "final": [
+    0.5352953832446601,
+    0.46470461675533986
+   ]
+  },
+  {
+   "index": "278",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.56,
+    0.44
+   ],
+   "baseline": [
+    0.7166626378773192,
+    0.2833373621226807
+   ],
+   "final": [
+    0.8025761073748734,
+    0.19742389262512663
+   ]
+  },
+  {
+   "index": "279",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.32,
+    0.68
+   ],
+   "baseline": [
+    0.5182562180651652,
+    0.48174378193483475
+   ],
+   "final": [
+    0.49428558665661315,
+    0.5057144133433868
+   ]
+  },
+  {
+   "index": "280",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.8012367628900597,
+    0.1987632371099404
+   ],
+   "final": [
+    0.6530500315409487,
+    0.3469499684590513
+   ]
+  },
+  {
+   "index": "281",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.65,
+    0.35
+   ],
+   "baseline": [
+    0.7632089510765261,
+    0.23679104892347383
+   ],
+   "final": [
+    0.9043562135564451,
+    0.09564378644355481
+   ]
+  },
+  {
+   "index": "282",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.1056932615682785,
+    0.8943067384317215
+   ],
+   "final": [
+    0.26120836055622837,
+    0.7387916394437716
+   ]
+  },
+  {
+   "index": "285",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.8233805319242176,
+    0.17661946807578233
+   ],
+   "final": [
+    0.8340804124824707,
+    0.16591958751752928
+   ]
+  },
+  {
+   "index": "286",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.5515047052704449,
+    0.4484952947295551
+   ],
+   "final": [
+    0.7620040129625877,
+    0.2379959870374123
+   ]
+  },
+  {
+   "index": "288",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.76,
+    0.24
+   ],
+   "baseline": [
+    0.8088426602714628,
+    0.19115733972853727
+   ],
+   "final": [
+    0.4778576344750172,
+    0.5221423655249827
+   ]
+  },
+  {
+   "index": "290",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.14501861603472258,
+    0.8549813839652773
+   ],
+   "final": [
+    0.092657366815896,
+    0.907342633184104
+   ]
+  },
+  {
+   "index": "0",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.799701289354371,
+    0.2002987106456291
+   ],
+   "final": [
+    0.7982301342409215,
+    0.20176986575907846
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.9135971832859515,
+    0.08640281671404837
+   ],
+   "final": [
+    0.9093302770229287,
+    0.0906697229770713
+   ]
+  },
+  {
+   "index": "3",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.7855884219725991,
+    0.21441157802740088
+   ],
+   "final": [
+    0.7700212411054795,
+    0.22997875889452052
+   ]
+  },
+  {
+   "index": "10",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.06739097290379026,
+    0.9326090270962096
+   ],
+   "final": [
+    0.06997220197751591,
+    0.930027798022484
+   ]
+  },
+  {
+   "index": "14",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.6042636448026348,
+    0.39573635519736505
+   ],
+   "final": [
+    0.5768512408818327,
+    0.4231487591181673
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.24,
+    0.76
+   ],
+   "baseline": [
+    0.4055869097292433,
+    0.5944130902707567
+   ],
+   "final": [
+    0.38151330662756816,
+    0.6184866933724318
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9791767901620257,
+    0.02082320983797424
+   ],
+   "final": [
+    0.9758166045338831,
+    0.024183395466116902
+   ]
+  },
+  {
+   "index": "20",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.7563314047193368,
+    0.2436685952806632
+   ],
+   "final": [
+    0.7416215281014288,
+    0.2583784718985712
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.1269552268881572,
+    0.8730447731118429
+   ],
+   "final": [
+    0.11847811261178996,
+    0.88152188738821
+   ]
+  },
+  {
+   "index": "25",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.7711367223344615,
+    0.22886327766553854
+   ],
+   "final": [
+    0.8197125474014068,
+    0.18028745259859325
+   ]
+  },
+  {
+   "index": "27",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.69,
+    0.31
+   ],
+   "baseline": [
+    0.8202658254159203,
+    0.17973417458407978
+   ],
+   "final": [
+    0.7962254132260448,
+    0.20377458677395516
+   ]
+  },
+  {
+   "index": "28",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.1989647279010591,
+    0.801035272098941
+   ],
+   "final": [
+    0.17971770419006317,
+    0.8202822958099368
+   ]
+  },
+  {
+   "index": "31",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.14566913394042608,
+    0.8543308660595739
+   ],
+   "final": [
+    0.12297635525018566,
+    0.8770236447498144
+   ]
+  },
+  {
+   "index": "32",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7784058321938551,
+    0.221594167806145
+   ],
+   "final": [
+    0.7642989094370147,
+    0.23570109056298535
+   ]
+  },
+  {
+   "index": "33",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.9417316226107281,
+    0.05826837738927197
+   ],
+   "final": [
+    0.938667555111221,
+    0.06133244488877907
+   ]
+  },
+  {
+   "index": "34",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.5649198950172086,
+    0.4350801049827913
+   ],
+   "final": [
+    0.5676368652014943,
+    0.4323631347985057
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.24,
+    0.76
+   ],
+   "baseline": [
+    0.4055869097292433,
+    0.5944130902707567
+   ],
+   "final": [
+    0.38453768167563757,
+    0.6154623183243624
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.0878749756601847,
+    0.9121250243398152
+   ],
+   "final": [
+    0.07521134263967826,
+    0.9247886573603218
+   ]
+  },
+  {
+   "index": "42",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.8840880629082536,
+    0.11591193709174637
+   ],
+   "final": [
+    0.8766005669027864,
+    0.12339943309721357
+   ]
+  },
+  {
+   "index": "46",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.4182781060437444,
+    0.5817218939562556
+   ],
+   "final": [
+    0.4917035091478575,
+    0.5082964908521426
+   ]
+  },
+  {
+   "index": "48",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.6591334583165058,
+    0.3408665416834941
+   ],
+   "final": [
+    0.648403716546231,
+    0.35159628345376914
+   ]
+  },
+  {
+   "index": "53",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.5848870925578841,
+    0.41511290744211593
+   ],
+   "final": [
+    0.6080920117077174,
+    0.39190798829228257
+   ]
+  },
+  {
+   "index": "56",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.023963373838816488,
+    0.9760366261611835
+   ],
+   "final": [
+    0.02045630535051218,
+    0.9795436946494878
+   ]
+  },
+  {
+   "index": "57",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.47,
+    0.53
+   ],
+   "baseline": [
+    0.6503089450415259,
+    0.34969105495847397
+   ],
+   "final": [
+    0.6547635288929824,
+    0.3452364711070176
+   ]
+  },
+  {
+   "index": "60",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.5230843001010616,
+    0.47691569989893845
+   ],
+   "final": [
+    0.4936549897512931,
+    0.5063450102487069
+   ]
+  },
+  {
+   "index": "66",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7784058321938551,
+    0.221594167806145
+   ],
+   "final": [
+    0.7682738388442997,
+    0.23172616115570033
+   ]
+  },
+  {
+   "index": "68",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.14566913394042608,
+    0.8543308660595739
+   ],
+   "final": [
+    0.13630736466261825,
+    0.8636926353373818
+   ]
+  },
+  {
+   "index": "72",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.5848870925578841,
+    0.41511290744211593
+   ],
+   "final": [
+    0.5521622565561104,
+    0.44783774344388955
+   ]
+  },
+  {
+   "index": "74",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.5848870925578841,
+    0.41511290744211593
+   ],
+   "final": [
+    0.6557228388151856,
+    0.3442771611848144
+   ]
+  },
+  {
+   "index": "75",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.04615194879511363,
+    0.9538480512048865
+   ],
+   "final": [
+    0.038926456040961156,
+    0.9610735439590389
+   ]
+  },
+  {
+   "index": "79",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.61,
+    0.39
+   ],
+   "baseline": [
+    0.763779220607841,
+    0.23622077939215902
+   ],
+   "final": [
+    0.7413833338259435,
+    0.2586166661740566
+   ]
+  },
+  {
+   "index": "85",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.2949048684195061,
+    0.7050951315804939
+   ],
+   "final": [
+    0.289882529622532,
+    0.7101174703774681
+   ]
+  },
+  {
+   "index": "89",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.45,
+    0.55
+   ],
+   "baseline": [
+    0.6322847753282267,
+    0.36771522467177326
+   ],
+   "final": [
+    0.6180794847639586,
+    0.38192051523604137
+   ]
+  },
+  {
+   "index": "90",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.5230843001010616,
+    0.47691569989893845
+   ],
+   "final": [
+    0.4936993936169794,
+    0.5063006063830207
+   ]
+  },
+  {
+   "index": "92",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.901967955961854,
+    0.09803204403814603
+   ],
+   "final": [
+    0.8924180623848466,
+    0.10758193761515333
+   ]
+  },
+  {
+   "index": "96",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.5848870925578841,
+    0.41511290744211593
+   ],
+   "final": [
+    0.5421031301356379,
+    0.4578968698643621
+   ]
+  },
+  {
+   "index": "102",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.10770711996920654,
+    0.8922928800307934
+   ],
+   "final": [
+    0.12440334793601007,
+    0.8755966520639898
+   ]
+  },
+  {
+   "index": "105",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.69,
+    0.31
+   ],
+   "baseline": [
+    0.8202658254159203,
+    0.17973417458407978
+   ],
+   "final": [
+    0.8593019998982528,
+    0.14069800010174724
+   ]
+  },
+  {
+   "index": "106",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.27977936705419026,
+    0.7202206329458098
+   ],
+   "final": [
+    0.33310542193559,
+    0.66689457806441
+   ]
+  },
+  {
+   "index": "107",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.3523996935766443,
+    0.6476003064233558
+   ],
+   "final": [
+    0.3252051682583145,
+    0.6747948317416854
+   ]
+  },
+  {
+   "index": "109",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.0878749756601847,
+    0.9121250243398152
+   ],
+   "final": [
+    0.08931240699965927,
+    0.9106875930003407
+   ]
+  },
+  {
+   "index": "112",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.27977936705419026,
+    0.7202206329458098
+   ],
+   "final": [
+    0.33927047543392197,
+    0.660729524566078
+   ]
+  },
+  {
+   "index": "117",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.5649198950172086,
+    0.4350801049827913
+   ],
+   "final": [
+    0.5209933376280683,
+    0.4790066623719318
+   ]
+  },
+  {
+   "index": "119",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.67,
+    0.33
+   ],
+   "baseline": [
+    0.8066350779554424,
+    0.19336492204455757
+   ],
+   "final": [
+    0.781157192997547,
+    0.21884280700245295
+   ]
+  },
+  {
+   "index": "121",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.6413603933199004,
+    0.3586396066800997
+   ],
+   "final": [
+    0.6214664679396261,
+    0.3785335320603739
+   ]
+  },
+  {
+   "index": "122",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.21587358160236497,
+    0.7841264183976351
+   ],
+   "final": [
+    0.2161522934843683,
+    0.7838477065156316
+   ]
+  },
+  {
+   "index": "123",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.45,
+    0.55
+   ],
+   "baseline": [
+    0.6322847753282267,
+    0.36771522467177326
+   ],
+   "final": [
+    0.665035189122239,
+    0.3349648108777611
+   ]
+  },
+  {
+   "index": "126",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.5,
+    0.5
+   ],
+   "baseline": [
+    0.6764219871066373,
+    0.3235780128933628
+   ],
+   "final": [
+    0.6496406431082302,
+    0.35035935689176984
+   ]
+  },
+  {
+   "index": "133",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.33,
+    0.67
+   ],
+   "baseline": [
+    0.5122035988160356,
+    0.4877964011839644
+   ],
+   "final": [
+    0.5827164515699664,
+    0.4172835484300335
+   ]
+  },
+  {
+   "index": "134",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.7855884219725991,
+    0.21441157802740088
+   ],
+   "final": [
+    0.7907057018164881,
+    0.20929429818351192
+   ]
+  },
+  {
+   "index": "137",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.5443303705011491,
+    0.455669629498851
+   ],
+   "final": [
+    0.5363295062626986,
+    0.46367049373730135
+   ]
+  },
+  {
+   "index": "138",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.45,
+    0.55
+   ],
+   "baseline": [
+    0.6322847753282267,
+    0.36771522467177326
+   ],
+   "final": [
+    0.6929198790356784,
+    0.3070801209643216
+   ]
+  },
+  {
+   "index": "140",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.33,
+    0.67
+   ],
+   "baseline": [
+    0.5122035988160356,
+    0.4877964011839644
+   ],
+   "final": [
+    0.48814497866315243,
+    0.5118550213368476
+   ]
+  },
+  {
+   "index": "142",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.0878749756601847,
+    0.9121250243398152
+   ],
+   "final": [
+    0.08022302056629872,
+    0.9197769794337013
+   ]
+  },
+  {
+   "index": "151",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.5649198950172086,
+    0.4350801049827913
+   ],
+   "final": [
+    0.5385628516881119,
+    0.46143714831188803
+   ]
+  },
+  {
+   "index": "156",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2643283173827779,
+    0.735671682617222
+   ],
+   "final": [
+    0.2398642121053404,
+    0.7601357878946596
+   ]
+  },
+  {
+   "index": "159",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7784058321938551,
+    0.221594167806145
+   ],
+   "final": [
+    0.7787917777903228,
+    0.22120822220967712
+   ]
+  },
+  {
+   "index": "166",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.9580269994130752,
+    0.04197300058692471
+   ],
+   "final": [
+    0.9540380789931157,
+    0.0459619210068844
+   ]
+  },
+  {
+   "index": "170",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.2949048684195061,
+    0.7050951315804939
+   ],
+   "final": [
+    0.37053300694546343,
+    0.6294669930545366
+   ]
+  },
+  {
+   "index": "171",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.8901079451921825,
+    0.1098920548078174
+   ],
+   "final": [
+    0.8929576399698897,
+    0.10704236003011028
+   ]
+  },
+  {
+   "index": "173",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.51,
+    0.49
+   ],
+   "baseline": [
+    0.6848915781913396,
+    0.31510842180866044
+   ],
+   "final": [
+    0.6641703358203238,
+    0.33582966417967625
+   ]
+  },
+  {
+   "index": "177",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.47,
+    0.53
+   ],
+   "baseline": [
+    0.6503089450415259,
+    0.34969105495847397
+   ],
+   "final": [
+    0.6538709626431023,
+    0.34612903735689776
+   ]
+  },
+  {
+   "index": "179",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.18164411368461264,
+    0.8183558863153874
+   ],
+   "final": [
+    0.16658501261901448,
+    0.8334149873809855
+   ]
+  },
+  {
+   "index": "180",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.846624973623576,
+    0.15337502637642395
+   ],
+   "final": [
+    0.8338895764652733,
+    0.16611042353472671
+   ]
+  },
+  {
+   "index": "185",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.1989647279010591,
+    0.801035272098941
+   ],
+   "final": [
+    0.2043157047697577,
+    0.7956842952302423
+   ]
+  },
+  {
+   "index": "186",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.6137397010308676,
+    0.38626029896913233
+   ],
+   "final": [
+    0.5970255750171903,
+    0.4029744249828096
+   ]
+  },
+  {
+   "index": "188",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9791767901620257,
+    0.02082320983797424
+   ],
+   "final": [
+    0.9770202478107233,
+    0.022979752189276725
+   ]
+  },
+  {
+   "index": "190",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.52,
+    0.48
+   ],
+   "baseline": [
+    0.6932482904581226,
+    0.30675170954187736
+   ],
+   "final": [
+    0.6852668276641343,
+    0.3147331723358657
+   ]
+  },
+  {
+   "index": "191",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.37949422220022294,
+    0.620505777799777
+   ],
+   "final": [
+    0.3777741232157406,
+    0.6222258767842594
+   ]
+  },
+  {
+   "index": "196",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.9739431115124814,
+    0.026056888487518668
+   ],
+   "final": [
+    0.9716396228008266,
+    0.028360377199173354
+   ]
+  },
+  {
+   "index": "201",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.54,
+    0.46
+   ],
+   "baseline": [
+    0.7096332925974458,
+    0.29036670740255416
+   ],
+   "final": [
+    0.6824377444013244,
+    0.31756225559867557
+   ]
+  },
+  {
+   "index": "202",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.33845437264194084,
+    0.6615456273580591
+   ],
+   "final": [
+    0.40421994855234433,
+    0.5957800514476557
+   ]
+  },
+  {
+   "index": "203",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.37949422220022294,
+    0.620505777799777
+   ],
+   "final": [
+    0.3503058826335861,
+    0.649694117366414
+   ]
+  },
+  {
+   "index": "204",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.56,
+    0.44
+   ],
+   "baseline": [
+    0.725596652809252,
+    0.27440334719074805
+   ],
+   "final": [
+    0.703678528470204,
+    0.29632147152979604
+   ]
+  },
+  {
+   "index": "205",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.7563314047193368,
+    0.2436685952806632
+   ],
+   "final": [
+    0.7403447822211559,
+    0.25965521777884415
+   ]
+  },
+  {
+   "index": "207",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.7411568746624955,
+    0.25884312533750453
+   ],
+   "final": [
+    0.723781374288191,
+    0.27621862571180894
+   ]
+  },
+  {
+   "index": "208",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.75,
+    0.25
+   ],
+   "baseline": [
+    0.8593778580782924,
+    0.14062214192170772
+   ],
+   "final": [
+    0.8717618517402131,
+    0.12823814825978688
+   ]
+  },
+  {
+   "index": "217",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.826966050236311,
+    0.173033949763689
+   ],
+   "final": [
+    0.824571282158506,
+    0.17542871784149403
+   ]
+  },
+  {
+   "index": "221",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.0878749756601847,
+    0.9121250243398152
+   ],
+   "final": [
+    0.08626247589507278,
+    0.9137375241049271
+   ]
+  },
+  {
+   "index": "226",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.7563314047193368,
+    0.2436685952806632
+   ],
+   "final": [
+    0.7301326226857605,
+    0.26986737731423954
+   ]
+  },
+  {
+   "index": "228",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.75,
+    0.25
+   ],
+   "baseline": [
+    0.8593778580782924,
+    0.14062214192170772
+   ],
+   "final": [
+    0.8666398023188959,
+    0.13336019768110396
+   ]
+  },
+  {
+   "index": "233",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.18164411368461264,
+    0.8183558863153874
+   ],
+   "final": [
+    0.24358908580979594,
+    0.7564109141902041
+   ]
+  },
+  {
+   "index": "235",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2643283173827779,
+    0.735671682617222
+   ],
+   "final": [
+    0.31921532171070793,
+    0.6807846782892921
+   ]
+  },
+  {
+   "index": "239",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.5443303705011491,
+    0.455669629498851
+   ],
+   "final": [
+    0.5128018300867295,
+    0.4871981699132704
+   ]
+  },
+  {
+   "index": "241",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.39266157478486513,
+    0.6073384252151349
+   ],
+   "final": [
+    0.3741973584635994,
+    0.6258026415364006
+   ]
+  },
+  {
+   "index": "244",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.5230843001010616,
+    0.47691569989893845
+   ],
+   "final": [
+    0.5386847090310498,
+    0.4613152909689502
+   ]
+  },
+  {
+   "index": "247",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.06739097290379026,
+    0.9326090270962096
+   ],
+   "final": [
+    0.08503339417131824,
+    0.9149666058286817
+   ]
+  },
+  {
+   "index": "250",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.3,
+    0.7
+   ],
+   "baseline": [
+    0.4784710716838735,
+    0.5215289283161265
+   ],
+   "final": [
+    0.4434692700285442,
+    0.5565307299714558
+   ]
+  },
+  {
+   "index": "254",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2643283173827779,
+    0.735671682617222
+   ],
+   "final": [
+    0.27533914004747645,
+    0.7246608599525235
+   ]
+  },
+  {
+   "index": "264",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.32423063950983616,
+    0.6757693604901639
+   ],
+   "final": [
+    0.30033363675664343,
+    0.6996663632433565
+   ]
+  },
+  {
+   "index": "268",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.6042636448026348,
+    0.39573635519736505
+   ],
+   "final": [
+    0.6716884091038736,
+    0.32831159089612644
+   ]
+  },
+  {
+   "index": "270",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.32,
+    0.68
+   ],
+   "baseline": [
+    0.5011446219329267,
+    0.49885537806707314
+   ],
+   "final": [
+    0.5619480681707482,
+    0.4380519318292519
+   ]
+  },
+  {
+   "index": "272",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.6591334583165058,
+    0.3408665416834941
+   ],
+   "final": [
+    0.6294403773957532,
+    0.37055962260424674
+   ]
+  },
+  {
+   "index": "273",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.1989647279010591,
+    0.801035272098941
+   ],
+   "final": [
+    0.19566191281211737,
+    0.8043380871878826
+   ]
+  },
+  {
+   "index": "283",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.6137397010308676,
+    0.38626029896913233
+   ],
+   "final": [
+    0.5853688825200271,
+    0.41463111747997283
+   ]
+  },
+  {
+   "index": "289",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.7784058321938551,
+    0.221594167806145
+   ],
+   "final": [
+    0.7797070131882199,
+    0.2202929868117801
+   ]
+  },
+  {
+   "index": "291",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.9417316226107281,
+    0.05826837738927197
+   ],
+   "final": [
+    0.9364733720197592,
+    0.06352662798024074
+   ]
+  },
+  {
+   "index": "4",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.2617847087181923,
+    0.7382152912818077
+   ],
+   "final": [
+    0.16843774568056333,
+    0.8315622543194366
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.5,
+    0.5
+   ],
+   "baseline": [
+    0.6613095036438058,
+    0.33869049635619414
+   ],
+   "final": [
+    0.7222092907379132,
+    0.27779070926208677
+   ]
+  },
+  {
+   "index": "8",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.2617847087181923,
+    0.7382152912818077
+   ],
+   "final": [
+    0.38760764973651707,
+    0.6123923502634829
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.9738246386808576,
+    0.026175361319142533
+   ],
+   "final": [
+    0.9790848896016051,
+    0.020915110398394852
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.9132758962530663,
+    0.08672410374693366
+   ],
+   "final": [
+    0.8953700255980874,
+    0.10462997440191257
+   ]
+  },
+  {
+   "index": "18",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.4599330604317009,
+    0.5400669395682991
+   ],
+   "final": [
+    0.48685452390927114,
+    0.5131454760907288
+   ]
+  },
+  {
+   "index": "19",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.592719419822295,
+    0.407280580177705
+   ],
+   "final": [
+    0.6567099957985517,
+    0.3432900042014484
+   ]
+  },
+  {
+   "index": "22",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.724099062122912,
+    0.275900937877088
+   ],
+   "final": [
+    0.8456340607709047,
+    0.1543659392290953
+   ]
+  },
+  {
+   "index": "23",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.3458362344257103,
+    0.6541637655742898
+   ],
+   "final": [
+    0.3596695615793807,
+    0.6403304384206193
+   ]
+  },
+  {
+   "index": "26",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.2017917165754916,
+    0.7982082834245084
+   ],
+   "final": [
+    0.2101834651388471,
+    0.7898165348611528
+   ]
+  },
+  {
+   "index": "35",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03612524576910072,
+    0.9638747542308994
+   ],
+   "final": [
+    0.024953116871499256,
+    0.9750468831285006
+   ]
+  },
+  {
+   "index": "38",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.5614097360087835,
+    0.43859026399121653
+   ],
+   "final": [
+    0.47197204464413,
+    0.52802795535587
+   ]
+  },
+  {
+   "index": "44",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.765663062446487,
+    0.234336937553513
+   ],
+   "final": [
+    0.6376095345697165,
+    0.36239046543028347
+   ]
+  },
+  {
+   "index": "45",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.30466464488707684,
+    0.6953353551129231
+   ],
+   "final": [
+    0.29660825446036415,
+    0.7033917455396359
+   ]
+  },
+  {
+   "index": "50",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.5177555743891455,
+    0.48224442561085445
+   ],
+   "final": [
+    0.39017407051376696,
+    0.609825929486233
+   ]
+  },
+  {
+   "index": "52",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.592719419822295,
+    0.407280580177705
+   ],
+   "final": [
+    0.6620142810438946,
+    0.3379857189561055
+   ]
+  },
+  {
+   "index": "55",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.9192726636972622,
+    0.08072733630273775
+   ],
+   "final": [
+    0.9140017319562939,
+    0.08599826804370628
+   ]
+  },
+  {
+   "index": "58",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.24709585559844285,
+    0.7529041444015572
+   ],
+   "final": [
+    0.25300239786352574,
+    0.7469976021364743
+   ]
+  },
+  {
+   "index": "62",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.24709585559844285,
+    0.7529041444015572
+   ],
+   "final": [
+    0.3098749391940756,
+    0.6901250608059244
+   ]
+  },
+  {
+   "index": "65",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.812152775857559,
+    0.18784722414244104
+   ],
+   "final": [
+    0.8374679241842681,
+    0.16253207581573187
+   ]
+  },
+  {
+   "index": "70",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.7493537542375913,
+    0.2506462457624087
+   ],
+   "final": [
+    0.8071363000939815,
+    0.19286369990601854
+   ]
+  },
+  {
+   "index": "71",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.45,
+    0.55
+   ],
+   "baseline": [
+    0.6129399277666431,
+    0.3870600722333569
+   ],
+   "final": [
+    0.6970163968516588,
+    0.30298360314834116
+   ]
+  },
+  {
+   "index": "73",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.539861895047068,
+    0.46013810495293195
+   ],
+   "final": [
+    0.5686759373299424,
+    0.4313240626700577
+   ]
+  },
+  {
+   "index": "77",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.65,
+    0.35
+   ],
+   "baseline": [
+    0.7893578516602725,
+    0.21064214833972755
+   ],
+   "final": [
+    0.7763154122520941,
+    0.22368458774790578
+   ]
+  },
+  {
+   "index": "78",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.21710314679354395,
+    0.782896853206456
+   ],
+   "final": [
+    0.168561911286447,
+    0.831438088713553
+   ]
+  },
+  {
+   "index": "81",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.724099062122912,
+    0.275900937877088
+   ],
+   "final": [
+    0.7710717154350659,
+    0.22892828456493405
+   ]
+  },
+  {
+   "index": "82",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.35919557325183066,
+    0.6408044267481694
+   ],
+   "final": [
+    0.45780873325790716,
+    0.5421912667420928
+   ]
+  },
+  {
+   "index": "83",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.8340706219355593,
+    0.1659293780644407
+   ],
+   "final": [
+    0.7915462308323303,
+    0.20845376916766967
+   ]
+  },
+  {
+   "index": "84",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.28,
+    0.72
+   ],
+   "baseline": [
+    0.42339334440136867,
+    0.5766066555986314
+   ],
+   "final": [
+    0.27623949850837615,
+    0.723760501491624
+   ]
+  },
+  {
+   "index": "86",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.6423273402255123,
+    0.3576726597744876
+   ],
+   "final": [
+    0.5719660581481891,
+    0.4280339418518108
+   ]
+  },
+  {
+   "index": "87",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.72,
+    0.28
+   ],
+   "baseline": [
+    0.8411850533230752,
+    0.1588149466769248
+   ],
+   "final": [
+    0.8915212975063845,
+    0.10847870249361559
+   ]
+  },
+  {
+   "index": "88",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.39822254072863705,
+    0.601777459271363
+   ],
+   "final": [
+    0.19058221735724393,
+    0.8094177826427561
+   ]
+  },
+  {
+   "index": "93",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.29,
+    0.71
+   ],
+   "baseline": [
+    0.4357328349177136,
+    0.5642671650822864
+   ],
+   "final": [
+    0.19604677357996458,
+    0.8039532264200355
+   ]
+  },
+  {
+   "index": "94",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.7970549442192266,
+    0.2029450557807734
+   ],
+   "final": [
+    0.8013040771535715,
+    0.19869592284642848
+   ]
+  },
+  {
+   "index": "99",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.69,
+    0.31
+   ],
+   "baseline": [
+    0.8195551598094707,
+    0.1804448401905293
+   ],
+   "final": [
+    0.7355042912358204,
+    0.2644957087641796
+   ]
+  },
+  {
+   "index": "100",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.29056560586523944,
+    0.7094343941347605
+   ],
+   "final": [
+    0.2994582227574747,
+    0.7005417772425254
+   ]
+  },
+  {
+   "index": "101",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.6228598007671393,
+    0.37714019923286074
+   ],
+   "final": [
+    0.6863826415233638,
+    0.31361735847663624
+   ]
+  },
+  {
+   "index": "104",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.765663062446487,
+    0.234336937553513
+   ],
+   "final": [
+    0.830070809767849,
+    0.16992919023215103
+   ]
+  },
+  {
+   "index": "111",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.08834832600574309,
+    0.911651673994257
+   ],
+   "final": [
+    0.12050873360104698,
+    0.8794912663989529
+   ]
+  },
+  {
+   "index": "114",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.29,
+    0.71
+   ],
+   "baseline": [
+    0.4357328349177136,
+    0.5642671650822864
+   ],
+   "final": [
+    0.35129449050456335,
+    0.6487055094954366
+   ]
+  },
+  {
+   "index": "115",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2322032470362744,
+    0.7677967529637256
+   ],
+   "final": [
+    0.41843877337263496,
+    0.581561226627365
+   ]
+  },
+  {
+   "index": "118",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.6423273402255123,
+    0.3576726597744876
+   ],
+   "final": [
+    0.5851136384222015,
+    0.41488636157779846
+   ]
+  },
+  {
+   "index": "120",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.12192254689397809,
+    0.8780774531060219
+   ],
+   "final": [
+    0.07010499198962318,
+    0.9298950080103768
+   ]
+  },
+  {
+   "index": "124",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.7326242544618286,
+    0.26737574553817145
+   ],
+   "final": [
+    0.7489922078967634,
+    0.25100779210323676
+   ]
+  },
+  {
+   "index": "130",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.01819914635497102,
+    0.9818008536450289
+   ],
+   "final": [
+    0.009835815361472445,
+    0.9901641846385275
+   ]
+  },
+  {
+   "index": "136",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.44,
+    0.56
+   ],
+   "baseline": [
+    0.602893719273733,
+    0.39710628072626697
+   ],
+   "final": [
+    0.6617699745378882,
+    0.3382300254621117
+   ]
+  },
+  {
+   "index": "139",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.44,
+    0.56
+   ],
+   "baseline": [
+    0.602893719273733,
+    0.39710628072626697
+   ],
+   "final": [
+    0.6378477007951113,
+    0.3621522992048887
+   ]
+  },
+  {
+   "index": "143",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.8947274394825651,
+    0.10527256051743504
+   ],
+   "final": [
+    0.9540023096860816,
+    0.04599769031391843
+   ]
+  },
+  {
+   "index": "147",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.33229672300843743,
+    0.6677032769915625
+   ],
+   "final": [
+    0.5841897315665104,
+    0.41581026843348956
+   ]
+  },
+  {
+   "index": "148",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.17051897692041518,
+    0.8294810230795848
+   ],
+   "final": [
+    0.1890855155347191,
+    0.8109144844652809
+   ]
+  },
+  {
+   "index": "149",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.35919557325183066,
+    0.6408044267481694
+   ],
+   "final": [
+    0.2582405685453844,
+    0.7417594314546155
+   ]
+  },
+  {
+   "index": "150",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.15454943979408642,
+    0.8454505602059136
+   ],
+   "final": [
+    0.11471493308437576,
+    0.8852850669156243
+   ]
+  },
+  {
+   "index": "155",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2322032470362744,
+    0.7677967529637256
+   ],
+   "final": [
+    0.1536742075076931,
+    0.8463257924923069
+   ]
+  },
+  {
+   "index": "162",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.18626501181445365,
+    0.8137349881855462
+   ],
+   "final": [
+    0.2487557678150697,
+    0.7512442321849303
+   ]
+  },
+  {
+   "index": "164",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.812152775857559,
+    0.18784722414244104
+   ],
+   "final": [
+    0.8860511921300163,
+    0.11394880786998374
+   ]
+  },
+  {
+   "index": "165",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.33229672300843743,
+    0.6677032769915625
+   ],
+   "final": [
+    0.343591759634504,
+    0.6564082403654959
+   ]
+  },
+  {
+   "index": "167",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.37,
+    0.63
+   ],
+   "baseline": [
+    0.5288795844787514,
+    0.47112041552124856
+   ],
+   "final": [
+    0.44680515891865175,
+    0.5531948410813482
+   ]
+  },
+  {
+   "index": "168",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.6423273402255123,
+    0.3576726597744876
+   ],
+   "final": [
+    0.7040714954863049,
+    0.295928504513695
+   ]
+  },
+  {
+   "index": "169",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.4599330604317009,
+    0.5400669395682991
+   ],
+   "final": [
+    0.5830038236351379,
+    0.41699617636486214
+   ]
+  },
+  {
+   "index": "172",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03612524576910072,
+    0.9638747542308994
+   ],
+   "final": [
+    0.03250490174818361,
+    0.9674950982518165
+   ]
+  },
+  {
+   "index": "174",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.44,
+    0.56
+   ],
+   "baseline": [
+    0.602893719273733,
+    0.39710628072626697
+   ],
+   "final": [
+    0.7144928715182431,
+    0.2855071284817569
+   ]
+  },
+  {
+   "index": "178",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.5177555743891455,
+    0.48224442561085445
+   ],
+   "final": [
+    0.5319561038617383,
+    0.46804389613826175
+   ]
+  },
+  {
+   "index": "181",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.571979298694655,
+    0.4280207013053449
+   ],
+   "final": [
+    0.6272682570437385,
+    0.3727317429562615
+   ]
+  },
+  {
+   "index": "182",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.47,
+    0.53
+   ],
+   "baseline": [
+    0.6326550492073154,
+    0.36734495079268464
+   ],
+   "final": [
+    0.7521442159661257,
+    0.24785578403387426
+   ]
+  },
+  {
+   "index": "183",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.29056560586523944,
+    0.7094343941347605
+   ],
+   "final": [
+    0.22250814286842227,
+    0.7774918571315779
+   ]
+  },
+  {
+   "index": "189",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.15454943979408642,
+    0.8454505602059136
+   ],
+   "final": [
+    0.17234352627086819,
+    0.8276564737291319
+   ]
+  },
+  {
+   "index": "192",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.07119402692025421,
+    0.9288059730797459
+   ],
+   "final": [
+    0.06866128167244546,
+    0.9313387183275545
+   ]
+  },
+  {
+   "index": "193",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.9132758962530663,
+    0.08672410374693366
+   ],
+   "final": [
+    0.9229980151212711,
+    0.07700198487872899
+   ]
+  },
+  {
+   "index": "195",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.37,
+    0.63
+   ],
+   "baseline": [
+    0.5288795844787514,
+    0.47112041552124856
+   ],
+   "final": [
+    0.5183997961862066,
+    0.4816002038137935
+   ]
+  },
+  {
+   "index": "197",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.5064877200025497,
+    0.4935122799974503
+   ],
+   "final": [
+    0.7250894530943348,
+    0.2749105469056652
+   ]
+  },
+  {
+   "index": "198",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.30466464488707684,
+    0.6953353551129231
+   ],
+   "final": [
+    0.1982313711737471,
+    0.8017686288262529
+   ]
+  },
+  {
+   "index": "200",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.54,
+    0.46
+   ],
+   "baseline": [
+    0.6978669835005179,
+    0.3021330164994821
+   ],
+   "final": [
+    0.5663796861060021,
+    0.43362031389399786
+   ]
+  },
+  {
+   "index": "206",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.35919557325183066,
+    0.6408044267481694
+   ],
+   "final": [
+    0.5184444330391954,
+    0.4815555669608046
+   ]
+  },
+  {
+   "index": "209",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.21710314679354395,
+    0.782896853206456
+   ],
+   "final": [
+    0.2222026012451005,
+    0.7777973987548995
+   ]
+  },
+  {
+   "index": "210",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.724099062122912,
+    0.275900937877088
+   ],
+   "final": [
+    0.7769131180651537,
+    0.22308688193484635
+   ]
+  },
+  {
+   "index": "214",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.44,
+    0.56
+   ],
+   "baseline": [
+    0.602893719273733,
+    0.39710628072626697
+   ],
+   "final": [
+    0.6518074365331062,
+    0.34819256346689376
+   ]
+  },
+  {
+   "index": "215",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.5,
+    0.5
+   ],
+   "baseline": [
+    0.6613095036438058,
+    0.33869049635619414
+   ],
+   "final": [
+    0.6944576425404597,
+    0.3055423574595402
+   ]
+  },
+  {
+   "index": "218",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.8883594935130608,
+    0.11164050648693931
+   ],
+   "final": [
+    0.9003797772573422,
+    0.09962022274265779
+   ]
+  },
+  {
+   "index": "230",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.7970549442192266,
+    0.2029450557807734
+   ],
+   "final": [
+    0.83917871305087,
+    0.1608212869491301
+   ]
+  },
+  {
+   "index": "234",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.3185739247235685,
+    0.6814260752764315
+   ],
+   "final": [
+    0.31592757558071005,
+    0.68407242441929
+   ]
+  },
+  {
+   "index": "240",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.75,
+    0.25
+   ],
+   "baseline": [
+    0.8619621199661788,
+    0.13803788003382134
+   ],
+   "final": [
+    0.8903768406486328,
+    0.10962315935136727
+   ]
+  },
+  {
+   "index": "243",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.1383521052676065,
+    0.8616478947323936
+   ],
+   "final": [
+    0.08023462544117388,
+    0.9197653745588262
+   ]
+  },
+  {
+   "index": "245",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.30466464488707684,
+    0.6953353551129231
+   ],
+   "final": [
+    0.38921034617280353,
+    0.6107896538271965
+   ]
+  },
+  {
+   "index": "248",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.05378815872984814,
+    0.9462118412701518
+   ],
+   "final": [
+    0.08604704133945033,
+    0.9139529586605497
+   ]
+  },
+  {
+   "index": "249",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.01819914635497102,
+    0.9818008536450289
+   ],
+   "final": [
+    0.007870937922733912,
+    0.9921290620772661
+   ]
+  },
+  {
+   "index": "251",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.4599330604317009,
+    0.5400669395682991
+   ],
+   "final": [
+    0.48089562870994074,
+    0.5191043712900593
+   ]
+  },
+  {
+   "index": "253",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.2017917165754916,
+    0.7982082834245084
+   ],
+   "final": [
+    0.19575378189609477,
+    0.8042462181039053
+   ]
+  },
+  {
+   "index": "255",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.39,
+    0.61
+   ],
+   "baseline": [
+    0.5507045984929879,
+    0.4492954015070121
+   ],
+   "final": [
+    0.6597568876140891,
+    0.3402431123859109
+   ]
+  },
+  {
+   "index": "257",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2322032470362744,
+    0.7677967529637256
+   ],
+   "final": [
+    0.23670678974323048,
+    0.7632932102567695
+   ]
+  },
+  {
+   "index": "259",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.54,
+    0.46
+   ],
+   "baseline": [
+    0.6978669835005179,
+    0.3021330164994821
+   ],
+   "final": [
+    0.6565685858899141,
+    0.3434314141100859
+   ]
+  },
+  {
+   "index": "265",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.2017917165754916,
+    0.7982082834245084
+   ],
+   "final": [
+    0.07114180506059195,
+    0.9288581949394081
+   ]
+  },
+  {
+   "index": "266",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.39,
+    0.61
+   ],
+   "baseline": [
+    0.5507045984929879,
+    0.4492954015070121
+   ],
+   "final": [
+    0.6216538527652208,
+    0.37834614723477933
+   ]
+  },
+  {
+   "index": "267",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.15454943979408642,
+    0.8454505602059136
+   ],
+   "final": [
+    0.22832974353273114,
+    0.7716702564672688
+   ]
+  },
+  {
+   "index": "271",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9833800422252404,
+    0.016619957774759664
+   ],
+   "final": [
+    0.984096713910932,
+    0.01590328608906811
+   ]
+  },
+  {
+   "index": "275",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.03612524576910072,
+    0.9638747542308994
+   ],
+   "final": [
+    0.02568287543714459,
+    0.9743171245628555
+   ]
+  },
+  {
+   "index": "284",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.24709585559844285,
+    0.7529041444015572
+   ],
+   "final": [
+    0.2766839279945613,
+    0.7233160720054386
+   ]
+  },
+  {
+   "index": "287",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.8340706219355593,
+    0.1659293780644407
+   ],
+   "final": [
+    0.8923631333014148,
+    0.10763686669858515
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 8426105,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 9084,
+   "completion_tokens": 1812,
+   "total_tokens": 10896,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7438
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 358
+   }
+  },
+  {
+   "prompt_tokens": 9100,
+   "completion_tokens": 1883,
+   "total_tokens": 10983,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7454
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 289
+   }
+  },
+  {
+   "prompt_tokens": 9199,
+   "completion_tokens": 2554,
+   "total_tokens": 11753,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7553
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 9031,
+   "completion_tokens": 2034,
+   "total_tokens": 11065,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7385
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 476
+   }
+  },
+  {
+   "prompt_tokens": 9157,
+   "completion_tokens": 1847,
+   "total_tokens": 11004,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7511
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 343
+   }
+  },
+  {
+   "prompt_tokens": 9147,
+   "completion_tokens": 2553,
+   "total_tokens": 11700,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7501
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 849
+   }
+  },
+  {
+   "prompt_tokens": 9052,
+   "completion_tokens": 2024,
+   "total_tokens": 11076,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7406
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 487
+   }
+  },
+  {
+   "prompt_tokens": 9109,
+   "completion_tokens": 2186,
+   "total_tokens": 11295,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7463
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9189,
+   "completion_tokens": 2014,
+   "total_tokens": 11203,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7543
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9301,
+   "completion_tokens": 1824,
+   "total_tokens": 11125,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7655
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 370
+   }
+  },
+  {
+   "prompt_tokens": 8920,
+   "completion_tokens": 2363,
+   "total_tokens": 11283,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7274
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 822
+   }
+  },
+  {
+   "prompt_tokens": 8870,
+   "completion_tokens": 2154,
+   "total_tokens": 11024,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7224
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 503
+   }
+  },
+  {
+   "prompt_tokens": 8933,
+   "completion_tokens": 1879,
+   "total_tokens": 10812,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7287
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 388
+   }
+  },
+  {
+   "prompt_tokens": 17849,
+   "completion_tokens": 2118,
+   "total_tokens": 19967,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16203
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9223,
+   "completion_tokens": 2630,
+   "total_tokens": 11853,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7577
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 8950,
+   "completion_tokens": 2581,
+   "total_tokens": 11531,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7304
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 18405,
+   "completion_tokens": 1915,
+   "total_tokens": 20320,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16759
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 364
+   }
+  },
+  {
+   "prompt_tokens": 18166,
+   "completion_tokens": 1879,
+   "total_tokens": 20045,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16520
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 322
+   }
+  },
+  {
+   "prompt_tokens": 18196,
+   "completion_tokens": 2321,
+   "total_tokens": 20517,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16550
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 659
+   }
+  },
+  {
+   "prompt_tokens": 8854,
+   "completion_tokens": 1968,
+   "total_tokens": 10822,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7208
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 450
+   }
+  },
+  {
+   "prompt_tokens": 17933,
+   "completion_tokens": 1951,
+   "total_tokens": 19884,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16287
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 383
+   }
+  },
+  {
+   "prompt_tokens": 18341,
+   "completion_tokens": 2101,
+   "total_tokens": 20442,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16695
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 17838,
+   "completion_tokens": 2163,
+   "total_tokens": 20001,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18404,
+   "completion_tokens": 1739,
+   "total_tokens": 20143,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16758
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 221
+   }
+  },
+  {
+   "prompt_tokens": 17901,
+   "completion_tokens": 2494,
+   "total_tokens": 20395,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16255
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 978
+   }
+  },
+  {
+   "prompt_tokens": 17957,
+   "completion_tokens": 1832,
+   "total_tokens": 19789,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16311
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 270
+   }
+  },
+  {
+   "prompt_tokens": 18208,
+   "completion_tokens": 1891,
+   "total_tokens": 20099,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16562
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 338
+   }
+  },
+  {
+   "prompt_tokens": 18336,
+   "completion_tokens": 2054,
+   "total_tokens": 20390,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16690
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 504
+   }
+  },
+  {
+   "prompt_tokens": 17943,
+   "completion_tokens": 2139,
+   "total_tokens": 20082,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16297
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18382,
+   "completion_tokens": 2751,
+   "total_tokens": 21133,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16736
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 17905,
+   "completion_tokens": 2416,
+   "total_tokens": 20321,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16259
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 704
+   }
+  },
+  {
+   "prompt_tokens": 17911,
+   "completion_tokens": 2639,
+   "total_tokens": 20550,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16265
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1024
+   }
+  },
+  {
+   "prompt_tokens": 18438,
+   "completion_tokens": 2308,
+   "total_tokens": 20746,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16792
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 754
+   }
+  },
+  {
+   "prompt_tokens": 17972,
+   "completion_tokens": 2030,
+   "total_tokens": 20002,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16326
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18314,
+   "completion_tokens": 2081,
+   "total_tokens": 20395,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16668
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 17930,
+   "completion_tokens": 1990,
+   "total_tokens": 19920,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16284
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 407
+   }
+  },
+  {
+   "prompt_tokens": 9110,
+   "completion_tokens": 1772,
+   "total_tokens": 10882,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 283
+   }
+  },
+  {
+   "prompt_tokens": 9111,
+   "completion_tokens": 1898,
+   "total_tokens": 11009,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7465
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 364
+   }
+  },
+  {
+   "prompt_tokens": 18328,
+   "completion_tokens": 1792,
+   "total_tokens": 20120,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16682
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 198
+   }
+  },
+  {
+   "prompt_tokens": 18446,
+   "completion_tokens": 2266,
+   "total_tokens": 20712,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16800
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 651
+   }
+  },
+  {
+   "prompt_tokens": 18572,
+   "completion_tokens": 3219,
+   "total_tokens": 21791,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16926
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1435
+   }
+  },
+  {
+   "prompt_tokens": 18434,
+   "completion_tokens": 2183,
+   "total_tokens": 20617,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16788
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18416,
+   "completion_tokens": 2237,
+   "total_tokens": 20653,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16770
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 575
+   }
+  },
+  {
+   "prompt_tokens": 18722,
+   "completion_tokens": 1888,
+   "total_tokens": 20610,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17076
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 299
+   }
+  },
+  {
+   "prompt_tokens": 18595,
+   "completion_tokens": 1843,
+   "total_tokens": 20438,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16949
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 275
+   }
+  },
+  {
+   "prompt_tokens": 18724,
+   "completion_tokens": 2127,
+   "total_tokens": 20851,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17078
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18594,
+   "completion_tokens": 1900,
+   "total_tokens": 20494,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16948
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 307
+   }
+  },
+  {
+   "prompt_tokens": 18472,
+   "completion_tokens": 2169,
+   "total_tokens": 20641,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16826
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18711,
+   "completion_tokens": 2120,
+   "total_tokens": 20831,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17065
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 466
+   }
+  },
+  {
+   "prompt_tokens": 18573,
+   "completion_tokens": 1985,
+   "total_tokens": 20558,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16927
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18467,
+   "completion_tokens": 1902,
+   "total_tokens": 20369,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16821
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 365
+   }
+  },
+  {
+   "prompt_tokens": 18524,
+   "completion_tokens": 2357,
+   "total_tokens": 20881,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16878
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 748
+   }
+  },
+  {
+   "prompt_tokens": 18710,
+   "completion_tokens": 2307,
+   "total_tokens": 21017,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17064
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 760
+   }
+  }
+ ]
+}

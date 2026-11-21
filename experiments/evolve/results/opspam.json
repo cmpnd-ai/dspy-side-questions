@@ -1,0 +1,142 @@
+{
+ "task": "opspam",
+ "rounds": 3,
+ "seconds": 207,
+ "scores": {
+  "student": 0.5734375,
+  "original_core_refit": 0.65,
+  "best_core_refit": 0.759375,
+  "best_core_with_side": 0.8078125
+ },
+ "candidates": [
+  {
+   "core_question": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "n_side": 0,
+   "val": 0.58125,
+   "parents": [
+    null
+   ]
+  },
+  {
+   "core_question": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the evidence rather than treating any single cue as decisive. Give the strongest weight toward Truthful to actionable details explaining a hotel or booking procedure\u2014how to obtain a benefit, redeem a package, handle a reservation, request a service, or comply with a policy\u2014not merely mentioning bookings, amenities, prices, or slow service. Give substantial weight toward Deceptive to use of an extended hotel name containing a city, property designation, district, tower, or additional branding, rather than a bare brand name. Other meaningful Truthful cues are incidental observations not needed to justify praise or criticism, concrete spatial relationships between the hotel or its views and named nearby places, and descriptions of how room or hotel features are physically arranged. Weaker Deceptive cues are a chronological arrival-and-settling-in story, personal background explaining the trip\u2019s occasion, and language marketing the hotel\u2019s offerings rather than simply expressing enthusiasm or recommending it. Give modest additional weight toward Truthful when the review expresses both favorable and unfavorable opinions about the actual hotel experience.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}",
+   "n_side": 10,
+   "val": 0.825,
+   "parents": [
+    0
+   ]
+  },
+  {
+   "core_question": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the following clues together rather than treating any one as conclusive. The strongest evidence toward Truthful is a specific booking arrangement, such as a reservation website, package, discount, loyalty program, or employer-arranged reservation; merely saying a room was reserved is insufficient. Other substantial Truthful clues are distinctive details about how equipment, facilities, or services actually operated, including controls, access procedures, equipment behavior, or service routines, and concrete spatial relationships, such as facility locations, room outlooks, or directions to nearby places. Simply saying something worked, broke, or was slow, or that the location was convenient, does not supply those details. A chronological story following successive events during the visit is a strong clue toward Deceptive, while explicit complaints of rude, dismissive, or indifferent staff are a moderate clue; service delays or equipment failures alone do not count as staff-attitude complaints. Give smaller weight toward Deceptive when broad, interchangeable evaluations dominate, and slight weight when a personal trip purpose or occasion is supplied. Give smaller weight toward Truthful for specific monetary amounts and for acknowledging both favorable and unfavorable aspects of the actual stay.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}",
+   "n_side": 10,
+   "val": 0.7625,
+   "parents": [
+    0
+   ]
+  },
+  {
+   "core_question": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the evidence rather than treating any single cue as decisive. Most strongly, a tour of complaints across multiple amenities or services points toward Deceptive, while a concrete practical tip about transport, booking, facility restrictions, or avoiding charges points toward Truthful; a general recommendation is not a practical tip. Concrete spatial details\u2014such as furniture placement, room or door arrangements, window orientation, or a facility\u2019s location\u2014and a noticeably informal, unedited style also support Truthful; generic descriptions of spaciousness, cleanliness, decor, or views and isolated minor typos do not count. Give somewhat less weight to naming the reviewed hotel as evidence for Deceptive, and to specific booking or payment arrangements as evidence for Truthful. Weaker cues are personal circumstances explaining the visit, which favor Deceptive, and conspicuous rhetorical flourishes, which favor Truthful. Give only slight weight to an overall favorable verdict as evidence for Deceptive and to a particular service problem developed through requests, responses, and an outcome as evidence for Truthful, distinguishing that narrative from a passing unresolved complaint in a list.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}",
+   "n_side": 10,
+   "val": 0.7375,
+   "parents": [
+    0
+   ]
+  }
+ ],
+ "best": {
+  "side_questions": "[\n  {\n    \"name\": \"physical_layout\",\n    \"instructions\": \"Does `review` describe how parts of the hotel or room are physically arranged relative to one another?\",\n    \"true\": \"Includes details such as a separate living area, a room above a kitchen, or a bathroom fixture positioned near something else.\",\n    \"false\": \"Merely calling a room spacious, attractive, or comfortable does not describe its arrangement.\"\n  },\n  {\n    \"name\": \"specific_surroundings\",\n    \"instructions\": \"Does `review` place the hotel or a view from it in a concrete spatial relationship to a named nearby place?\",\n    \"true\": \"A named building, attraction, street, or body of water is described as visible from, beside, across from, or accessible on foot from the hotel.\",\n    \"false\": \"Simply saying the hotel is in downtown Chicago or close to attractions is insufficient.\"\n  },\n  {\n    \"name\": \"practical_procedure\",\n    \"instructions\": \"Does `review` explain a specific hotel or booking procedure that another guest could use when arranging their stay?\",\n    \"true\": \"Includes how to obtain a benefit, redeem a package, handle a reservation, request a service, or satisfy a hotel policy.\",\n    \"false\": \"Simply mentioning a booking, an amenity, a price, or slow service is insufficient.\"\n  },\n  {\n    \"name\": \"incidental_observation\",\n    \"instructions\": \"Does `review` include an incidental observation beyond the details used to praise or criticize the hotel?\",\n    \"true\": \"A small aside about something noticed or done that is not needed to support the review's verdict.\",\n    \"false\": \"Every detail directly supports the author's praise or complaints.\"\n  },\n  {\n    \"name\": \"arrival_story\",\n    \"instructions\": \"Does `review` tell a chronological story of what happened as the author arrived and tried to settle into the hotel?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"personal_trip_context\",\n    \"instructions\": \"Does `review` give personal background explaining the occasion for the trip?\",\n    \"true\": \"Includes a work assignment, family celebration, shopping outing, vacation, or other reason for traveling.\",\n    \"false\": \"Merely stating that the author stayed at the hotel does not count.\"\n  },\n  {\n    \"name\": \"staff_mistreatment\",\n    \"instructions\": \"Does `review` describe hotel employees treating the author rudely or dismissively?\",\n    \"true\": \"Includes ignoring the author, responding with contempt, or brushing aside a complaint.\",\n    \"false\": \"Slow service, mistakes, or unavailable amenities alone do not establish rude treatment.\"\n  },\n  {\n    \"name\": \"promotional_voice\",\n    \"instructions\": \"Does `review` use language that sounds like a sales pitch for the hotel's offerings?\",\n    \"true\": \"The wording markets the hotel's amenities, luxury, or suitability to prospective customers.\",\n    \"false\": \"An enthusiastic personal reaction or a simple recommendation alone is insufficient.\"\n  },\n  {\n    \"name\": \"mixed_assessment\",\n    \"instructions\": \"Does `review` express both a favorable and an unfavorable opinion about aspects of the hotel?\",\n    \"true\": \"Both opinions concern the hotel experience, even if the overall verdict strongly favors one side.\",\n    \"false\": \"An expectation of quality followed only by disappointment is not a favorable opinion about the actual experience.\"\n  },\n  {\n    \"name\": \"formal_property_name\",\n    \"instructions\": \"Does `review` identify the property using an extended hotel name rather than just a short brand name or \\u201cthe hotel\\u201d?\",\n    \"true\": \"The name includes a city, property designation, or additional branding, such as a named district or tower designation.\",\n    \"false\": \"A bare brand name alone does not count.\"\n  }\n]",
+  "core_question": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the evidence rather than treating any single cue as decisive. Give the strongest weight toward Truthful to actionable details explaining a hotel or booking procedure\u2014how to obtain a benefit, redeem a package, handle a reservation, request a service, or comply with a policy\u2014not merely mentioning bookings, amenities, prices, or slow service. Give substantial weight toward Deceptive to use of an extended hotel name containing a city, property designation, district, tower, or additional branding, rather than a bare brand name. Other meaningful Truthful cues are incidental observations not needed to justify praise or criticism, concrete spatial relationships between the hotel or its views and named nearby places, and descriptions of how room or hotel features are physically arranged. Weaker Deceptive cues are a chronological arrival-and-settling-in story, personal background explaining the trip\u2019s occasion, and language marketing the hotel\u2019s offerings rather than simply expressing enthusiasm or recommending it. Give modest additional weight toward Truthful when the review expresses both favorable and unfavorable opinions about the actual hotel experience.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}"
+ },
+ "rewrites": [
+  {
+   "from": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "side_questions": [
+    "- Does `review` explain a specific hotel or booking procedure that another guest could use when arranging their stay? (A yes points toward Truthful; weight 2.40.)",
+    "    Yes if: Includes how to obtain a benefit, redeem a package, handle a reservation, request a service, or satisfy a hotel policy.",
+    "    No if: Simply mentioning a booking, an amenity, a price, or slow service is insufficient.",
+    "- Does `review` identify the property using an extended hotel name rather than just a short brand name or \u201cthe hotel\u201d? (A yes points toward Deceptive; weight 1.46.)",
+    "    Yes if: The name includes a city, property designation, or additional branding, such as a named district or tower designation.",
+    "    No if: A bare brand name alone does not count.",
+    "- Does `review` include an incidental observation beyond the details used to praise or criticize the hotel? (A yes points toward Truthful; weight 0.99.)",
+    "    Yes if: A small aside about something noticed or done that is not needed to support the review's verdict.",
+    "    No if: Every detail directly supports the author's praise or complaints.",
+    "- Does `review` place the hotel or a view from it in a concrete spatial relationship to a named nearby place? (A yes points toward Truthful; weight 0.94.)",
+    "    Yes if: A named building, attraction, street, or body of water is described as visible from, beside, across from, or accessible on foot from the hotel.",
+    "    No if: Simply saying the hotel is in downtown Chicago or close to attractions is insufficient.",
+    "- Does `review` describe how parts of the hotel or room are physically arranged relative to one another? (A yes points toward Truthful; weight 0.58.)",
+    "    Yes if: Includes details such as a separate living area, a room above a kitchen, or a bathroom fixture positioned near something else.",
+    "    No if: Merely calling a room spacious, attractive, or comfortable does not describe its arrangement.",
+    "- Does `review` tell a chronological story of what happened as the author arrived and tried to settle into the hotel? (A yes points toward Deceptive; weight 0.51.)",
+    "- Does `review` give personal background explaining the occasion for the trip? (A yes points toward Deceptive; weight 0.48.)",
+    "    Yes if: Includes a work assignment, family celebration, shopping outing, vacation, or other reason for traveling.",
+    "    No if: Merely stating that the author stayed at the hotel does not count.",
+    "- Does `review` use language that sounds like a sales pitch for the hotel's offerings? (A yes points toward Deceptive; weight 0.43.)",
+    "    Yes if: The wording markets the hotel's amenities, luxury, or suitability to prospective customers.",
+    "    No if: An enthusiastic personal reaction or a simple recommendation alone is insufficient.",
+    "- Does `review` express both a favorable and an unfavorable opinion about aspects of the hotel? (A yes points toward Truthful; weight 0.30.)",
+    "    Yes if: Both opinions concern the hotel experience, even if the overall verdict strongly favors one side.",
+    "    No if: An expectation of quality followed only by disappointment is not a favorable opinion about the actual experience."
+   ],
+   "to": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the evidence rather than treating any single cue as decisive. Give the strongest weight toward Truthful to actionable details explaining a hotel or booking procedure\u2014how to obtain a benefit, redeem a package, handle a reservation, request a service, or comply with a policy\u2014not merely mentioning bookings, amenities, prices, or slow service. Give substantial weight toward Deceptive to use of an extended hotel name containing a city, property designation, district, tower, or additional branding, rather than a bare brand name. Other meaningful Truthful cues are incidental observations not needed to justify praise or criticism, concrete spatial relationships between the hotel or its views and named nearby places, and descriptions of how room or hotel features are physically arranged. Weaker Deceptive cues are a chronological arrival-and-settling-in story, personal background explaining the trip\u2019s occasion, and language marketing the hotel\u2019s offerings rather than simply expressing enthusiasm or recommending it. Give modest additional weight toward Truthful when the review expresses both favorable and unfavorable opinions about the actual hotel experience.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}"
+  },
+  {
+   "from": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "side_questions": [
+    "- Does `review` identify a booking arrangement, such as a reservation website, package, discount offer, loyalty program, or employer-arranged reservation? (A yes points toward Truthful; weight 1.10.)",
+    "    Yes if: A statement that the writer reserved a room, without describing the booking arrangement, is insufficient.",
+    "- Is `review` organized as a chronological story that follows the writer through events during the visit? (A yes points toward Deceptive; weight 0.75.)",
+    "    Yes if: The account moves through successive events, rather than chiefly listing or discussing hotel features.",
+    "- Does `review` describe a distinctive detail about how hotel equipment, facilities, or services actually worked during the visit? (A yes points toward Truthful; weight 0.66.)",
+    "    Yes if: Include particular controls, access procedures, equipment behavior, or service routines. Simply saying something worked, was broken, or was slow is insufficient.",
+    "- Does `review` describe a concrete spatial relationship involving the hotel, such as where a facility is inside the building, what is visible from the room, or how to reach a nearby place? (A yes points toward Truthful; weight 0.53.)",
+    "    Yes if: Include specific room outlooks, building locations, and relative directions. A bare claim that the location is convenient does not qualify.",
+    "- Does `review` complain that hotel staff treated the writer rudely, dismissively, or indifferently? (A yes points toward Deceptive; weight 0.52.)",
+    "    Yes if: Include an explicit judgment of staff attitude or an interaction presented as disrespectful. A service delay or equipment failure alone does not qualify.",
+    "- Does `review` rely mainly on broad evaluations that could describe many hotels? (A yes points toward Deceptive; weight 0.25.)",
+    "    Yes if: General statements about comfort, cleanliness, friendliness, value, or location dominate. Merely naming the hotel does not make these evaluations specific.",
+    "    No if: Concrete observations or practical particulars carry the main account.",
+    "- Does `review` give a specific monetary amount for a room, service, purchase, or charge? (A yes points toward Truthful; weight 0.23.)",
+    "- Does `review` give both a favorable and an unfavorable assessment of aspects of the stay? (A yes points toward Truthful; weight 0.19.)",
+    "    Yes if: Count an acknowledged benefit or drawback even when the overall verdict is strongly positive or negative. An expectation of luxury is not itself a favorable assessment of the actual stay.",
+    "- Does `review` explain the personal purpose or occasion of the trip, such as work, a celebration, a family visit, or a getaway with a companion? (A yes points toward Deceptive; weight 0.16.)",
+    "    Yes if: The review supplies a reason or occasion for traveling. Merely saying the writer visited Chicago or stayed at the hotel is insufficient."
+   ],
+   "to": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the following clues together rather than treating any one as conclusive. The strongest evidence toward Truthful is a specific booking arrangement, such as a reservation website, package, discount, loyalty program, or employer-arranged reservation; merely saying a room was reserved is insufficient. Other substantial Truthful clues are distinctive details about how equipment, facilities, or services actually operated, including controls, access procedures, equipment behavior, or service routines, and concrete spatial relationships, such as facility locations, room outlooks, or directions to nearby places. Simply saying something worked, broke, or was slow, or that the location was convenient, does not supply those details. A chronological story following successive events during the visit is a strong clue toward Deceptive, while explicit complaints of rude, dismissive, or indifferent staff are a moderate clue; service delays or equipment failures alone do not count as staff-attitude complaints. Give smaller weight toward Deceptive when broad, interchangeable evaluations dominate, and slight weight when a personal trip purpose or occasion is supplied. Give smaller weight toward Truthful for specific monetary amounts and for acknowledging both favorable and unfavorable aspects of the actual stay.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}"
+  },
+  {
+   "from": "Was this hotel review written by someone who did not actually stay at the hotel?",
+   "side_questions": [
+    "- Does `review` present its criticism as a tour of faults across different hotel amenities or services? (A yes points toward Deceptive; weight 1.52.)",
+    "    Yes if: The criticism moves between areas such as check-in, bedding, bathroom fixtures, meals, internet, and billing.",
+    "    No if: A review focused on one incident or one area of dissatisfaction does not qualify.",
+    "- Does `review` give a concrete practical tip for someone visiting this hotel? (A yes points toward Truthful; weight 1.48.)",
+    "    Yes if: A tip explains a useful choice or action, such as a route, transport option, booking choice, facility restriction, or way to avoid an unexpected charge.",
+    "    No if: A general recommendation to stay, avoid the hotel, or visit nearby attractions is insufficient.",
+    "- Does `review` describe a concrete spatial feature of the guest room or hotel? (A yes points toward Truthful; weight 1.06.)",
+    "    Yes if: Examples include the placement of furniture, the arrangement of rooms or doors, what a window faces, or where a facility sits within the building.",
+    "    No if: Descriptions limited to spaciousness, cleanliness, attractive decor, or a generally good view do not qualify.",
+    "- Does `review` have a noticeably informal, unedited writing style? (A yes points toward Truthful; weight 0.94.)",
+    "    Yes if: Visible features include sentence fragments, run-on sentences, texting abbreviations, erratic capitalization, or conspicuous typing errors.",
+    "    No if: An isolated minor typo in otherwise polished prose is insufficient.",
+    "- Does `review` identify the hotel by name in its prose? (A yes points toward Deceptive; weight 0.64.)",
+    "    Yes if: A hotel brand or property name identifying the reviewed hotel qualifies.",
+    "    No if: Names of competing hotels, nearby businesses, or Chicago alone do not qualify.",
+    "- Does `review` describe a specific booking or payment arrangement for the writer's visit? (A yes points toward Truthful; weight 0.51.)",
+    "    Yes if: Examples include a booking channel, package inclusion, loyalty benefit, quoted charge, refund, or cancellation arrangement.",
+    "    No if: Merely saying the hotel was expensive, affordable, or good value is insufficient.",
+    "- Does `review` explain the personal circumstances that brought the writer to Chicago or this hotel? (A yes points toward Deceptive; weight 0.44.)",
+    "    Yes if: Examples include a work assignment, celebration, family outing, conference, or travel situation that explains the visit.",
+    "    No if: Simply stating that the writer stayed at the hotel or visited Chicago is insufficient.",
+    "- Does `review` use conspicuous rhetorical flourishes to persuade the reader? (A yes points toward Truthful; weight 0.41.)",
+    "    Yes if: Examples include elaborate comparisons, sarcastic punchlines, rhetorical questions, slogans, or sweeping claims of perfection or disaster.",
+    "    No if: Ordinary enthusiasm, disappointment, or a straightforward recommendation alone is insufficient.",
+    "- Does `review` express an overall favorable opinion of the hotel? (A yes points toward Deceptive; weight 0.22.)",
+    "    Yes if: The overall verdict is favorable, even if the reviewer mentions drawbacks.",
+    "    No if: The overall verdict is unfavorable, neutral, or unclear.",
+    "- Does `review` center on a particular service problem that develops through the writer's attempts to resolve it? (A yes points toward Truthful; weight 0.12.)",
+    "    Yes if: The account follows a particular problem through requests, responses, follow-up, or an eventual outcome.",
+    "    No if: A passing statement that staff failed to fix something, within a general list of complaints, is insufficient."
+   ],
+   "to": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the evidence rather than treating any single cue as decisive. Most strongly, a tour of complaints across multiple amenities or services points toward Deceptive, while a concrete practical tip about transport, booking, facility restrictions, or avoiding charges points toward Truthful; a general recommendation is not a practical tip. Concrete spatial details\u2014such as furniture placement, room or door arrangements, window orientation, or a facility\u2019s location\u2014and a noticeably informal, unedited style also support Truthful; generic descriptions of spaciousness, cleanliness, decor, or views and isolated minor typos do not count. Give somewhat less weight to naming the reviewed hotel as evidence for Deceptive, and to specific booking or payment arrangements as evidence for Truthful. Weaker cues are personal circumstances explaining the visit, which favor Deceptive, and conspicuous rhetorical flourishes, which favor Truthful. Give only slight weight to an overall favorable verdict as evidence for Deceptive and to a particular service problem developed through requests, responses, and an outcome as evidence for Truthful, distinguishing that narrative from a passing unresolved complaint in a list.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}"
+  }
+ ]
+}

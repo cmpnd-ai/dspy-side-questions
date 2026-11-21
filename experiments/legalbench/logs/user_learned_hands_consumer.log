@@ -1,0 +1,228 @@
+Iteration 0: Base program full valset score: 0.5454545454545454 over 33 / 33 examples
+Iteration 1: Selected program 0 score: 0.5454545454545454
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "residential_tenancy",
+    "instructions": "Does `text` describe a dispute arising from renting someone's regular residence, such as rent, a security deposit, repairs, lease termination, or eviction?",
+    "true": "Includes disputes between residential roommates and collection of debts arising from residential tenancy.",
+    "false": "A vacation reservation, hotel stay, or home purchase alone does not qualify."
+  },
+  {
+    "name": "goods_transaction",
+    "instructions": "Does `text` describe a dispute about buying or selling a physical product?",
+    "true": "Includes vehicles, online merchandise, returns, warranties, and consignment sales.",
+    "false": "Ownership of an item in a divorce or inheritance alone does not qualify."
+  },
+  {
+    "name": "customer_service_relationship",
+    "instructions": "Does `text` concern the writer's rights as a customer dealing with a business that provides a service?",
+    "true": "Includes customer-support interactions, booking services, repairs, moving, professional services, and work commissioned by the writer.",
+    "false": "Providing labor to a client or employer does not make the writer a customer. An ordinary residential landlord-tenant relationship alone does not qualify."
+  },
+  {
+    "name": "consumer_credit_debt",
+    "instructions": "Does `text` discuss a loan, credit-card balance, debt collector, credit report, or bankruptcy?",
+    "true": "Includes questions about old debts, collection practices, repayment, and interest.",
+    "false": "A demand for payment alone does not qualify unless one of these credit or collection topics appears."
+  },
+  {
+    "name": "tax_obligations",
+    "instructions": "Does `text` raise a question about taxes, tax reporting, or tax withholding?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "financial_products_accounts",
+    "instructions": "Does `text` raise an issue about a bank account, investment fund, insurance policy, or payment-processing account?",
+    "true": "Includes accessing or transferring funds, insurance claims or cancellation, and handling transactions through cards or payment platforms.",
+    "false": "Merely mentioning that a payment was made through a bank or card does not qualify."
+  },
+  {
+    "name": "merchant_payment_dispute",
+    "instructions": "Does `text` describe a seller of goods facing a disputed payment or a buyer's demand for money back?",
+    "true": "Includes chargebacks, unauthorized-card claims, marketplace disputes, and refund demands against the seller.",
+    "false": "Unpaid wages, freelance service fees, and residential rent do not qualify."
+  },
+  {
+    "name": "compensation_for_work",
+    "instructions": "Does `text` concern someone's right to payment or benefits for work they performed?",
+    "true": "Includes employee wages, overtime, severance, and freelance fees owed by a client.",
+    "false": "A customer's request for a refund for poor work does not qualify."
+  },
+  {
+    "name": "criminal_classification_process",
+    "instructions": "Does `text` ask about criminal charges, identifying a crime, or how police investigate or handle a report?",
+    "true": "The requested advice concerns criminal liability or criminal procedure.",
+    "false": "A passing reference to fraud, theft, or contacting police in an otherwise civil payment dispute does not qualify."
+  },
+  {
+    "name": "family_asset_debt_control",
+    "instructions": "Does `text` raise a dispute over ownership or control of assets or debts between spouses or relatives?",
+    "true": "Includes control of a home, vehicle, savings, or marital debts.",
+    "false": "Custody, visitation, child support, inability to afford a lawyer, and handling a deceased person's estate alone do not qualify."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 45.0 -> 54.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.8181818181818182.
+Iteration 1: Valset score for new program: 0.8181818181818182 (coverage 33 / 33)
+Iteration 1: Val aggregate for new program: 0.8181818181818182
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.8181818181818182
+Iteration 1: Updated valset pareto front programs: {0: {1}, 1: {1}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {1}, 10: {1}, 11: {1}, 12: {0, 1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {0, 1}, 17: {0, 1}, 18: {1}, 19: {0, 1}, 20: {0, 1}, 21: {1}, 22: {0, 1}, 23: {0, 1}, 24: {1}, 25: {0, 1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {1}}
+Iteration 1: Best valset aggregate score so far: 0.8181818181818182
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.8181818181818182
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 0.8181818181818182
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "residential_tenancy",
+    "instructions": "Does `text` describe a dispute arising from renting someone's regular residence, such as rent, a security deposit, repairs, lease termination, or eviction?",
+    "true": "Includes disputes between residential roommates and collection of debts arising from residential tenancy.",
+    "false": "A vacation reservation, hotel stay, or home purchase alone does not qualify."
+  },
+  {
+    "name": "goods_transaction",
+    "instructions": "Does `text` describe a dispute about buying or selling a physical product?",
+    "true": "Includes vehicles, food, online merchandise, returns, warranties, and consignment sales.",
+    "false": "Ownership of an item in a divorce or inheritance alone does not qualify."
+  },
+  {
+    "name": "customer_service_relationship",
+    "instructions": "Does `text` concern a dispute between a customer and a business providing a paid service?",
+    "true": "Either the customer or the business may be seeking advice. Includes bookings, repairs, subscriptions, professional services, and commissioned work.",
+    "false": "An employment relationship or ordinary residential tenancy alone does not qualify."
+  },
+  {
+    "name": "consumer_credit_debt",
+    "instructions": "Does `text` discuss a loan, credit-card balance, debt collector, credit report, or bankruptcy?",
+    "true": "Includes questions about old debts, collection practices, repayment, and interest.",
+    "false": "A demand for payment alone does not qualify unless one of these credit or collection topics appears."
+  },
+  {
+    "name": "financial_products_accounts",
+    "instructions": "Does `text` raise an issue about a bank account, investment fund, insurance policy, or payment-processing account?",
+    "true": "Includes accessing or transferring funds, insurance claims or cancellation, and handling transactions through cards or payment platforms.",
+    "false": "Merely mentioning that a payment was made through a bank or card does not qualify."
+  },
+  {
+    "name": "merchant_customer_complaint",
+    "instructions": "Does `text` describe a business responding to a customer's complaint about a transaction?",
+    "true": "Includes complaints about quality, safety, billing, refunds, and disputed card payments.",
+    "false": "A dispute with an employee, landlord, or regulator alone does not qualify."
+  },
+  {
+    "name": "private_repayment",
+    "instructions": "Does `text` describe seeking repayment of money from another private individual?",
+    "true": "Includes personal loans, shared expenses, duplicate payments, and money transferred or retained by mistake.",
+    "false": "Rent owed under a residential lease, family support obligations, and division of marital or inherited assets do not qualify."
+  },
+  {
+    "name": "parking_enforcement",
+    "instructions": "Does `text` concern enforcement of vehicle parking restrictions?",
+    "true": "Includes parking permits, parking tickets, wheel clamps, towing, and charges for releasing a vehicle.",
+    "false": "A dispute about purchasing or repairing a vehicle alone does not qualify."
+  },
+  {
+    "name": "household_utility_billing",
+    "instructions": "Does `text` describe a billing or account dispute with a water, sewer, electricity, gas, or municipal trash provider?",
+    "true": "Includes back-billing, account-opening requirements, and threatened disconnection for payment.",
+    "false": "Internet, telephone, and television subscriptions do not qualify."
+  },
+  {
+    "name": "feared_identity_misuse",
+    "instructions": "Does `text` describe taking precautions against feared misuse of personal identifying information?",
+    "true": "Includes protecting a Social Security number, placing a fraud alert, freezing credit, or checking for accounts someone might open.",
+    "false": "A dispute solely about repayment of an identified unauthorized charge does not qualify."
+  }
+]
+Iteration 2: New subsample score 53.0 is not better than old score 53.0, skipping
+Iteration 3: Selected program 1 score: 0.8181818181818182
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "residential_tenancy",
+    "instructions": "Does `text` describe a dispute about a residential landlord's or property manager's treatment of a tenant?",
+    "true": "Includes rent, deposits, repairs, move-in arrangements, lease termination, eviction, access to the apartment, and parking privileges provided by apartment management.",
+    "false": "A dispute directly with a utility provider, a vacation booking, or a home purchase alone does not qualify."
+  },
+  {
+    "name": "goods_transaction",
+    "instructions": "Does `text` describe a dispute about buying or selling a movable physical product?",
+    "true": "Includes vehicles, vehicle parts, electronics, merchandise, returns, warranties, and consignment sales.",
+    "false": "Land and buildings are real estate rather than movable products. Asset ownership arising solely from divorce or inheritance does not qualify."
+  },
+  {
+    "name": "customer_service_relationship",
+    "instructions": "Does `text` concern the writer's rights as a customer dealing with a business that provides a service?",
+    "true": "Includes bookings, repairs, moving, telecommunications, professional services, and commissioned work.",
+    "false": "Providing labor to a client or employer does not make the writer a customer. An ordinary residential landlord-tenant relationship alone does not qualify."
+  },
+  {
+    "name": "existing_repayment_obligation",
+    "instructions": "Does `text` describe an existing obligation to repay money?",
+    "true": "Includes personal debts between acquaintances, loans, credit-card balances, money mistakenly taken, collection demands, and settlement repayment agreements.",
+    "false": "Fear that someone might create a future debt does not qualify. A request for compensation for poor service alone is not a repayment obligation."
+  },
+  {
+    "name": "financial_products_accounts",
+    "instructions": "Does `text` raise an issue about a bank account, investment fund, insurance policy, or payment-processing account?",
+    "true": "Includes accessing or transferring funds, insurance claims or cancellation, and handling transactions through cards or payment platforms.",
+    "false": "Merely mentioning that a payment was made through a bank or card does not qualify."
+  },
+  {
+    "name": "merchant_payment_dispute",
+    "instructions": "Does `text` describe a seller of goods facing a disputed payment or a buyer's demand for money back?",
+    "true": "Includes chargebacks, unauthorized-card claims, marketplace disputes, and refund demands against the seller.",
+    "false": "Unpaid wages, freelance service fees, and residential rent do not qualify."
+  },
+  {
+    "name": "real_estate_purchase",
+    "instructions": "Does `text` raise a dispute about an agreement to buy or sell real estate?",
+    "true": "Includes bids, inspection contingencies, earnest money, closing obligations, and withdrawing from a property purchase.",
+    "false": "Hiring a contractor to repair a home, renting a residence, or asking only about taxes on sale proceeds does not qualify."
+  },
+  {
+    "name": "essential_utility_provider",
+    "instructions": "Does `text` describe a dispute directly with a provider of water, sewer, electricity, gas, or municipal waste service?",
+    "true": "The provider's billing, account requirements, connection obligations, or service practices are at issue.",
+    "false": "Internet, cable television, and mobile-phone service do not qualify. A landlord's responsibility for utilities alone does not qualify."
+  },
+  {
+    "name": "identity_misuse_prevention",
+    "instructions": "Does `text` ask how to prevent someone from opening accounts or incurring debts in the writer's name?",
+    "true": "Includes preventive credit freezes, fraud alerts, and protecting identifying information against anticipated misuse.",
+    "false": "A dispute solely about an already completed unauthorized transaction does not qualify."
+  },
+  {
+    "name": "commercial_promise_dispute",
+    "instructions": "Does `text` allege that a business failed to honor a promise made to the writer?",
+    "true": "Includes promised prices, product descriptions, warranty coverage, refunds, service standards, and account access.",
+    "false": "A request to learn the applicable rules or obtain a new service, without alleging a broken business promise, does not qualify."
+  }
+]
+Iteration 3: Accepted candidate (subsample score 54.0 -> 57.0); running full eval.
+Iteration 3: Valset score for new program: 0.8181818181818182 (coverage 33 / 33)
+Iteration 3: Val aggregate for new program: 0.8181818181818182
+Iteration 3: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 3: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 3: Valset pareto front aggregate score: 0.8484848484848485
+Iteration 3: Updated valset pareto front programs: {0: {1, 2}, 1: {1, 2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {1, 2}, 10: {1}, 11: {1, 2}, 12: {0, 1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {0, 1, 2}, 17: {0, 1, 2}, 18: {1, 2}, 19: {0, 1, 2}, 20: {0, 1, 2}, 21: {1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {1, 2}}
+Iteration 3: Best valset aggregate score so far: 0.8181818181818182
+Iteration 3: Best program as per aggregate score on valset: 1
+Iteration 3: Best score on valset: 0.8181818181818182
+Iteration 3: Linear pareto front program index: 1
+Iteration 3: New program candidate index: 2
+learned_hands_consumer: train 132, val 66, test 102; 122s; 3 teacher calls
+returned: SideQuestion; check: {'examples': 33, 'student': 0.6363636363636364, 'refit_core_only': 0.6666666666666666, 'side_questions': 0.8484848484848485, 'metric': 'mean of metric'}
+  student  test accuracy 0.725  balanced 0.725
+  program  test accuracy 0.892  balanced 0.892
+  program - student: +0.167 [+0.069, +0.265]
+  +1.485  Does `text` describe a dispute arising from renting someone's regular residence, such as rent, a security deposit, repairs, lease termination, or eviction?
+  +0.149  Does `text` describe a dispute about buying or selling a physical product?
+  +0.427  Does `text` concern the writer's rights as a customer dealing with a business that provides a service?
+  +0.304  Does `text` discuss a loan, credit-card balance, debt collector, credit report, or bankruptcy?
+  +0.011  Does `text` raise a question about taxes, tax reporting, or tax withholding?
+  +0.393  Does `text` raise an issue about a bank account, investment fund, insurance policy, or payment-processing account?
+  +0.404  Does `text` describe a seller of goods facing a disputed payment or a buyer's demand for money back?

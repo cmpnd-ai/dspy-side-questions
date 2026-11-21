@@ -1,0 +1,254 @@
+{
+ "task": "beemo_model",
+ "shotgun_instructions": "Write yes/no questions whose answers help answer someone's question about many items.\n\nTHE PROBLEM\nSomeone needs one question answered for each of many items, such as forum posts, contract\nclauses or news summaries. They wrote a task description (task) and their question (question).\nA reader goes through the items one at a time. For each item, the reader sees the task\ndescription and the item, reads them once, and answers yes/no questions about what they read.\nThe reader understands language and has good common sense. The reader cannot look anything up,\ntake notes, or work through a problem step by step.\n\nThe reader answers their question for every item and often gets it wrong. You cannot change\ntheir question. You can give the reader more yes/no questions to answer about each item. The\nreader answers each of your questions separately and never sees the answer to any other\nquestion. The answers to your questions, together with the reader's answer to their question,\nthen decide the final answer.\n\nYour job is to write max_questions yes/no questions, all at once, that together gather as much\ninformation as possible about the right answer to their question.\n\nTHINK OF IT AS TWENTY QUESTIONS\nImagine playing twenty questions with one change: you must write down all your questions before\nany are answered. You cannot use one answer to choose the next question. A good list therefore\ncovers the space. Each question splits the possible items in a different direction, and together\nthe answers narrow down what kind of item this is. A question that almost every item answers the\nsame way tells you nothing. A question that repeats another question tells you nothing new. A\nquestion about one unusual detail helps only in the rare game where that detail appears.\n\nAim for:\n- Coverage. Every question should apply to nearly every item, and a sizable share of items should\n  get a yes. A question that is yes for only a few items rarely helps.\n- Information. Each question should split the items along a dimension that matters for their\n  question: an element of a rule in the task description, the topic, the parties, the setting,\n  the kind of document or statement.\n- Supplement. Each question should reveal something that their question and your other questions\n  do not. The reader already answers their question. Rewording it adds nothing, because the\n  reader makes the same mistakes in the new wording.\n\nFor example, suppose their question is \"Is the will valid?\" and the task description says a will\nis valid when the person making it signs it, two witnesses sign it, and the person is of sound\nmind. A good list asks about each part of that rule separately: \"Did the person making the will\nsign it?\", \"Does the text say that witnesses signed the will?\", \"Does the text suggest the person\nwas confused or seriously ill when signing?\" It adds questions that describe the situation: \"Is\nthe will handwritten?\", \"Was the will changed after it was signed?\", \"Is a family member\nchallenging the will?\" Each of these applies to most items. A poor list asks narrow checks drawn\nfrom single mistakes, such as \"Was the will written on a napkin?\"\n\nHOW TO WORK\n1. Before reading the examples, list the factors that decide the answer to their question. Use\n   the task description, their question and its answer options. Include the elements of any rule\n   or definition, and the ways items commonly differ.\n2. Read the examples. Compare the items with poor scores with the items with good scores. Note\n   which factors the reader seems to get wrong, and which kinds of item the reader handles badly.\n3. Write the list. Cover the factors from step 1, and give more questions to the factors behind\n   the mistakes from step 2. Write each question so the reader can answer it from the item alone.\n4. Review the questions asked so far. Each comes with a weight that shows how strongly its answers\n   moved the final answer. A weight near zero means its answers did not help, so replace it with a\n   question about a different factor. Keep questions with large weights unless the examples show\n   they mislead.\n\nHOW TO WRITE EACH QUESTION\nThe reader takes each question literally and answers the question as written. The reader is good\nat common-sense judgments about meaning: the topic, the tone, who is involved, what is described.\nWrite each question so the reader can make that judgment well:\n- Ask one judgment per question. If a question joins two conditions with \"and\", or asks \"does X,\n  and if so does Y\", split it into two questions. The answers are combined afterward.\n- A short list of alternatives is fine when its items are examples of one idea, as in \"Does the\n  post mention rent, a lease, or a security deposit?\" Split the list when its items are separate\n  judgments.\n- Phrase the question so that yes means the property is present. Avoid negations such as \"free\n  of\" or \"does not\", and never use a double negative.\n- Ask about the item directly, and name the item's field in backticks, such as `text`. Avoid\n  questions about a property of a property, and questions that need several steps of reasoning.\n- Make the boundary between yes and no clear. A word such as \"any\" leaves no middle ground.\n- Ask whether something holds. The reader gives the probability of yes, and that probability\n  does not measure how much of something there is.\n- Fill in yes_means and no_means only when the boundary is subtle. Put boundary cases,\n  contrasts and exclusions there, and make them agree with the question. Leave them empty\n  otherwise.\n- Keep counting, arithmetic, numeric comparisons and date ordering out of the questions. The\n  reader does these unreliably.\n- Write every question in your own words. Do not quote or closely paraphrase any one item.\n\nReturn at most max_questions questions. If the questions asked so far are already the best you\ncan do, return them unchanged.",
+ "runs": [
+  {
+   "arm": "base",
+   "rep": 0,
+   "test": 0.7933333333333333,
+   "C": 3.0,
+   "n": 10,
+   "kept": 10,
+   "mean_abs_correlation": 0.174,
+   "yes_rate": 0.215,
+   "questions": [
+    {
+     "question": "Does the `prompt` supply a passage that the `response` is supposed to extract information from or transform?",
+     "weight": 0.203,
+     "yes_rate": 0.521
+    },
+    {
+     "question": "Is the `response` written as a poem or song lyrics?",
+     "weight": 0.184,
+     "yes_rate": 0.08
+    },
+    {
+     "question": "Does the `response` include an assistant-like introduction announcing that it will provide the requested answer?",
+     "weight": 1.38,
+     "yes_rate": 0.131
+    },
+    {
+     "question": "Does the `response` introduce background information or advice beyond what the `prompt` asks it to cover?",
+     "weight": 0.244,
+     "yes_rate": 0.217
+    },
+    {
+     "question": "Does the `response` repeat an idea after it has already expressed that idea clearly?",
+     "weight": 1.065,
+     "yes_rate": 0.339
+    },
+    {
+     "question": "Does the `response` contain a statement or image whose meaning clashes with the surrounding text?",
+     "weight": 0.868,
+     "yes_rate": 0.117
+    },
+    {
+     "question": "Does the `response` contain visibly awkward sentence construction?",
+     "weight": 2.192,
+     "yes_rate": 0.201
+    },
+    {
+     "question": "Does the `response` use wording that gives its speaker a distinctive conversational personality?",
+     "weight": 1.147,
+     "yes_rate": 0.07
+    },
+    {
+     "question": "Does the `response` end with a general lesson, reassurance, or statement about the broader significance of its topic?",
+     "weight": 0.15,
+     "yes_rate": 0.286
+    },
+    {
+     "question": "Does the `response` use decorative language to make ordinary content sound grand, profound, or intensely emotional?",
+     "weight": 0.161,
+     "yes_rate": 0.188
+    }
+   ]
+  },
+  {
+   "arm": "shotgun",
+   "rep": 0,
+   "test": 0.775,
+   "C": 3.0,
+   "n": 10,
+   "kept": 10,
+   "mean_abs_correlation": 0.201,
+   "yes_rate": 0.281,
+   "questions": [
+    {
+     "question": "Does `prompt` supply a passage that `response` is supposed to use or transform?",
+     "weight": 0.322,
+     "yes_rate": 0.521
+    },
+    {
+     "question": "Is `response` presented as poetry, with deliberate verse line breaks?",
+     "weight": 0.404,
+     "yes_rate": 0.08
+    },
+    {
+     "question": "Does `response` include an introductory sentence announcing that it will provide the requested answer or writing?",
+     "weight": 1.175,
+     "yes_rate": 0.163
+    },
+    {
+     "question": "Does `response` add background explanations beyond what `prompt` asks it to cover?",
+     "weight": 0.42,
+     "yes_rate": 0.199
+    },
+    {
+     "question": "Does `response` follow the supplied passage's wording and sequence of ideas closely?",
+     "weight": 0.532,
+     "yes_rate": 0.45
+    },
+    {
+     "question": "Does `response` contain any clear grammar, spelling, or punctuation slips?",
+     "weight": 1.359,
+     "yes_rate": 0.189
+    },
+    {
+     "question": "Does `response` contain wording whose literal meaning clashes with the situation it describes?",
+     "weight": 0.073,
+     "yes_rate": 0.161
+    },
+    {
+     "question": "Does `response` repeat an idea in different words without adding meaningful information?",
+     "weight": 0.394,
+     "yes_rate": 0.231
+    },
+    {
+     "question": "Does `response` end with a broad statement about hope, life's lessons, lasting memories, or the subject's importance?",
+     "weight": 0.145,
+     "yes_rate": 0.27
+    },
+    {
+     "question": "Does `response` introduce a distinctive concrete detail beyond those supplied in `prompt`?",
+     "weight": 0.422,
+     "yes_rate": 0.547
+    }
+   ]
+  },
+  {
+   "arm": "base",
+   "rep": 1,
+   "test": 0.7883333333333333,
+   "C": 10.0,
+   "n": 10,
+   "kept": 10,
+   "mean_abs_correlation": 0.212,
+   "yes_rate": 0.306,
+   "questions": [
+    {
+     "question": "Does `response` include an introductory phrase describing the answer it is providing or identifying the supplied text as its basis?",
+     "weight": 0.841,
+     "yes_rate": 0.226
+    },
+    {
+     "question": "Does `response` add background explanation beyond what is needed to fulfill the request in `prompt`?",
+     "weight": 0.407,
+     "yes_rate": 0.361
+    },
+    {
+     "question": "Does `response` restate an idea it has already expressed without adding meaningful information?",
+     "weight": 0.716,
+     "yes_rate": 0.386
+    },
+    {
+     "question": "Does `response` introduce headings, labeled sections, or lists beyond the structure requested in `prompt`?",
+     "weight": 0.19,
+     "yes_rate": 0.11
+    },
+    {
+     "question": "Does `prompt` explicitly ask for a fictional, poetic, humorous, exaggerated, or character-based style?",
+     "weight": 0.035,
+     "yes_rate": 0.259
+    },
+    {
+     "question": "Does `response` preserve substantial stretches of wording from material in `prompt` while making localized edits?",
+     "weight": 0.136,
+     "yes_rate": 0.388
+    },
+    {
+     "question": "Does `response` compress material supplied in `prompt` by omitting substantial secondary details?",
+     "weight": 0.227,
+     "yes_rate": 0.396
+    },
+    {
+     "question": "Does `response` present concrete factual claims that go beyond the information supplied in `prompt`?",
+     "weight": 0.391,
+     "yes_rate": 0.355
+    },
+    {
+     "question": "Does `response` end with a broadly applicable message of encouragement, reassurance, or a lesson?",
+     "weight": 0.176,
+     "yes_rate": 0.224
+    },
+    {
+     "question": "Does `response` contain any noticeably awkward grammar or unnatural word combinations?",
+     "weight": 2.057,
+     "yes_rate": 0.357
+    }
+   ]
+  },
+  {
+   "arm": "shotgun",
+   "rep": 1,
+   "test": 0.7733333333333333,
+   "C": 10.0,
+   "n": 10,
+   "kept": 9,
+   "mean_abs_correlation": 0.195,
+   "yes_rate": 0.31,
+   "questions": [
+    {
+     "question": "Does `response` include wording that introduces or describes the answer as something being provided to the requester?",
+     "weight": 0.915,
+     "yes_rate": 0.211
+    },
+    {
+     "question": "Does `response` add background explanation beyond what is needed to fulfill `prompt`?",
+     "weight": 0.439,
+     "yes_rate": 0.282
+    },
+    {
+     "question": "Does `response` use headings, labeled sections, or a list structure that `prompt` did not ask for?",
+     "weight": 0.163,
+     "yes_rate": 0.121
+    },
+    {
+     "question": "Does `response` end with a broadly applicable message of encouragement, reassurance, or a lesson?",
+     "weight": 0.256,
+     "yes_rate": 0.193
+    },
+    {
+     "question": "Does `response` repeat an idea after that idea has already been clearly expressed?",
+     "weight": 0.853,
+     "yes_rate": 0.459
+    },
+    {
+     "question": "Does `response` preserve substantial wording from the source material in `prompt`?",
+     "weight": 0.0,
+     "yes_rate": 0.55
+    },
+    {
+     "question": "Does `response` introduce concrete factual details that are absent from the source material supplied in `prompt`?",
+     "weight": 0.409,
+     "yes_rate": 0.339
+    },
+    {
+     "question": "Does `response` contain any conspicuously awkward grammar or word choice?",
+     "weight": 1.785,
+     "yes_rate": 0.281
+    },
+    {
+     "question": "Does `response` sustain a distinctive creative voice requested by `prompt`?",
+     "weight": 0.18,
+     "yes_rate": 0.195
+    },
+    {
+     "question": "Is `response` a brief, direct factual answer or summary?",
+     "weight": 0.314,
+     "yes_rate": 0.472
+    }
+   ]
+  }
+ ]
+}

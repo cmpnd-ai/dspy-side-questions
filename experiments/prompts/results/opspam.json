@@ -1,0 +1,439 @@
+{
+ "task": "opspam",
+ "student_test": 0.5734375,
+ "refit_test": 0.6578125,
+ "runs": [
+  {
+   "variant": "base",
+   "rep": 0,
+   "test": 0.8015625,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+     "weight": 1.439,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+     "weight": 0.652,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+     "weight": 0.41,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+     "weight": 1.297,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+     "weight": 0.942,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+     "weight": 0.195,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+     "weight": 0.288,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+     "weight": 0.274,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `review` use the hotel's full formal name in its prose?",
+     "weight": 1.741,
+     "toward": "Deceptive"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the writer actually experienced the hotel; text alone usually provides only indirect evidence.\nConcrete knowledge of the hotel's layout, facilities, service procedures, and surroundings.\nPractical information arising from using the hotel rather than describing its advertised features.\nSpecific booking arrangements, charges, and reservation restrictions.\nEmphasis on observing the stay versus explaining the trip's backstory and expectations.\nBroad praise or criticism versus particular observations.\nNuanced assessments of different aspects of the hotel.\nWriting style, including use of the hotel's formal name.\n</factors>\n\n<mistakes>\nThe reader often accepts plausible complaint narratives as proof of an actual stay.\nInvented conversations, reservation errors, delays, and housekeeping problems are frequently treated as strong authenticity signals.\nStories about disappointing romantic weekends or family vacations often fool the reader.\nThe reader sometimes undervalues useful local geography and practical hotel-use details in genuine positive reviews.\nEnthusiastic language and recommendations sometimes cause genuine reviews to be judged deceptive.\nA genuine account of a reservation interaction can be mistaken for fabrication because the stay has not happened yet.\nSpelling errors, emotional language, and personal anecdotes appear in both classes and are unreliable by themselves.\nThe reader already recognizes overt advertising and fantastical stories relatively well.\n</mistakes>\n\n<questions>\n<item>\n<name>\nSpecific local geography\n</name>\n<question>\nDoes `review` describe a specific spatial relationship between the hotel and a named nearby place?\n</question>\n<yes_means>\nIncludes directions, an adjoining building, a particular street relationship, or a route to a named destination.\n</yes_means>\n<no_means>\nOnly describes a central location, proximity to attractions generally, or unspecified walking distance.\n</no_means>\n<targets>\nTruthful\n</targets>\n</item>\n<item>\n<name>\nActionable travel advice\n</name>\n<question>\nDoes `review` offer a concrete tip about how a future guest could handle some part of the visit?\n</question>\n<yes_means>\nAdvice about transportation, parking, meals, booking, timing, or using hotel services counts.\n</yes_means>\n<no_means>\nA general recommendation to stay at or avoid the hotel is insufficient.\n</no_means>\n<targets>\nTruthful\n</targets>\n</item>\n<item>\n<name>\nPhysical arrangement\n</name>\n<question>\nDoes `review` describe where a particular feature is positioned within the hotel or guest room?\n</question>\n<yes_means>\nIncludes a facility on a particular floor, furniture placement, a room's position in a tower, or an object in a specific part of the bathroom.\n</yes_means>\n<no_means>\nDescriptions limited to size, cleanliness, color, comfort, or elegance do not count.\n</no_means>\n<targets>\nTruthful\n</targets>\n</item>\n<item>\n<name>\nDistinctive operating detail\n</name>\n<question>\nDoes `review` explain a particular mechanism or procedure involved in using a hotel service?\n</question>\n<yes_means>\nIncludes how equipment, check-in, internet access, billing, or another service actually works.\n</yes_means>\n<no_means>\nSimply reporting that service was slow, staff were rude, equipment broke, or a request was refused is insufficient.\n</no_means>\n<targets>\nTruthful\n</targets>\n</item>\n<item>\n<name>\nBooking arrangement\n</name>\n<question>\nDoes `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?\n</question>\n<yes_means>\nIncludes a named booking service, corporate rate, membership offer, prepaid arrangement, or cancellation restriction.\n</yes_means>\n<no_means>\nMerely booking online, calling the hotel, naming a room type, or stating a nightly price does not count.\n</no_means>\n<targets>\nTruthful\n</targets>\n</item>\n<item>\n<name>\nPrearrival backstory\n</name>\n<question>\nDoes `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?\n</question>\n<yes_means>\nIncludes why this hotel was selected, what the writer hoped it would provide, or an account of researching it.\n</yes_means>\n<no_means>\nSimply naming the trip's purpose or saying a reservation was made is insufficient.\n</no_means>\n<targets>\nDeceptive\n</targets>\n</item>\n<item>\n<name>\nLuxury expectation framing\n</name>\n<question>\nDoes `review` explicitly judge the experience against an expectation of luxury or upscale treatment?\n</question>\n<yes_means>\nThe writer connects the hotel's claimed status, star rating, or expensive positioning to the treatment or quality expected.\n</yes_means>\n<no_means>\nMerely calling something expensive, comfortable, or luxurious does not establish this comparison.\n</no_means>\n<targets>\nDeceptive\n</targets>\n</item>\n<item>\n<name>\nMixed assessment\n</name>\n<question>\nDoes `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nTruthful\n</targets>\n</item>\n<item>\n<name>\nGeneralized evaluation\n</name>\n<question>\nDoes `review` mainly evaluate the hotel through broad praise or criticism?\n</question>\n<yes_means>\nGeneral statements about quality, friendliness, cleanliness, comfort, or value dominate the review.\n</yes_means>\n<no_means>\nParticular observations, practical information, or detailed incidents dominate, even if they support a strong overall opinion.\n</no_means>\n<targets>\nDeceptive\n</targets>\n</item>\n<item>\n<name>\nFormal hotel naming\n</name>\n<question>\nDoes `review` use the hotel's full formal name in its prose?\n</question>\n<yes_means>\nA complete property-style name counts, including brand and distinctive property name or city designation where given.\n</yes_means>\n<no_means>\nOnly a shortened brand name, an informal abbreviation, or references such as \u201cthis hotel\u201d do not count.\n</no_means>\n<targets>\nDeceptive\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 19368,
+    "completion_tokens": 2113,
+    "total_tokens": 21481,
+    "prompt_tokens_details": {
+     "cached_tokens": 1634,
+     "cache_creation_tokens": 17731
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 807
+    }
+   }
+  },
+  {
+   "variant": "expert",
+   "rep": 0,
+   "test": 0.7515625,
+   "questions": [
+    {
+     "question": "Does `review` describe a concrete spatial relationship involving the hotel, such as a connecting passage, a facility's position inside the building, or a nearby place's position relative to the hotel?",
+     "weight": 1.059,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` give a practical tip about using the hotel or its surroundings?",
+     "weight": 0.703,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` describe a specific detail of how a hotel service or procedure worked?",
+     "weight": 0.618,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` describe how a physical feature of the room or building affected the author's use of it?",
+     "weight": 0.011,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` identify a specific booking arrangement or billing mechanism involved in the author's experience?",
+     "weight": 0.489,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain the personal circumstances that motivated the trip or hotel choice?",
+     "weight": 0.147,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explicitly contrast the hotel's advertised image or promised standard with the author's experience?",
+     "weight": 0.876,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` rely mainly on broad judgments about the hotel, its staff, or its amenities?",
+     "weight": 0.299,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` give concrete favorable and unfavorable observations about the hotel?",
+     "weight": 0.445,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` include a mundane detail about the author's activities or preferences that is incidental to the overall hotel verdict?",
+     "weight": 0.679,
+     "toward": "Deceptive"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nThe decisive fact is whether the author actually experienced the hotel; writing style alone cannot establish this with certainty.\nConcrete descriptions of the hotel's physical layout and surroundings can support firsthand familiarity.\nSpecific accounts of how hotel services worked can distinguish lived experience from generic claims.\nPractical advice grounded in the author's experience can provide evidence beyond praise or criticism.\nBooking methods, rate arrangements, and billing details can anchor an account in an actual transaction.\nPersonal backstory and chronological storytelling can make fabricated accounts sound convincing without establishing firsthand knowledge.\nBroad promotional language or interchangeable complaints provide weaker evidence of an actual stay.\nA review's emotional intensity, spelling, length, and positive or negative sentiment are not reliable authenticity tests by themselves.\nUnusual mundane observations, mixed assessments, and specific limitations can help distinguish experience-based reporting from a constructed endorsement or grievance.\n</factors>\n\n<mistakes>\nThe reader often accepts plausible negative stories as genuine, including fabricated reservation disputes, maintenance failures, and indifferent staff.\nDetailed storytelling and believable dialogue appear to receive more trust than their evidential value warrants.\nThe reader misses fabricated accounts organized around a special trip being spoiled or luxury expectations being disappointed.\nThe reader sometimes distrusts genuine enthusiastic reviews despite concrete information about nearby places and hotel operations.\nGeneric praise is easier for the reader to recognize as deceptive than generic criticism.\nThe examples include a genuine account of a booking dispute before the stay, so an explicit completed stay should not be treated as a necessary condition for the Truthful label.\nThe existing final answers sometimes overcorrect toward Deceptive on genuine reviews with practical, locally specific information.\n</mistakes>\n\n<questions>\n<item>\n<name>\nConcrete spatial relationships\n</name>\n<question>\nDoes `review` describe a concrete spatial relationship involving the hotel, such as a connecting passage, a facility's position inside the building, or a nearby place's position relative to the hotel?\n</question>\n<yes_means>\nIncludes physical relationships a visitor could use to orient themselves. Simply saying the location is central or convenient does not qualify.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nFirsthand familiarity with the property and its surroundings; genuine reviews mistaken for generic promotion.\n</targets>\n</item>\n\n<item>\n<name>\nPractical guest advice\n</name>\n<question>\nDoes `review` give a practical tip about using the hotel or its surroundings?\n</question>\n<yes_means>\nIncludes advice about parking alternatives, routes, timing, meals, booking, or obtaining services. A general recommendation to stay or avoid staying does not qualify.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nExperience-based information that helps identify genuine reviews despite enthusiastic or critical language.\n</targets>\n</item>\n\n<item>\n<name>\nSpecific service procedure\n</name>\n<question>\nDoes `review` describe a specific detail of how a hotel service or procedure worked?\n</question>\n<yes_means>\nExamples include the options offered by a check-in machine, the process for accessing internet service, or the steps used to resolve a request.\n</yes_means>\n<no_means>\nMerely saying service was slow, staff were rude, or a request was refused does not qualify.\n</no_means>\n<targets>\nOperational knowledge beyond plausible but interchangeable service complaints.\n</targets>\n</item>\n\n<item>\n<name>\nPhysical usability detail\n</name>\n<question>\nDoes `review` describe how a physical feature of the room or building affected the author's use of it?\n</question>\n<yes_means>\nIncludes effects involving furniture placement, controls, sound transmission, access, or equipment operation. General judgments about comfort, cleanliness, or beauty alone do not qualify.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nConcrete firsthand observations rather than generic descriptions of rooms and amenities.\n</targets>\n</item>\n\n<item>\n<name>\nBooking and transaction context\n</name>\n<question>\nDoes `review` identify a specific booking arrangement or billing mechanism involved in the author's experience?\n</question>\n<yes_means>\nIncludes a named booking service, prepaid offer, package, corporate rate, loyalty benefit, refund process, or card authorization. Stating only a room price does not qualify.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nTransactional grounding, including genuine reviews about reservations before arrival.\n</targets>\n</item>\n\n<item>\n<name>\nPersonal trip backstory\n</name>\n<question>\nDoes `review` explain the personal circumstances that motivated the trip or hotel choice?\n</question>\n<yes_means>\nIncludes a celebration, family plan, relationship occasion, last-minute decision, or comparison with previous trips. Simply identifying companions or saying the trip was for business does not qualify.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nPersuasive personal framing that can make fabricated narratives seem authentic.\n</targets>\n</item>\n\n<item>\n<name>\nPromises versus experience\n</name>\n<question>\nDoes `review` explicitly contrast the hotel's advertised image or promised standard with the author's experience?\n</question>\n<yes_means>\nIncludes comparisons with website descriptions, luxury branding, star ratings, or promised treatment.\n</yes_means>\n<no_means>\nA complaint about price alone does not qualify.\n</no_means>\n<targets>\nFabricated complaints built around disappointed expectations rather than distinctive observations.\n</targets>\n</item>\n\n<item>\n<name>\nBroad evaluative language\n</name>\n<question>\nDoes `review` rely mainly on broad judgments about the hotel, its staff, or its amenities?\n</question>\n<yes_means>\nMost of the substance consists of judgments such as excellent, disappointing, friendly, luxurious, dirty, or overpriced, even if a brief anecdote is included.\n</yes_means>\n<no_means>\nConcrete descriptions of what happened or how things worked carry most of the review.\n</no_means>\n<targets>\nGeneric negative reviews the reader tends to trust, as well as generic promotional praise.\n</targets>\n</item>\n\n<item>\n<name>\nSubstantive mixed assessment\n</name>\n<question>\nDoes `review` give concrete favorable and unfavorable observations about the hotel?\n</question>\n<yes_means>\nBoth sides contain an identifiable feature or experience, rather than a token concession such as \u201cit was nice enough.\u201d\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nNuanced experience-based reporting; separates substantive balance from formulaic concessions.\n</targets>\n</item>\n\n<item>\n<name>\nIncidental personal observation\n</name>\n<question>\nDoes `review` include a mundane detail about the author's activities or preferences that is incidental to the overall hotel verdict?\n</question>\n<yes_means>\nIncludes small observations about using facilities, handling belongings, eating, sleeping, or passing time that do more than repeat the main praise or complaint.\n</yes_means>\n<no_means>\nA trip occasion or an incident presented solely as the main reason for the verdict does not qualify.\n</no_means>\n<targets>\nEveryday experiential texture that the reader may overlook when judging genuine reviews.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 19409,
+    "completion_tokens": 1670,
+    "total_tokens": 21079,
+    "prompt_tokens_details": {
+     "cached_tokens": 1675,
+     "cache_creation_tokens": 17731
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 179
+    }
+   }
+  },
+  {
+   "variant": "split",
+   "rep": 0,
+   "test": 0.7609375,
+   "questions": [
+    {
+     "question": "Does `review` describe where the hotel is relative to a particular nearby place, street, or transportation stop?",
+     "weight": 0.907,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` describe a specific physical arrangement or component of the room or hotel?",
+     "weight": 0.513,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` give a concrete suggestion for how a future guest could handle some part of the visit?",
+     "weight": 0.43,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` identify a particular way the reservation or room rate was obtained?",
+     "weight": 0.642,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` state a specific monetary amount for a room, service, charge, or refund?",
+     "weight": 0.469,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explicitly contrast what the writer expected from the hotel with what they say they received?",
+     "weight": 0.212,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Is `review` mainly a series of broad evaluations of hotel qualities or amenities?",
+     "weight": 0.965,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` explicitly name the hotel being reviewed?",
+     "weight": 0.708,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` convey that the writer was satisfied with the hotel overall?",
+     "weight": 0.758,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain a personal reason or circumstance behind the Chicago trip?",
+     "weight": 0.264,
+     "toward": "Deceptive"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the writer actually stayed is a hidden fact; textual features provide clues rather than proof.\nConcrete observations about the room, facilities, and hotel operations.\nSpecific knowledge of the hotel's location and its surroundings.\nDetails of reservations, rates, payments, and booking arrangements.\nPractical advice grounded in the writer's experience.\nGeneric promotional language versus individualized observations.\nNarrative emphasis on expectations, travel circumstances, and emotional reactions.\nOverall sentiment and the balance of praise and criticism.\nHow the writer refers to the hotel.\n</factors>\n\n<mistakes>\nThe reader accepts plausible complaints and first-person storytelling as strong evidence of an actual stay.\nFabricated negative reviews with reservation problems, indifferent staff, and disappointing luxury expectations often fool the reader.\nLength, spelling mistakes, quoted conversations, and emotional detail do not reliably distinguish genuine reviews.\nGenuine enthusiastic reviews can resemble advertising, especially when their useful local or operational details are overlooked.\nThe reader needs help distinguishing specific physical and logistical observations from generic claims about cleanliness, comfort, and service.\nA genuine review can concern a reservation before the stay; future-tense language alone is not evidence of fabrication.\n</mistakes>\n\n<questions>\n<item>\n<name>\nspecific_location_relationships\n</name>\n<question>\nDoes `review` describe where the hotel is relative to a particular nearby place, street, or transportation stop?\n</question>\n<yes_means>\nIncludes directions, adjacency, connections, or walking distances involving an identified place.\n</yes_means>\n<no_means>\nOnly describes the location generally, such as downtown, convenient, or close to shopping.\n</no_means>\n<targets>\nLocally grounded knowledge that generic location praise can obscure.\n</targets>\n</item>\n\n<item>\n<name>\nphysical_configuration\n</name>\n<question>\nDoes `review` describe a specific physical arrangement or component of the room or hotel?\n</question>\n<yes_means>\nIncludes details such as furniture placement, a particular fixture, a tower or floor, equipment placement, or the configuration of a bathroom.\n</yes_means>\n<no_means>\nOnly gives broad descriptions such as spacious rooms, comfortable beds, attractive decor, or dirty bathrooms.\n</no_means>\n<targets>\nConcrete physical observations rather than general amenity judgments.\n</targets>\n</item>\n\n<item>\n<name>\npractical_guest_advice\n</name>\n<question>\nDoes `review` give a concrete suggestion for how a future guest could handle some part of the visit?\n</question>\n<yes_means>\nIncludes advice about parking, meals, routes, timing, booking, room choices, or obtaining a hotel benefit.\n</yes_means>\n<no_means>\nOnly recommends staying at or avoiding the hotel, without a specific practical suggestion.\n</no_means>\n<targets>\nUseful experiential knowledge in genuine reviews, including enthusiastic ones.\n</targets>\n</item>\n\n<item>\n<name>\nbooking_arrangement\n</name>\n<question>\nDoes `review` identify a particular way the reservation or room rate was obtained?\n</question>\n<yes_means>\nIncludes a booking service, telephone booking, a hotel website, a package, a corporate rate, points, or a prepaid offer.\n</yes_means>\n<no_means>\nMerely says a room was booked or reserved, or that the reservation was wrong.\n</no_means>\n<targets>\nBooking-process knowledge and distinctions between reservation details and generic reservation complaints.\n</targets>\n</item>\n\n<item>\n<name>\nspecific_money_amount\n</name>\n<question>\nDoes `review` state a specific monetary amount for a room, service, charge, or refund?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nConcrete financial details versus general claims that the hotel is expensive or poor value.\n</targets>\n</item>\n\n<item>\n<name>\nunmet_expectations\n</name>\n<question>\nDoes `review` explicitly contrast what the writer expected from the hotel with what they say they received?\n</question>\n<yes_means>\nIncludes expectations based on price, reputation, advertising, a previous visit, or a planned occasion.\n</yes_means>\n<no_means>\nSimply evaluates the hotel without explicitly describing an expectation-versus-reality contrast.\n</no_means>\n<targets>\nA recurring structure in fabricated complaints that the reader tends to accept.\n</targets>\n</item>\n\n<item>\n<name>\ngeneric_hotel_description\n</name>\n<question>\nIs `review` mainly a series of broad evaluations of hotel qualities or amenities?\n</question>\n<yes_means>\nMost of the review consists of general judgments about service, rooms, food, comfort, luxury, or location that could describe many hotels.\n</yes_means>\n<no_means>\nMost of the review concerns particular events, logistical details, or distinctive observations.\n</no_means>\n<targets>\nGeneric promotional praise and generic criticism, independently of whether the tone is positive.\n</targets>\n</item>\n\n<item>\n<name>\nhotel_named\n</name>\n<question>\nDoes `review` explicitly name the hotel being reviewed?\n</question>\n<yes_means>\nA recognizable hotel or hotel-chain name counts, including a shortened form.\n</yes_means>\n<no_means>\nReferences only to \u201cthis hotel,\u201d \u201cthe hotel,\u201d or similar unnamed descriptions.\n</no_means>\n<targets>\nDifferences in how fabricated descriptions and natural guest reports refer to the property.\n</targets>\n</item>\n\n<item>\n<name>\noverall_satisfaction\n</name>\n<question>\nDoes `review` convey that the writer was satisfied with the hotel overall?\n</question>\n<yes_means>\nThe overall verdict is favorable, even if the writer mentions some drawbacks.\n</yes_means>\n<no_means>\nThe overall verdict is unfavorable, mixed without a favorable conclusion, or unstated.\n</no_means>\n<targets>\nDifferent error patterns for enthusiastic genuine reviews and plausible fabricated complaints.\n</targets>\n</item>\n\n<item>\n<name>\ntrip_personal_context\n</name>\n<question>\nDoes `review` explain a personal reason or circumstance behind the Chicago trip?\n</question>\n<yes_means>\nIncludes an anniversary, family holiday, work assignment, conference, romantic getaway, or another stated reason for traveling.\n</yes_means>\n<no_means>\nOnly identifies companions or says the writer visited Chicago, without explaining the trip's purpose or circumstances.\n</no_means>\n<targets>\nPersonal narrative framing that can make fabricated accounts seem convincing.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 19439,
+    "completion_tokens": 1877,
+    "total_tokens": 21316,
+    "prompt_tokens_details": {
+     "cached_tokens": 1705,
+     "cache_creation_tokens": 17731
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 516
+    }
+   }
+  },
+  {
+   "variant": "base",
+   "rep": 1,
+   "test": 0.75,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific booking, payment, or billing arrangement the writer personally dealt with?",
+     "weight": 0.509,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain where a room, object, or hotel facility is situated relative to something else?",
+     "weight": 1.0,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` give practical information about using a particular nearby business, parking facility, or public transportation stop?",
+     "weight": 0.435,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` include both a favorable observation and an unfavorable observation about the stay?",
+     "weight": 0.332,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` use language that sounds like an advertisement for the hotel's luxury, amenities, or ideal guest experience?",
+     "weight": 0.701,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain the personal circumstances that led the writer to take the trip or choose this hotel?",
+     "weight": 0.206,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` characterize hotel staff with broad judgments about their attitude?",
+     "weight": 0.047,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` describe a distinctive detail about how hotel equipment or a service procedure worked?",
+     "weight": 1.221,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explicitly acknowledge a limit to what the writer personally used, observed, or knew?",
+     "weight": 0.29,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` compare this experience with the writer's own previous hotel stays?",
+     "weight": 0.469,
+     "toward": "Truthful"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the writer actually stayed is the deciding fact, but the review alone usually provides only indirect evidence.\nConcrete booking, payment, and service procedures can distinguish an experienced account from a generic description.\nPhysical layout, navigation, and nearby places can reveal firsthand familiarity.\nIncidental observations and qualified judgments can make an account more grounded.\nPromotional language and sweeping condemnation can suggest persuasion rather than reporting.\nA trip backstory or chronological narrative can create apparent authenticity without establishing firsthand knowledge.\nPositive tone, negative tone, poor spelling, and review length are not reliable proof by themselves.\n</factors>\n\n<mistakes>\nThe reader often accepts fabricated negative reviews because familiar complaints sound plausible.\nThe reader gives too much credibility to chronological accounts of arrival, room problems, and rude service.\nThe reader sometimes discounts genuine enthusiastic reviews that contain concrete staff or neighborhood details.\nGenuine accounts of unusual administrative failures can be mistaken for invented exaggeration.\nGeneric praise is sometimes accepted despite providing little experiential information.\nLists of dirty-room and broken-amenity complaints can be mistaken for strong firsthand evidence.\n</mistakes>\n\n<questions>\n<item>\n<name>\ntransaction_details\n</name>\n<question>\nDoes `review` describe a specific booking, payment, or billing arrangement the writer personally dealt with?\n</question>\n<yes_means>\nIncludes a booking channel, negotiated package, payment method, deposit, disputed charge, or refund process.\n</yes_means>\n<no_means>\nSimply saying that the hotel was expensive or poor value is insufficient.\n</no_means>\n<targets>\nConcrete transactional knowledge; genuine accounts of administrative problems.\n</targets>\n</item>\n<item>\n<name>\nphysical_relationships\n</name>\n<question>\nDoes `review` explain where a room, object, or hotel facility is situated relative to something else?\n</question>\n<yes_means>\nIncludes details such as an object behind furniture, a facility reached through a corridor, an attached shopping area, or a room facing a particular obstruction.\n</yes_means>\n<no_means>\nBroad descriptions such as downtown, spacious, or conveniently located are insufficient.\n</no_means>\n<targets>\nFirsthand spatial familiarity rather than generic room descriptions.\n</targets>\n</item>\n<item>\n<name>\nusable_neighborhood_detail\n</name>\n<question>\nDoes `review` give practical information about using a particular nearby business, parking facility, or public transportation stop?\n</question>\n<yes_means>\nThe information concerns reaching or using the place, rather than merely listing famous attractions.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nGrounded neighborhood knowledge; genuine positive reviews mistaken for promotion.\n</targets>\n</item>\n<item>\n<name>\nmixed_assessment\n</name>\n<question>\nDoes `review` include both a favorable observation and an unfavorable observation about the stay?\n</question>\n<yes_means>\nBoth observations are the writer's own assessment of the experience.\n</yes_means>\n<no_means>\nAn expectation of a good stay followed by disappointment does not by itself count as a favorable observation.\n</no_means>\n<targets>\nQualified evaluations versus uniformly positive or negative persuasion.\n</targets>\n</item>\n<item>\n<name>\nsales_style\n</name>\n<question>\nDoes `review` use language that sounds like an advertisement for the hotel's luxury, amenities, or ideal guest experience?\n</question>\n<yes_means>\nLook for sales-like descriptions or promises, not merely enthusiasm or a recommendation.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nPromotional fabrication; distinction between enthusiastic guest writing and advertising copy.\n</targets>\n</item>\n<item>\n<name>\npersonal_trip_setup\n</name>\n<question>\nDoes `review` explain the personal circumstances that led the writer to take the trip or choose this hotel?\n</question>\n<yes_means>\nIncludes a travel purpose, relationship occasion, companion's plans, prior recommendation, or reason for selecting the property.\n</yes_means>\n<no_means>\nMerely stating that the writer stayed at the hotel is insufficient.\n</no_means>\n<targets>\nNarrative setup that may create credibility without concrete hotel knowledge.\n</targets>\n</item>\n<item>\n<name>\ngeneric_staff_judgment\n</name>\n<question>\nDoes `review` characterize hotel staff with broad judgments about their attitude?\n</question>\n<yes_means>\nExamples include describing staff as rude, uncaring, friendly, welcoming, or helpful.\n</yes_means>\n<no_means>\nAn account of what staff did, without an attitude judgment, does not count.\n</no_means>\n<targets>\nReliance on easily invented service evaluations, especially in negative reviews.\n</targets>\n</item>\n<item>\n<name>\noperational_quirk\n</name>\n<question>\nDoes `review` describe a distinctive detail about how hotel equipment or a service procedure worked?\n</question>\n<yes_means>\nIncludes an unusual control arrangement, a check-in machine's options, a voucher requirement, or a particular workaround.\n</yes_means>\n<no_means>\nRoutine claims that equipment was broken or service was slow are insufficient.\n</no_means>\n<targets>\nSpecific experiential knowledge beyond a standard amenity complaint.\n</targets>\n</item>\n<item>\n<name>\nacknowledged_limits\n</name>\n<question>\nDoes `review` explicitly acknowledge a limit to what the writer personally used, observed, or knew?\n</question>\n<yes_means>\nIncludes saying an amenity was unused, identifying an explanation as a guess, or admitting uncertainty about an observation.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nCalibrated firsthand reporting versus confident descriptions of every aspect of the hotel.\n</targets>\n</item>\n<item>\n<name>\nprior_stay_comparison\n</name>\n<question>\nDoes `review` compare this experience with the writer's own previous hotel stays?\n</question>\n<yes_means>\nIncludes a prior visit to this property or a personal stay at another hotel.\n</yes_means>\n<no_means>\nA hypothetical claim that a cheap motel would be better does not count.\n</no_means>\n<targets>\nPersonal reference points; repeated-stay accounts and concrete comparative expectations.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 18422,
+    "completion_tokens": 1616,
+    "total_tokens": 20038,
+    "prompt_tokens_details": {
+     "cached_tokens": 1634,
+     "cache_creation_tokens": 16785
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 299
+    }
+   }
+  },
+  {
+   "variant": "expert",
+   "rep": 1,
+   "test": 0.7703125,
+   "questions": [
+    {
+     "question": "Does `review` describe where a physical feature is positioned relative to another feature inside the hotel?",
+     "weight": 0.745,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` give a concrete detail about the writer's booking or payment arrangements?",
+     "weight": 0.518,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` provide practical information about reaching or using a place outside the hotel?",
+     "weight": 0.896,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` express both a favorable and an unfavorable judgment about the hotel?",
+     "weight": 0.284,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain the personal circumstances that led the writer to take the trip or choose this hotel?",
+     "weight": 0.035,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` narrate the writer moving through activities during the stay in chronological order?",
+     "weight": 1.433,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` describe a specific action a hotel employee took in response to the writer's request or problem?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `review` explain a concrete procedure or equipment behavior the writer encountered at the hotel?",
+     "weight": 0.805,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` use sweeping or dramatic language to persuade readers to choose or avoid the hotel?",
+     "weight": 0.218,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` describe hotel offerings beyond those the writer specifically says they used or booked?",
+     "weight": 0.0,
+     "toward": null
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nFirst distinguish claims of firsthand experience from evidence of authorship: the text alone cannot establish whether the writer stayed.\nLook for concrete observations about room layout, hotel operations, transactions, and the immediate surroundings.\nDistinguish experience-specific details from amenities or descriptions readily available in hotel advertising.\nConsider whether the account offers qualified judgments and practical information or mainly broad praise and condemnation.\nExamine how much space goes to the trip's backstory, emotional reactions, and a polished narrative of the stay.\nTreat sentiment, grammatical errors, length, and dramatic incidents as weak signals rather than proof.\n</factors>\n\n<mistakes>\nThe reader often accepts fabricated negative reviews when they describe familiar problems such as dirty rooms, delayed service, noise, and rude employees.\nPlausible chronological storytelling appears to make deceptive accounts seem genuine.\nConcrete-sounding amenity details can mislead when they resemble information available on a hotel's website.\nTruthful reviews can be enthusiastic, brief, grammatically rough, or strongly accusatory; those styles should not independently imply deception.\nTruthful accounts often contain operational peculiarities, transaction details, spatial observations, or useful neighborhood information that deserve separate attention.\nGeneric positive reviews occur in both classes, so lack of detail alone is insufficient.\n</mistakes>\n\n<questions>\n<item>\n<name>\nphysical_layout\n</name>\n<question>\nDoes `review` describe where a physical feature is positioned relative to another feature inside the hotel?\n</question>\n<yes_means>\nIncludes observations such as an object behind furniture, a facility reached through a corridor, or a bathroom feature in a particular position.\n</yes_means>\n<no_means>\nSimply calling a room spacious, mentioning furniture, or praising a view does not qualify.\n</no_means>\n<targets>\nSpatial observations that may reflect direct experience rather than general hotel descriptions.\n</targets>\n</item>\n<item>\n<name>\ntransaction_specifics\n</name>\n<question>\nDoes `review` give a concrete detail about the writer's booking or payment arrangements?\n</question>\n<yes_means>\nIncludes a booking service used, an amount paid or charged, a particular package purchased, or a payment or refund procedure.\n</yes_means>\n<no_means>\nMerely saying the hotel was expensive, affordable, or poor value does not qualify.\n</no_means>\n<targets>\nTransactional grounding that can distinguish actual travel logistics from generic value judgments.\n</targets>\n</item>\n<item>\n<name>\nlocal_practical_information\n</name>\n<question>\nDoes `review` provide practical information about reaching or using a place outside the hotel?\n</question>\n<yes_means>\nIncludes directions, transit access, an alternative parking location, a nearby place to eat or shop, or an obstacle affecting access.\n</yes_means>\n<no_means>\nA general claim that the hotel is centrally located or close to attractions is insufficient.\n</no_means>\n<targets>\nUseful neighborhood knowledge, including evidence missed in genuine location-focused reviews.\n</targets>\n</item>\n<item>\n<name>\nmixed_assessment\n</name>\n<question>\nDoes `review` express both a favorable and an unfavorable judgment about the hotel?\n</question>\n<yes_means>\nBoth judgments must be the writer's assessment of the hotel or stay.\n</yes_means>\n<no_means>\nPositive expectations before arrival followed by an entirely negative experience do not qualify.\n</no_means>\n<targets>\nQualified evaluations versus uniformly positive or negative portrayals.\n</targets>\n</item>\n<item>\n<name>\npersonal_trip_backstory\n</name>\n<question>\nDoes `review` explain the personal circumstances that led the writer to take the trip or choose this hotel?\n</question>\n<yes_means>\nIncludes a work obligation, celebration, family situation, recommendation, or reason for selecting the property.\n</yes_means>\n<no_means>\nMerely stating that the writer stayed in Chicago does not qualify.\n</no_means>\n<targets>\nNarrative framing that may lend deceptive accounts an appearance of authenticity.\n</targets>\n</item>\n<item>\n<name>\nstay_itinerary\n</name>\n<question>\nDoes `review` narrate the writer moving through activities during the stay in chronological order?\n</question>\n<yes_means>\nThe account follows activities such as arrival, entering the room, dining, swimming, or going out as a sequence.\n</yes_means>\n<no_means>\nAn unordered list of hotel features or complaints does not qualify.\n</no_means>\n<targets>\nChronological storytelling, which the reader often treats as stronger evidence of authenticity than it warrants.\n</targets>\n</item>\n<item>\n<name>\nobservable_staff_interaction\n</name>\n<question>\nDoes `review` describe a specific action a hotel employee took in response to the writer's request or problem?\n</question>\n<yes_means>\nIncludes what the employee actually did or said, even when the response was unhelpful.\n</yes_means>\n<no_means>\nSimply describing staff as friendly, rude, helpful, or slow does not qualify.\n</no_means>\n<targets>\nThe distinction between observable service interactions and unsupported characterizations of staff.\n</targets>\n</item>\n<item>\n<name>\noperational_mechanism\n</name>\n<question>\nDoes `review` explain a concrete procedure or equipment behavior the writer encountered at the hotel?\n</question>\n<yes_means>\nIncludes how a check-in system worked, how room access was handled, how a benefit was claimed, or how a particular device operated.\n</yes_means>\n<no_means>\nMerely saying an amenity existed, service was slow, or something was broken does not qualify.\n</no_means>\n<targets>\nOperational details that can help distinguish grounded accounts from collections of standard hotel complaints.\n</targets>\n</item>\n<item>\n<name>\nemphatic_persuasion\n</name>\n<question>\nDoes `review` use sweeping or dramatic language to persuade readers to choose or avoid the hotel?\n</question>\n<yes_means>\nIncludes claims of perfection or total failure, royal treatment, universal recommendations, emphatic warnings, or declarations that nearly any alternative would be better.\n</yes_means>\n<no_means>\nA restrained statement that the writer would return or stay elsewhere is insufficient.\n</no_means>\n<targets>\nRhetorical intensity across both positive and negative reviews, without treating sentiment itself as evidence.\n</targets>\n</item>\n<item>\n<name>\namenity_catalog\n</name>\n<question>\nDoes `review` describe hotel offerings beyond those the writer specifically says they used or booked?\n</question>\n<yes_means>\nIncludes descriptions of available room categories, services, facilities, or packages presented as general hotel offerings.\n</yes_means>\n<no_means>\nDescriptions limited to the writer's own room, meals, or activities do not qualify.\n</no_means>\n<targets>\nWebsite-like catalog information that can make fabricated reviews appear knowledgeable.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 18463,
+    "completion_tokens": 1830,
+    "total_tokens": 20293,
+    "prompt_tokens_details": {
+     "cached_tokens": 1675,
+     "cache_creation_tokens": 16785
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 376
+    }
+   }
+  },
+  {
+   "variant": "split",
+   "rep": 1,
+   "test": 0.75,
+   "questions": [
+    {
+     "question": "Is the overall assessment of the hotel in `review` favorable?",
+     "weight": 0.723,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` identify both a specific feature the writer liked and a specific feature the writer disliked?",
+     "weight": 0.352,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` describe where a particular hotel feature is situated relative to another physical feature?",
+     "weight": 0.524,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` give concrete information about a nearby place or transport option that would help another guest plan an outing?",
+     "weight": 0.609,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` state a monetary amount for a room, charge, payment, refund, or hotel-related expense?",
+     "weight": 0.555,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain a particular detail of how hotel equipment or a hotel procedure worked or failed?",
+     "weight": 1.004,
+     "toward": "Truthful"
+    },
+    {
+     "question": "Does `review` explain the personal reason for the trip or occasion for the stay?",
+     "weight": 0.217,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` explicitly compare the experience with expectations the writer had before arriving?",
+     "weight": 0.289,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` present a selection of room types, packages, or amenities as options available to prospective guests?",
+     "weight": 0.829,
+     "toward": "Deceptive"
+    },
+    {
+     "question": "Does `review` explicitly characterize hotel staff as rude, unfriendly, dismissive, or unhelpful?",
+     "weight": 0.309,
+     "toward": "Deceptive"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nActual authorship depends on whether the writer personally experienced the stay; wording alone provides uncertain evidence.\nConcrete descriptions of rooms, facilities, service procedures, and interactions can provide evidence of firsthand experience.\nPractical information about booking, charges, navigation, and nearby services can distinguish useful guest reporting from generic evaluation.\nThe balance of praise and criticism matters, as do sweeping judgments and promotional language.\nPersonal travel background and chronological storytelling can support an account but can also be fabricated.\nSpecific details should be distinguished from hotel facts that could readily come from a website.\n</factors>\n\n<mistakes>\nThe reader often accepts fabricated negative reviews that combine familiar complaints about cleanliness, delays, and rude staff.\nThe reader gives too much credibility to plausible travel stories and detailed sequences of bad experiences.\nThe reader sometimes underrates genuine positive reviews whose praise is brief or enthusiastic.\nGenuine reviews with distinctive operational problems, booking arrangements, or local advice need stronger separation from generic complaint narratives.\nHotel names, room categories, and amenity descriptions can make fabricated reviews appear well informed.\nNeither polished writing nor informal spelling reliably separates the two classes in these examples.\n</mistakes>\n\n<questions>\n<item>\n<name>\nPredominantly positive\n</name>\n<question>\nIs the overall assessment of the hotel in `review` favorable?\n</question>\n<yes_means>\nPraise is the main assessment, even if the writer mentions a minor drawback.\n</yes_means>\n<no_means>\nThe main assessment is unfavorable, neutral, or evenly mixed.\n</no_means>\n<targets>\nOverall sentiment, which helps interpret the other signals differently for positive and negative reviews.\n</targets>\n</item>\n\n<item>\n<name>\nMixed evaluations\n</name>\n<question>\nDoes `review` identify both a specific feature the writer liked and a specific feature the writer disliked?\n</question>\n<yes_means>\nThe writer evaluates identifiable aspects of the hotel positively and negatively.\n</yes_means>\n<no_means>\nA polite concession or a statement about expectations alone does not count as a liked feature.\n</no_means>\n<targets>\nBalanced guest reporting versus uniformly favorable or unfavorable descriptions.\n</targets>\n</item>\n\n<item>\n<name>\nConcrete spatial relationships\n</name>\n<question>\nDoes `review` describe where a particular hotel feature is situated relative to another physical feature?\n</question>\n<yes_means>\nExamples include a facility reached through a corridor, an object behind furniture, an adjoining shopping area, or a room overlooking a particular obstruction.\n</yes_means>\n<no_means>\nGeneral statements about a central location, spacious rooms, or beautiful views alone do not count.\n</no_means>\n<targets>\nSpatial knowledge that may reflect direct observation rather than generic hotel description.\n</targets>\n</item>\n\n<item>\n<name>\nUsable neighborhood information\n</name>\n<question>\nDoes `review` give concrete information about a nearby place or transport option that would help another guest plan an outing?\n</question>\n<yes_means>\nA named nearby business, a parking alternative, a route, or a specific relationship to public transport qualifies.\n</yes_means>\n<no_means>\nGeneral claims that shopping, restaurants, or attractions are nearby do not qualify.\n</no_means>\n<targets>\nPractical local knowledge, especially in genuine positive reviews that otherwise sound generic.\n</targets>\n</item>\n\n<item>\n<name>\nSpecific financial information\n</name>\n<question>\nDoes `review` state a monetary amount for a room, charge, payment, refund, or hotel-related expense?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nConcrete financial reporting versus general claims that a hotel is expensive or good value.\n</targets>\n</item>\n\n<item>\n<name>\nOperational particulars\n</name>\n<question>\nDoes `review` explain a particular detail of how hotel equipment or a hotel procedure worked or failed?\n</question>\n<yes_means>\nThe account gives a mechanism or practical detail, such as what a machine allowed the guest to select, how a key replacement was handled, or how an advertised benefit had to be obtained.\n</yes_means>\n<no_means>\nSimply saying that equipment was broken, service was slow, or staff were rude does not count.\n</no_means>\n<targets>\nDistinctive firsthand operational observations, including genuine complaints mistaken for fabricated stories.\n</targets>\n</item>\n\n<item>\n<name>\nPersonal trip background\n</name>\n<question>\nDoes `review` explain the personal reason for the trip or occasion for the stay?\n</question>\n<yes_means>\nBusiness, a conference, a celebration, visiting someone, or a vacation qualifies.\n</yes_means>\n<no_means>\nMerely stating that the writer stayed at the hotel does not qualify.\n</no_means>\n<targets>\nTravel-story framing, which appears in fabricated accounts as well as genuine reviews and should not automatically establish authenticity.\n</targets>\n</item>\n\n<item>\n<name>\nExpectations before arrival\n</name>\n<question>\nDoes `review` explicitly compare the experience with expectations the writer had before arriving?\n</question>\n<yes_means>\nExpectations may come from photographs, advertising, reviews, the hotel's reputation, or an earlier experience.\n</yes_means>\n<no_means>\nA general statement that the price deserved better service is not by itself a comparison with pre-arrival expectations.\n</no_means>\n<targets>\nExpectation-and-disappointment framing frequently used in the fabricated negative examples.\n</targets>\n</item>\n\n<item>\n<name>\nHotel sales information\n</name>\n<question>\nDoes `review` present a selection of room types, packages, or amenities as options available to prospective guests?\n</question>\n<yes_means>\nThe writer describes the hotel's range of offerings, rather than only reporting what they personally used.\n</yes_means>\n<no_means>\nNaming the room booked or describing facilities actually used does not by itself qualify.\n</no_means>\n<targets>\nWebsite-derived or brochure-like information that can create a misleading impression of firsthand knowledge.\n</targets>\n</item>\n\n<item>\n<name>\nNegative staff characterization\n</name>\n<question>\nDoes `review` explicitly characterize hotel staff as rude, unfriendly, dismissive, or unhelpful?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nThe recurring staff-hostility theme in fabricated negative reviews that the reader tends to accept as genuine.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 18493,
+    "completion_tokens": 1882,
+    "total_tokens": 20375,
+    "prompt_tokens_details": {
+     "cached_tokens": 1705,
+     "cache_creation_tokens": 16785
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 516
+    }
+   }
+  }
+ ]
+}

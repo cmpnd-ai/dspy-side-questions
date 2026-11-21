@@ -1,0 +1,104 @@
+{
+ "task": "opspam",
+ "metric": "accuracy",
+ "core_question": "Was this hotel review written by someone who did not actually stay at the hotel?",
+ "new_core_question": "Was this hotel review fabricated by someone who did not stay at the hotel, or written by a real guest about an actual stay? Weigh the following cues together rather than treating any one as decisive. The strongest evidence for Truthful is a compressed, conversational, quick-message style with fragments, shorthand, asides, or abrupt informal observations\u2014not merely a typo, exclamation mark, or first-person wording. Strong evidence for Deceptive is a review dominated by broad evaluations of quality, comfort, cleanliness, service, or location rather than concrete observations, transactions, or incidents. A named booking website, travel operator, airline arrangement, or rewards program actually used to arrange the stay is strong evidence for Truthful. A connected narrative of incidents, actions, and consequences favors Deceptive, unlike a simple list of hotel observations. An unfavorable overall verdict also favors Deceptive. Specific spatial relationships, such as what a room faces or what lies across the street, favor Truthful; generic location praise does not. Weaker Truthful cues include concrete drawbacks in a favorable review or concrete positives in an unfavorable one, comparisons with the author's own previous hotel stays, and a substantial focus on how employees treated the reviewer. Detailed physical descriptions of materials, colors, components, equipment, or particular damage or dirt provide a weak Deceptive cue, unlike general quality or size descriptions or merely naming amenities.\n\nAnswer options: {\"Deceptive\": \"Fabricated by someone who did not stay at the hotel.\", \"Truthful\": \"Written by a real guest about an actual stay.\"}",
+ "side_questions": [
+  "- Does `review` use a compressed, conversational writing style resembling a quick personal message? (A yes points toward Truthful; weight 2.96.)",
+  "    Yes if: Sentence fragments, shorthand, asides, and abrupt informal observations can establish this style.",
+  "    No if: An isolated typo, exclamation mark, or use of first person is insufficient.",
+  "- Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location? (A yes points toward Deceptive; weight 2.06.)",
+  "    Yes if: Most of its substance is evaluative, even if it includes a little trip context or mentions particular amenities.",
+  "    No if: Concrete observations, transactions, or incidents supply most of its substance.",
+  "- Does `review` identify a specific booking channel or rewards program used to arrange the stay? (A yes points toward Truthful; weight 1.87.)",
+  "    Yes if: Includes a named booking website, travel operator, airline arrangement, or points program actually used by the reviewer.",
+  "    No if: Merely says the reviewer booked a room, read recommendations, or usually prefers a hotel brand.",
+  "- Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next? (A yes points toward Deceptive; weight 1.41.)",
+  "    Yes if: The review narrates actions and consequences, rather than simply covering different aspects of the hotel.",
+  "    No if: A list of observations about the room, staff, location, and facilities is not itself a connected story.",
+  "- Does `review` give an unfavorable overall assessment of the hotel? (A yes points toward Deceptive; weight 1.09.)",
+  "    Yes if: The overall verdict is dissatisfaction, even if some features receive praise.",
+  "    No if: The overall verdict is favorable or neutral, even if the review mentions drawbacks.",
+  "- Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else? (A yes points toward Truthful; weight 1.00.)",
+  "    Yes if: Examples include a room facing a particular direction, a facility reached through a corridor, or a shop across the street.",
+  "    No if: Broad descriptions such as central location, downtown, beautiful view, or close to attractions alone.",
+  "- Does `review` acknowledge a concrete feature that goes against its overall verdict? (A yes points toward Truthful; weight 0.55.)",
+  "    Yes if: A favorable review identifies a drawback, or an unfavorable review identifies something that worked well.",
+  "    No if: A merely hypothetical concession or vague introductory courtesy does not count.",
+  "- Does `review` compare this experience with the author's own previous hotel experiences? (A yes points toward Truthful; weight 0.48.)",
+  "    Yes if: A previous visit to this property or firsthand experience at another hotel counts, including a stated former favorite.",
+  "    No if: Comparisons based only on reputation, star ratings, advertisements, or what a luxury hotel ought to provide do not count.",
+  "- Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size? (A yes points toward Deceptive; weight 0.36.)",
+  "    Yes if: Descriptions of materials, colors, components, shapes, equipment types, or particular signs of damage or dirt count.",
+  "    No if: Merely calling a room spacious, a bed comfortable, decor attractive, or a bathroom dirty does not count. Simply naming an amenity does not count.",
+  "- Is the way hotel employees treated the reviewer a central subject of `review`? (A yes points toward Truthful; weight 0.31.)",
+  "    Yes if: Employee courtesy, attentiveness, responsiveness, or handling of a request is a substantial focus.",
+  "    No if: A passing statement that staff were friendly or unhelpful among otherwise unrelated observations does not count."
+ ],
+ "arms": {
+  "plain": {
+   "score": 0.5734375,
+   "vs_plain_refit": -0.08437499999999998,
+   "ci": [
+    -0.12968749999999996,
+    -0.03749999999999998
+   ]
+  },
+  "plain_refit": {
+   "score": 0.6578125,
+   "vs_plain_refit": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "rewritten": {
+   "score": 0.73125,
+   "vs_plain_refit": 0.07343749999999993,
+   "ci": [
+    0.03125,
+    0.1171875
+   ]
+  },
+  "rewritten_refit": {
+   "score": 0.759375,
+   "vs_plain_refit": 0.1015625,
+   "ci": [
+    0.05937500000000007,
+    0.13910156250000005
+   ]
+  },
+  "program": {
+   "score": 0.79375,
+   "vs_plain_refit": 0.13593749999999993,
+   "ci": [
+    0.09375,
+    0.1750390625
+   ]
+  }
+ },
+ "cost": {
+  "calls": 40,
+  "student": {
+   "questions": 1,
+   "median_seconds": 0.07,
+   "p90_seconds": 0.118,
+   "prompt_tokens": 623.1,
+   "completion_tokens": 38.0,
+   "cost_usd": 2.6171249999999994e-05
+  },
+  "program": {
+   "questions": 1,
+   "median_seconds": 0.076,
+   "p90_seconds": 0.136,
+   "prompt_tokens": 934.1,
+   "completion_tokens": 38.0,
+   "cost_usd": 3.923325e-05
+  },
+  "ratio": {
+   "questions": 1.0,
+   "median_seconds": 1.09,
+   "cost_usd": 1.5
+  }
+ }
+}

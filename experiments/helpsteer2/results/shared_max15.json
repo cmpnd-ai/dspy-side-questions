@@ -1,0 +1,133 @@
+{
+ "seconds": 188,
+ "teacher_calls": 3,
+ "val_scores": [
+  0.9483750000000001,
+  0.9478749999999999,
+  0.94825
+ ],
+ "pool": [],
+ "fields": {
+  "helpfulness": {
+   "chosen": "plain",
+   "check": {
+    "plain": 0.38099937202834844,
+    "refit": 0.36960527591892145,
+    "side": 0.36960527591892145
+   },
+   "test_qwk": {
+    "plain": 0.5021946669592889,
+    "reanchor": 0.4969513084575663,
+    "side": 0.5021946669592889
+   },
+   "questions_used": [],
+   "test_labels": [
+    32,
+    29,
+    29,
+    84,
+    127
+   ]
+  },
+  "correctness": {
+   "chosen": "plain",
+   "check": {
+    "plain": 0.3914185639229423,
+    "refit": 0.3323293172690762,
+    "side": 0.3323293172690762
+   },
+   "test_qwk": {
+    "plain": 0.5253645007923929,
+    "reanchor": 0.5079152048495548,
+    "side": 0.5253645007923929
+   },
+   "questions_used": [],
+   "test_labels": [
+    29,
+    28,
+    29,
+    72,
+    143
+   ]
+  },
+  "coherence": {
+   "chosen": "plain",
+   "check": {
+    "plain": 0.10031488978857406,
+    "refit": 0.09198578760363196,
+    "side": 0.09198578760363196
+   },
+   "test_qwk": {
+    "plain": 0.25917099660116427,
+    "reanchor": 0.35929720759073536,
+    "side": 0.25917099660116427
+   },
+   "questions_used": [],
+   "test_labels": [
+    1,
+    2,
+    14,
+    62,
+    222
+   ]
+  },
+  "complexity": {
+   "chosen": "refit",
+   "check": {
+    "plain": 0.4144144144144145,
+    "refit": 0.4259342638451148,
+    "side": 0.4259342638451148
+   },
+   "test_qwk": {
+    "plain": 0.3433844532799908,
+    "reanchor": 0.3930469083469481,
+    "side": 0.41633989744473643
+   },
+   "questions_used": [],
+   "test_labels": [
+    10,
+    110,
+    155,
+    25,
+    1
+   ]
+  },
+  "verbosity": {
+   "chosen": "plain",
+   "check": {
+    "plain": 0.4527098831030818,
+    "refit": 0.42864398171660745,
+    "side": 0.42864398171660745
+   },
+   "test_qwk": {
+    "plain": 0.5458336865304738,
+    "reanchor": 0.5683808013803234,
+    "side": 0.5458336865304738
+   },
+   "questions_used": [],
+   "test_labels": [
+    12,
+    49,
+    179,
+    50,
+    11
+   ]
+  }
+ },
+ "cost": {
+  "plain": {
+   "questions": 5,
+   "median_seconds": 0.08136133349034935,
+   "cost_usd": 4.6499249999999994e-05
+  },
+  "shared": {
+   "questions": 5,
+   "median_seconds": 0.08441368746571243,
+   "cost_usd": 4.6499249999999994e-05
+  },
+  "ratio": {
+   "median_seconds": 1.04,
+   "cost_usd": 1.0
+  }
+ }
+}

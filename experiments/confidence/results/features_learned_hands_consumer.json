@@ -1,0 +1,19 @@
+{
+ "task": "learned_hands_consumer",
+ "questions": 8,
+ "test": 102,
+ "arms": {
+  "base": {
+   "score": 0.8921568627450981,
+   "C": 3.0,
+   "auc": 0.8881118881118881,
+   "nonzero_side": 8
+  },
+  "confidence": {
+   "score": 0.8921568627450981,
+   "C": 3.0,
+   "auc": 0.8811188811188813,
+   "nonzero_side": 8
+  }
+ }
+}

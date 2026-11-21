@@ -1,0 +1,6 @@
+opspam rep 0 base       test 0.798  C=3.0  kept 9/10  pair agreement 0.642  matches reader 0.687  yes 0.251
+opspam rep 0 shotgun_10 test 0.731  C=1.0  kept 9/10  pair agreement 0.642  matches reader 0.712  yes 0.323
+opspam rep 0 shotgun_30 test 0.787  C=3.0  kept 26/30  pair agreement 0.721  matches reader 0.755  yes 0.324
+opspam rep 1 base       test 0.750  C=3.0  kept 10/10  pair agreement 0.611  matches reader 0.65  yes 0.313
+opspam rep 1 shotgun_10 test 0.723  C=3.0  kept 10/10  pair agreement 0.637  matches reader 0.708  yes 0.377
+opspam rep 1 shotgun_30 test 0.783  C=3.0  kept 29/30  pair agreement 0.715  matches reader 0.748  yes 0.202

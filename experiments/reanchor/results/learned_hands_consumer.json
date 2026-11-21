@@ -1,0 +1,33 @@
+{
+ "task": "learned_hands_consumer",
+ "scores": {
+  "student": 0.7254901960784313,
+  "reanchor": 0.7843137254901961
+ },
+ "report": {
+  "train_score_before": 0.7121,
+  "train_score": 0.8182,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "answer",
+    "parameter": "weights",
+    "value": {
+     "Yes": 0.13,
+     "No": 1.0
+    },
+    "train_score": 0.8182,
+    "train_score_at_start": 0.7121,
+    "observed": {
+     "calls": 132,
+     "candidates": 79
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 0
+    },
+    "train_score_original": 0.7121
+   }
+  ]
+ }
+}

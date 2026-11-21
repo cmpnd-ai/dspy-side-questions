@@ -1,0 +1,19 @@
+{
+ "task": "opspam",
+ "questions": 10,
+ "test": 640,
+ "arms": {
+  "base": {
+   "score": 0.790625,
+   "C": 3.0,
+   "auc": 0.7722553241696655,
+   "nonzero_side": 10
+  },
+  "confidence": {
+   "score": 0.7875,
+   "C": 3.0,
+   "auc": 0.7765522875816993,
+   "nonzero_side": 10
+  }
+ }
+}

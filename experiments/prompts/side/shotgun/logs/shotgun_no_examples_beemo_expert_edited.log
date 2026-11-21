@@ -1,0 +1,6 @@
+beemo_expert_edited rep 0 base       test 0.623  C=0.3  kept 6/10  pair agreement 0.638  matches reader 0.73  yes 0.267
+beemo_expert_edited rep 0 shotgun_10 test 0.627  C=1.0  kept 4/10  pair agreement 0.875  matches reader 0.927  yes 0.068
+beemo_expert_edited rep 0 shotgun_30 test 0.627  C=1.0  kept 13/30  pair agreement 0.902  matches reader 0.942  yes 0.052
+beemo_expert_edited rep 1 base       test 0.613  C=0.3  kept 5/10  pair agreement 0.651  matches reader 0.706  yes 0.321
+beemo_expert_edited rep 1 shotgun_10 test 0.627  C=1.0  kept 7/10  pair agreement 0.834  matches reader 0.901  yes 0.093
+beemo_expert_edited rep 1 shotgun_30 test 0.608  C=3.0  kept 25/30  pair agreement 0.891  matches reader 0.935  yes 0.06

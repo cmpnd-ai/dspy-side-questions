@@ -1,0 +1,10 @@
+learned_hands_consumer: rewritten core question:
+Does the post concern money, insurance, taxes, consumer goods or contracts, or small claims about service quality—including financial accounts, loans, investments, credit reports, bankruptcy or debt collection; business communications with customers; purchase deposits, cancellations or refunds; or money one private individual should return to another—rather than primarily a residential rental or shared household expense dispute, billing or account setup with a household water/sewer/electricity/gas/trash provider, protection against identity misuse, or driving and parking enforcement? Treat telephone, internet and television subscriptions, vacation bookings, vehicle purchases, defects, repairs and insurance payments as potentially included consumer issues, not as excluded utility, rental or traffic matters. Answer Yes or No.
+
+learned_hands_consumer: train 132, test 102; 8 side questions folded in; metric accuracy
+  plain            0.725   vs plain_refit -0.049 [-0.157, +0.059]
+  plain_refit      0.775   vs plain_refit +0.000 [+0.000, +0.000]
+  rewritten        0.853   vs plain_refit +0.078 [-0.020, +0.176]
+  rewritten_refit  0.863   vs plain_refit +0.088 [-0.010, +0.186]
+  program          0.902   vs plain_refit +0.127 [+0.049, +0.206]
+  cost rewritten  tokens in 653 -> 772  1.18x cost  1.04x time

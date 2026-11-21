@@ -1,0 +1,7 @@
+beemo_expert_edited: train 800, test 600; student 0.502, refitted core 0.612
+  rep 0 base    test 0.640  (7/10 questions kept)
+  rep 0 expert  test 0.622  (9/10 questions kept)
+  rep 0 split   test 0.613  (8/10 questions kept)
+  rep 1 base    test 0.622  (8/10 questions kept)
+  rep 1 expert  test 0.588  (10/10 questions kept)
+  rep 1 split   test 0.607  (9/10 questions kept)

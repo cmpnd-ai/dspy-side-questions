@@ -1,0 +1,483 @@
+{
+ "task": "opspam",
+ "runs": [
+  {
+   "arm": "base",
+   "rep": 0,
+   "test": 0.7984375,
+   "C": 3.0,
+   "n": 10,
+   "kept": 9,
+   "pair_agreement": 0.642,
+   "matches_reader": 0.687,
+   "yes_rate": 0.251,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+     "weight": 1.555
+    },
+    {
+     "question": "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+     "weight": 0.697
+    },
+    {
+     "question": "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+     "weight": 0.443
+    },
+    {
+     "question": "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+     "weight": 1.47
+    },
+    {
+     "question": "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+     "weight": 1.04
+    },
+    {
+     "question": "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+     "weight": 0.264
+    },
+    {
+     "question": "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+     "weight": 0.329
+    },
+    {
+     "question": "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+     "weight": 0.295
+    },
+    {
+     "question": "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does `review` use the hotel's full formal name in its prose?",
+     "weight": 1.835
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_10",
+   "rep": 0,
+   "test": 0.73125,
+   "C": 1.0,
+   "n": 10,
+   "kept": 9,
+   "pair_agreement": 0.642,
+   "matches_reader": 0.712,
+   "yes_rate": 0.323,
+   "questions": [
+    {
+     "question": "Does the `review` describe a specific spatial relationship within the hotel, such as where a room, elevator, or facility is located relative to something else?",
+     "weight": 1.425
+    },
+    {
+     "question": "Does the `review` describe a specific interaction with hotel staff beyond simply characterizing them as friendly, helpful, rude, or unhelpful?",
+     "weight": 0.039
+    },
+    {
+     "question": "Does the `review` give a concrete practical detail about using the hotel's services, such as a fee, opening time, access requirement, or parking procedure?",
+     "weight": 0.599
+    },
+    {
+     "question": "Does the `review` report a specific sensory observation inside the hotel rather than a broad description such as clean, comfortable, or noisy?",
+     "weight": 0.739
+    },
+    {
+     "question": "Does the `review` identify a concrete exception to its overall positive or negative judgment of the hotel?",
+     "weight": 0.464
+    },
+    {
+     "question": "Does the `review` describe a sequence of connected events during the hotel stay?",
+     "weight": 0.807
+    },
+    {
+     "question": "Does the `review` make an extreme judgment about the hotel without describing a concrete experience that supports that judgment?",
+     "weight": 0.147
+    },
+    {
+     "question": "Does the `review` contain language that reads like hotel advertising copy rather than a guest recounting a stay?",
+     "weight": 0.105
+    },
+    {
+     "question": "Does the `review` devote more space to the reason for the trip or the traveler's personal background than to experiences at the hotel?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `review` contain mutually incompatible factual claims about the purported hotel stay?",
+     "weight": 0.687
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_30",
+   "rep": 0,
+   "test": 0.7875,
+   "C": 3.0,
+   "n": 30,
+   "kept": 26,
+   "pair_agreement": 0.721,
+   "matches_reader": 0.755,
+   "yes_rate": 0.324,
+   "questions": [
+    {
+     "question": "Does the `review` describe a specific incident the writer personally experienced during the stay?",
+     "weight": 0.622
+    },
+    {
+     "question": "Does the `review` describe the physical arrangement of features inside the guest room?",
+     "weight": 0.752
+    },
+    {
+     "question": "Does the `review` describe how the writer moved between specific areas of the hotel?",
+     "weight": 0.626
+    },
+    {
+     "question": "Does the `review` report a specific sensory observation beyond simply calling something good or bad?",
+     "weight": 0.955
+    },
+    {
+     "question": "Does the `review` mention a minor hotel detail that is incidental to its overall praise or criticism?",
+     "weight": 2.724
+    },
+    {
+     "question": "Does the `review` give a clear sequence of events during the stay?",
+     "weight": 0.889
+    },
+    {
+     "question": "Does the `review` describe a particular exchange between the writer and a hotel employee?",
+     "weight": 0.282
+    },
+    {
+     "question": "Does the `review` explain what happened after the writer made a request to the hotel?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `review` describe how a specific problem was handled during the stay?",
+     "weight": 0.103
+    },
+    {
+     "question": "Does the `review` describe the writer's experience using a hotel amenity rather than merely stating that it exists?",
+     "weight": 0.613
+    },
+    {
+     "question": "Does the `review` describe a particular housekeeping occurrence during the stay?",
+     "weight": 0.506
+    },
+    {
+     "question": "Does the `review` describe a specific transaction involving payment, a deposit, or a refund?",
+     "weight": 0.151
+    },
+    {
+     "question": "Does the `review` identify where the writer's room was located within the hotel?",
+     "weight": 0.569
+    },
+    {
+     "question": "Does the `review` describe a particular journey the writer made between the hotel and a Chicago destination?",
+     "weight": 0.679
+    },
+    {
+     "question": "Does the `review` support its overall evaluation with a concrete observation about the hotel?",
+     "weight": 1.272
+    },
+    {
+     "question": "Does the `review` include both a favorable and an unfavorable assessment of the hotel?",
+     "weight": 0.168
+    },
+    {
+     "question": "Does the `review` explicitly limit a judgment to the writer's particular experience?",
+     "weight": 0.887
+    },
+    {
+     "question": "Does the `review` offer practical advice based on a specific event the writer says occurred during the stay?",
+     "weight": 0.44
+    },
+    {
+     "question": "Could most of the `review` apply unchanged to many hotels after replacing the hotel's name?",
+     "weight": 2.24
+    },
+    {
+     "question": "Does the `review` read primarily like advertising copy rather than an account of a guest's experience?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `review` devote substantial space to listing hotel features without describing the writer's experience of them?",
+     "weight": 0.853
+    },
+    {
+     "question": "Is most of the `review` devoted to the writer's personal circumstances rather than experiences at the hotel?",
+     "weight": 0.237
+    },
+    {
+     "question": "Does the `review` express intense emotion without describing a specific hotel experience that explains it?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `review` make sweeping claims about the hotel that extend beyond what one guest could reasonably observe?",
+     "weight": 0.071
+    },
+    {
+     "question": "Does the `review` repeatedly restate its overall verdict without adding new supporting information?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `review` explicitly urge the reader to book or avoid the hotel?",
+     "weight": 0.658
+    },
+    {
+     "question": "Does the `review` promote a named competing hotel?",
+     "weight": 0.313
+    },
+    {
+     "question": "Does the `review` contain mutually incompatible factual claims about the writer's stay?",
+     "weight": 1.841
+    },
+    {
+     "question": "Does the `review` explicitly state that the writer did not stay at the hotel?",
+     "weight": 1.229
+    },
+    {
+     "question": "Does the `review` present someone else's experience as its main basis for evaluating the hotel?",
+     "weight": 3.495
+    }
+   ]
+  },
+  {
+   "arm": "base",
+   "rep": 1,
+   "test": 0.75,
+   "C": 3.0,
+   "n": 10,
+   "kept": 10,
+   "pair_agreement": 0.611,
+   "matches_reader": 0.65,
+   "yes_rate": 0.313,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific booking, payment, or billing arrangement the writer personally dealt with?",
+     "weight": 0.557
+    },
+    {
+     "question": "Does `review` explain where a room, object, or hotel facility is situated relative to something else?",
+     "weight": 1.024
+    },
+    {
+     "question": "Does `review` give practical information about using a particular nearby business, parking facility, or public transportation stop?",
+     "weight": 0.533
+    },
+    {
+     "question": "Does `review` include both a favorable observation and an unfavorable observation about the stay?",
+     "weight": 0.361
+    },
+    {
+     "question": "Does `review` use language that sounds like an advertisement for the hotel's luxury, amenities, or ideal guest experience?",
+     "weight": 0.836
+    },
+    {
+     "question": "Does `review` explain the personal circumstances that led the writer to take the trip or choose this hotel?",
+     "weight": 0.249
+    },
+    {
+     "question": "Does `review` characterize hotel staff with broad judgments about their attitude?",
+     "weight": 0.068
+    },
+    {
+     "question": "Does `review` describe a distinctive detail about how hotel equipment or a service procedure worked?",
+     "weight": 1.334
+    },
+    {
+     "question": "Does `review` explicitly acknowledge a limit to what the writer personally used, observed, or knew?",
+     "weight": 0.348
+    },
+    {
+     "question": "Does `review` compare this experience with the writer's own previous hotel stays?",
+     "weight": 0.498
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_10",
+   "rep": 1,
+   "test": 0.7234375,
+   "C": 3.0,
+   "n": 10,
+   "kept": 10,
+   "pair_agreement": 0.637,
+   "matches_reader": 0.708,
+   "yes_rate": 0.377,
+   "questions": [
+    {
+     "question": "Does the `review` describe a specific physical feature of the room or hotel beyond simply calling it attractive, clean, or comfortable?",
+     "weight": 0.179
+    },
+    {
+     "question": "Does the `review` describe a specific interaction with hotel staff rather than merely rating their friendliness or helpfulness?",
+     "weight": 0.309
+    },
+    {
+     "question": "Does the `review` include a concrete detail about how a hotel procedure worked during the stay, such as check-in, parking, billing, or breakfast service?",
+     "weight": 0.144
+    },
+    {
+     "question": "Does the `review` acknowledge a specific exception to its overall positive or negative assessment?",
+     "weight": 0.455
+    },
+    {
+     "question": "Does the `review` read like an advertisement intended to sell the hotel?",
+     "weight": 0.959
+    },
+    {
+     "question": "Could most of the evaluative statements in the `review` apply unchanged to almost any hotel?",
+     "weight": 1.732
+    },
+    {
+     "question": "Does the `review` devote more attention to the writer's personal backstory or trip purpose than to the hotel experience itself?",
+     "weight": 0.899
+    },
+    {
+     "question": "Does the `review` contain conflicting factual claims about the same stay?",
+     "weight": 1.446
+    },
+    {
+     "question": "Does the `review` describe a specific sound, smell, temperature, or tactile sensation experienced at the hotel?",
+     "weight": 0.67
+    },
+    {
+     "question": "Does the `review` give a practical tip explicitly grounded in something the writer encountered during the stay?",
+     "weight": 0.677
+    }
+   ]
+  },
+  {
+   "arm": "shotgun_30",
+   "rep": 1,
+   "test": 0.7828125,
+   "C": 3.0,
+   "n": 30,
+   "kept": 29,
+   "pair_agreement": 0.715,
+   "matches_reader": 0.748,
+   "yes_rate": 0.202,
+   "questions": [
+    {
+     "question": "Does the `review` describe a specific spatial feature of the guest room, such as where furniture or windows were positioned?",
+     "weight": 1.422
+    },
+    {
+     "question": "Does the `review` describe a specific bathroom fixture or its operation?",
+     "weight": 0.393
+    },
+    {
+     "question": "Does the `review` identify a concrete instance of wear, damage, or malfunction at the hotel?",
+     "weight": 0.156
+    },
+    {
+     "question": "Does the `review` describe a particular housekeeping event during the stay?",
+     "weight": 0.321
+    },
+    {
+     "question": "Does the `review` identify a specific source of noise heard from the room?",
+     "weight": 0.339
+    },
+    {
+     "question": "Does the `review` recount a specific interaction with hotel staff rather than merely describing staff as friendly or rude?",
+     "weight": 0.5
+    },
+    {
+     "question": "Does the `review` report how long the guest waited for a hotel service?",
+     "weight": 0.437
+    },
+    {
+     "question": "Does the `review` describe a concrete step in the hotel's check-in process?",
+     "weight": 0.723
+    },
+    {
+     "question": "Does the `review` identify a specific amount the guest paid or was charged for a hotel-related expense?",
+     "weight": 0.606
+    },
+    {
+     "question": "Does the `review` describe how the guest reached a particular area within the hotel?",
+     "weight": 0.269
+    },
+    {
+     "question": "Does the `review` describe a nearby place in a concrete spatial relationship to the hotel?",
+     "weight": 0.861
+    },
+    {
+     "question": "Does the `review` describe a transportation journey the guest actually took to or from the hotel?",
+     "weight": 0.015
+    },
+    {
+     "question": "Does the `review` describe what happened when the guest personally used a hotel amenity?",
+     "weight": 0.488
+    },
+    {
+     "question": "Does the `review` describe a particular food or drink the guest consumed at the hotel?",
+     "weight": 0.0
+    },
+    {
+     "question": "Does the `review` describe a specific physical property of the bed or bedding that affected the guest's sleep?",
+     "weight": 0.459
+    },
+    {
+     "question": "Does the `review` describe the guest's experience operating the room's heating or air conditioning?",
+     "weight": 0.275
+    },
+    {
+     "question": "Does the `review` describe how the hotel's internet connection performed during the guest's use?",
+     "weight": 0.039
+    },
+    {
+     "question": "Does the `review` describe a hotel condition that changed over the course of the stay?",
+     "weight": 0.395
+    },
+    {
+     "question": "Does the `review` identify a specific difference between what the guest expected and what they encountered?",
+     "weight": 0.667
+    },
+    {
+     "question": "Does the `review` acknowledge a concrete exception to its overall positive or negative assessment?",
+     "weight": 0.657
+    },
+    {
+     "question": "Does the `review` give a practical tip explicitly grounded in something the guest experienced?",
+     "weight": 0.551
+    },
+    {
+     "question": "Does the `review` rely mainly on broad praise or criticism without concrete observations to support it?",
+     "weight": 0.659
+    },
+    {
+     "question": "Does the `review` read primarily like promotional copy intended to sell the hotel?",
+     "weight": 0.112
+    },
+    {
+     "question": "Does the `review` repeat the hotel's name where an ordinary reference such as \u201cthe hotel\u201d would suffice?",
+     "weight": 0.522
+    },
+    {
+     "question": "Does the `review` devote more attention to the trip's personal backstory than to experiences at the hotel?",
+     "weight": 0.11
+    },
+    {
+     "question": "Does the `review` express extreme enthusiasm or outrage without describing a specific hotel experience that explains it?",
+     "weight": 0.825
+    },
+    {
+     "question": "Does the `review` make mutually incompatible factual claims about the hotel?",
+     "weight": 0.407
+    },
+    {
+     "question": "Does the `review` describe a sequence of stay events that is internally inconsistent?",
+     "weight": 3.875
+    },
+    {
+     "question": "Does the `review` explicitly state that its author did not stay at the hotel?",
+     "weight": 2.051
+    },
+    {
+     "question": "Does the `review` mention a specific smell, texture, or lighting condition the guest noticed at the hotel?",
+     "weight": 0.993
+    }
+   ]
+  }
+ ]
+}

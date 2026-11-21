@@ -1,0 +1,163 @@
+{
+  "questions": [
+    {
+      "name": "residential_tenancy",
+      "instructions": "Does `text` describe a dispute arising from renting someone's regular residence, such as rent, a security deposit, repairs, lease termination, or eviction?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes disputes between residential roommates and collection of debts arising from residential tenancy.",
+        "false": "A vacation reservation, hotel stay, or home purchase alone does not qualify."
+      }
+    },
+    {
+      "name": "goods_transaction",
+      "instructions": "Does `text` describe a dispute about buying or selling a physical product?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes vehicles, online merchandise, returns, warranties, and consignment sales.",
+        "false": "Ownership of an item in a divorce or inheritance alone does not qualify."
+      }
+    },
+    {
+      "name": "customer_service_relationship",
+      "instructions": "Does `text` concern the writer's rights as a customer dealing with a business that provides a service?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes customer-support interactions, booking services, repairs, moving, professional services, and work commissioned by the writer.",
+        "false": "Providing labor to a client or employer does not make the writer a customer. An ordinary residential landlord-tenant relationship alone does not qualify."
+      }
+    },
+    {
+      "name": "consumer_credit_debt",
+      "instructions": "Does `text` discuss a loan, credit-card balance, debt collector, credit report, or bankruptcy?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes questions about old debts, collection practices, repayment, and interest.",
+        "false": "A demand for payment alone does not qualify unless one of these credit or collection topics appears."
+      }
+    },
+    {
+      "name": "tax_obligations",
+      "instructions": "Does `text` raise a question about taxes, tax reporting, or tax withholding?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "financial_products_accounts",
+      "instructions": "Does `text` raise an issue about a bank account, investment fund, insurance policy, or payment-processing account?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes accessing or transferring funds, insurance claims or cancellation, and handling transactions through cards or payment platforms.",
+        "false": "Merely mentioning that a payment was made through a bank or card does not qualify."
+      }
+    },
+    {
+      "name": "merchant_payment_dispute",
+      "instructions": "Does `text` describe a seller of goods facing a disputed payment or a buyer's demand for money back?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes chargebacks, unauthorized-card claims, marketplace disputes, and refund demands against the seller.",
+        "false": "Unpaid wages, freelance service fees, and residential rent do not qualify."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.18819536456956482,
+        -0.4147660627528173,
+        -1.4849146290048,
+        0.14906171163198764,
+        0.4270550627221996,
+        0.3041782388622439,
+        0.01099242348806191,
+        0.39296661802744126,
+        0.4035121760657866
+      ],
+      [
+        -0.18819536456956482,
+        0.4147660627528173,
+        1.4849146290048,
+        -0.14906171163198764,
+        -0.4270550627221996,
+        -0.3041782388622439,
+        -0.01099242348806191,
+        -0.39296661802744126,
+        -0.4035121760657866
+      ]
+    ],
+    "intercept": [
+      -0.9285154262145704,
+      0.9285154262145704
+    ],
+    "n_core": 2,
+    "n_side": 7,
+    "n_levels": 0
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Classify the legal issue described in the post.",
+      "fields": [
+        {
+          "prefix": "Text:",
+          "description": "A post from someone seeking legal help."
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Does the post discuss issues people face regarding money, insurance, consumer goods and contracts, taxes, and small claims about quality of service?"
+        },
+        {
+          "prefix": "Residential Tenancy:",
+          "description": "Does `text` describe a dispute arising from renting someone's regular residence, such as rent, a security deposit, repairs, lease termination, or eviction?"
+        },
+        {
+          "prefix": "Goods Transaction:",
+          "description": "Does `text` describe a dispute about buying or selling a physical product?"
+        },
+        {
+          "prefix": "Customer Service Relationship:",
+          "description": "Does `text` concern the writer's rights as a customer dealing with a business that provides a service?"
+        },
+        {
+          "prefix": "Consumer Credit Debt:",
+          "description": "Does `text` discuss a loan, credit-card balance, debt collector, credit report, or bankruptcy?"
+        },
+        {
+          "prefix": "Tax Obligations:",
+          "description": "Does `text` raise a question about taxes, tax reporting, or tax withholding?"
+        },
+        {
+          "prefix": "Financial Products Accounts:",
+          "description": "Does `text` raise an issue about a bank account, investment fund, insurance policy, or payment-processing account?"
+        },
+        {
+          "prefix": "Merchant Payment Dispute:",
+          "description": "Does `text` describe a seller of goods facing a disputed payment or a buyer's demand for money back?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

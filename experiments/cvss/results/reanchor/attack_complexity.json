@@ -1,0 +1,43 @@
+{
+ "metric": "attack_complexity",
+ "scores": {
+  "plain": {
+   "accuracy": 0.8238095238095238,
+   "macro_f1": 0.6129514321295143
+  },
+  "reanchor": {
+   "accuracy": 0.9666666666666667,
+   "macro_f1": 0.8070612941330884
+  },
+  "side_questions": {
+   "accuracy": 0.9523809523809523,
+   "macro_f1": 0.4878048780487805
+  }
+ },
+ "report": {
+  "train_score_before": 0.8125,
+  "train_score": 0.975,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "attack_complexity",
+    "parameter": "weights",
+    "value": {
+     "L": 48.7,
+     "H": 1.0
+    },
+    "train_score": 0.975,
+    "train_score_at_start": 0.8125,
+    "observed": {
+     "calls": 400,
+     "candidates": 79
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 0
+    },
+    "train_score_original": 0.8125
+   }
+  ]
+ }
+}

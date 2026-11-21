@@ -1,0 +1,5925 @@
+{
+ "task": "international_citizenship_questions",
+ "n": 300,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 635,
+   "jev_calls": 2931,
+   "teacher_calls": 15,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"parentage_established_later\",\n    \"instructions\": \"Does `question` ask about acquiring citizenship because legal parentage is established after the child's birth?\",\n    \"true\": \"The requested mechanism is later establishment or recognition of parentage.\",\n    \"false\": \"Ordinary transmission by descent, parental naturalization, and adoption alone do not qualify.\"\n  },\n  {\n    \"name\": \"family_extension_of_naturalization\",\n    \"instructions\": \"Does `question` concern a family member acquiring citizenship through another family member's naturalization?\",\n    \"true\": \"Includes acquisition alongside a naturalizing relative and subsequent acquisition through a relative who has naturalized.\",\n    \"false\": \"Ordinary citizenship by descent at birth and marriage to an existing citizen are outside this category.\"\n  },\n  {\n    \"name\": \"independent_child_naturalization\",\n    \"instructions\": \"Under the law in force on January 1, 2020, does the country named in `question` normally require a separate discretionary citizenship decision for a minor child whose parent naturalizes?\",\n    \"true\": \"The child's citizenship depends on an independent approval rather than following as a legal consequence of the parent's naturalization.\",\n    \"false\": \"A declaration, registration, or inclusion in the parent's application alone does not count as an independent discretionary decision.\"\n  },\n  {\n    \"name\": \"statelessness_safeguard\",\n    \"instructions\": \"Does `question` ask about citizenship protection for an otherwise stateless person?\",\n    \"true\": \"Includes stateless children and residents of undetermined nationality.\",\n    \"false\": \"A question solely about a foundling or a child of unknown parentage does not qualify.\"\n  },\n  {\n    \"name\": \"civic_knowledge_requirement\",\n    \"instructions\": \"Does `question` ask whether naturalization requires civic knowledge or cultural integration?\",\n    \"true\": \"The requested requirement concerns knowledge of society, institutions, customs, or cultural integration.\",\n    \"false\": \"A question solely about proficiency in a national language does not qualify.\"\n  },\n  {\n    \"name\": \"shared_origin_preferences\",\n    \"instructions\": \"As of January 1, 2020, does the country named in `question` give preferential access to citizenship based on a shared national, regional, or ethnic background?\",\n    \"true\": \"Includes preferences for citizens of partner countries, members of a regional community, or people with a favored ancestral or ethnic affiliation.\",\n    \"false\": \"Preferences based only on marriage, individual achievements, or ordinary residence do not qualify.\"\n  },\n  {\n    \"name\": \"exceptional_contribution_waiver\",\n    \"instructions\": \"As of January 1, 2020, does the country named in `question` allow ordinary naturalization requirements to be relaxed for exceptional contributions to the country?\",\n    \"true\": \"Includes special services, distinguished achievements, or exceptional national benefit.\",\n    \"false\": \"General administrative discretion without an exceptional-contribution basis does not qualify.\"\n  },\n  {\n    \"name\": \"retention_of_previous_nationality\",\n    \"instructions\": \"As of January 1, 2020, does the country named in `question` generally permit an ordinary adult naturalization applicant to retain a previous nationality?\",\n    \"true\": \"Retention is generally permitted for ordinary applicants, even if narrow exceptions apply.\",\n    \"false\": \"Permission limited to exceptional applicants, or dual citizenship available only by birth, does not qualify.\"\n  },\n  {\n    \"name\": \"french_influenced_nationality_code\",\n    \"instructions\": \"Is the citizenship law of the country named in `question` substantially derived from the French civil-law nationality-code tradition?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"loss_from_family_status\",\n    \"instructions\": \"Does `question` concern involuntary citizenship loss triggered by a change in family or civil status?\",\n    \"true\": \"Includes a relative losing citizenship, foreign adoption, or annulment of the parent-child relationship supporting citizenship.\",\n    \"false\": \"Personal misconduct, residence abroad, and the person's acquisition or possession of another nationality do not qualify.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"citizenship_by_descent\",\n    \"instructions\": \"Does `question` ask whether a citizen parent can transmit citizenship to a child at birth?\",\n    \"true\": \"Include children born domestically or abroad.\",\n    \"false\": \"Exclude acquisition following a parent's later naturalization, adoption, or establishment of parentage after birth.\"\n  },\n  {\n    \"name\": \"territorial_birth_route\",\n    \"instructions\": \"Does `question` ask about acquisition based on birth in the country's territory?\",\n    \"true\": \"Include rules involving parental birthplace, parental residence, or the child's otherwise stateless status.\",\n    \"false\": \"Exclude questions solely about transmission from a citizen parent.\"\n  },\n  {\n    \"name\": \"specific_statelessness_protection\",\n    \"instructions\": \"Does `question` ask about a citizenship provision specifically for someone who would otherwise be stateless?\",\n    \"true\": \"The requested legal protection expressly concerns statelessness.\",\n    \"false\": \"A general birth or naturalization rule without an express statelessness focus does not qualify.\"\n  },\n  {\n    \"name\": \"ordinary_naturalization_conditions\",\n    \"instructions\": \"Does `question` ask about a requirement imposed on applicants using ordinary residence-based naturalization?\",\n    \"true\": \"Include residence, language, character, civic knowledge, and financial requirements.\",\n    \"false\": \"Exclude questions about a special route offered on easier terms than ordinary naturalization.\"\n  },\n  {\n    \"name\": \"language_or_civic_integration\",\n    \"instructions\": \"Does `question` ask about demonstrating linguistic, civic, or cultural integration for citizenship?\",\n    \"true\": \"Include language competence and knowledge of the country's institutions or culture.\",\n    \"false\": \"Residence duration, financial resources, and criminal history alone do not qualify.\"\n  },\n  {\n    \"name\": \"established_resident_concessions\",\n    \"instructions\": \"As of January 1, 2020, did the country named in `question` offer concessions in ordinary naturalization requirements to applicants with established residence or strong local family ties?\",\n    \"true\": \"Include reduced requirements or exemptions; citizenship need not be automatic.\",\n    \"false\": \"Merely being eligible for ordinary naturalization is insufficient.\"\n  },\n  {\n    \"name\": \"later_family_status_acquisition\",\n    \"instructions\": \"Does `question` concern acquisition of citizenship through a family relationship established or invoked after birth?\",\n    \"true\": \"Include marriage, adoption, later establishment of parentage, and applications through a current, former, or deceased citizen relative.\",\n    \"false\": \"Exclude descent at birth and a dependent's acquisition as part of the same naturalization event as the principal applicant.\"\n  },\n  {\n    \"name\": \"simultaneous_family_extension\",\n    \"instructions\": \"Does `question` ask whether one person's acquisition of citizenship extends to a family member in the same acquisition process?\",\n    \"true\": \"The family member's acquisition accompanies the principal person's acquisition.\",\n    \"false\": \"Exclude separate later acquisition through someone who is already a citizen.\"\n  },\n  {\n    \"name\": \"foreign_nationality_loss\",\n    \"instructions\": \"Does `question` ask about involuntary citizenship loss triggered by acquiring or retaining another nationality?\",\n    \"true\": \"Include failure to renounce a foreign nationality and retention of multiple nationalities acquired at birth.\",\n    \"false\": \"Exclude loss for foreign service, disloyalty, fraud, or a relative's loss of citizenship.\"\n  },\n  {\n    \"name\": \"conduct_based_loss\",\n    \"instructions\": \"Does `question` ask about involuntary citizenship loss because of the person's conduct?\",\n    \"true\": \"Include fraud, criminal offences, disloyalty, and service to a foreign state.\",\n    \"false\": \"Exclude merely holding another nationality or experiencing a change in a family member's citizenship.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"parentage_established_later\",\n    \"instructions\": \"Does `question` ask about citizenship acquisition following the establishment of parentage after the child's birth?\",\n    \"true\": \"The legal event being asked about is later recognition or establishment of a parent-child relationship.\",\n    \"false\": \"Ordinary citizenship by descent at birth and citizenship through adoption are separate categories.\"\n  },\n  {\n    \"name\": \"simultaneous_family_extension\",\n    \"instructions\": \"Does `question` ask about extending a person's acquisition of citizenship to a family member during the same acquisition process?\",\n    \"true\": \"The family member is included alongside the person who is acquiring citizenship.\",\n    \"false\": \"A relative's separate acquisition after the principal person has already become a citizen belongs outside this category.\"\n  },\n  {\n    \"name\": \"existing_citizen_family_connection\",\n    \"instructions\": \"Does `question` ask about acquiring citizenship through a family relationship with someone who already holds or formerly held that citizenship?\",\n    \"true\": \"Includes spouses and descendants of existing, former, or deceased citizens, and children applying after a parent's acquisition.\",\n    \"false\": \"Excludes inclusion in a relative's ongoing acquisition process and direct transmission of citizenship at birth.\"\n  },\n  {\n    \"name\": \"otherwise_stateless_child\",\n    \"instructions\": \"Does `question` ask about a citizenship safeguard for a child who would otherwise be stateless?\",\n    \"true\": \"Statelessness is the stated reason for the safeguard.\",\n    \"false\": \"A question solely about a foundling with unknown parents does not qualify unless it also expressly identifies otherwise-stateless children.\"\n  },\n  {\n    \"name\": \"territorial_birth_route\",\n    \"instructions\": \"Does `question` ask about acquiring citizenship on the basis of being born in the country's territory?\",\n    \"true\": \"Includes territorial birth rules with parental birthplace conditions and territorial safeguards for otherwise-stateless children.\",\n    \"false\": \"Transmission by a citizen parent, adoption, and finding a child of unknown parentage are distinct grounds.\"\n  },\n  {\n    \"name\": \"involuntary_deprivation\",\n    \"instructions\": \"Does `question` concern involuntary loss of citizenship?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"ordinary_naturalization_requirement\",\n    \"instructions\": \"Does `question` ask about a requirement within ordinary residence-based naturalization?\",\n    \"true\": \"Includes residence conditions, character requirements, and civic or cultural integration requirements.\",\n    \"false\": \"A preferential route offering easier terms than ordinary residence-based naturalization is a different category.\"\n  },\n  {\n    \"name\": \"preferential_individual_route\",\n    \"instructions\": \"Does `question` ask about preferential citizenship acquisition based on the applicant's personal status, connections, or contributions?\",\n    \"true\": \"Includes cultural affinity, particular foreign nationality, refugee or stateless status, extended residence, schooling, exceptional achievements, and investment.\",\n    \"false\": \"Excludes acquisition based on a family member's citizenship and ordinary residence-based naturalization.\"\n  },\n  {\n    \"name\": \"adoption_acquisition\",\n    \"instructions\": \"Does `question` ask about acquiring citizenship through adoption or a comparable legal care arrangement?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"citizen_parent_at_birth\",\n    \"instructions\": \"Does `question` ask about a citizen parent transmitting citizenship to a child at birth?\",\n    \"true\": \"Includes children born domestically or abroad whose eligibility rests on a parent's citizenship.\",\n    \"false\": \"Excludes later establishment of parentage and extension of a parent's subsequent naturalization.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"parentage_established_later\",\n    \"instructions\": \"Does `question` ask about citizenship acquisition following the establishment of parentage after the child's birth?\",\n    \"true\": \"The legal event being asked about is later recognition or establishment of a parent-child relationship.\",\n    \"false\": \"Ordinary citizenship by descent at birth and citizenship through adoption are separate categories.\"\n  },\n  {\n    \"name\": \"involuntary_deprivation\",\n    \"instructions\": \"Does `question` concern involuntary loss of citizenship?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"otherwise_stateless_child\",\n    \"instructions\": \"Does `question` ask about granting citizenship to a child because the child would otherwise be stateless?\",\n    \"true\": \"The requested safeguard expressly concerns a child who would otherwise lack citizenship.\",\n    \"false\": \"Exclude general acquisition provisions for stateless persons, loss of citizenship, and foundling provisions based solely on unknown parentage.\"\n  },\n  {\n    \"name\": \"child_of_naturalizing_parent\",\n    \"instructions\": \"Does `question` ask about a child acquiring citizenship through a parent's naturalization?\",\n    \"true\": \"Include acquisition alongside the parent and a separate application after the parent has become a citizen.\",\n    \"false\": \"Exclude transmission at birth, adoption, and later establishment of biological parentage.\"\n  },\n  {\n    \"name\": \"childhood_residence_or_schooling\",\n    \"instructions\": \"Does `question` identify residence or schooling during childhood as the basis for acquiring citizenship?\",\n    \"true\": \"Childhood residence or education is the particular ground being queried.\",\n    \"false\": \"An ordinary residence requirement applying to naturalization generally falls outside this category.\"\n  },\n  {\n    \"name\": \"foreign_nationality_preference\",\n    \"instructions\": \"Does `question` ask about preferential citizenship acquisition based on the applicant holding a particular foreign nationality?\",\n    \"true\": \"The applicant's existing nationality is the proposed basis for easier acquisition.\",\n    \"false\": \"Exclude preferences based only on ethnicity, family relationships, refugee status, or statelessness.\"\n  },\n  {\n    \"name\": \"multiple_citizenship_issue\",\n    \"instructions\": \"Does `question` concern the legal consequences of a person holding or acquiring another country's citizenship?\",\n    \"true\": \"Include renunciation requirements for naturalization and loss triggered by acquiring, retaining, or discovering another citizenship.\",\n    \"false\": \"A foreign nationality mentioned only as a qualification for preferential naturalization is outside this category.\"\n  },\n  {\n    \"name\": \"misconduct_based_loss\",\n    \"instructions\": \"Does `question` ask about loss of citizenship because of the person's misconduct?\",\n    \"true\": \"Include fraud, misrepresentation, criminal offences, disloyal conduct, and prohibited foreign service.\",\n    \"false\": \"Exclude loss based solely on another nationality, adoption, annulled descent, or a relative's loss of citizenship.\"\n  },\n  {\n    \"name\": \"spouse_of_current_citizen\",\n    \"instructions\": \"Does `question` ask about acquiring citizenship through marriage or registered partnership with a current citizen?\",\n    \"true\": \"The spouse or partner already holds the citizenship.\",\n    \"false\": \"Exclude relatives of former or deceased citizens and spouses included in another person's ongoing acquisition.\"\n  },\n  {\n    \"name\": \"british_common_law_setting\",\n    \"instructions\": \"Does the country named in `question` have a legal system substantially influenced by British common law?\",\n    \"true\": \"Include mixed legal systems with a substantial British common-law component.\",\n    \"false\": \"British diplomatic influence or Commonwealth membership alone is insufficient.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"ordinary_naturalization_requirement\",\n    \"instructions\": \"Does `question` ask about a condition imposed on applicants for ordinary residence-based naturalization?\",\n    \"true\": \"Include residence, resources, character, integration, and renunciation requirements.\",\n    \"false\": \"Exclude questions about a separate facilitated route for a particular group.\"\n  },\n  {\n    \"name\": \"involuntary_loss_topic\",\n    \"instructions\": \"Does `question` concern citizenship being taken away or lost without the citizen voluntarily requesting renunciation?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"statelessness_specific_topic\",\n    \"instructions\": \"Does `question` specifically identify statelessness or undetermined nationality as the reason for granting citizenship?\",\n    \"true\": \"The proposed beneficiary is expressly otherwise stateless or of undetermined nationality.\",\n    \"false\": \"A general territorial-birth rule or a foundling rule alone does not count.\"\n  },\n  {\n    \"name\": \"automatic_derivative_naturalization\",\n    \"instructions\": \"In the country named in `question`, can a minor child acquire citizenship automatically through a parent\\u2019s naturalization?\",\n    \"true\": \"Citizenship follows by operation of law, possibly subject to conditions such as custody or residence.\",\n    \"false\": \"A separate grant or registration decision for the child alone does not count.\"\n  },\n  {\n    \"name\": \"separate_child_registration\",\n    \"instructions\": \"In the country named in `question`, does nationality law provide a separate discretionary application for citizenship on behalf of a minor?\",\n    \"true\": \"An authority can grant or register citizenship for the child through the child\\u2019s own application process.\",\n    \"false\": \"Automatic citizenship following a parent\\u2019s change of nationality alone does not count.\"\n  },\n  {\n    \"name\": \"territorial_birth_to_foreign_parents\",\n    \"instructions\": \"In the country named in `question`, can birth in its territory confer citizenship on a child whose parents are both foreign citizens?\",\n    \"true\": \"Include territorial-birth provisions conditional on a parent\\u2019s residence or domicile.\",\n    \"false\": \"Exclude provisions limited to foundlings or otherwise stateless children.\"\n  },\n  {\n    \"name\": \"naturalization_renunciation_requirement\",\n    \"instructions\": \"In the country named in `question`, does ordinary naturalization generally require the applicant to renounce an existing foreign citizenship?\",\n    \"true\": \"Count a general renunciation requirement even if exceptions exist for particular applicants.\",\n    \"false\": \"A restriction applying only to a special acquisition route does not count.\"\n  },\n  {\n    \"name\": \"ethnic_or_racial_eligibility\",\n    \"instructions\": \"In the country named in `question`, does nationality law make ethnic origin, racial ancestry, or membership in a cultural community a criterion for citizenship eligibility?\",\n    \"true\": \"Include ancestry-based preferences and restrictions on eligibility.\",\n    \"false\": \"Ordinary descent from a citizen parent and general language tests alone do not count.\"\n  },\n  {\n    \"name\": \"exceptional_naturalization_waiver\",\n    \"instructions\": \"In the country named in `question`, may the authorities waive ordinary naturalization conditions for exceptional service or contributions to the country?\",\n    \"true\": \"Include special contributions in science, culture, sport, public service, or the national interest.\",\n    \"false\": \"General discretion to approve an applicant who satisfies ordinary requirements does not count.\"\n  },\n  {\n    \"name\": \"criminal_conviction_deprivation\",\n    \"instructions\": \"In the country named in `question`, can a criminal conviction be a statutory ground for depriving a naturalized citizen of citizenship?\",\n    \"true\": \"Include provisions limited to particular offences or to a period following naturalization.\",\n    \"false\": \"Cancellation solely because citizenship was obtained by fraud does not count.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"parentage_established_later\",\n    \"instructions\": \"Does `question` ask about citizenship acquisition following the establishment of parentage after the child's birth?\",\n    \"true\": \"The legal event being asked about is later recognition or establishment of a parent-child relationship.\",\n    \"false\": \"Ordinary citizenship by descent at birth and citizenship through adoption are separate categories.\"\n  },\n  {\n    \"name\": \"otherwise_stateless_child\",\n    \"instructions\": \"Does `question` ask about a citizenship safeguard for a child who would otherwise be stateless?\",\n    \"true\": \"Statelessness is the stated reason for the safeguard.\",\n    \"false\": \"Questions about withdrawing citizenship or about foundlings alone are outside this category.\"\n  },\n  {\n    \"name\": \"involuntary_deprivation\",\n    \"instructions\": \"Does `question` concern involuntary loss of citizenship?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"foreign_nationality_preference\",\n    \"instructions\": \"Does `question` ask about easier citizenship acquisition based on the applicant's citizenship of a particular foreign country?\",\n    \"true\": \"The proposed preference rests on which foreign nationality the applicant holds.\",\n    \"false\": \"Ethnic ancestry, family relationships, investment, and long residence are distinct grounds.\"\n  },\n  {\n    \"name\": \"childhood_residence_schooling\",\n    \"instructions\": \"Does `question` ask about citizenship acquisition based on residence or schooling during childhood?\",\n    \"true\": \"Childhood residence or education is the proposed basis of eligibility.\",\n    \"false\": \"Ordinary naturalization residence requirements and inclusion in a parent's naturalization are separate categories.\"\n  },\n  {\n    \"name\": \"spousal_acquisition\",\n    \"instructions\": \"Does `question` concern acquiring citizenship through marriage or a registered partnership?\",\n    \"true\": \"Includes acquisition through an existing citizen and inclusion alongside a spouse who is acquiring citizenship.\",\n    \"false\": \"Loss following a spouse's loss of citizenship is outside this acquisition category.\"\n  },\n  {\n    \"name\": \"language_requirement_topic\",\n    \"instructions\": \"Does `question` ask about language knowledge as a condition for naturalization?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"general_territorial_birth_rule\",\n    \"instructions\": \"Does the country named in `question` generally grant citizenship automatically to children born in its territory regardless of their parents' nationality?\",\n    \"true\": \"A general birthright citizenship rule qualifies even if it has limited exceptions, such as children of foreign diplomats.\",\n    \"false\": \"Rules requiring a citizen parent, a locally born parent, parental residence, or otherwise-stateless status do not qualify as a general rule.\"\n  },\n  {\n    \"name\": \"birth_citizens_multiple_nationality\",\n    \"instructions\": \"Does the nationality law of the country named in `question` generally allow citizens by birth to hold another nationality?\",\n    \"true\": \"General acceptance qualifies even if limited exceptions exist.\",\n    \"false\": \"A general prohibition or a requirement to obtain individual government permission falls outside this category.\"\n  },\n  {\n    \"name\": \"arabic_official_language\",\n    \"instructions\": \"Does `question` name a country where Arabic is an official language?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  }\n]",
+    "[\n  {\n    \"name\": \"parentage_established_later\",\n    \"instructions\": \"Does `question` ask about citizenship acquisition following the establishment of parentage after the child's birth?\",\n    \"true\": \"The acquisition event being asked about is later recognition or establishment of a parent-child relationship.\",\n    \"false\": \"Ordinary transmission at birth, adoption, and acquisition following a parent's naturalization are separate mechanisms.\"\n  },\n  {\n    \"name\": \"otherwise_stateless_child\",\n    \"instructions\": \"Does `question` ask about granting citizenship to a child specifically because the child would otherwise be stateless?\",\n    \"true\": \"The requested acquisition safeguard expressly concerns an otherwise-stateless child.\",\n    \"false\": \"General naturalization of stateless residents, foundling rules without an express statelessness condition, and withdrawal of previously granted citizenship are outside this category.\"\n  },\n  {\n    \"name\": \"involuntary_deprivation\",\n    \"instructions\": \"Does `question` concern involuntary loss of citizenship?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"separate_child_acquisition\",\n    \"instructions\": \"Does `question` ask about a child's separate acquisition of citizenship after a parent has already acquired it?\",\n    \"true\": \"The parent became a citizen through an earlier acquisition process, and the child is seeking citizenship subsequently.\",\n    \"false\": \"Includes neither a child joining the parent's ongoing acquisition process nor citizenship transmitted at birth.\"\n  },\n  {\n    \"name\": \"territorial_birth_independent_of_parenta\",\n    \"instructions\": \"Does `question` ask about territorial birth as a basis for citizenship irrespective of the parents' citizenship and birthplace?\",\n    \"true\": \"Other conditions, such as parental residence or a later application, may still apply.\",\n    \"false\": \"Rules specifically requiring a citizen parent or a parent born in the territory are outside this category.\"\n  },\n  {\n    \"name\": \"misconduct_based_loss\",\n    \"instructions\": \"Does `question` ask about citizenship loss as a consequence of the person's own misconduct?\",\n    \"true\": \"Includes fraudulent acquisition, criminal offences, treason, and disloyal conduct.\",\n    \"false\": \"Acquiring or retaining foreign citizenship, annulment of descent, and a relative's loss of citizenship are separate triggers.\"\n  },\n  {\n    \"name\": \"naturalization_renunciation_requirement\",\n    \"instructions\": \"Does `question` ask whether residence-based naturalization requires giving up another citizenship?\",\n    \"true\": \"The requested rule is a renunciation or loss requirement attached to acquiring citizenship through ordinary naturalization.\",\n    \"false\": \"Later deprivation for retaining foreign citizenship and loss upon acquiring another nationality are separate questions.\"\n  },\n  {\n    \"name\": \"childhood_residence_or_schooling\",\n    \"instructions\": \"Does `question` ask about citizenship acquisition based on residence or schooling during childhood?\",\n    \"true\": \"Childhood residence or schooling is the qualifying connection for the acquisition route.\",\n    \"false\": \"Ordinary adult residence requirements and citizenship acquired through a parent's status are outside this category.\"\n  },\n  {\n    \"name\": \"cultural_affinity_route\",\n    \"instructions\": \"Does `question` ask about facilitated citizenship acquisition based on cultural, linguistic, religious, or ethnic affinity?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"prolonged_residence_preference\",\n    \"instructions\": \"Does `question` ask about easier citizenship acquisition for someone with especially prolonged residence in the country?\",\n    \"true\": \"Prolonged residence is the reason for preferential treatment relative to ordinary naturalization.\",\n    \"false\": \"A question about the standard residence requirement or childhood schooling alone is outside this category.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"ordinary_naturalization_requirement\",\n    \"instructions\": \"Does `question` ask about an eligibility requirement for ordinary residence-based naturalization?\",\n    \"true\": \"Include residence, language, civic knowledge, economic resources, and character requirements.\",\n    \"false\": \"Exclude questions about a separate acquisition route that relaxes ordinary naturalization requirements.\"\n  },\n  {\n    \"name\": \"civic_integration_assessment\",\n    \"instructions\": \"Does `question` ask about demonstrating civic knowledge or cultural integration?\",\n    \"true\": \"Include knowledge of institutions, history, customs, or society.\",\n    \"false\": \"A requirement concerning only language proficiency does not qualify.\"\n  },\n  {\n    \"name\": \"criminal_record_or_character\",\n    \"instructions\": \"Does `question` ask whether criminal history or moral character affects eligibility to acquire citizenship?\",\n    \"true\": \"\",\n    \"false\": \"Criminal conduct mentioned solely as a ground for losing citizenship does not qualify.\"\n  },\n  {\n    \"name\": \"existing_citizen_spouse\",\n    \"instructions\": \"Does `question` concern acquiring citizenship through marriage or partnership with someone who already holds the country\\u2019s citizenship?\",\n    \"true\": \"\",\n    \"false\": \"Exclude a partner acquiring citizenship concurrently and relationships to former or deceased citizens.\"\n  },\n  {\n    \"name\": \"child_statelessness_safeguard\",\n    \"instructions\": \"Does `question` concern a citizenship safeguard for a child whose parentage is unknown or who would otherwise be stateless?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"family_tie_established_after_birth\",\n    \"instructions\": \"Does `question` concern acquiring citizenship through a legal parent-child relationship established after birth?\",\n    \"true\": \"Include adoption, comparable legal care arrangements, and subsequent establishment of parentage.\",\n    \"false\": \"Exclude citizenship transmitted through parentage already established at birth and citizenship accompanying a parent\\u2019s naturalization.\"\n  },\n  {\n    \"name\": \"concurrent_family_acquisition\",\n    \"instructions\": \"Does `question` concern extending one person\\u2019s acquisition of citizenship to a family member?\",\n    \"true\": \"The principal person is acquiring citizenship, rather than already holding it.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"involuntary_citizenship_loss\",\n    \"instructions\": \"Does `question` concern involuntary loss or deprivation of citizenship?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"territorial_birth_principle\",\n    \"instructions\": \"Under the law applicable at the task\\u2019s reference date, does the country named in `question` grant citizenship on the basis of local birth to any children of foreign citizens?\",\n    \"true\": \"Include conditional territorial-birth provisions, such as those depending on parental residence.\",\n    \"false\": \"A safeguard limited to foundlings or otherwise stateless children does not qualify.\"\n  },\n  {\n    \"name\": \"preferential_personal_circumstances\",\n    \"instructions\": \"Does `question` concern a preferential acquisition route based on the applicant\\u2019s personal circumstances?\",\n    \"true\": \"Include childhood upbringing, unusually long residence, cultural affinity, refugee status, investment, good-faith treatment as a citizen, or ties to a former or deceased citizen.\",\n    \"false\": \"Exclude ordinary naturalization requirements, relationships to current citizens, and safeguards against childhood statelessness.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.7014925373134329,
+    0.7164179104477612,
+    0.7164179104477612,
+    0.7164179104477612,
+    0.7014925373134329,
+    0.7014925373134329,
+    0.7014925373134329,
+    0.7164179104477612,
+    0.7014925373134329
+   ],
+   "questions": [
+    {
+     "name": "parentage_established_later",
+     "instructions": "Does `question` ask about acquiring citizenship because legal parentage is established after the child's birth?",
+     "true": "The requested mechanism is later establishment or recognition of parentage.",
+     "false": "Ordinary transmission by descent, parental naturalization, and adoption alone do not qualify."
+    },
+    {
+     "name": "statelessness_safeguard",
+     "instructions": "Does `question` ask about citizenship protection for an otherwise stateless person?",
+     "true": "Includes stateless children and residents of undetermined nationality.",
+     "false": "A question solely about a foundling or a child of unknown parentage does not qualify."
+    },
+    {
+     "name": "french_influenced_nationality_code",
+     "instructions": "Is the citizenship law of the country named in `question` substantially derived from the French civil-law nationality-code tradition?",
+     "true": "",
+     "false": ""
+    },
+    {
+     "name": "loss_from_family_status",
+     "instructions": "Does `question` concern involuntary citizenship loss triggered by a change in family or civil status?",
+     "true": "Includes a relative losing citizenship, foreign adoption, or annulment of the parent-child relationship supporting citizenship.",
+     "false": "Personal misconduct, residence abroad, and the person's acquisition or possession of another nationality do not qualify."
+    }
+   ],
+   "weights": [
+    0.9631345308185821,
+    0.24795848491513792,
+    0.4673887122643362,
+    0.43055492673142154
+   ],
+   "combiner": {
+    "coef": [
+     [
+      -0.0,
+      -0.6016484402477035,
+      -0.9631345308185821,
+      -0.24795848491513792,
+      0.4673887122643362,
+      -0.43055492673142154
+     ],
+     [
+      0.0,
+      0.6016484402477035,
+      0.9631345308185821,
+      0.24795848491513792,
+      -0.4673887122643362,
+      0.43055492673142154
+     ]
+    ],
+    "intercept": [
+     -0.7773780811577525,
+     0.7773780811577525
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7,
+    "baseline": 0.81,
+    "final": 0.78
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 894,
+   "jev_calls": 2894,
+   "teacher_calls": 19,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"later_establishment_of_parentage\",\n    \"instructions\": \"Does `question` ask about citizenship consequences of establishing a person's parentage after birth?\",\n    \"true\": \"The trigger is the later establishment of a parent-child relationship, rather than the parent's later acquisition of citizenship.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"ordinary_naturalization_requirement\",\n    \"instructions\": \"Does `question` ask whether a condition is required for ordinary residence-based naturalization?\",\n    \"true\": \"Includes residence, language, civic knowledge, character, and renunciation requirements.\",\n    \"false\": \"A question about a separate or preferential acquisition route is not a question about an ordinary naturalization requirement.\"\n  },\n  {\n    \"name\": \"preferential_acquisition\",\n    \"instructions\": \"Does `question` ask about preferential citizenship acquisition based on an applicant's nationality, origins, family connections, or protected status?\",\n    \"true\": \"Includes nationality-based preferences, cultural or ethnic affinity, refugee status, and connections to former or deceased citizens.\",\n    \"false\": \"Ordinary naturalization and transmission from a currently citizen parent at birth are excluded.\"\n  },\n  {\n    \"name\": \"childhood_residence_route\",\n    \"instructions\": \"Does `question` ask about citizenship acquisition based on residence or schooling during childhood?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"family_status_loss\",\n    \"instructions\": \"Does `question` ask about losing citizenship because of a change in a person's legal family relationships or a relative's citizenship?\",\n    \"true\": \"Includes adoption, annulment of descent, and loss following a parent's or spouse's loss.\",\n    \"false\": \"Loss caused by the person's own foreign service, offences, fraud, or acquisition of another citizenship is excluded.\"\n  },\n  {\n    \"name\": \"foreign_state_service\",\n    \"instructions\": \"Does `question` ask about citizenship consequences of serving a foreign state?\",\n    \"true\": \"Includes military service and civilian employment or service for a foreign government.\",\n    \"false\": \"Merely residing abroad or possessing another citizenship is excluded.\"\n  },\n  {\n    \"name\": \"multiple_citizenship_issue\",\n    \"instructions\": \"Does `question` concern the possession, acquisition, or renunciation of another citizenship?\",\n    \"true\": \"Includes renunciation as a naturalization condition and loss connected with acquiring or retaining foreign citizenship.\",\n    \"false\": \"Voluntary renunciation of the named country's citizenship alone is excluded.\"\n  },\n  {\n    \"name\": \"independent_child_application\",\n    \"instructions\": \"Under the law applicable to the country named in `question`, can a minor obtain citizenship through a child-specific application procedure separate from a parent's naturalization application?\",\n    \"true\": \"Includes registration, declaration, or naturalization procedures specifically available to minors.\",\n    \"false\": \"Automatic citizenship at birth and inclusion solely within a parent's naturalization application do not count.\"\n  },\n  {\n    \"name\": \"naturalized_citizen_deprivation\",\n    \"instructions\": \"Under the law applicable to the country named in `question`, can the state involuntarily deprive a naturalized citizen of citizenship?\",\n    \"true\": \"Any legally authorized deprivation ground counts, including fraud in obtaining naturalization.\",\n    \"false\": \"Voluntary renunciation alone does not count.\"\n  },\n  {\n    \"name\": \"nationality_based_preferences\",\n    \"instructions\": \"Under the law applicable to the country named in `question`, do nationals of any specified foreign country or regional group receive preferential access to naturalization?\",\n    \"true\": \"Includes treaty-based or domestic-law preferences such as reduced residence requirements for a designated nationality or regional community.\",\n    \"false\": \"Preferences based solely on an individual's ancestry, marriage, or refugee status do not count.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.7910447761194029,
+    0.7910447761194029
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      0.42344383889210824,
+      -0.3686760084296185
+     ],
+     [
+      -0.42344383889210824,
+      0.3686760084296185
+     ]
+    ],
+    "intercept": [
+     -0.1420126610172703,
+     0.1420126610172703
+    ]
+   },
+   "test_acc": {
+    "raw": 0.68,
+    "baseline": 0.7,
+    "final": 0.7
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 133,
+   "n_val": 67,
+   "n_test": 100,
+   "seconds": 1015,
+   "jev_calls": 2961,
+   "teacher_calls": 19,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"territorial_birth_category\",\n    \"instructions\": \"Does `question` expressly make birth within the country's territory part of the citizenship category being asked about?\",\n    \"true\": \"Territorial birth is an explicit qualification, including questions about children born locally to citizen parents or otherwise stateless children born locally.\",\n    \"false\": \"The question concerns another category, or mentions a child found in the territory without specifying birth there.\"\n  },\n  {\n    \"name\": \"statelessness_category\",\n    \"instructions\": \"Does `question` concern a person who is stateless, would otherwise be stateless, or has undetermined citizenship?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"family_citizenship_change\",\n    \"instructions\": \"Does `question` concern a person's citizenship changing because a family member's citizenship or legally recognized parentage changes?\",\n    \"true\": \"Includes a relative acquiring or losing citizenship and the establishment or annulment of parentage.\",\n    \"false\": \"A relationship to an existing, former, or deceased citizen alone does not count as a change.\"\n  },\n  {\n    \"name\": \"former_or_deceased_relative\",\n    \"instructions\": \"Does `question` ask about acquisition through a family relationship to a former or deceased citizen?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"ordinary_naturalization_requirement\",\n    \"instructions\": \"Does `question` ask about an eligibility requirement for ordinary residence-based naturalization?\",\n    \"true\": \"Includes residence, resources, integration, and relinquishment of other citizenships when asked as requirements of ordinary naturalization.\",\n    \"false\": \"A special route described as easier than residence-based acquisition is not itself an ordinary-naturalization requirement.\"\n  },\n  {\n    \"name\": \"foreign_citizenship_category\",\n    \"instructions\": \"Does `question` concern acquiring, retaining, or relinquishing citizenship of another country?\",\n    \"true\": \"Includes renunciation of other citizenships for naturalization and loss triggered by acquiring or retaining foreign citizenship.\",\n    \"false\": \"Foreign employment, military service, or residence alone does not count.\"\n  },\n  {\n    \"name\": \"foreign_state_service\",\n    \"instructions\": \"Does `question` ask about citizenship consequences of service to a foreign state?\",\n    \"true\": \"Includes military service and civilian service to a foreign country.\",\n    \"false\": \"Foreign citizenship, residence abroad, and general disloyalty alone do not count.\"\n  },\n  {\n    \"name\": \"involuntary_loss_category\",\n    \"instructions\": \"Does `question` ask whether citizenship can be lost involuntarily?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"common_law_heritage\",\n    \"instructions\": \"Does the country named in `question` have a British-derived common-law legal tradition as a substantial part of its legal system?\",\n    \"true\": \"Includes mixed legal systems with a substantial British-derived common-law component.\",\n    \"false\": \"Commonwealth membership alone is insufficient.\"\n  },\n  {\n    \"name\": \"stateless_birth_entitlement\",\n    \"instructions\": \"As of January 1, 2020, did the citizenship law of the country named in `question` give an otherwise stateless child born there an entitlement to citizenship based on that circumstance?\",\n    \"true\": \"Includes automatic acquisition or a legally defined entitlement subject to application or qualifying conditions.\",\n    \"false\": \"Ordinary discretionary naturalization or a safeguard only for foundlings is insufficient.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"foreign_citizenship_category\",\n    \"instructions\": \"Does `question` concern acquiring, retaining, or relinquishing citizenship of another country?\",\n    \"true\": \"Includes renunciation of other citizenships for naturalization and loss triggered by acquiring or retaining foreign citizenship.\",\n    \"false\": \"Foreign employment, military service, or residence alone does not count.\"\n  },\n  {\n    \"name\": \"common_law_heritage\",\n    \"instructions\": \"Does the country named in `question` have a British-derived common-law legal tradition as a substantial part of its legal system?\",\n    \"true\": \"Includes mixed legal systems with a substantial British-derived common-law component.\",\n    \"false\": \"Commonwealth membership alone is insufficient.\"\n  },\n  {\n    \"name\": \"territorial_nationality_at_birth\",\n    \"instructions\": \"As of January 1, 2020, did the country named in `question` grant nationality at birth to any category of locally born children whose parents were both foreign nationals?\",\n    \"true\": \"Includes conditional territorial rules, such as rules based on parental residence or the child's otherwise being stateless.\",\n    \"false\": \"Acquisition only through a later naturalization, registration, or residence-based entitlement does not count as nationality at birth.\"\n  },\n  {\n    \"name\": \"foundling_birth_presumption\",\n    \"instructions\": \"As of January 1, 2020, did the law of the country named in `question` presume that a foundling discovered there was born in that country?\",\n    \"true\": \"A rebuttable statutory presumption of local birth counts.\",\n    \"false\": \"A general territorial-birth rule without a presumption concerning foundlings is insufficient.\"\n  },\n  {\n    \"name\": \"voluntary_dual_nationality_permitted\",\n    \"instructions\": \"As of January 1, 2020, did the country named in `question` permit a citizen by birth to retain its citizenship after voluntarily naturalizing in another country?\",\n    \"true\": \"Includes retention subject to official permission or another legally specified exception.\",\n    \"false\": \"Permission to hold two citizenships acquired at birth alone is insufficient.\"\n  },\n  {\n    \"name\": \"acquisition_through_parent\",\n    \"instructions\": \"Does `question` ask about acquiring citizenship through a parent's citizenship?\",\n    \"true\": \"Includes descent at birth, later establishment of parentage, and a child's acquisition following a parent's naturalization.\",\n    \"false\": \"An adoptive relationship alone, a parent's birthplace alone, and loss following a parent's loss do not count.\"\n  },\n  {\n    \"name\": \"dependent_family_loss\",\n    \"instructions\": \"Does `question` ask about losing citizenship because of a family member's legal status or a change in family relationship?\",\n    \"true\": \"Includes parental loss of nationality, adoption by a foreign citizen, and annulment of legally recognized parentage.\",\n    \"false\": \"Loss based on the person's own conduct or acquisition of foreign nationality alone does not count.\"\n  },\n  {\n    \"name\": \"preferential_acquisition_route\",\n    \"instructions\": \"Does `question` ask about a special citizenship-acquisition route for a designated category of people?\",\n    \"true\": \"Includes routes based on family relationships, refugee or stateless status, cultural affinity, a particular foreign nationality, or special residence history.\",\n    \"false\": \"Nationality at birth and requirements of ordinary residence-based naturalization do not count.\"\n  },\n  {\n    \"name\": \"adoption_nationality_filiation\",\n    \"instructions\": \"As of January 1, 2020, did the nationality law of the country named in `question` recognize adoption as creating a parent-child relationship for citizenship purposes?\",\n    \"true\": \"Recognition limited to minors or a particular legally recognized form of adoption counts.\",\n    \"false\": \"Recognition of adoption solely for custody, inheritance, or immigration purposes is insufficient.\"\n  },\n  {\n    \"name\": \"conduct_based_deprivation_power\",\n    \"instructions\": \"As of January 1, 2020, did the country named in `question` authorize citizenship deprivation for disloyal conduct?\",\n    \"true\": \"Includes treason, acts against national security, or prohibited service to a foreign state, even where the power applies only to naturalized citizens.\",\n    \"false\": \"Revocation solely for fraud in obtaining citizenship, or loss solely for possessing another nationality, is insufficient.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.7910447761194029,
+    0.7761194029850746,
+    0.7910447761194029
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      -0.0,
+      -0.6331313426438655
+     ],
+     [
+      0.0,
+      0.6331313426438655
+     ]
+    ],
+    "intercept": [
+     -0.8467333762465461,
+     0.8467333762465461
+    ]
+   },
+   "test_acc": {
+    "raw": 0.74,
+    "baseline": 0.73,
+    "final": 0.73
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "5367",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.2827861396018938,
+    0.7172138603981062
+   ],
+   "final": [
+    0.30091209064295693,
+    0.6990879093570431
+   ]
+  },
+  {
+   "index": "1197",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.42683943866772045,
+    0.5731605613322797
+   ],
+   "final": [
+    0.5871411503712649,
+    0.41285884962873504
+   ]
+  },
+  {
+   "index": "6616",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.69,
+    0.31
+   ],
+   "baseline": [
+    0.4779297289042691,
+    0.5220702710957309
+   ],
+   "final": [
+    0.6041934049535813,
+    0.3958065950464187
+   ]
+  },
+  {
+   "index": "9128",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.17470087764646644,
+    0.8252991223535335
+   ],
+   "final": [
+    0.18695047707497792,
+    0.813049522925022
+   ]
+  },
+  {
+   "index": "742",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.4044556214385055,
+    0.5955443785614946
+   ],
+   "final": [
+    0.3533399008024714,
+    0.6466600991975286
+   ]
+  },
+  {
+   "index": "1937",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.4512353145749897,
+    0.5487646854250103
+   ],
+   "final": [
+    0.5542851291490899,
+    0.44571487085091016
+   ]
+  },
+  {
+   "index": "3176",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.5284681876406896,
+    0.47153181235931035
+   ],
+   "final": [
+    0.5075660080800726,
+    0.49243399191992754
+   ]
+  },
+  {
+   "index": "3264",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.23549123363388044,
+    0.7645087663661195
+   ],
+   "final": [
+    0.2319985666541889,
+    0.7680014333458111
+   ]
+  },
+  {
+   "index": "3033",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.77,
+    0.23
+   ],
+   "baseline": [
+    0.5631030795453723,
+    0.43689692045462764
+   ],
+   "final": [
+    0.6626441368416252,
+    0.33735586315837496
+   ]
+  },
+  {
+   "index": "8126",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.3838386746462505,
+    0.6161613253537495
+   ],
+   "final": [
+    0.5342012754568104,
+    0.46579872454318955
+   ]
+  },
+  {
+   "index": "5595",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.2660586058648555,
+    0.7339413941351444
+   ],
+   "final": [
+    0.4022904058837369,
+    0.5977095941162632
+   ]
+  },
+  {
+   "index": "8792",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.30548467254606715,
+    0.6945153274539329
+   ],
+   "final": [
+    0.237013954619032,
+    0.7629860453809679
+   ]
+  },
+  {
+   "index": "3536",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.23549123363388044,
+    0.7645087663661195
+   ],
+   "final": [
+    0.2243399510317199,
+    0.7756600489682802
+   ]
+  },
+  {
+   "index": "82",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.3838386746462505,
+    0.6161613253537495
+   ],
+   "final": [
+    0.4085306310950325,
+    0.5914693689049675
+   ]
+  },
+  {
+   "index": "2992",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.13,
+    0.87
+   ],
+   "baseline": [
+    0.1897086639101733,
+    0.8102913360898266
+   ],
+   "final": [
+    0.20131926809970668,
+    0.7986807319002933
+   ]
+  },
+  {
+   "index": "8705",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.18239465375747235,
+    0.8176053462425276
+   ],
+   "final": [
+    0.07681588259204418,
+    0.9231841174079558
+   ]
+  },
+  {
+   "index": "3017",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.3306160553615798,
+    0.6693839446384202
+   ],
+   "final": [
+    0.31614681841562753,
+    0.6838531815843725
+   ]
+  },
+  {
+   "index": "2493",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.23549123363388044,
+    0.7645087663661195
+   ],
+   "final": [
+    0.35715515172528833,
+    0.6428448482747118
+   ]
+  },
+  {
+   "index": "5061",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.51,
+    0.49
+   ],
+   "baseline": [
+    0.347089831319887,
+    0.6529101686801131
+   ],
+   "final": [
+    0.3249415907889664,
+    0.6750584092110337
+   ]
+  },
+  {
+   "index": "679",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8076242613176585,
+    0.19237573868234137
+   ],
+   "final": [
+    0.7923334548429629,
+    0.2076665451570372
+   ]
+  },
+  {
+   "index": "1112",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.30076647245651444,
+    0.6992335275434856
+   ],
+   "final": [
+    0.3431396352792766,
+    0.6568603647207234
+   ]
+  },
+  {
+   "index": "697",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.7865396783180119,
+    0.21346032168198817
+   ],
+   "final": [
+    0.4426370550732116,
+    0.5573629449267885
+   ]
+  },
+  {
+   "index": "2431",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.29160538635772426,
+    0.7083946136422757
+   ],
+   "final": [
+    0.3257984154476681,
+    0.6742015845523319
+   ]
+  },
+  {
+   "index": "8626",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.39052832907876,
+    0.60947167092124
+   ],
+   "final": [
+    0.5213849160324887,
+    0.4786150839675113
+   ]
+  },
+  {
+   "index": "3344",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.27427978786116014,
+    0.7257202121388399
+   ],
+   "final": [
+    0.2594757804044911,
+    0.740524219595509
+   ]
+  },
+  {
+   "index": "6377",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.29160538635772426,
+    0.7083946136422757
+   ],
+   "final": [
+    0.28836815725107573,
+    0.7116318427489242
+   ]
+  },
+  {
+   "index": "7420",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.2701352460109911,
+    0.729864753989009
+   ],
+   "final": [
+    0.2699882660169997,
+    0.7300117339830002
+   ]
+  },
+  {
+   "index": "824",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.7662610997924658,
+    0.23373890020753413
+   ],
+   "final": [
+    0.7679512459080905,
+    0.23204875409190948
+   ]
+  },
+  {
+   "index": "7634",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.5,
+    0.5
+   ],
+   "baseline": [
+    0.3414709535991797,
+    0.6585290464008202
+   ],
+   "final": [
+    0.3575372220068757,
+    0.6424627779931242
+   ]
+  },
+  {
+   "index": "468",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.2701352460109911,
+    0.729864753989009
+   ],
+   "final": [
+    0.3118677253353701,
+    0.6881322746646299
+   ]
+  },
+  {
+   "index": "8318",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.30548467254606715,
+    0.6945153274539329
+   ],
+   "final": [
+    0.35353908535744755,
+    0.6464609146425524
+   ]
+  },
+  {
+   "index": "862",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.45,
+    0.55
+   ],
+   "baseline": [
+    0.31521634109931124,
+    0.6847836589006887
+   ],
+   "final": [
+    0.302255472116097,
+    0.6977445278839031
+   ]
+  },
+  {
+   "index": "562",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.49716667191728453,
+    0.5028333280827155
+   ],
+   "final": [
+    0.44386609373634184,
+    0.5561339062636581
+   ]
+  },
+  {
+   "index": "965",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.19327661303213997,
+    0.8067233869678601
+   ],
+   "final": [
+    0.2089962217369931,
+    0.7910037782630069
+   ]
+  },
+  {
+   "index": "2778",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.45,
+    0.55
+   ],
+   "baseline": [
+    0.31521634109931124,
+    0.6847836589006887
+   ],
+   "final": [
+    0.22660629172040078,
+    0.7733937082795993
+   ]
+  },
+  {
+   "index": "3172",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9252319451579105,
+    0.07476805484208963
+   ],
+   "final": [
+    0.935702562101432,
+    0.06429743789856801
+   ]
+  },
+  {
+   "index": "3255",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.2827861396018938,
+    0.7172138603981062
+   ],
+   "final": [
+    0.35794094097723117,
+    0.6420590590227688
+   ]
+  },
+  {
+   "index": "3895",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.22121376978709517,
+    0.7787862302129047
+   ],
+   "final": [
+    0.2400716779685287,
+    0.7599283220314714
+   ]
+  },
+  {
+   "index": "4772",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.65,
+    0.35
+   ],
+   "baseline": [
+    0.44286304607145177,
+    0.5571369539285482
+   ],
+   "final": [
+    0.4965025476371189,
+    0.503497452362881
+   ]
+  },
+  {
+   "index": "5041",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.6015923134093176,
+    0.3984076865906823
+   ],
+   "final": [
+    0.5940360838085101,
+    0.40596391619148986
+   ]
+  },
+  {
+   "index": "2236",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.23187537689917617,
+    0.7681246231008239
+   ],
+   "final": [
+    0.32965559952594825,
+    0.6703444004740516
+   ]
+  },
+  {
+   "index": "8166",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.32023819504005635,
+    0.6797618049599436
+   ],
+   "final": [
+    0.21990123323005498,
+    0.7800987667699449
+   ]
+  },
+  {
+   "index": "8033",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.32023819504005635,
+    0.6797618049599436
+   ],
+   "final": [
+    0.44167378755721853,
+    0.5583262124427814
+   ]
+  },
+  {
+   "index": "9034",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.2701352460109911,
+    0.729864753989009
+   ],
+   "final": [
+    0.15292019198064408,
+    0.8470798080193559
+   ]
+  },
+  {
+   "index": "6751",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.49716667191728453,
+    0.5028333280827155
+   ],
+   "final": [
+    0.5114349577479326,
+    0.4885650422520675
+   ]
+  },
+  {
+   "index": "3349",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.2391445231023733,
+    0.7608554768976268
+   ],
+   "final": [
+    0.22145027065541475,
+    0.7785497293445852
+   ]
+  },
+  {
+   "index": "8150",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.17470087764646644,
+    0.8252991223535335
+   ],
+   "final": [
+    0.08215524541244218,
+    0.9178447545875579
+   ]
+  },
+  {
+   "index": "8253",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.17860877161218844,
+    0.8213912283878116
+   ],
+   "final": [
+    0.0968175565237261,
+    0.903182443476274
+   ]
+  },
+  {
+   "index": "8259",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.4512353145749897,
+    0.5487646854250103
+   ],
+   "final": [
+    0.4430852647734777,
+    0.5569147352265222
+   ]
+  },
+  {
+   "index": "8716",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.4044556214385055,
+    0.5955443785614946
+   ],
+   "final": [
+    0.3995794400930739,
+    0.6004205599069261
+   ]
+  },
+  {
+   "index": "8630",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.17063277277609756,
+    0.8293672272239024
+   ],
+   "final": [
+    0.13433231732438256,
+    0.8656676826756174
+   ]
+  },
+  {
+   "index": "9243",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.14472191891617034,
+    0.8552780810838297
+   ],
+   "final": [
+    0.10555172779905089,
+    0.8944482722009491
+   ]
+  },
+  {
+   "index": "4987",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.51,
+    0.49
+   ],
+   "baseline": [
+    0.347089831319887,
+    0.6529101686801131
+   ],
+   "final": [
+    0.32830429720652565,
+    0.6716957027934743
+   ]
+  },
+  {
+   "index": "1818",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.27427978786116014,
+    0.7257202121388399
+   ],
+   "final": [
+    0.23589589249466192,
+    0.7641041075053381
+   ]
+  },
+  {
+   "index": "6351",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.2701352460109911,
+    0.729864753989009
+   ],
+   "final": [
+    0.18584462764950957,
+    0.8141553723504904
+   ]
+  },
+  {
+   "index": "7092",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.2391445231023733,
+    0.7608554768976268
+   ],
+   "final": [
+    0.22181600201243865,
+    0.7781839979875613
+   ]
+  },
+  {
+   "index": "1715",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.30076647245651444,
+    0.6992335275434856
+   ],
+   "final": [
+    0.10346840863040474,
+    0.8965315913695953
+   ]
+  },
+  {
+   "index": "8147",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.2701352460109911,
+    0.729864753989009
+   ],
+   "final": [
+    0.13932864159959704,
+    0.860671358400403
+   ]
+  },
+  {
+   "index": "535",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.5754763332902428,
+    0.4245236667097571
+   ],
+   "final": [
+    0.5916439040452243,
+    0.4083560959547757
+   ]
+  },
+  {
+   "index": "7980",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8522741859323981,
+    0.14772581406760185
+   ],
+   "final": [
+    0.8576421366376715,
+    0.14235786336232836
+   ]
+  },
+  {
+   "index": "5607",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.900187753326301,
+    0.09981224667369899
+   ],
+   "final": [
+    0.9106909627128932,
+    0.08930903728710685
+   ]
+  },
+  {
+   "index": "3641",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8522741859323981,
+    0.14772581406760185
+   ],
+   "final": [
+    0.6810252204561074,
+    0.3189747795438927
+   ]
+  },
+  {
+   "index": "1467",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9998436276027292,
+    0.00015637239727073267
+   ],
+   "final": [
+    0.9999320479998703,
+    6.79520001297823e-05
+   ]
+  },
+  {
+   "index": "2762",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.77,
+    0.23
+   ],
+   "baseline": [
+    0.5631030795453723,
+    0.43689692045462764
+   ],
+   "final": [
+    0.5596661665394284,
+    0.44033383346057164
+   ]
+  },
+  {
+   "index": "1075",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9507762196587515,
+    0.049223780341248614
+   ],
+   "final": [
+    0.9608121412385845,
+    0.039187858761415416
+   ]
+  },
+  {
+   "index": "8473",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.6926741205755791,
+    0.3073258794244209
+   ],
+   "final": [
+    0.7129180864093342,
+    0.2870819135906658
+   ]
+  },
+  {
+   "index": "4146",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.6015923134093176,
+    0.3984076865906823
+   ],
+   "final": [
+    0.7174887889362171,
+    0.28251121106378285
+   ]
+  },
+  {
+   "index": "3570",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.23549123363388044,
+    0.7645087663661195
+   ],
+   "final": [
+    0.34201693631882846,
+    0.6579830636811715
+   ]
+  },
+  {
+   "index": "3479",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.6760095954119095,
+    0.32399040458809036
+   ],
+   "final": [
+    0.7080133542412987,
+    0.29198664575870126
+   ]
+  },
+  {
+   "index": "6159",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9763630555955439,
+    0.023636944404456184
+   ],
+   "final": [
+    0.9857070821270679,
+    0.014292917872932158
+   ]
+  },
+  {
+   "index": "1483",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9998436276027292,
+    0.00015637239727073267
+   ],
+   "final": [
+    0.9999285363546568,
+    7.146364534320191e-05
+   ]
+  },
+  {
+   "index": "7537",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9507762196587515,
+    0.049223780341248614
+   ],
+   "final": [
+    0.9638341950921216,
+    0.03616580490787825
+   ]
+  },
+  {
+   "index": "3891",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8076242613176585,
+    0.19237573868234137
+   ],
+   "final": [
+    0.528750279157785,
+    0.47124972084221495
+   ]
+  },
+  {
+   "index": "3601",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.875838427559345,
+    0.12416157244065487
+   ],
+   "final": [
+    0.9022451531046053,
+    0.09775484689539465
+   ]
+  },
+  {
+   "index": "2904",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.5882985433061726,
+    0.4117014566938273
+   ],
+   "final": [
+    0.5784008955885942,
+    0.4215991044114058
+   ]
+  },
+  {
+   "index": "2345",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.75,
+    0.25
+   ],
+   "baseline": [
+    0.5396187909868541,
+    0.4603812090131459
+   ],
+   "final": [
+    0.5817769199877333,
+    0.4182230800122667
+   ]
+  },
+  {
+   "index": "198",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.48,
+    0.52
+   ],
+   "baseline": [
+    0.3306160553615798,
+    0.6693839446384202
+   ],
+   "final": [
+    0.34445115673564214,
+    0.6555488432643578
+   ]
+  },
+  {
+   "index": "2964",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.7865396783180119,
+    0.21346032168198817
+   ],
+   "final": [
+    0.7902843242030934,
+    0.20971567579690673
+   ]
+  },
+  {
+   "index": "5196",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.52,
+    0.48
+   ],
+   "baseline": [
+    0.3528434420466395,
+    0.6471565579533605
+   ],
+   "final": [
+    0.3523681627975849,
+    0.6476318372024151
+   ]
+  },
+  {
+   "index": "7955",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.17,
+    0.83
+   ],
+   "baseline": [
+    0.20379071205331276,
+    0.7962092879466872
+   ],
+   "final": [
+    0.09991543221812725,
+    0.9000845677818728
+   ]
+  },
+  {
+   "index": "5305",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.6926741205755791,
+    0.3073258794244209
+   ],
+   "final": [
+    0.7538281074902137,
+    0.24617189250978627
+   ]
+  },
+  {
+   "index": "3889",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.7662610997924658,
+    0.23373890020753413
+   ],
+   "final": [
+    0.7913371586417856,
+    0.20866284135821445
+   ]
+  },
+  {
+   "index": "2774",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.7865396783180119,
+    0.21346032168198817
+   ],
+   "final": [
+    0.7672953340499192,
+    0.23270466595008074
+   ]
+  },
+  {
+   "index": "6699",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.76,
+    0.24
+   ],
+   "baseline": [
+    0.5511573393850248,
+    0.44884266061497524
+   ],
+   "final": [
+    0.5497880098147729,
+    0.45021199018522706
+   ]
+  },
+  {
+   "index": "6802",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9507762196587515,
+    0.049223780341248614
+   ],
+   "final": [
+    0.957488752652236,
+    0.04251124734776405
+   ]
+  },
+  {
+   "index": "2325",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.900187753326301,
+    0.09981224667369899
+   ],
+   "final": [
+    0.911553193271426,
+    0.08844680672857395
+   ]
+  },
+  {
+   "index": "5097",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.6760095954119095,
+    0.32399040458809036
+   ],
+   "final": [
+    0.6520918713209848,
+    0.34790812867901527
+   ]
+  },
+  {
+   "index": "1529",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.2177078802285036,
+    0.7822921197714964
+   ],
+   "final": [
+    0.20775802846648944,
+    0.7922419715335105
+   ]
+  },
+  {
+   "index": "8965",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.27427978786116014,
+    0.7257202121388399
+   ],
+   "final": [
+    0.31925324623520457,
+    0.6807467537647954
+   ]
+  },
+  {
+   "index": "7997",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.32023819504005635,
+    0.6797618049599436
+   ],
+   "final": [
+    0.1789363446341145,
+    0.8210636553658854
+   ]
+  },
+  {
+   "index": "6941",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.42683943866772045,
+    0.5731605613322797
+   ],
+   "final": [
+    0.5810781692656762,
+    0.41892183073432376
+   ]
+  },
+  {
+   "index": "4223",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.29160538635772426,
+    0.7083946136422757
+   ],
+   "final": [
+    0.34071466584103327,
+    0.6592853341589667
+   ]
+  },
+  {
+   "index": "522",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9252319451579105,
+    0.07476805484208963
+   ],
+   "final": [
+    0.9443965773729217,
+    0.055603422627078215
+   ]
+  },
+  {
+   "index": "4356",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.27427978786116014,
+    0.7257202121388399
+   ],
+   "final": [
+    0.17492744412249933,
+    0.8250725558775007
+   ]
+  },
+  {
+   "index": "4523",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9252319451579105,
+    0.07476805484208963
+   ],
+   "final": [
+    0.9427119682677306,
+    0.05728803173226926
+   ]
+  },
+  {
+   "index": "2798",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9252319451579105,
+    0.07476805484208963
+   ],
+   "final": [
+    0.9463277327818517,
+    0.05367226721814827
+   ]
+  },
+  {
+   "index": "3374",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9507762196587515,
+    0.049223780341248614
+   ],
+   "final": [
+    0.9647740830168855,
+    0.03522591698311456
+   ]
+  },
+  {
+   "index": "6298",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.49716667191728453,
+    0.5028333280827155
+   ],
+   "final": [
+    0.5194926660540009,
+    0.48050733394599915
+   ]
+  },
+  {
+   "index": "6704",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.58,
+    0.42
+   ],
+   "baseline": [
+    0.39052832907876,
+    0.60947167092124
+   ],
+   "final": [
+    0.3792257442621973,
+    0.6207742557378026
+   ]
+  },
+  {
+   "index": "328",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.7467640983276659,
+    0.2532359016723342
+   ],
+   "final": [
+    0.7517293360609238,
+    0.24827066393907615
+   ]
+  },
+  {
+   "index": "3011",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.3,
+    0.7
+   ],
+   "baseline": [
+    0.2610226539844136,
+    0.7389773460155863
+   ],
+   "final": [
+    0.2610226539844136,
+    0.7389773460155863
+   ]
+  },
+  {
+   "index": "8371",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.5571309152308609,
+    0.44286908476913905
+   ],
+   "final": [
+    0.5571309152308609,
+    0.44286908476913905
+   ]
+  },
+  {
+   "index": "706",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.2385163255674978,
+    0.7614836744325022
+   ],
+   "final": [
+    0.2385163255674978,
+    0.7614836744325022
+   ]
+  },
+  {
+   "index": "664",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.5061452110144085,
+    0.4938547889855916
+   ],
+   "final": [
+    0.5061452110144085,
+    0.4938547889855916
+   ]
+  },
+  {
+   "index": "7617",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.15349395461170706,
+    0.846506045388293
+   ],
+   "final": [
+    0.15349395461170706,
+    0.846506045388293
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.49,
+    0.51
+   ],
+   "baseline": [
+    0.40331761203268723,
+    0.5966823879673127
+   ],
+   "final": [
+    0.40331761203268723,
+    0.5966823879673127
+   ]
+  },
+  {
+   "index": "2234",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.28,
+    0.72
+   ],
+   "baseline": [
+    0.2460370432712979,
+    0.7539629567287021
+   ],
+   "final": [
+    0.2460370432712979,
+    0.7539629567287021
+   ]
+  },
+  {
+   "index": "7094",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.16939251022730284,
+    0.8306074897726972
+   ],
+   "final": [
+    0.16939251022730284,
+    0.8306074897726972
+   ]
+  },
+  {
+   "index": "6886",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.21,
+    0.79
+   ],
+   "baseline": [
+    0.19280151823536187,
+    0.8071984817646382
+   ],
+   "final": [
+    0.19280151823536187,
+    0.8071984817646382
+   ]
+  },
+  {
+   "index": "6844",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.26849314598820206,
+    0.7315068540117979
+   ],
+   "final": [
+    0.26849314598820206,
+    0.7315068540117979
+   ]
+  },
+  {
+   "index": "8891",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.5748489610940551,
+    0.42515103890594486
+   ],
+   "final": [
+    0.5748489610940551,
+    0.42515103890594486
+   ]
+  },
+  {
+   "index": "2033",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.45,
+    0.55
+   ],
+   "baseline": [
+    0.3729796040254494,
+    0.6270203959745506
+   ],
+   "final": [
+    0.3729796040254494,
+    0.6270203959745506
+   ]
+  },
+  {
+   "index": "3550",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.6712224996173031,
+    0.328777500382697
+   ],
+   "final": [
+    0.6712224996173031,
+    0.328777500382697
+   ]
+  },
+  {
+   "index": "8163",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.14543799725892084,
+    0.8545620027410792
+   ],
+   "final": [
+    0.14543799725892084,
+    0.8545620027410792
+   ]
+  },
+  {
+   "index": "7463",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.49,
+    0.51
+   ],
+   "baseline": [
+    0.40331761203268723,
+    0.5966823879673127
+   ],
+   "final": [
+    0.40331761203268723,
+    0.5966823879673127
+   ]
+  },
+  {
+   "index": "119",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.12,
+    0.88
+   ],
+   "baseline": [
+    0.12074520001642818,
+    0.8792547999835718
+   ],
+   "final": [
+    0.12074520001642818,
+    0.8792547999835718
+   ]
+  },
+  {
+   "index": "8981",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.5061452110144085,
+    0.4938547889855916
+   ],
+   "final": [
+    0.5061452110144085,
+    0.4938547889855916
+   ]
+  },
+  {
+   "index": "6807",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.17724834956826524,
+    0.8227516504317347
+   ],
+   "final": [
+    0.17724834956826524,
+    0.8227516504317347
+   ]
+  },
+  {
+   "index": "8339",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.38052702119057075,
+    0.6194729788094293
+   ],
+   "final": [
+    0.38052702119057075,
+    0.6194729788094293
+   ]
+  },
+  {
+   "index": "7804",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.1373007322531211,
+    0.8626992677468789
+   ],
+   "final": [
+    0.1373007322531211,
+    0.8626992677468789
+   ]
+  },
+  {
+   "index": "549",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.6116468473756747,
+    0.38835315262432524
+   ],
+   "final": [
+    0.6116468473756747,
+    0.38835315262432524
+   ]
+  },
+  {
+   "index": "1089",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.7633428427295642,
+    0.2366571572704359
+   ],
+   "final": [
+    0.7633428427295642,
+    0.2366571572704359
+   ]
+  },
+  {
+   "index": "5135",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.8677769282605537,
+    0.13222307173944622
+   ],
+   "final": [
+    0.8677769282605537,
+    0.13222307173944622
+   ]
+  },
+  {
+   "index": "1474",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.7265492315782399,
+    0.2734507684217601
+   ],
+   "final": [
+    0.7265492315782399,
+    0.2734507684217601
+   ]
+  },
+  {
+   "index": "7421",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.54,
+    0.46
+   ],
+   "baseline": [
+    0.4419404083136017,
+    0.5580595916863983
+   ],
+   "final": [
+    0.4419404083136017,
+    0.5580595916863983
+   ]
+  },
+  {
+   "index": "8357",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.2908468276030578,
+    0.7091531723969422
+   ],
+   "final": [
+    0.2908468276030578,
+    0.7091531723969422
+   ]
+  },
+  {
+   "index": "5559",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.23097305519404124,
+    0.7690269448059589
+   ],
+   "final": [
+    0.23097305519404124,
+    0.7690269448059589
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.16939251022730284,
+    0.8306074897726972
+   ],
+   "final": [
+    0.16939251022730284,
+    0.8306074897726972
+   ]
+  },
+  {
+   "index": "171",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.54,
+    0.46
+   ],
+   "baseline": [
+    0.4419404083136017,
+    0.5580595916863983
+   ],
+   "final": [
+    0.4419404083136017,
+    0.5580595916863983
+   ]
+  },
+  {
+   "index": "2950",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.38052702119057075,
+    0.6194729788094293
+   ],
+   "final": [
+    0.38052702119057075,
+    0.6194729788094293
+   ]
+  },
+  {
+   "index": "5484",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.8341495472158579,
+    0.16585045278414218
+   ],
+   "final": [
+    0.8341495472158579,
+    0.16585045278414218
+   ]
+  },
+  {
+   "index": "6871",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.4897493292179692,
+    0.5102506707820308
+   ],
+   "final": [
+    0.4897493292179692,
+    0.5102506707820308
+   ]
+  },
+  {
+   "index": "5591",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.77,
+    0.23
+   ],
+   "baseline": [
+    0.640675364616875,
+    0.35932463538312487
+   ],
+   "final": [
+    0.640675364616875,
+    0.35932463538312487
+   ]
+  },
+  {
+   "index": "6054",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.79,
+    0.21
+   ],
+   "baseline": [
+    0.6608515028403525,
+    0.3391484971596475
+   ],
+   "final": [
+    0.6608515028403525,
+    0.3391484971596475
+   ]
+  },
+  {
+   "index": "1651",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.42,
+    0.58
+   ],
+   "baseline": [
+    0.3504537766188231,
+    0.6495462233811768
+   ],
+   "final": [
+    0.3504537766188231,
+    0.6495462233811768
+   ]
+  },
+  {
+   "index": "3621",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.32,
+    0.68
+   ],
+   "baseline": [
+    0.27595231627218886,
+    0.7240476837278111
+   ],
+   "final": [
+    0.27595231627218886,
+    0.7240476837278111
+   ]
+  },
+  {
+   "index": "5295",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.38052702119057075,
+    0.6194729788094293
+   ],
+   "final": [
+    0.38052702119057075,
+    0.6194729788094293
+   ]
+  },
+  {
+   "index": "826",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.4897493292179692,
+    0.5102506707820308
+   ],
+   "final": [
+    0.4897493292179692,
+    0.5102506707820308
+   ]
+  },
+  {
+   "index": "3572",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.5228181986401835,
+    0.4771818013598165
+   ],
+   "final": [
+    0.5228181986401835,
+    0.4771818013598165
+   ]
+  },
+  {
+   "index": "3270",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.7384565640735766,
+    0.2615434359264235
+   ],
+   "final": [
+    0.7384565640735766,
+    0.2615434359264235
+   ]
+  },
+  {
+   "index": "1824",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.29,
+    0.71
+   ],
+   "baseline": [
+    0.2535382001511477,
+    0.7464617998488522
+   ],
+   "final": [
+    0.2535382001511477,
+    0.7464617998488522
+   ]
+  },
+  {
+   "index": "4855",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.6022597293283606,
+    0.39774027067163936
+   ],
+   "final": [
+    0.6022597293283606,
+    0.39774027067163936
+   ]
+  },
+  {
+   "index": "7202",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.17724834956826524,
+    0.8227516504317347
+   ],
+   "final": [
+    0.17724834956826524,
+    0.8227516504317347
+   ]
+  },
+  {
+   "index": "5860",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.37,
+    0.63
+   ],
+   "baseline": [
+    0.3131652877010396,
+    0.6868347122989604
+   ],
+   "final": [
+    0.3131652877010396,
+    0.6868347122989604
+   ]
+  },
+  {
+   "index": "2346",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.44,
+    0.56
+   ],
+   "baseline": [
+    0.3654530881531882,
+    0.6345469118468119
+   ],
+   "final": [
+    0.3654530881531882,
+    0.6345469118468119
+   ]
+  },
+  {
+   "index": "2108",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.23,
+    0.77
+   ],
+   "baseline": [
+    0.20817555719293143,
+    0.7918244428070685
+   ],
+   "final": [
+    0.20817555719293143,
+    0.7918244428070685
+   ]
+  },
+  {
+   "index": "8896",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.52,
+    0.48
+   ],
+   "baseline": [
+    0.4263805505118136,
+    0.5736194494881864
+   ],
+   "final": [
+    0.4263805505118136,
+    0.5736194494881864
+   ]
+  },
+  {
+   "index": "7172",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.2385163255674978,
+    0.7614836744325022
+   ],
+   "final": [
+    0.2385163255674978,
+    0.7614836744325022
+   ]
+  },
+  {
+   "index": "8405",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.027062445930620526,
+    0.9729375540693794
+   ],
+   "final": [
+    0.027062445930620526,
+    0.9729375540693794
+   ]
+  },
+  {
+   "index": "88",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.32060787766103804,
+    0.6793921223389621
+   ],
+   "final": [
+    0.32060787766103804,
+    0.6793921223389621
+   ]
+  },
+  {
+   "index": "1398",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.5838681448839335,
+    0.4161318551160665
+   ],
+   "final": [
+    0.5838681448839335,
+    0.4161318551160665
+   ]
+  },
+  {
+   "index": "6304",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.7265492315782399,
+    0.2734507684217601
+   ],
+   "final": [
+    0.7265492315782399,
+    0.2734507684217601
+   ]
+  },
+  {
+   "index": "5875",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.23097305519404124,
+    0.7690269448059589
+   ],
+   "final": [
+    0.23097305519404124,
+    0.7690269448059589
+   ]
+  },
+  {
+   "index": "3811",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8864365276036433,
+    0.11356347239635665
+   ],
+   "final": [
+    0.8864365276036433,
+    0.11356347239635665
+   ]
+  },
+  {
+   "index": "1377",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.34297653121794713,
+    0.657023468782053
+   ],
+   "final": [
+    0.34297653121794713,
+    0.657023468782053
+   ]
+  },
+  {
+   "index": "2214",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.75,
+    0.25
+   ],
+   "baseline": [
+    0.6211723479931837,
+    0.3788276520068163
+   ],
+   "final": [
+    0.6211723479931837,
+    0.3788276520068163
+   ]
+  },
+  {
+   "index": "5727",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.5838681448839335,
+    0.4161318551160665
+   ],
+   "final": [
+    0.5838681448839335,
+    0.4161318551160665
+   ]
+  },
+  {
+   "index": "2060",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.7384565640735766,
+    0.2615434359264235
+   ],
+   "final": [
+    0.7384565640735766,
+    0.2615434359264235
+   ]
+  },
+  {
+   "index": "185",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8187217191059445,
+    0.18127828089405545
+   ],
+   "final": [
+    0.8187217191059445,
+    0.18127828089405545
+   ]
+  },
+  {
+   "index": "2993",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8864365276036433,
+    0.11356347239635665
+   ],
+   "final": [
+    0.8864365276036433,
+    0.11356347239635665
+   ]
+  },
+  {
+   "index": "5603",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.49,
+    0.51
+   ],
+   "baseline": [
+    0.40331761203268723,
+    0.5966823879673127
+   ],
+   "final": [
+    0.40331761203268723,
+    0.5966823879673127
+   ]
+  },
+  {
+   "index": "4660",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.714955415751956,
+    0.28504458424804413
+   ],
+   "final": [
+    0.714955415751956,
+    0.28504458424804413
+   ]
+  },
+  {
+   "index": "8040",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8504388571467113,
+    0.14956114285328864
+   ],
+   "final": [
+    0.8504388571467113,
+    0.14956114285328864
+   ]
+  },
+  {
+   "index": "56",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.7764022783445697,
+    0.22359772165543043
+   ],
+   "final": [
+    0.7764022783445697,
+    0.22359772165543043
+   ]
+  },
+  {
+   "index": "4059",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.8341495472158579,
+    0.16585045278414218
+   ],
+   "final": [
+    0.8341495472158579,
+    0.16585045278414218
+   ]
+  },
+  {
+   "index": "9105",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8504388571467113,
+    0.14956114285328864
+   ],
+   "final": [
+    0.8504388571467113,
+    0.14956114285328864
+   ]
+  },
+  {
+   "index": "1150",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.71,
+    0.29
+   ],
+   "baseline": [
+    0.5838681448839335,
+    0.4161318551160665
+   ],
+   "final": [
+    0.5838681448839335,
+    0.4161318551160665
+   ]
+  },
+  {
+   "index": "1223",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.5571309152308609,
+    0.44286908476913905
+   ],
+   "final": [
+    0.5571309152308609,
+    0.44286908476913905
+   ]
+  },
+  {
+   "index": "3673",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9068483721300715,
+    0.09315162786992835
+   ],
+   "final": [
+    0.9068483721300715,
+    0.09315162786992835
+   ]
+  },
+  {
+   "index": "4911",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.8,
+    0.2
+   ],
+   "baseline": [
+    0.6712224996173031,
+    0.328777500382697
+   ],
+   "final": [
+    0.6712224996173031,
+    0.328777500382697
+   ]
+  },
+  {
+   "index": "8880",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.95,
+    0.05
+   ],
+   "baseline": [
+    0.8677769282605537,
+    0.13222307173944622
+   ],
+   "final": [
+    0.8677769282605537,
+    0.13222307173944622
+   ]
+  },
+  {
+   "index": "2142",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.298287060095791,
+    0.701712939904209
+   ],
+   "final": [
+    0.298287060095791,
+    0.701712939904209
+   ]
+  },
+  {
+   "index": "9272",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.16939251022730284,
+    0.8306074897726972
+   ],
+   "final": [
+    0.16939251022730284,
+    0.8306074897726972
+   ]
+  },
+  {
+   "index": "8728",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.7036480231978163,
+    0.2963519768021837
+   ],
+   "final": [
+    0.7036480231978163,
+    0.2963519768021837
+   ]
+  },
+  {
+   "index": "8392",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    1.0,
+    0.0
+   ],
+   "baseline": [
+    0.9985096275314631,
+    0.0014903724685369165
+   ],
+   "final": [
+    0.9985096275314631,
+    0.0014903724685369165
+   ]
+  },
+  {
+   "index": "7120",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.55,
+    0.45
+   ],
+   "baseline": [
+    0.44978365597057307,
+    0.5502163440294269
+   ],
+   "final": [
+    0.44978365597057307,
+    0.5502163440294269
+   ]
+  },
+  {
+   "index": "6532",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9297857764893779,
+    0.0702142235106222
+   ],
+   "final": [
+    0.9297857764893779,
+    0.0702142235106222
+   ]
+  },
+  {
+   "index": "612",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9068483721300715,
+    0.09315162786992835
+   ],
+   "final": [
+    0.9068483721300715,
+    0.09315162786992835
+   ]
+  },
+  {
+   "index": "2616",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9068483721300715,
+    0.09315162786992835
+   ],
+   "final": [
+    0.9068483721300715,
+    0.09315162786992835
+   ]
+  },
+  {
+   "index": "2956",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.7384565640735766,
+    0.2615434359264235
+   ],
+   "final": [
+    0.7384565640735766,
+    0.2615434359264235
+   ]
+  },
+  {
+   "index": "1101",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8864365276036433,
+    0.11356347239635665
+   ],
+   "final": [
+    0.8864365276036433,
+    0.11356347239635665
+   ]
+  },
+  {
+   "index": "2915",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.2,
+    0.8
+   ],
+   "baseline": [
+    0.18504963688996043,
+    0.8149503631100397
+   ],
+   "final": [
+    0.18504963688996043,
+    0.8149503631100397
+   ]
+  },
+  {
+   "index": "2672",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.7,
+    0.3
+   ],
+   "baseline": [
+    0.5748489610940551,
+    0.42515103890594486
+   ],
+   "final": [
+    0.5748489610940551,
+    0.42515103890594486
+   ]
+  },
+  {
+   "index": "762",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.7265492315782399,
+    0.2734507684217601
+   ],
+   "final": [
+    0.7265492315782399,
+    0.2734507684217601
+   ]
+  },
+  {
+   "index": "2487",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9068483721300715,
+    0.09315162786992835
+   ],
+   "final": [
+    0.9068483721300715,
+    0.09315162786992835
+   ]
+  },
+  {
+   "index": "3295",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.7633428427295642,
+    0.2366571572704359
+   ],
+   "final": [
+    0.7633428427295642,
+    0.2366571572704359
+   ]
+  },
+  {
+   "index": "2054",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.8040193926198528,
+    0.19598060738014728
+   ],
+   "final": [
+    0.8040193926198528,
+    0.19598060738014728
+   ]
+  },
+  {
+   "index": "1665",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.6926034707516608,
+    0.3073965292483391
+   ],
+   "final": [
+    0.6926034707516608,
+    0.3073965292483391
+   ]
+  },
+  {
+   "index": "7567",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.94,
+    0.06
+   ],
+   "baseline": [
+    0.8504388571467113,
+    0.14956114285328864
+   ],
+   "final": [
+    0.8504388571467113,
+    0.14956114285328864
+   ]
+  },
+  {
+   "index": "625",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.6116468473756747,
+    0.38835315262432524
+   ],
+   "final": [
+    0.6116468473756747,
+    0.38835315262432524
+   ]
+  },
+  {
+   "index": "7792",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.7507088292091008,
+    0.24929117079089932
+   ],
+   "final": [
+    0.7507088292091008,
+    0.24929117079089932
+   ]
+  },
+  {
+   "index": "9299",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.26,
+    0.74
+   ],
+   "baseline": [
+    0.23097305519404124,
+    0.7690269448059589
+   ],
+   "final": [
+    0.23097305519404124,
+    0.7690269448059589
+   ]
+  },
+  {
+   "index": "2699",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.8864365276036433,
+    0.11356347239635665
+   ],
+   "final": [
+    0.8864365276036433,
+    0.11356347239635665
+   ]
+  },
+  {
+   "index": "4395",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.714955415751956,
+    0.28504458424804413
+   ],
+   "final": [
+    0.714955415751956,
+    0.28504458424804413
+   ]
+  },
+  {
+   "index": "4079",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.09502695099874535,
+    0.9049730490012545
+   ],
+   "final": [
+    0.09502695099874535,
+    0.9049730490012545
+   ]
+  },
+  {
+   "index": "899",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.77,
+    0.23
+   ],
+   "baseline": [
+    0.640675364616875,
+    0.35932463538312487
+   ],
+   "final": [
+    0.640675364616875,
+    0.35932463538312487
+   ]
+  },
+  {
+   "index": "6971",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.64,
+    0.36
+   ],
+   "baseline": [
+    0.5228181986401835,
+    0.4771818013598165
+   ],
+   "final": [
+    0.5228181986401835,
+    0.4771818013598165
+   ]
+  },
+  {
+   "index": "5049",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.52,
+    0.48
+   ],
+   "baseline": [
+    0.4263805505118136,
+    0.5736194494881864
+   ],
+   "final": [
+    0.4263805505118136,
+    0.5736194494881864
+   ]
+  },
+  {
+   "index": "2565",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.9,
+    0.1
+   ],
+   "baseline": [
+    0.7899396895066194,
+    0.21006031049338056
+   ],
+   "final": [
+    0.7899396895066194,
+    0.21006031049338056
+   ]
+  },
+  {
+   "index": "3603",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.53,
+    0.47
+   ],
+   "baseline": [
+    0.4341402831246361,
+    0.565859716875364
+   ],
+   "final": [
+    0.4341402831246361,
+    0.565859716875364
+   ]
+  },
+  {
+   "index": "3792",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.20929409536927535,
+    0.7907059046307247
+   ],
+   "final": [
+    0.20929409536927535,
+    0.7907059046307247
+   ]
+  },
+  {
+   "index": "8360",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.16968184930549549,
+    0.8303181506945045
+   ],
+   "final": [
+    0.16968184930549549,
+    0.8303181506945045
+   ]
+  },
+  {
+   "index": "1140",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.32,
+    0.68
+   ],
+   "baseline": [
+    0.2305662271121087,
+    0.7694337728878914
+   ],
+   "final": [
+    0.2305662271121087,
+    0.7694337728878914
+   ]
+  },
+  {
+   "index": "1916",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.5,
+    0.5
+   ],
+   "baseline": [
+    0.3066643619135076,
+    0.6933356380864925
+   ],
+   "final": [
+    0.3066643619135076,
+    0.6933356380864925
+   ]
+  },
+  {
+   "index": "6200",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.35,
+    0.65
+   ],
+   "baseline": [
+    0.24085779513383862,
+    0.7591422048661615
+   ],
+   "final": [
+    0.24085779513383862,
+    0.7591422048661615
+   ]
+  },
+  {
+   "index": "8132",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.26398754839609906,
+    0.7360124516039009
+   ],
+   "final": [
+    0.26398754839609906,
+    0.7360124516039009
+   ]
+  },
+  {
+   "index": "4916",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.6891500255291254,
+    0.3108499744708746
+   ],
+   "final": [
+    0.6891500255291254,
+    0.3108499744708746
+   ]
+  },
+  {
+   "index": "5201",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.62,
+    0.38
+   ],
+   "baseline": [
+    0.38503024332694347,
+    0.6149697566730565
+   ],
+   "final": [
+    0.38503024332694347,
+    0.6149697566730565
+   ]
+  },
+  {
+   "index": "7917",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.37,
+    0.63
+   ],
+   "baseline": [
+    0.2481677141277728,
+    0.7518322858722272
+   ],
+   "final": [
+    0.2481677141277728,
+    0.7518322858722272
+   ]
+  },
+  {
+   "index": "1927",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.20929409536927535,
+    0.7907059046307247
+   ],
+   "final": [
+    0.20929409536927535,
+    0.7907059046307247
+   ]
+  },
+  {
+   "index": "6117",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.83,
+    0.17
+   ],
+   "baseline": [
+    0.6342042802667691,
+    0.36579571973323083
+   ],
+   "final": [
+    0.6342042802667691,
+    0.36579571973323083
+   ]
+  },
+  {
+   "index": "9297",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.24,
+    0.76
+   ],
+   "baseline": [
+    0.20653203803612205,
+    0.7934679619638779
+   ],
+   "final": [
+    0.20653203803612205,
+    0.7934679619638779
+   ]
+  },
+  {
+   "index": "4330",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.2273030710224382,
+    0.7726969289775618
+   ],
+   "final": [
+    0.2273030710224382,
+    0.7726969289775618
+   ]
+  },
+  {
+   "index": "1805",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.7505453810354933,
+    0.24945461896450666
+   ],
+   "final": [
+    0.7505453810354933,
+    0.24945461896450666
+   ]
+  },
+  {
+   "index": "2063",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.39,
+    0.61
+   ],
+   "baseline": [
+    0.2558678071724372,
+    0.7441321928275627
+   ],
+   "final": [
+    0.2558678071724372,
+    0.7441321928275627
+   ]
+  },
+  {
+   "index": "4423",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.4911242257817167,
+    0.5088757742182833
+   ],
+   "final": [
+    0.4911242257817167,
+    0.5088757742182833
+   ]
+  },
+  {
+   "index": "3105",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.43,
+    0.57
+   ],
+   "baseline": [
+    0.27255924782453717,
+    0.7274407521754629
+   ],
+   "final": [
+    0.27255924782453717,
+    0.7274407521754629
+   ]
+  },
+  {
+   "index": "8629",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.18427093918133738,
+    0.8157290608186626
+   ],
+   "final": [
+    0.18427093918133738,
+    0.8157290608186626
+   ]
+  },
+  {
+   "index": "9291",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.39,
+    0.61
+   ],
+   "baseline": [
+    0.2558678071724372,
+    0.7441321928275627
+   ],
+   "final": [
+    0.2558678071724372,
+    0.7441321928275627
+   ]
+  },
+  {
+   "index": "3001",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.60095724003551,
+    0.3990427599644899
+   ],
+   "final": [
+    0.60095724003551,
+    0.3990427599644899
+   ]
+  },
+  {
+   "index": "3759",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.46,
+    0.54
+   ],
+   "baseline": [
+    0.2863427598626001,
+    0.7136572401373998
+   ],
+   "final": [
+    0.2863427598626001,
+    0.7136572401373998
+   ]
+  },
+  {
+   "index": "5735",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.2273030710224382,
+    0.7726969289775618
+   ],
+   "final": [
+    0.2273030710224382,
+    0.7726969289775618
+   ]
+  },
+  {
+   "index": "4063",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.33,
+    0.67
+   ],
+   "baseline": [
+    0.2339111247630854,
+    0.7660888752369146
+   ],
+   "final": [
+    0.2339111247630854,
+    0.7660888752369146
+   ]
+  },
+  {
+   "index": "4570",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.6701327428365057,
+    0.3298672571634943
+   ],
+   "final": [
+    0.6701327428365057,
+    0.3298672571634943
+   ]
+  },
+  {
+   "index": "7542",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.17,
+    0.83
+   ],
+   "baseline": [
+    0.1888462292461108,
+    0.8111537707538893
+   ],
+   "final": [
+    0.1888462292461108,
+    0.8111537707538893
+   ]
+  },
+  {
+   "index": "6845",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.18653415760764047,
+    0.8134658423923595
+   ],
+   "final": [
+    0.18653415760764047,
+    0.8134658423923595
+   ]
+  },
+  {
+   "index": "6448",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.19120864979678792,
+    0.8087913502032121
+   ],
+   "final": [
+    0.19120864979678792,
+    0.8087913502032121
+   ]
+  },
+  {
+   "index": "3288",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.18427093918133738,
+    0.8157290608186626
+   ],
+   "final": [
+    0.18427093918133738,
+    0.8157290608186626
+   ]
+  },
+  {
+   "index": "4865",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9154811813725952,
+    0.08451881862740486
+   ],
+   "final": [
+    0.9154811813725952,
+    0.08451881862740486
+   ]
+  },
+  {
+   "index": "3281",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.28,
+    0.72
+   ],
+   "baseline": [
+    0.21797704921616184,
+    0.7820229507838381
+   ],
+   "final": [
+    0.21797704921616184,
+    0.7820229507838381
+   ]
+  },
+  {
+   "index": "7011",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.21501441542554223,
+    0.7849855845744578
+   ],
+   "final": [
+    0.21501441542554223,
+    0.7849855845744578
+   ]
+  },
+  {
+   "index": "338",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.3486953367748676,
+    0.6513046632251324
+   ],
+   "final": [
+    0.3486953367748676,
+    0.6513046632251324
+   ]
+  },
+  {
+   "index": "1636",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.36977038487747105,
+    0.630229615122529
+   ],
+   "final": [
+    0.36977038487747105,
+    0.630229615122529
+   ]
+  },
+  {
+   "index": "4228",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.55,
+    0.45
+   ],
+   "baseline": [
+    0.3357378446056911,
+    0.6642621553943089
+   ],
+   "final": [
+    0.3357378446056911,
+    0.6642621553943089
+   ]
+  },
+  {
+   "index": "6780",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.6701327428365057,
+    0.3298672571634943
+   ],
+   "final": [
+    0.6701327428365057,
+    0.3298672571634943
+   ]
+  },
+  {
+   "index": "6329",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8182847058716238,
+    0.18171529412837623
+   ],
+   "final": [
+    0.8182847058716238,
+    0.18171529412837623
+   ]
+  },
+  {
+   "index": "5125",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.2273030710224382,
+    0.7726969289775618
+   ],
+   "final": [
+    0.2273030710224382,
+    0.7726969289775618
+   ]
+  },
+  {
+   "index": "7939",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.16,
+    0.84
+   ],
+   "baseline": [
+    0.18653415760764047,
+    0.8134658423923595
+   ],
+   "final": [
+    0.18653415760764047,
+    0.8134658423923595
+   ]
+  },
+  {
+   "index": "2723",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9154811813725952,
+    0.08451881862740486
+   ],
+   "final": [
+    0.9154811813725952,
+    0.08451881862740486
+   ]
+  },
+  {
+   "index": "5312",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.36977038487747105,
+    0.630229615122529
+   ],
+   "final": [
+    0.36977038487747105,
+    0.630229615122529
+   ]
+  },
+  {
+   "index": "4284",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.21501441542554223,
+    0.7849855845744578
+   ],
+   "final": [
+    0.21501441542554223,
+    0.7849855845744578
+   ]
+  },
+  {
+   "index": "563",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.4,
+    0.6
+   ],
+   "baseline": [
+    0.25987327245298925,
+    0.7401267275470108
+   ],
+   "final": [
+    0.25987327245298925,
+    0.7401267275470108
+   ]
+  },
+  {
+   "index": "1451",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.33,
+    0.67
+   ],
+   "baseline": [
+    0.2339111247630854,
+    0.7660888752369146
+   ],
+   "final": [
+    0.2339111247630854,
+    0.7660888752369146
+   ]
+  },
+  {
+   "index": "5932",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.2373406443325865,
+    0.7626593556674135
+   ],
+   "final": [
+    0.2373406443325865,
+    0.7626593556674135
+   ]
+  },
+  {
+   "index": "7479",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.22,
+    0.78
+   ],
+   "baseline": [
+    0.2011938540058254,
+    0.7988061459941747
+   ],
+   "final": [
+    0.2011938540058254,
+    0.7988061459941747
+   ]
+  },
+  {
+   "index": "7181",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.49,
+    0.51
+   ],
+   "baseline": [
+    0.30135881135788256,
+    0.6986411886421174
+   ],
+   "final": [
+    0.30135881135788256,
+    0.6986411886421174
+   ]
+  },
+  {
+   "index": "9213",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.17164055793175073,
+    0.8283594420682493
+   ],
+   "final": [
+    0.17164055793175073,
+    0.8283594420682493
+   ]
+  },
+  {
+   "index": "6593",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.32,
+    0.68
+   ],
+   "baseline": [
+    0.2305662271121087,
+    0.7694337728878914
+   ],
+   "final": [
+    0.2305662271121087,
+    0.7694337728878914
+   ]
+  },
+  {
+   "index": "367",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.2519672096960085,
+    0.7480327903039915
+   ],
+   "final": [
+    0.2519672096960085,
+    0.7480327903039915
+   ]
+  },
+  {
+   "index": "7037",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.33,
+    0.67
+   ],
+   "baseline": [
+    0.2339111247630854,
+    0.7660888752369146
+   ],
+   "final": [
+    0.2339111247630854,
+    0.7660888752369146
+   ]
+  },
+  {
+   "index": "5488",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.6518231568865329,
+    0.3481768431134672
+   ],
+   "final": [
+    0.6518231568865329,
+    0.3481768431134672
+   ]
+  },
+  {
+   "index": "1080",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.16968184930549549,
+    0.8303181506945045
+   ],
+   "final": [
+    0.16968184930549549,
+    0.8303181506945045
+   ]
+  },
+  {
+   "index": "3208",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.29,
+    0.71
+   ],
+   "baseline": [
+    0.22101106832678447,
+    0.7789889316732156
+   ],
+   "final": [
+    0.22101106832678447,
+    0.7789889316732156
+   ]
+  },
+  {
+   "index": "9211",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.5030705469646067,
+    0.4969294530353933
+   ],
+   "final": [
+    0.5030705469646067,
+    0.4969294530353933
+   ]
+  },
+  {
+   "index": "2686",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.19,
+    0.81
+   ],
+   "baseline": [
+    0.19362297378731014,
+    0.8063770262126898
+   ],
+   "final": [
+    0.19362297378731014,
+    0.8063770262126898
+   ]
+  },
+  {
+   "index": "7988",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.3,
+    0.7
+   ],
+   "baseline": [
+    0.22411889860673226,
+    0.7758811013932677
+   ],
+   "final": [
+    0.22411889860673226,
+    0.7758811013932677
+   ]
+  },
+  {
+   "index": "7999",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.18427093918133738,
+    0.8157290608186626
+   ],
+   "final": [
+    0.18427093918133738,
+    0.8157290608186626
+   ]
+  },
+  {
+   "index": "8834",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.18427093918133738,
+    0.8157290608186626
+   ],
+   "final": [
+    0.18427093918133738,
+    0.8157290608186626
+   ]
+  },
+  {
+   "index": "5418",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.3486953367748676,
+    0.6513046632251324
+   ],
+   "final": [
+    0.3486953367748676,
+    0.6513046632251324
+   ]
+  },
+  {
+   "index": "1595",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.7505453810354933,
+    0.24945461896450666
+   ],
+   "final": [
+    0.7505453810354933,
+    0.24945461896450666
+   ]
+  },
+  {
+   "index": "9013",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.8420891165609571,
+    0.1579108834390428
+   ],
+   "final": [
+    0.8420891165609571,
+    0.1579108834390428
+   ]
+  },
+  {
+   "index": "2671",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.44,
+    0.56
+   ],
+   "baseline": [
+    0.27702553292654425,
+    0.7229744670734557
+   ],
+   "final": [
+    0.27702553292654425,
+    0.7229744670734557
+   ]
+  },
+  {
+   "index": "2878",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.5,
+    0.5
+   ],
+   "baseline": [
+    0.3066643619135076,
+    0.6933356380864925
+   ],
+   "final": [
+    0.3066643619135076,
+    0.6933356380864925
+   ]
+  },
+  {
+   "index": "7106",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8182847058716238,
+    0.18171529412837623
+   ],
+   "final": [
+    0.8182847058716238,
+    0.18171529412837623
+   ]
+  },
+  {
+   "index": "8216",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.437665084369524,
+    0.562334915630476
+   ],
+   "final": [
+    0.437665084369524,
+    0.562334915630476
+   ]
+  },
+  {
+   "index": "1176",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.6518231568865329,
+    0.3481768431134672
+   ],
+   "final": [
+    0.6518231568865329,
+    0.3481768431134672
+   ]
+  },
+  {
+   "index": "2946",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.65,
+    0.35
+   ],
+   "baseline": [
+    0.4099635237048045,
+    0.5900364762951955
+   ],
+   "final": [
+    0.4099635237048045,
+    0.5900364762951955
+   ]
+  },
+  {
+   "index": "222",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.68,
+    0.32
+   ],
+   "baseline": [
+    0.437665084369524,
+    0.562334915630476
+   ],
+   "final": [
+    0.437665084369524,
+    0.562334915630476
+   ]
+  },
+  {
+   "index": "2691",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9630372699262288,
+    0.03696273007377122
+   ],
+   "final": [
+    0.9630372699262288,
+    0.03696273007377122
+   ]
+  },
+  {
+   "index": "5062",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.16044815074289454,
+    0.8395518492571054
+   ],
+   "final": [
+    0.16044815074289454,
+    0.8395518492571054
+   ]
+  },
+  {
+   "index": "3287",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.18,
+    0.82
+   ],
+   "baseline": [
+    0.19120864979678792,
+    0.8087913502032121
+   ],
+   "final": [
+    0.19120864979678792,
+    0.8087913502032121
+   ]
+  },
+  {
+   "index": "6254",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.6172562408492216,
+    0.3827437591507784
+   ],
+   "final": [
+    0.6172562408492216,
+    0.3827437591507784
+   ]
+  },
+  {
+   "index": "2752",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9154811813725952,
+    0.08451881862740486
+   ],
+   "final": [
+    0.9154811813725952,
+    0.08451881862740486
+   ]
+  },
+  {
+   "index": "280",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.7293532754387246,
+    0.2706467245612755
+   ],
+   "final": [
+    0.7293532754387246,
+    0.2706467245612755
+   ]
+  },
+  {
+   "index": "2139",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8182847058716238,
+    0.18171529412837623
+   ],
+   "final": [
+    0.8182847058716238,
+    0.18171529412837623
+   ]
+  },
+  {
+   "index": "1337",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.66,
+    0.34
+   ],
+   "baseline": [
+    0.41887086193185336,
+    0.5811291380681467
+   ],
+   "final": [
+    0.41887086193185336,
+    0.5811291380681467
+   ]
+  },
+  {
+   "index": "2446",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9842941018064472,
+    0.01570589819355287
+   ],
+   "final": [
+    0.9842941018064472,
+    0.01570589819355287
+   ]
+  },
+  {
+   "index": "2808",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.85,
+    0.15
+   ],
+   "baseline": [
+    0.6701327428365057,
+    0.3298672571634943
+   ],
+   "final": [
+    0.6701327428365057,
+    0.3298672571634943
+   ]
+  },
+  {
+   "index": "2173",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.84,
+    0.16
+   ],
+   "baseline": [
+    0.6518231568865329,
+    0.3481768431134672
+   ],
+   "final": [
+    0.6518231568865329,
+    0.3481768431134672
+   ]
+  },
+  {
+   "index": "1136",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.82,
+    0.18
+   ],
+   "baseline": [
+    0.6172562408492216,
+    0.3827437591507784
+   ],
+   "final": [
+    0.6172562408492216,
+    0.3827437591507784
+   ]
+  },
+  {
+   "index": "5385",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.7088878514543525,
+    0.29111214854564754
+   ],
+   "final": [
+    0.7088878514543525,
+    0.29111214854564754
+   ]
+  },
+  {
+   "index": "5573",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.7088878514543525,
+    0.29111214854564754
+   ],
+   "final": [
+    0.7088878514543525,
+    0.29111214854564754
+   ]
+  },
+  {
+   "index": "3352",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.7088878514543525,
+    0.29111214854564754
+   ],
+   "final": [
+    0.7088878514543525,
+    0.29111214854564754
+   ]
+  },
+  {
+   "index": "4153",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9842941018064472,
+    0.01570589819355287
+   ],
+   "final": [
+    0.9842941018064472,
+    0.01570589819355287
+   ]
+  },
+  {
+   "index": "5445",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9630372699262288,
+    0.03696273007377122
+   ],
+   "final": [
+    0.9630372699262288,
+    0.03696273007377122
+   ]
+  },
+  {
+   "index": "5725",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.6891500255291254,
+    0.3108499744708746
+   ],
+   "final": [
+    0.6891500255291254,
+    0.3108499744708746
+   ]
+  },
+  {
+   "index": "1128",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.6891500255291254,
+    0.3108499744708746
+   ],
+   "final": [
+    0.6891500255291254,
+    0.3108499744708746
+   ]
+  },
+  {
+   "index": "6106",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.92,
+    0.08
+   ],
+   "baseline": [
+    0.8182847058716238,
+    0.18171529412837623
+   ],
+   "final": [
+    0.8182847058716238,
+    0.18171529412837623
+   ]
+  },
+  {
+   "index": "1327",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.96,
+    0.04
+   ],
+   "baseline": [
+    0.9154811813725952,
+    0.08451881862740486
+   ],
+   "final": [
+    0.9154811813725952,
+    0.08451881862740486
+   ]
+  },
+  {
+   "index": "785",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.74,
+    0.26
+   ],
+   "baseline": [
+    0.5030705469646067,
+    0.4969294530353933
+   ],
+   "final": [
+    0.5030705469646067,
+    0.4969294530353933
+   ]
+  },
+  {
+   "index": "915",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.89,
+    0.11
+   ],
+   "baseline": [
+    0.7505453810354933,
+    0.24945461896450666
+   ],
+   "final": [
+    0.7505453810354933,
+    0.24945461896450666
+   ]
+  },
+  {
+   "index": "5624",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.60095724003551,
+    0.3990427599644899
+   ],
+   "final": [
+    0.60095724003551,
+    0.3990427599644899
+   ]
+  },
+  {
+   "index": "930",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.55,
+    0.45
+   ],
+   "baseline": [
+    0.3357378446056911,
+    0.6642621553943089
+   ],
+   "final": [
+    0.3357378446056911,
+    0.6642621553943089
+   ]
+  },
+  {
+   "index": "1892",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.3,
+    0.7
+   ],
+   "baseline": [
+    0.22411889860673226,
+    0.7758811013932677
+   ],
+   "final": [
+    0.22411889860673226,
+    0.7758811013932677
+   ]
+  },
+  {
+   "index": "7165",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.39,
+    0.61
+   ],
+   "baseline": [
+    0.2558678071724372,
+    0.7441321928275627
+   ],
+   "final": [
+    0.2558678071724372,
+    0.7441321928275627
+   ]
+  },
+  {
+   "index": "7349",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.21501441542554223,
+    0.7849855845744578
+   ],
+   "final": [
+    0.21501441542554223,
+    0.7849855845744578
+   ]
+  },
+  {
+   "index": "2421",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.26398754839609906,
+    0.7360124516039009
+   ],
+   "final": [
+    0.26398754839609906,
+    0.7360124516039009
+   ]
+  },
+  {
+   "index": "397",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.99,
+    0.01
+   ],
+   "baseline": [
+    0.9842941018064472,
+    0.01570589819355287
+   ],
+   "final": [
+    0.9842941018064472,
+    0.01570589819355287
+   ]
+  },
+  {
+   "index": "112",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.6,
+    0.4
+   ],
+   "baseline": [
+    0.36977038487747105,
+    0.630229615122529
+   ],
+   "final": [
+    0.36977038487747105,
+    0.630229615122529
+   ]
+  },
+  {
+   "index": "1617",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.28,
+    0.72
+   ],
+   "baseline": [
+    0.21797704921616184,
+    0.7820229507838381
+   ],
+   "final": [
+    0.21797704921616184,
+    0.7820229507838381
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 8218306,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 9493,
+   "completion_tokens": 2479,
+   "total_tokens": 11972,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7847
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 930
+   }
+  },
+  {
+   "prompt_tokens": 19130,
+   "completion_tokens": 1894,
+   "total_tokens": 21024,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17484
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 474
+   }
+  },
+  {
+   "prompt_tokens": 9526,
+   "completion_tokens": 1987,
+   "total_tokens": 11513,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7880
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 499
+   }
+  },
+  {
+   "prompt_tokens": 9597,
+   "completion_tokens": 2202,
+   "total_tokens": 11799,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7951
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 771
+   }
+  },
+  {
+   "prompt_tokens": 9526,
+   "completion_tokens": 2557,
+   "total_tokens": 12083,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7880
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 18987,
+   "completion_tokens": 1956,
+   "total_tokens": 20943,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17341
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 410
+   }
+  },
+  {
+   "prompt_tokens": 18272,
+   "completion_tokens": 2010,
+   "total_tokens": 20282,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 19032,
+   "completion_tokens": 1896,
+   "total_tokens": 20928,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17386
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 348
+   }
+  },
+  {
+   "prompt_tokens": 19115,
+   "completion_tokens": 1928,
+   "total_tokens": 21043,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17469
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 394
+   }
+  },
+  {
+   "prompt_tokens": 9576,
+   "completion_tokens": 2442,
+   "total_tokens": 12018,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7930
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 873
+   }
+  },
+  {
+   "prompt_tokens": 18714,
+   "completion_tokens": 1898,
+   "total_tokens": 20612,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17068
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 386
+   }
+  },
+  {
+   "prompt_tokens": 18316,
+   "completion_tokens": 2233,
+   "total_tokens": 20549,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16670
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 821
+   }
+  },
+  {
+   "prompt_tokens": 18381,
+   "completion_tokens": 1784,
+   "total_tokens": 20165,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16735
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 316
+   }
+  },
+  {
+   "prompt_tokens": 18633,
+   "completion_tokens": 2083,
+   "total_tokens": 20716,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16987
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 502
+   }
+  },
+  {
+   "prompt_tokens": 9513,
+   "completion_tokens": 2264,
+   "total_tokens": 11777,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7867
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 915
+   }
+  },
+  {
+   "prompt_tokens": 9647,
+   "completion_tokens": 2028,
+   "total_tokens": 11675,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 8001
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9476,
+   "completion_tokens": 2477,
+   "total_tokens": 11953,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7830
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 968
+   }
+  },
+  {
+   "prompt_tokens": 9530,
+   "completion_tokens": 2686,
+   "total_tokens": 12216,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7884
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 9466,
+   "completion_tokens": 2231,
+   "total_tokens": 11697,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7820
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 757
+   }
+  },
+  {
+   "prompt_tokens": 18248,
+   "completion_tokens": 2100,
+   "total_tokens": 20348,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16602
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 705
+   }
+  },
+  {
+   "prompt_tokens": 18335,
+   "completion_tokens": 2626,
+   "total_tokens": 20961,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16689
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 18224,
+   "completion_tokens": 2143,
+   "total_tokens": 20367,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16578
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 647
+   }
+  },
+  {
+   "prompt_tokens": 18198,
+   "completion_tokens": 2601,
+   "total_tokens": 20799,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16552
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1012
+   }
+  },
+  {
+   "prompt_tokens": 18159,
+   "completion_tokens": 2335,
+   "total_tokens": 20494,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16513
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 772
+   }
+  },
+  {
+   "prompt_tokens": 18193,
+   "completion_tokens": 2093,
+   "total_tokens": 20286,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16547
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 475
+   }
+  },
+  {
+   "prompt_tokens": 18198,
+   "completion_tokens": 2169,
+   "total_tokens": 20367,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16552
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18209,
+   "completion_tokens": 2091,
+   "total_tokens": 20300,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16563
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18241,
+   "completion_tokens": 1900,
+   "total_tokens": 20141,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16595
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 452
+   }
+  },
+  {
+   "prompt_tokens": 18152,
+   "completion_tokens": 2068,
+   "total_tokens": 20220,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16506
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18132,
+   "completion_tokens": 2148,
+   "total_tokens": 20280,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16486
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18144,
+   "completion_tokens": 2669,
+   "total_tokens": 20813,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16498
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 18243,
+   "completion_tokens": 2678,
+   "total_tokens": 20921,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16597
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 18169,
+   "completion_tokens": 2091,
+   "total_tokens": 20260,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16523
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18159,
+   "completion_tokens": 2327,
+   "total_tokens": 20486,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16513
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 841
+   }
+  },
+  {
+   "prompt_tokens": 9545,
+   "completion_tokens": 1950,
+   "total_tokens": 11495,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7899
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9615,
+   "completion_tokens": 2505,
+   "total_tokens": 12120,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7969
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 9643,
+   "completion_tokens": 2397,
+   "total_tokens": 12040,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7997
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 9583,
+   "completion_tokens": 2462,
+   "total_tokens": 12045,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7937
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 9554,
+   "completion_tokens": 2390,
+   "total_tokens": 11944,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7908
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 874
+   }
+  },
+  {
+   "prompt_tokens": 9602,
+   "completion_tokens": 2184,
+   "total_tokens": 11786,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7956
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 732
+   }
+  },
+  {
+   "prompt_tokens": 18272,
+   "completion_tokens": 2424,
+   "total_tokens": 20696,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 16626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 778
+   }
+  },
+  {
+   "prompt_tokens": 18997,
+   "completion_tokens": 2070,
+   "total_tokens": 21067,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17351
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 18991,
+   "completion_tokens": 2953,
+   "total_tokens": 21944,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17345
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1362
+   }
+  },
+  {
+   "prompt_tokens": 9621,
+   "completion_tokens": 2474,
+   "total_tokens": 12095,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7975
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 18953,
+   "completion_tokens": 2100,
+   "total_tokens": 21053,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17307
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9550,
+   "completion_tokens": 2449,
+   "total_tokens": 11999,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7904
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 19019,
+   "completion_tokens": 2584,
+   "total_tokens": 21603,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17373
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 18998,
+   "completion_tokens": 2055,
+   "total_tokens": 21053,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17352
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 19004,
+   "completion_tokens": 1984,
+   "total_tokens": 20988,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17358
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9550,
+   "completion_tokens": 2548,
+   "total_tokens": 12098,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7904
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   }
+  },
+  {
+   "prompt_tokens": 9632,
+   "completion_tokens": 2173,
+   "total_tokens": 11805,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7986
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 626
+   }
+  },
+  {
+   "prompt_tokens": 19006,
+   "completion_tokens": 1936,
+   "total_tokens": 20942,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17360
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 19085,
+   "completion_tokens": 2045,
+   "total_tokens": 21130,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 17439
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  }
+ ]
+}

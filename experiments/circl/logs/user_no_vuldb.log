@@ -1,0 +1,231 @@
+Iteration 0: Base program full valset score: 0.8955555555555555 over 100 / 100 examples
+Iteration 1: Selected program 0 score: 0.8955555555555555
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "network_attack_surface",
+    "instructions": "Do `title` or `description` describe an attack that can reach the vulnerable component through network requests or network traffic?",
+    "true": "Includes web endpoints, network protocol messages, and malicious server responses processed by a client.",
+    "false": "A crafted local file, installed application, or local function call alone does not establish a network attack path."
+  },
+  {
+    "name": "existing_account_required",
+    "instructions": "Do `title` or `description` indicate that the attacker needs an existing authenticated account or granted permissions to exploit the vulnerability?",
+    "true": "Includes ordinary users, subscribers, vendors, administrators, and other explicitly authorized roles.",
+    "false": "Forging credentials or bypassing login does not itself count as needing an existing account. A victim being logged in does not establish attacker privileges."
+  },
+  {
+    "name": "powerful_attacker_role",
+    "instructions": "Do `title` or `description` indicate that exploitation requires the attacker to already hold administrative or similarly powerful privileges?",
+    "true": "Includes server administrators, privileged management accounts, and owners with broad control over the affected resource.",
+    "false": "Ordinary accounts and privileges gained as a result of exploitation do not count."
+  },
+  {
+    "name": "victim_action",
+    "instructions": "Do `title` or `description` indicate that another user must interact with attacker-controlled content for exploitation to succeed?",
+    "true": "Includes opening a malicious document, following a link, or viewing a page or message that executes an injected script.",
+    "false": "The attacker submitting a request is not interaction by another user."
+  },
+  {
+    "name": "difficult_exploitation_conditions",
+    "instructions": "Do `title` or `description` identify a difficult condition outside the attacker's direct control that must be satisfied for exploitation?",
+    "true": "Examples include winning a race, obtaining a special interception position, overcoming explicitly difficult exploitation, or waiting for an unusual runtime state.",
+    "false": "An affected version, a named vulnerable feature, or ordinary preparation of malicious input alone does not establish a difficult condition."
+  },
+  {
+    "name": "extensive_sensitive_disclosure",
+    "instructions": "Do `title` or `description` indicate that exploitation can expose a broad set of protected data or a highly consequential secret?",
+    "true": "Examples include arbitrary private files, whole database collections, decrypted protected content, passwords, or session credentials.",
+    "false": "Generic information disclosure with no stated extent, public-facing names, or a possible out-of-bounds read without an identified sensitive disclosure does not establish this property."
+  },
+  {
+    "name": "substantial_integrity_loss",
+    "instructions": "Do `title` or `description` indicate that exploitation can give the attacker broad control over protected data or security-relevant behavior?",
+    "true": "Includes arbitrary database changes, deletion of important records, unauthorized administrative control, arbitrary memory writes, or forgery of trusted protected content.",
+    "false": "Restricted cosmetic changes, narrowly permitted markup, or a generic authorization flaw without a described consequence do not establish broad control."
+  },
+  {
+    "name": "complete_availability_loss",
+    "instructions": "Do `title` or `description` indicate that exploitation can stop an entire affected application, service, or device from operating?",
+    "true": "Includes process termination, service-wide denial of service, a kernel crash, or complete loss of the affected device's network traffic.",
+    "false": "Failure of one request or a vague statement of decreased availability does not establish complete loss."
+  },
+  {
+    "name": "security_boundary_crossing",
+    "instructions": "Do `title` or `description` describe exploitation reaching beyond the vulnerable component into a separately protected security domain?",
+    "true": "Examples include escaping a sandbox, crossing from one tenant into another tenant's protected environment, or injecting application content that executes in a victim's browser security context.",
+    "false": "Merely accessing another record within the same application's authority does not by itself establish a separate security domain."
+  },
+  {
+    "name": "arbitrary_system_execution",
+    "instructions": "Do `title` or `description` state that exploitation can execute attacker-chosen operating-system commands or arbitrary native code?",
+    "true": "Includes arbitrary code execution, shell command injection, and uploading an executable web shell.",
+    "false": "Browser JavaScript, application shortcodes, SQL statements alone, and memory corruption without a stated execution consequence do not count."
+  }
+]
+Iteration 1: New subsample score 54.22222222222222 is not better than old score 54.44444444444444, skipping
+Iteration 2: Selected program 0 score: 0.8955555555555555
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "network_attack",
+    "instructions": "Do `title` or `description` describe exploitation through requests or messages sent over a network?",
+    "true": "Include web endpoints and network services, even when authentication is required.",
+    "false": "Local execution, physical access, or processing a file alone is insufficient evidence of a network attack."
+  },
+  {
+    "name": "existing_privileges",
+    "instructions": "Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability?",
+    "true": "Include ordinary authenticated users, contributors, administrators, and attackers already running a local application with user privileges.",
+    "false": "A victim being logged in is not an attacker privilege. Privileges obtained through the vulnerability do not count as prerequisites."
+  },
+  {
+    "name": "administrative_prerequisite",
+    "instructions": "Do `title` or `description` require the attacker to hold an administrative or comparably powerful management role before exploitation?",
+    "true": "Include organization administrators and roles explicitly authorized to manage security-sensitive system configuration.",
+    "false": "Ordinary accounts, contributor roles, and administrator access gained as the attack's outcome do not qualify."
+  },
+  {
+    "name": "victim_interaction",
+    "instructions": "Does exploitation described in `title` or `description` require another person to interact with attacker-influenced content?",
+    "true": "Include visiting an injected page, following a malicious link, opening a crafted file, or being persuaded to connect to an attacker-controlled server.",
+    "false": "The attacker's own actions and automatic server-side processing are not victim interaction."
+  },
+  {
+    "name": "special_exploitation_conditions",
+    "instructions": "Do `title` or `description` identify a special circumstance outside the attacker's direct control that must occur for exploitation to succeed?",
+    "true": "Examples include winning a race, obtaining a particular prior approval, or depending on an unusual deployment configuration.",
+    "false": "Sending a crafted request, knowing an endpoint, or exploiting an explicitly default-enabled feature alone does not qualify. Authentication and victim interaction are assessed separately."
+  },
+  {
+    "name": "system_code_execution",
+    "instructions": "Do `title` or `description` state that exploitation allows arbitrary code or operating-system commands to execute on the affected system?",
+    "true": "Include server-side script execution and file inclusion explicitly leading to code execution, even when the attacker must authenticate.",
+    "false": "Browser-only JavaScript injection, directory creation, and memory corruption without a stated code-execution consequence do not qualify."
+  },
+  {
+    "name": "substantial_confidentiality_loss",
+    "instructions": "Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information?",
+    "true": "Examples include arbitrary file reading, sensitive memory contents, plaintext passwords, or credentials granting substantial access.",
+    "false": "Exposure limited to directory names, installed-app status, endpoint documentation, or similarly narrow metadata does not qualify without further stated consequences."
+  },
+  {
+    "name": "substantial_integrity_loss",
+    "instructions": "Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources?",
+    "true": "Include administrator account takeover, arbitrary file modification, unrestricted resource changes across tenants, and system-level privilege escalation.",
+    "false": "A narrowly specified state change, content insertion, directory creation, or unspecified access-control flaw alone does not establish broad control."
+  },
+  {
+    "name": "major_availability_loss",
+    "instructions": "Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable?",
+    "true": "Include application outages, kernel crashes or panics, and resource exhaustion causing denial of service.",
+    "false": "An isolated failed operation, filesystem clutter, or memory-safety defect without a described outage does not by itself establish substantial unavailability."
+  },
+  {
+    "name": "separate_security_authority",
+    "instructions": "Do `title` or `description` describe effects reaching a separately protected security context beyond the vulnerable component's own authority?",
+    "true": "Examples include one tenant affecting another tenant, a server vulnerability executing scripts in a victim's browser, or escaping a sandbox into its host.",
+    "false": "A service accessing files with its existing operating-system permissions, or an ordinary privilege escalation within one operating system, does not alone establish a separate security authority."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 55.22222222222222 -> 56.44444444444444); running full eval.
+Iteration 2: Found a better program on the valset with score 0.9055555555555556.
+Iteration 2: Valset score for new program: 0.9055555555555556 (coverage 100 / 100)
+Iteration 2: Val aggregate for new program: 0.9055555555555556
+Iteration 2: Individual valset scores for new program: {0: 0.8888888888888888, 1: 0.8888888888888888, 2: 0.8888888888888888, 3: 0.8888888888888888, 4: 1.0, 5: 0.8888888888888888, 6: 0.8888888888888888, 7: 1.0, 8: 1.0, 9: 0.5555555555555556, 10: 0.8888888888888888, 11: 0.8888888888888888, 12: 0.5555555555555556, 13: 0.5555555555555556, 14: 0.8888888888888888, 15: 0.8888888888888888, 16: 1.0, 17: 0.8888888888888888, 18: 1.0, 19: 0.8888888888888888, 20: 1.0, 21: 0.5555555555555556, 22: 1.0, 23: 1.0, 24: 0.5555555555555556, 25: 1.0, 26: 1.0, 27: 0.8888888888888888, 28: 0.8888888888888888, 29: 1.0, 30: 1.0, 31: 0.8888888888888888, 32: 0.8888888888888888, 33: 1.0, 34: 0.8888888888888888, 35: 0.8888888888888888, 36: 1.0, 37: 0.8888888888888888, 38: 1.0, 39: 1.0, 40: 0.8888888888888888, 41: 0.8888888888888888, 42: 0.8888888888888888, 43: 0.8888888888888888, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.8888888888888888, 48: 0.8888888888888888, 49: 1.0, 50: 1.0, 51: 0.5555555555555556, 52: 1.0, 53: 0.8888888888888888, 54: 0.8888888888888888, 55: 0.8888888888888888, 56: 0.8888888888888888, 57: 1.0, 58: 0.8888888888888888, 59: 1.0, 60: 1.0, 61: 0.8888888888888888, 62: 1.0, 63: 1.0, 64: 0.5555555555555556, 65: 0.5555555555555556, 66: 0.8888888888888888, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.8888888888888888, 71: 1.0, 72: 0.8888888888888888, 73: 0.8888888888888888, 74: 0.8888888888888888, 75: 0.8888888888888888, 76: 1.0, 77: 0.8888888888888888, 78: 0.5555555555555556, 79: 1.0, 80: 1.0, 81: 0.8888888888888888, 82: 0.8888888888888888, 83: 0.8888888888888888, 84: 0.8888888888888888, 85: 0.8888888888888888, 86: 1.0, 87: 1.0, 88: 0.8888888888888888, 89: 1.0, 90: 0.8888888888888888, 91: 0.8888888888888888, 92: 0.8888888888888888, 93: 1.0, 94: 1.0, 95: 1.0, 96: 0.8888888888888888, 97: 0.8888888888888888, 98: 1.0, 99: 1.0}
+Iteration 2: New valset pareto front scores: {0: 0.8888888888888888, 1: 1.0, 2: 0.8888888888888888, 3: 0.8888888888888888, 4: 1.0, 5: 0.8888888888888888, 6: 0.8888888888888888, 7: 1.0, 8: 1.0, 9: 0.5555555555555556, 10: 0.8888888888888888, 11: 1.0, 12: 0.5555555555555556, 13: 0.8888888888888888, 14: 0.8888888888888888, 15: 0.8888888888888888, 16: 1.0, 17: 0.8888888888888888, 18: 1.0, 19: 0.8888888888888888, 20: 1.0, 21: 0.5555555555555556, 22: 1.0, 23: 1.0, 24: 0.5555555555555556, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.8888888888888888, 29: 1.0, 30: 1.0, 31: 0.8888888888888888, 32: 0.8888888888888888, 33: 1.0, 34: 0.8888888888888888, 35: 0.8888888888888888, 36: 1.0, 37: 0.8888888888888888, 38: 1.0, 39: 1.0, 40: 0.8888888888888888, 41: 0.8888888888888888, 42: 0.8888888888888888, 43: 0.8888888888888888, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.8888888888888888, 48: 0.8888888888888888, 49: 1.0, 50: 1.0, 51: 0.5555555555555556, 52: 1.0, 53: 0.8888888888888888, 54: 0.8888888888888888, 55: 0.8888888888888888, 56: 0.8888888888888888, 57: 1.0, 58: 0.8888888888888888, 59: 1.0, 60: 1.0, 61: 0.8888888888888888, 62: 1.0, 63: 1.0, 64: 0.5555555555555556, 65: 0.5555555555555556, 66: 0.8888888888888888, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.8888888888888888, 71: 1.0, 72: 0.8888888888888888, 73: 0.8888888888888888, 74: 0.8888888888888888, 75: 0.8888888888888888, 76: 1.0, 77: 0.8888888888888888, 78: 0.5555555555555556, 79: 1.0, 80: 1.0, 81: 0.8888888888888888, 82: 0.8888888888888888, 83: 0.8888888888888888, 84: 0.8888888888888888, 85: 0.8888888888888888, 86: 1.0, 87: 1.0, 88: 0.8888888888888888, 89: 1.0, 90: 0.8888888888888888, 91: 0.8888888888888888, 92: 0.8888888888888888, 93: 1.0, 94: 1.0, 95: 1.0, 96: 0.8888888888888888, 97: 0.8888888888888888, 98: 1.0, 99: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.9122222222222222
+Iteration 2: Updated valset pareto front programs: {0: {0, 1}, 1: {0}, 2: {1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {0, 1}, 11: {0}, 12: {0, 1}, 13: {0}, 14: {0, 1}, 15: {0, 1}, 16: {1}, 17: {0, 1}, 18: {0, 1}, 19: {0, 1}, 20: {0, 1}, 21: {0, 1}, 22: {0, 1}, 23: {1}, 24: {0, 1}, 25: {0, 1}, 26: {0, 1}, 27: {0}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {0, 1}, 36: {1}, 37: {0, 1}, 38: {0, 1}, 39: {1}, 40: {0, 1}, 41: {0, 1}, 42: {0, 1}, 43: {0, 1}, 44: {1}, 45: {0, 1}, 46: {0, 1}, 47: {0, 1}, 48: {0, 1}, 49: {0, 1}, 50: {0, 1}, 51: {0, 1}, 52: {0, 1}, 53: {0, 1}, 54: {0, 1}, 55: {0, 1}, 56: {0, 1}, 57: {0, 1}, 58: {0, 1}, 59: {0, 1}, 60: {0, 1}, 61: {0, 1}, 62: {0, 1}, 63: {0, 1}, 64: {0, 1}, 65: {0, 1}, 66: {0, 1}, 67: {0, 1}, 68: {0, 1}, 69: {0, 1}, 70: {0, 1}, 71: {1}, 72: {0, 1}, 73: {1}, 74: {0, 1}, 75: {0, 1}, 76: {0, 1}, 77: {0, 1}, 78: {0, 1}, 79: {1}, 80: {0, 1}, 81: {0, 1}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0, 1}, 86: {1}, 87: {0, 1}, 88: {0, 1}, 89: {0, 1}, 90: {0, 1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {1}, 95: {0, 1}, 96: {0, 1}, 97: {0, 1}, 98: {0, 1}, 99: {0, 1}}
+Iteration 2: Best valset aggregate score so far: 0.9055555555555556
+Iteration 2: Best program as per aggregate score on valset: 1
+Iteration 2: Best score on valset: 0.9055555555555556
+Iteration 2: Linear pareto front program index: 1
+Iteration 2: New program candidate index: 1
+Iteration 3: Selected program 1 score: 0.9055555555555556
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "existing_privileges",
+    "instructions": "Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability?",
+    "true": "Include ordinary authenticated users, contributors, administrators, and attackers already running a local application with user privileges.",
+    "false": "A victim being logged in is not an attacker privilege. Privileges obtained through the vulnerability do not count as prerequisites."
+  },
+  {
+    "name": "powerful_starting_privileges",
+    "instructions": "Do `title` or `description` specify that the attacker starts with administrative, root, System, or similarly powerful privileges?",
+    "true": "Include privileged management roles such as domain administrator or shop manager, and explicit requirements for System execution privileges.",
+    "false": "Privileges gained as the result of exploitation do not count. An administrator being the victim does not establish attacker privileges."
+  },
+  {
+    "name": "victim_file_workflow",
+    "instructions": "Do `title` or `description` describe exploitation through a victim opening, importing, converting, or otherwise deliberately processing an attacker-supplied local file?",
+    "true": "Include loading a malicious model, processing a crafted image, or opening a malicious document.",
+    "false": "Automatic processing of network requests or uploaded files by a server does not count as a victim's deliberate local-file workflow."
+  },
+  {
+    "name": "environmental_or_timing_prerequisite",
+    "instructions": "Do `title` or `description` identify a particular environmental or timing circumstance needed for exploitation?",
+    "true": "Include race conditions, nonstandard writable installation locations, optional deployment features, and explicitly required unusual operating modes.",
+    "false": "An affected software version, a crafted input, authentication alone, or an ordinary request to an endpoint does not qualify."
+  },
+  {
+    "name": "general_purpose_execution",
+    "instructions": "Do `title` or `description` describe the attacker being able to run arbitrary programs, operating-system commands, or server-side code?",
+    "true": "Include arbitrary native code execution, shell command injection, server-side script execution, and an explicitly identified code-execution backdoor.",
+    "false": "Browser JavaScript, IRC commands, SQL queries alone, and memory corruption without a stated execution consequence do not qualify."
+  },
+  {
+    "name": "substantial_confidentiality_loss",
+    "instructions": "Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information?",
+    "true": "Examples include arbitrary file reading, sensitive memory contents, plaintext passwords, or credentials granting substantial access.",
+    "false": "Exposure limited to directory names, installed-app status, endpoint documentation, or similarly narrow metadata does not qualify without further stated consequences."
+  },
+  {
+    "name": "substantial_integrity_loss",
+    "instructions": "Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources?",
+    "true": "Include administrator account takeover, arbitrary file modification, unrestricted resource changes across tenants, and system-level privilege escalation.",
+    "false": "A narrowly specified state change, content insertion, directory creation, or unspecified access-control flaw alone does not establish broad control."
+  },
+  {
+    "name": "major_availability_loss",
+    "instructions": "Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable?",
+    "true": "Include application outages, kernel crashes or panics, and resource exhaustion causing denial of service.",
+    "false": "An isolated failed operation, filesystem clutter, or memory-safety defect without a described outage does not by itself establish substantial unavailability."
+  },
+  {
+    "name": "privileged_platform_component",
+    "instructions": "Is the vulnerable component identified in `title` or `description` part of an operating-system kernel, device firmware, or enforcement of application isolation?",
+    "true": "Include kernel drivers, bootloaders, firmware protocol parsers, and mechanisms enforcing sandbox restrictions or entitlements.",
+    "false": "An ordinary application running on an operating system does not qualify merely because the operating system is named."
+  },
+  {
+    "name": "memory_safety_defect",
+    "instructions": "Do `title` or `description` identify a memory-safety defect?",
+    "true": "Include out-of-bounds reads or writes, buffer overflows, use-after-free, invalid pointer access, type confusion, and explicitly stated memory corruption.",
+    "false": "A resource leak, arithmetic overflow, or synchronization error qualifies only when the text connects it to invalid memory access or memory corruption."
+  }
+]
+Iteration 3: Accepted candidate (subsample score 55.77777777777778 -> 56.33333333333333); running full eval.
+Iteration 3: Found a better program on the valset with score 0.9088888888888889.
+Iteration 3: Valset score for new program: 0.9088888888888889 (coverage 100 / 100)
+Iteration 3: Val aggregate for new program: 0.9088888888888889
+Iteration 3: Individual valset scores for new program: {0: 0.8888888888888888, 1: 0.8888888888888888, 2: 0.8888888888888888, 3: 0.8888888888888888, 4: 0.8888888888888888, 5: 0.8888888888888888, 6: 1.0, 7: 0.8888888888888888, 8: 1.0, 9: 0.5555555555555556, 10: 0.8888888888888888, 11: 0.8888888888888888, 12: 0.5555555555555556, 13: 0.8888888888888888, 14: 0.8888888888888888, 15: 0.8888888888888888, 16: 1.0, 17: 0.8888888888888888, 18: 1.0, 19: 0.8888888888888888, 20: 1.0, 21: 0.5555555555555556, 22: 1.0, 23: 0.8888888888888888, 24: 0.5555555555555556, 25: 1.0, 26: 1.0, 27: 0.8888888888888888, 28: 0.8888888888888888, 29: 1.0, 30: 1.0, 31: 0.8888888888888888, 32: 0.8888888888888888, 33: 1.0, 34: 0.8888888888888888, 35: 0.8888888888888888, 36: 1.0, 37: 0.8888888888888888, 38: 1.0, 39: 0.8888888888888888, 40: 0.8888888888888888, 41: 0.8888888888888888, 42: 0.8888888888888888, 43: 0.8888888888888888, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.8888888888888888, 48: 0.8888888888888888, 49: 1.0, 50: 1.0, 51: 0.5555555555555556, 52: 1.0, 53: 0.8888888888888888, 54: 0.8888888888888888, 55: 0.8888888888888888, 56: 0.8888888888888888, 57: 1.0, 58: 0.8888888888888888, 59: 1.0, 60: 1.0, 61: 0.8888888888888888, 62: 1.0, 63: 1.0, 64: 0.5555555555555556, 65: 0.5555555555555556, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.8888888888888888, 71: 1.0, 72: 0.8888888888888888, 73: 0.8888888888888888, 74: 0.8888888888888888, 75: 0.8888888888888888, 76: 1.0, 77: 0.8888888888888888, 78: 0.5555555555555556, 79: 1.0, 80: 1.0, 81: 0.8888888888888888, 82: 0.8888888888888888, 83: 1.0, 84: 0.8888888888888888, 85: 0.8888888888888888, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 0.8888888888888888, 91: 0.8888888888888888, 92: 0.8888888888888888, 93: 1.0, 94: 1.0, 95: 1.0, 96: 0.8888888888888888, 97: 0.8888888888888888, 98: 1.0, 99: 1.0}
+Iteration 3: New valset pareto front scores: {0: 0.8888888888888888, 1: 1.0, 2: 0.8888888888888888, 3: 0.8888888888888888, 4: 1.0, 5: 0.8888888888888888, 6: 1.0, 7: 1.0, 8: 1.0, 9: 0.5555555555555556, 10: 0.8888888888888888, 11: 1.0, 12: 0.5555555555555556, 13: 0.8888888888888888, 14: 0.8888888888888888, 15: 0.8888888888888888, 16: 1.0, 17: 0.8888888888888888, 18: 1.0, 19: 0.8888888888888888, 20: 1.0, 21: 0.5555555555555556, 22: 1.0, 23: 1.0, 24: 0.5555555555555556, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.8888888888888888, 29: 1.0, 30: 1.0, 31: 0.8888888888888888, 32: 0.8888888888888888, 33: 1.0, 34: 0.8888888888888888, 35: 0.8888888888888888, 36: 1.0, 37: 0.8888888888888888, 38: 1.0, 39: 1.0, 40: 0.8888888888888888, 41: 0.8888888888888888, 42: 0.8888888888888888, 43: 0.8888888888888888, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.8888888888888888, 48: 0.8888888888888888, 49: 1.0, 50: 1.0, 51: 0.5555555555555556, 52: 1.0, 53: 0.8888888888888888, 54: 0.8888888888888888, 55: 0.8888888888888888, 56: 0.8888888888888888, 57: 1.0, 58: 0.8888888888888888, 59: 1.0, 60: 1.0, 61: 0.8888888888888888, 62: 1.0, 63: 1.0, 64: 0.5555555555555556, 65: 0.5555555555555556, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.8888888888888888, 71: 1.0, 72: 0.8888888888888888, 73: 0.8888888888888888, 74: 0.8888888888888888, 75: 0.8888888888888888, 76: 1.0, 77: 0.8888888888888888, 78: 0.5555555555555556, 79: 1.0, 80: 1.0, 81: 0.8888888888888888, 82: 0.8888888888888888, 83: 1.0, 84: 0.8888888888888888, 85: 0.8888888888888888, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 0.8888888888888888, 91: 0.8888888888888888, 92: 0.8888888888888888, 93: 1.0, 94: 1.0, 95: 1.0, 96: 0.8888888888888888, 97: 0.8888888888888888, 98: 1.0, 99: 1.0}
+Iteration 3: Valset pareto front aggregate score: 0.9166666666666667
+Iteration 3: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {0}, 2: {1, 2}, 3: {0, 1, 2}, 4: {0, 1}, 5: {0, 1, 2}, 6: {2}, 7: {0, 1}, 8: {0, 1, 2}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0}, 12: {0, 1, 2}, 13: {0, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {1, 2}, 17: {0, 1, 2}, 18: {0, 1, 2}, 19: {0, 1, 2}, 20: {0, 1, 2}, 21: {0, 1, 2}, 22: {0, 1, 2}, 23: {1}, 24: {0, 1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {0, 1, 2}, 33: {0, 1, 2}, 34: {0, 1, 2}, 35: {0, 1, 2}, 36: {1, 2}, 37: {0, 1, 2}, 38: {0, 1, 2}, 39: {1}, 40: {0, 1, 2}, 41: {0, 1, 2}, 42: {0, 1, 2}, 43: {0, 1, 2}, 44: {1, 2}, 45: {0, 1, 2}, 46: {0, 1, 2}, 47: {0, 1, 2}, 48: {0, 1, 2}, 49: {0, 1, 2}, 50: {0, 1, 2}, 51: {0, 1, 2}, 52: {0, 1, 2}, 53: {0, 1, 2}, 54: {0, 1, 2}, 55: {0, 1, 2}, 56: {0, 1, 2}, 57: {0, 1, 2}, 58: {0, 1, 2}, 59: {0, 1, 2}, 60: {0, 1, 2}, 61: {0, 1, 2}, 62: {0, 1, 2}, 63: {0, 1, 2}, 64: {0, 1, 2}, 65: {0, 1, 2}, 66: {2}, 67: {0, 1, 2}, 68: {0, 1, 2}, 69: {0, 1, 2}, 70: {0, 1, 2}, 71: {1, 2}, 72: {0, 1, 2}, 73: {1, 2}, 74: {0, 1, 2}, 75: {0, 1, 2}, 76: {0, 1, 2}, 77: {0, 1, 2}, 78: {0, 1, 2}, 79: {1, 2}, 80: {0, 1, 2}, 81: {0, 1, 2}, 82: {0, 1, 2}, 83: {2}, 84: {0, 1, 2}, 85: {0, 1, 2}, 86: {1, 2}, 87: {0, 1, 2}, 88: {2}, 89: {0, 1, 2}, 90: {0, 1, 2}, 91: {0, 1, 2}, 92: {0, 1, 2}, 93: {0, 1, 2}, 94: {1, 2}, 95: {0, 1, 2}, 96: {0, 1, 2}, 97: {0, 1, 2}, 98: {0, 1, 2}, 99: {0, 1, 2}}
+Iteration 3: Best valset aggregate score so far: 0.9088888888888889
+Iteration 3: Best program as per aggregate score on valset: 2
+Iteration 3: Best score on valset: 0.9088888888888889
+Iteration 3: Linear pareto front program index: 2
+Iteration 3: New program candidate index: 2
+train 400, val 200, test 300; 136s; 3 teacher calls
+returned: SideQuestion (side_questions); check: {'examples': 100, 'student': 0.4872560732775787, 'refit_core_only': 0.6132943143812709, 'side_questions': 0.6461323763955342, 'metric': 'dataset_metric'}
+  student  qwk 0.407  mean miss 0.750  accuracy 0.433  within one 0.820  spearman 0.535  per level {'Low': 0.013, 'Medium': 0.467, 'High': 0.68, 'Critical': 0.573}
+  program  qwk 0.532  mean miss 0.650  accuracy 0.457  within one 0.900  spearman 0.581  per level {'Low': 0.04, 'Medium': 0.747, 'High': 0.493, 'Critical': 0.547}
+  program - student qwk: +0.125 [+0.063, +0.184]
+  -0.253  Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability?
+  +0.060  Do `title` or `description` describe the attacker being able to run arbitrary programs, operating-system commands, or server-side code?
+  -0.022  Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information?
+  +0.782  Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources?
+  +0.491  Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable?
+  +0.225  Is the vulnerable component identified in `title` or `description` part of an operating-system kernel, device firmware, or enforcement of application isolation?
+  jev call, student:  1 questions  median 0.066s  p90 0.134s  tokens 568 in / 17 out  $0.024 per 1,000 calls
+  jev call, program:  7 questions  median 0.071s  p90 0.132s  tokens 1132 in / 142 out  $0.048 per 1,000 calls
+  program / student: 7x questions, 1.08x time, 1.99x cost

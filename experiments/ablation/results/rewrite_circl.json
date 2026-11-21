@@ -1,0 +1,92 @@
+{
+ "task": "circl",
+ "metric": "QWK",
+ "core_question": "What is the severity of this vulnerability?",
+ "new_core_question": "Based on the vulnerability\u2019s title and description, which severity best matches its CVSS v3.1 base score? Assess the stated impact and exploitation requirements, without assuming consequences not described.\n\nGive greatest weight to broad unauthorized control, such as administrator account takeover, arbitrary file modification, unrestricted cross-tenant resource changes, or system-level privilege escalation. Also weigh substantial unavailability, including application outages, kernel crashes or panics, and resource-exhaustion denial of service. A narrow state change, content insertion, directory creation, isolated failed operation, or unspecified access-control or memory-safety flaw does not alone establish these impacts.\n\nAccount for prerequisites that can reduce severity, especially an attacker\u2019s need for an existing account, assigned role, or local execution privileges. A victim being logged in is not an attacker privilege prerequisite, and privileges gained through exploitation do not count as prerequisites. Consider remote accessibility, attack complexity, and required user interaction.\n\nConsider whether the flaw affects a kernel, driver, bootloader, firmware parser, or mechanism enforcing sandbox restrictions or entitlements; merely naming an operating system does not establish this context. Distinguish explicit arbitrary native code, operating-system command, or server-side code execution from browser JavaScript, IRC commands, SQL queries alone, or memory corruption without a stated execution consequence. Consider substantial sensitive-information disclosure, such as arbitrary file reads, sensitive memory, plaintext passwords, or powerful credentials, while distinguishing it from narrow metadata exposure and from broad unauthorized control.\n\nChoose one answer:\n- Low: Limited impact that is hard to exploit; CVSS 0.1-3.9.\n- Medium: Moderate impact or exploitation that needs significant conditions; CVSS 4.0-6.9.\n- High: Serious impact such as data exposure or code execution with some conditions; CVSS 7.0-8.9.\n- Critical: Severe impact that is easy to exploit remotely without privileges or user interaction; CVSS 9.0-10.0.",
+ "side_questions": [
+  "- Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources? (A yes points toward higher severity; weight 0.78.)",
+  "    Yes if: Include administrator account takeover, arbitrary file modification, unrestricted resource changes across tenants, and system-level privilege escalation.",
+  "    No if: A narrowly specified state change, content insertion, directory creation, or unspecified access-control flaw alone does not establish broad control.",
+  "- Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable? (A yes points toward higher severity; weight 0.49.)",
+  "    Yes if: Include application outages, kernel crashes or panics, and resource exhaustion causing denial of service.",
+  "    No if: An isolated failed operation, filesystem clutter, or memory-safety defect without a described outage does not by itself establish substantial unavailability.",
+  "- Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability? (A yes points toward lower severity; weight 0.25.)",
+  "    Yes if: Include ordinary authenticated users, contributors, administrators, and attackers already running a local application with user privileges.",
+  "    No if: A victim being logged in is not an attacker privilege. Privileges obtained through the vulnerability do not count as prerequisites.",
+  "- Is the vulnerable component identified in `title` or `description` part of an operating-system kernel, device firmware, or enforcement of application isolation? (A yes points toward higher severity; weight 0.22.)",
+  "    Yes if: Include kernel drivers, bootloaders, firmware protocol parsers, and mechanisms enforcing sandbox restrictions or entitlements.",
+  "    No if: An ordinary application running on an operating system does not qualify merely because the operating system is named.",
+  "- Do `title` or `description` describe the attacker being able to run arbitrary programs, operating-system commands, or server-side code? (A yes points toward higher severity; weight 0.06.)",
+  "    Yes if: Include arbitrary native code execution, shell command injection, server-side script execution, and an explicitly identified code-execution backdoor.",
+  "    No if: Browser JavaScript, IRC commands, SQL queries alone, and memory corruption without a stated execution consequence do not qualify.",
+  "- Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information? (A yes points toward lower severity; weight 0.02.)",
+  "    Yes if: Examples include arbitrary file reading, sensitive memory contents, plaintext passwords, or credentials granting substantial access.",
+  "    No if: Exposure limited to directory names, installed-app status, endpoint documentation, or similarly narrow metadata does not qualify without further stated consequences."
+ ],
+ "arms": {
+  "plain": {
+   "score": 0.4066901408450704,
+   "vs_plain_refit": -0.09872502160980334,
+   "ci": [
+    -0.15505878121660818,
+    -0.04119008001930938
+   ]
+  },
+  "plain_refit": {
+   "score": 0.5054151624548737,
+   "vs_plain_refit": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "rewritten": {
+   "score": 0.46616541353383456,
+   "vs_plain_refit": -0.03924974892103916,
+   "ci": [
+    -0.10148735837817237,
+    0.023231044267741644
+   ]
+  },
+  "rewritten_refit": {
+   "score": 0.47378277153558057,
+   "vs_plain_refit": -0.03163239091929315,
+   "ci": [
+    -0.09386675435923114,
+    0.025789731455285188
+   ]
+  },
+  "program": {
+   "score": 0.5320284697508897,
+   "vs_plain_refit": 0.026613307296015964,
+   "ci": [
+    -0.02155068983171219,
+    0.07091884075703063
+   ]
+  }
+ },
+ "cost": {
+  "calls": 40,
+  "student": {
+   "questions": 1,
+   "median_seconds": 0.073,
+   "p90_seconds": 0.152,
+   "prompt_tokens": 567.5,
+   "completion_tokens": 17.0,
+   "cost_usd": 2.38371e-05
+  },
+  "program": {
+   "questions": 1,
+   "median_seconds": 0.067,
+   "p90_seconds": 0.153,
+   "prompt_tokens": 974.5,
+   "completion_tokens": 17.0,
+   "cost_usd": 4.09311e-05
+  },
+  "ratio": {
+   "questions": 1.0,
+   "median_seconds": 0.92,
+   "cost_usd": 1.72
+  }
+ }
+}

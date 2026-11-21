@@ -1,0 +1,44 @@
+{
+ "metric": "availability",
+ "scores": {
+  "plain": {
+   "accuracy": 0.7428571428571429,
+   "macro_f1": 0.5484922484922484
+  },
+  "reanchor": {
+   "accuracy": 0.861904761904762,
+   "macro_f1": 0.582461070132303
+  },
+  "side_questions": {
+   "accuracy": 0.919047619047619,
+   "macro_f1": 0.6211092246745897
+  }
+ },
+ "report": {
+  "train_score_before": 0.7425,
+  "train_score": 0.85,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "availability",
+    "parameter": "weights",
+    "value": {
+     "N": 0.48,
+     "L": 0.1,
+     "H": 5.7
+    },
+    "train_score": 0.85,
+    "train_score_at_start": 0.7425,
+    "observed": {
+     "calls": 400,
+     "candidates": 118
+    },
+    "fold_check": {
+     "passed": 3,
+     "failed": 0
+    },
+    "train_score_original": 0.7425
+   }
+  ]
+ }
+}

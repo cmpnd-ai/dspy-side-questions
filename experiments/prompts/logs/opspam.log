@@ -1,0 +1,7 @@
+opspam: train 640, test 640; student 0.573, refitted core 0.658
+  rep 0 base    test 0.802  (9/10 questions kept)
+  rep 0 expert  test 0.752  (10/10 questions kept)
+  rep 0 split   test 0.761  (10/10 questions kept)
+  rep 1 base    test 0.750  (10/10 questions kept)
+  rep 1 expert  test 0.770  (8/10 questions kept)
+  rep 1 split   test 0.750  (10/10 questions kept)

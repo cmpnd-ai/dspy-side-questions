@@ -1,0 +1,215 @@
+{
+  "questions": [
+    {
+      "name": "answer_announcement",
+      "instructions": "Does `response` include an introductory sentence announcing that it is providing the requested output?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The sentence describes the act of answering, rewriting, summarizing, or composing before the substantive output begins.",
+        "false": "A substantive opening sentence or a title alone does not count."
+      }
+    },
+    {
+      "name": "local_language_irregularity",
+      "instructions": "Does `response` contain any noticeably awkward or erroneous wording at the sentence level?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes grammatical slips, accidentally merged words, strained word choices, and confusing sentence construction.",
+        "false": "Intentional informal speech, unusual fictional events, and factual errors alone do not count."
+      }
+    },
+    {
+      "name": "redundant_restatement",
+      "instructions": "Does `response` repeat an idea it has already expressed without adding meaningful information?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes paraphrased repetition and conclusions that substantially repeat an earlier point.",
+        "false": "Repeated names, necessary references, and deliberate poetic refrains alone do not count."
+      }
+    },
+    {
+      "name": "formulaic_positive_closure",
+      "instructions": "Does `response` end with a broad statement of encouragement, gratitude, hope, or a general life lesson?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The ending steps back from the immediate content to offer a positive takeaway or reassuring conclusion.",
+        "false": "A factual final answer, an ordinary sign-off, or a specific final event alone does not count."
+      }
+    },
+    {
+      "name": "semantic_breakdown",
+      "instructions": "Does any part of `response` become difficult to interpret because the ideas themselves fail to connect sensibly?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count explanations that drift into unrelated associations, incompatible claims about the same situation, or phrases with no clear meaning in context.",
+        "false": "An isolated typo, an unfamiliar technical term, an ordinary factual error, or an intentionally absurd fictional premise alone does not count."
+      }
+    },
+    {
+      "name": "inflated_stock_language",
+      "instructions": "Does `response` use stock expressions of beauty, emotion, importance, or excitement that make its subject sound grander than the concrete content supports?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count interchangeable praise, familiar sentimental imagery, and lofty claims attached to ordinary events.",
+        "false": "A vivid description grounded in a particular scene, or an exaggerated tone explicitly requested in `prompt`, alone does not count."
+      }
+    },
+    {
+      "name": "supplementary_explanation",
+      "instructions": "Does `response` add background explanation beyond the information needed to fulfill the explicit request in `prompt`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count additional history, related facts, examples, or advice after the requested information has been supplied.",
+        "false": "Details explicitly requested by the user and details needed to make the answer understandable do not count."
+      }
+    },
+    {
+      "name": "minimal_source_transformation",
+      "instructions": "Does `response` mainly preserve the supplied material in `prompt` through small local edits?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count extracting source sentences, lightly substituting words, or changing layout while leaving most wording intact.",
+        "false": "Answer no when there is no supplied source passage. A rewrite using substantially new sentences does not count merely because it preserves the facts."
+      }
+    },
+    {
+      "name": "surface_editing_lapses",
+      "instructions": "Does `response` contain any apparent proofreading lapse in spelling, spacing, capitalization, or punctuation?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count accidental-looking surface inconsistencies, including missing spaces and stray punctuation.",
+        "false": "Deliberate dialect, ordinary internet shorthand, and a consistently applied formatting choice do not count."
+      }
+    },
+    {
+      "name": "answer_qualification",
+      "instructions": "Does `response` qualify its answer by discussing uncertainty, exceptions, competing interpretations, or limits on the claim?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count a meaningful limitation or alternative, even when expressed briefly.",
+        "false": "A courtesy phrase or an isolated hedge such as “probably” without explaining a limitation does not count."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        2.02476175616954,
+        -0.28403712058118286,
+        1.1207265319934476,
+        -2.023636568327789,
+        0.8515370584030801,
+        0.20983756588815733,
+        0.9884326857042884,
+        -0.17611880768706512,
+        0.24333570853913508,
+        0.19861744636133302,
+        -0.06840062205659238,
+        -0.06740286971021867
+      ],
+      [
+        -2.02476175616954,
+        0.28403712058118286,
+        -1.1207265319934476,
+        2.023636568327789,
+        -0.8515370584030801,
+        -0.20983756588815733,
+        -0.9884326857042884,
+        0.17611880768706512,
+        -0.24333570853913508,
+        -0.19861744636133302,
+        0.06840062205659238,
+        0.06740286971021867
+      ]
+    ],
+    "intercept": [
+      -0.6336945129378213,
+      0.6336945129378213
+    ],
+    "n_core": 2,
+    "n_side": 10,
+    "n_levels": 0
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Decide whether a response to a request was written by a person or generated by an AI language model.",
+      "fields": [
+        {
+          "prefix": "Prompt:",
+          "description": "A request someone made."
+        },
+        {
+          "prefix": "Response:",
+          "description": "A response to the request."
+        },
+        {
+          "prefix": "Author:",
+          "description": "Was this response written by an AI language model rather than a person?"
+        },
+        {
+          "prefix": "Answer Announcement:",
+          "description": "Does `response` include an introductory sentence announcing that it is providing the requested output?"
+        },
+        {
+          "prefix": "Local Language Irregularity:",
+          "description": "Does `response` contain any noticeably awkward or erroneous wording at the sentence level?"
+        },
+        {
+          "prefix": "Redundant Restatement:",
+          "description": "Does `response` repeat an idea it has already expressed without adding meaningful information?"
+        },
+        {
+          "prefix": "Formulaic Positive Closure:",
+          "description": "Does `response` end with a broad statement of encouragement, gratitude, hope, or a general life lesson?"
+        },
+        {
+          "prefix": "Semantic Breakdown:",
+          "description": "Does any part of `response` become difficult to interpret because the ideas themselves fail to connect sensibly?"
+        },
+        {
+          "prefix": "Inflated Stock Language:",
+          "description": "Does `response` use stock expressions of beauty, emotion, importance, or excitement that make its subject sound grander than the concrete content supports?"
+        },
+        {
+          "prefix": "Supplementary Explanation:",
+          "description": "Does `response` add background explanation beyond the information needed to fulfill the explicit request in `prompt`?"
+        },
+        {
+          "prefix": "Minimal Source Transformation:",
+          "description": "Does `response` mainly preserve the supplied material in `prompt` through small local edits?"
+        },
+        {
+          "prefix": "Surface Editing Lapses:",
+          "description": "Does `response` contain any apparent proofreading lapse in spelling, spacing, capitalization, or punctuation?"
+        },
+        {
+          "prefix": "Answer Qualification:",
+          "description": "Does `response` qualify its answer by discussing uncertainty, exceptions, competing interpretations, or limits on the claim?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "questions": [
+    {
+      "name": "task_performance_framing",
+      "instructions": "Does the `response` include an assistant-like acknowledgment or announcement that it is providing the requested output?",
+      "kind": "noul",
+      "criteria": {
+        "true": "A preface offering the requested rewrite, summary, poem, or explanation qualifies.",
+        "false": "A greeting within a requested letter or dialogue, or a factual introduction such as “The layers are as follows,” does not qualify."
+      }
+    },
+    {
+      "name": "mechanical_roughness",
+      "instructions": "Does the `response` contain any noticeable proofreading irregularity, such as a typo, inconsistent spelling, awkward grammar, or stray spacing?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Judge surface execution rather than factual accuracy. Deliberate dialect or casual language by itself does not qualify."
+      }
+    },
+    {
+      "name": "distinctive_voice",
+      "instructions": "Does the `response` contain a distinctive joke, surprising comparison, or quirky observation beyond simply restating the `prompt`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The response contributes a specific expressive choice of its own.",
+        "false": "Generic enthusiasm, conventional imagery, incoherent claims, and merely declaring a requested personality trait do not qualify."
+      }
+    },
+    {
+      "name": "creative_task",
+      "instructions": "Does the `prompt` ask for imaginative writing, such as a story, poem, invented dialogue, or fictional persona?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes rewriting existing material into an imagined character's voice or fictional scene.",
+        "false": "A factual explanation, summary, or ordinary question-and-answer conversion alone does not qualify."
+      }
+    },
+    {
+      "name": "explanatory_expansion",
+      "instructions": "Does the `response` add background explanations or interpretations beyond what the `prompt` asks it to provide?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes explaining the meaning of a simple answer, adding general background to a narrow question, or appending unsolicited guidance.",
+        "false": "Fictional details needed to fulfill a creative request do not qualify."
+      }
+    },
+    {
+      "name": "semantic_breakdown",
+      "instructions": "Does any passage in the `response` break down in meaning, making it difficult to understand what the writer is claiming?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes disconnected assertions, nonsensical causal explanations, and garbled phrases whose intended meaning is unclear.",
+        "false": "An understandable factual mistake, ordinary typo, unusual metaphor, or intentionally absurd fictional event alone does not qualify."
+      }
+    },
+    {
+      "name": "substantive_redundancy",
+      "instructions": "Does the `response` repeat a substantive point it has already made?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The same information or conclusion reappears in different wording without adding a meaningful distinction.",
+        "false": "Required repeated terms, poetic refrains, and a brief opening that introduces later details do not qualify by themselves."
+      }
+    },
+    {
+      "name": "minimal_source_transformation",
+      "instructions": "Is the `response` mainly a selection or light editing of material supplied in the `prompt`?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes extracting answers, trimming sentences, joining source fragments, or adding line breaks while leaving the source's expression largely intact.",
+        "false": "Answer no when the prompt supplies no source material, or when the response substantially recasts the material in fresh prose."
+      }
+    },
+    {
+      "name": "generic_polite_padding",
+      "instructions": "Does the `response` contain stock expressions of politeness, reassurance, enthusiasm, or praise that could be reused unchanged for an unrelated topic?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Look for reusable full phrases or sentences rather than topic-specific information.",
+        "false": "An ordinary salutation or signature alone does not qualify."
+      }
+    },
+    {
+      "name": "explicit_qualification",
+      "instructions": "Does the `response` explicitly qualify its answer by mentioning uncertainty, exceptions, competing interpretations, or limits on its knowledge?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes caveats about changing information, alternative definitions, individual variation, and model training limitations.",
+        "false": "A fictional character expressing uncertainty within a story does not qualify."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        3.0575689845491647,
+        -0.19884107034642096,
+        1.6726576802955793,
+        -1.601251076327295,
+        -1.1585933432597062,
+        0.29956165702353116,
+        0.2673457517040315,
+        1.209797154708225,
+        0.7966679428229938,
+        0.11349999884028895,
+        -0.20708684677610337,
+        -0.0038840308882886407
+      ],
+      [
+        -3.0575689845491647,
+        0.19884107034642096,
+        -1.6726576802955793,
+        1.601251076327295,
+        1.1585933432597062,
+        -0.29956165702353116,
+        -0.2673457517040315,
+        -1.209797154708225,
+        -0.7966679428229938,
+        -0.11349999884028895,
+        0.20708684677610337,
+        0.0038840308882886407
+      ]
+    ],
+    "intercept": [
+      -0.43349416724790646,
+      0.43349416724790646
+    ],
+    "n_core": 2,
+    "n_side": 10,
+    "n_levels": 0
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Decide whether a response to a request was written by a person or generated by an AI language model.",
+      "fields": [
+        {
+          "prefix": "Prompt:",
+          "description": "A request someone made."
+        },
+        {
+          "prefix": "Response:",
+          "description": "A response to the request."
+        },
+        {
+          "prefix": "Author:",
+          "description": "Was this response written by an AI language model rather than a person?"
+        },
+        {
+          "prefix": "Task Performance Framing:",
+          "description": "Does the `response` include an assistant-like acknowledgment or announcement that it is providing the requested output?"
+        },
+        {
+          "prefix": "Mechanical Roughness:",
+          "description": "Does the `response` contain any noticeable proofreading irregularity, such as a typo, inconsistent spelling, awkward grammar, or stray spacing?"
+        },
+        {
+          "prefix": "Distinctive Voice:",
+          "description": "Does the `response` contain a distinctive joke, surprising comparison, or quirky observation beyond simply restating the `prompt`?"
+        },
+        {
+          "prefix": "Creative Task:",
+          "description": "Does the `prompt` ask for imaginative writing, such as a story, poem, invented dialogue, or fictional persona?"
+        },
+        {
+          "prefix": "Explanatory Expansion:",
+          "description": "Does the `response` add background explanations or interpretations beyond what the `prompt` asks it to provide?"
+        },
+        {
+          "prefix": "Semantic Breakdown:",
+          "description": "Does any passage in the `response` break down in meaning, making it difficult to understand what the writer is claiming?"
+        },
+        {
+          "prefix": "Substantive Redundancy:",
+          "description": "Does the `response` repeat a substantive point it has already made?"
+        },
+        {
+          "prefix": "Minimal Source Transformation:",
+          "description": "Is the `response` mainly a selection or light editing of material supplied in the `prompt`?"
+        },
+        {
+          "prefix": "Generic Polite Padding:",
+          "description": "Does the `response` contain stock expressions of politeness, reassurance, enthusiasm, or praise that could be reused unchanged for an unrelated topic?"
+        },
+        {
+          "prefix": "Explicit Qualification:",
+          "description": "Does the `response` explicitly qualify its answer by mentioning uncertainty, exceptions, competing interpretations, or limits on its knowledge?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

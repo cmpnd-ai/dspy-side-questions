@@ -1,0 +1,475 @@
+Iteration 0: Base program full valset score: 0.82 over 100 / 100 examples
+Iteration 1: Selected program 0 score: 0.82
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "explicit_unauthenticated_access",
+    "instructions": "Does `description` explicitly say that an unauthenticated attacker or guest can exploit the vulnerability?",
+    "true": "The attacker is described as unauthenticated, anonymous, a guest, or able to attack without logging in.",
+    "false": "Merely calling the attacker remote does not count."
+  },
+  {
+    "name": "existing_authenticated_access",
+    "instructions": "Does `description` say that the attacker already needs authenticated access to the affected application or service?",
+    "true": "An existing attacker login, account, authenticated session, or named account role is a prerequisite.",
+    "false": "A victim's login, an account obtained through exploitation, or mere network reachability does not count."
+  },
+  {
+    "name": "explicit_powerful_prerequisite",
+    "instructions": "Does `description` explicitly require the attacker to already have administrator, root, System, or other high-privilege access?",
+    "true": "These privileges must exist before exploitation. An explicit characterization of the attacker as a high-privilege user also counts.",
+    "false": "Privileges gained through the vulnerability, the vulnerable service's execution identity, and a victim administrator's privileges do not count. A content-role title alone does not count."
+  },
+  {
+    "name": "attacker_content_contribution",
+    "instructions": "Does `description` place the attacker's malicious input in content that users create within the application, such as comments, posts, records, or attachments?",
+    "true": "The attacker contributes application content through a user-facing workflow.",
+    "false": "A crafted network packet, a URL sent to a victim, or a standalone file opened in a desktop program does not count as application content contribution."
+  },
+  {
+    "name": "management_function_surface",
+    "instructions": "Is the vulnerable feature in `description` used to manage application settings, device configuration, database operations, or system diagnostics?",
+    "true": "This asks about the feature's purpose, even when the description leaves its access controls unspecified.",
+    "false": "Ordinary browsing, purchasing, commenting, or viewing content does not count."
+  },
+  {
+    "name": "attacker_local_execution",
+    "instructions": "Does `description` describe exploitation from an attacker-controlled process or application already running on the affected host?",
+    "true": "Local attacker code, an attacker app, or attacker operations on shared host memory count.",
+    "false": "Code execution achieved as the attack's result and a victim application processing externally supplied input do not count."
+  },
+  {
+    "name": "linux_kernel_component",
+    "instructions": "Is the vulnerable component identified in `description` as part of the Linux kernel?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "persistent_script_injection",
+    "instructions": "Does `description` describe stored cross-site scripting, where attacker-supplied content is saved and later rendered as executable script?",
+    "true": "An explicit Stored XSS label counts even when the storage workflow is omitted.",
+    "false": "Reflected XSS and descriptions that mention only generic XSS without indicating persistence do not count."
+  },
+  {
+    "name": "victim_action_attack_path",
+    "instructions": "Does `description` describe a victim triggering the attack by opening attacker-supplied material or carrying out a forged request?",
+    "true": "Examples include opening a malicious document, following a crafted link, or being induced to submit a CSRF request. An explicit CSRF label counts.",
+    "false": "Merely viewing previously injected application content does not count unless the description identifies a crafted link or other attacker-induced action."
+  },
+  {
+    "name": "authentication_defeat",
+    "instructions": "Does `description` identify a way for the attacker to defeat login authentication, such as bypassing token validation or using hard-coded credentials?",
+    "true": "The flaw supplies or circumvents proof of identity that would ordinarily be needed to log in.",
+    "false": "An authorization flaw that lets an already logged-in user exceed their permissions does not by itself count."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 40.0 -> 47.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.89.
+Iteration 1: Valset score for new program: 0.89 (coverage 100 / 100)
+Iteration 1: Val aggregate for new program: 0.89
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 0.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 1.0, 38: 0.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 0.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 0.0, 81: 0.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 0.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 0.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.93
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {1}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {1}, 11: {0, 1}, 12: {1}, 13: {0}, 14: {0, 1}, 15: {0, 1}, 16: {0, 1}, 17: {0, 1}, 18: {1}, 19: {1}, 20: {0, 1}, 21: {0, 1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {0, 1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {1}, 31: {0, 1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {0, 1}, 36: {0, 1}, 37: {0, 1}, 38: {0}, 39: {0, 1}, 40: {0, 1}, 41: {0, 1}, 42: {0, 1}, 43: {0, 1}, 44: {0, 1}, 45: {0, 1}, 46: {0, 1}, 47: {0}, 48: {0, 1}, 49: {0, 1}, 50: {0, 1}, 51: {0, 1}, 52: {0, 1}, 53: {0, 1}, 54: {0, 1}, 55: {0, 1}, 56: {0, 1}, 57: {0, 1}, 58: {0, 1}, 59: {0, 1}, 60: {0, 1}, 61: {0, 1}, 62: {0, 1}, 63: {0, 1}, 64: {0, 1}, 65: {0, 1}, 66: {0, 1}, 67: {0, 1}, 68: {0, 1}, 69: {1}, 70: {0, 1}, 71: {0, 1}, 72: {1}, 73: {0, 1}, 74: {0, 1}, 75: {0, 1}, 76: {0, 1}, 77: {0, 1}, 78: {0, 1}, 79: {0, 1}, 80: {0, 1}, 81: {0}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0, 1}, 86: {0, 1}, 87: {0, 1}, 88: {0, 1}, 89: {0, 1}, 90: {1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {0, 1}, 95: {0, 1}, 96: {0, 1}, 97: {0, 1}, 98: {1}, 99: {1}}
+Iteration 1: Best valset aggregate score so far: 0.89
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.89
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 0 score: 0.82
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "explicit_anonymous_access",
+    "instructions": "Does `description` explicitly say the attack can be performed by an unauthenticated attacker, anonymous visitor, or guest?",
+    "true": "Include explicit statements that ordinary website visitors can perform the attack.",
+    "false": "Merely saying \u201cremote attacker,\u201d \u201cany user,\u201d or \u201cauthentication bypass\u201d does not establish this."
+  },
+  {
+    "name": "existing_authenticated_access",
+    "instructions": "Does `description` explicitly identify an existing account or authenticated session as a prerequisite for the attacker?",
+    "true": "Include named account roles and authenticated local users, whether ordinary or administrative.",
+    "false": "A victim being logged in does not count as the attacker having an account."
+  },
+  {
+    "name": "explicit_powerful_prerequisite",
+    "instructions": "Does `description` explicitly require the attacker to already have administrator, root, SYSTEM, or an equivalent powerful security role?",
+    "true": "The powerful role must be needed before exploitation. An explicitly required right to administer security policy or site-wide interfaces also counts.",
+    "false": "Do not count powerful access gained through the attack, a victim's role, or the unspecific phrase \u201cprivileged user\u201d alone."
+  },
+  {
+    "name": "local_execution_context",
+    "instructions": "Does `description` place the attacker's activity in a local execution context on the affected device?",
+    "true": "Examples include running a local program, making system calls, issuing device commands, or an explicitly described local attack.",
+    "false": "A remote request causing the server to execute code does not by itself establish local attacker access."
+  },
+  {
+    "name": "kernel_or_device_driver",
+    "instructions": "Is the vulnerable component in `description` an operating-system kernel or a hardware device driver?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "website_extension_context",
+    "instructions": "Does `description` concern a plugin, theme, or extension for a website publishing or content-management platform?",
+    "true": "Include extensions for blogging, wiki, online-store, and website-building platforms.",
+    "false": ""
+  },
+  {
+    "name": "persistent_script_injection",
+    "instructions": "Does `description` describe attacker-controlled content being saved and later executing as script when someone views it?",
+    "true": "An explicit identification as stored cross-site scripting is sufficient.",
+    "false": "Reflected scripting from a request or URL alone does not count."
+  },
+  {
+    "name": "configuration_attack_surface",
+    "instructions": "Does `description` identify configuration or administrative management features as the place where the attacker supplies malicious input?",
+    "true": "Examples include editing system settings, managing security policies, configuring extensions, or changing site-wide interface messages.",
+    "false": "An administrative victim viewing attacker content does not count. A login page or an \u201cadmin\u201d pathname alone is insufficient."
+  },
+  {
+    "name": "identity_or_authenticity_failure",
+    "instructions": "Does `description` concern a failure to verify identity or authenticity, such as bypassed authentication, forged credentials, or improperly checked software signatures?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "victim_processes_external_content",
+    "instructions": "Does `description` describe exploitation through a victim application processing attacker-supplied external content?",
+    "true": "Examples include opening a crafted document, decoding media, parsing supplied markup, or rendering a malicious link. The victim may be a person or a service.",
+    "false": "Direct manipulation of local kernel interfaces or administrative settings alone does not count."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 41.0 -> 44.0); running full eval.
+Iteration 2: Valset score for new program: 0.86 (coverage 100 / 100)
+Iteration 2: Val aggregate for new program: 0.86
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 1.0, 38: 0.0, 39: 0.0, 40: 0.0, 41: 1.0, 42: 1.0, 43: 0.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 0.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 0.0, 67: 1.0, 68: 0.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 0.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 1.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 0.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.94
+Iteration 2: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {1, 2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {0, 1, 2}, 10: {1, 2}, 11: {0, 1, 2}, 12: {1, 2}, 13: {0, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {0, 1, 2}, 17: {0, 1, 2}, 18: {1, 2}, 19: {1, 2}, 20: {0, 1, 2}, 21: {0, 1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {0, 1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {1, 2}, 31: {0, 1, 2}, 32: {0, 1, 2}, 33: {0, 1, 2}, 34: {0, 1, 2}, 35: {0, 1, 2}, 36: {0, 1, 2}, 37: {0, 1, 2}, 38: {0}, 39: {0, 1}, 40: {0, 1}, 41: {0, 1, 2}, 42: {0, 1, 2}, 43: {0, 1}, 44: {0, 1, 2}, 45: {0, 1, 2}, 46: {0, 1, 2}, 47: {0}, 48: {0, 1, 2}, 49: {0, 1, 2}, 50: {0, 1, 2}, 51: {0, 1, 2}, 52: {0, 1, 2}, 53: {0, 1, 2}, 54: {0, 1, 2}, 55: {0, 1}, 56: {0, 1, 2}, 57: {0, 1, 2}, 58: {0, 1, 2}, 59: {0, 1, 2}, 60: {0, 1, 2}, 61: {0, 1, 2}, 62: {0, 1, 2}, 63: {0, 1, 2}, 64: {0, 1, 2}, 65: {0, 1, 2}, 66: {0, 1}, 67: {0, 1, 2}, 68: {0, 1, 2}, 69: {1, 2}, 70: {0, 1, 2}, 71: {0, 1, 2}, 72: {1, 2}, 73: {0, 1, 2}, 74: {0, 1, 2}, 75: {0, 1, 2}, 76: {0, 1, 2}, 77: {0, 1, 2}, 78: {0, 1, 2}, 79: {0, 1, 2}, 80: {2}, 81: {0}, 82: {0, 1, 2}, 83: {0, 1, 2}, 84: {0, 1, 2}, 85: {0, 1, 2}, 86: {0, 1, 2}, 87: {0, 1, 2}, 88: {0, 1, 2}, 89: {0, 1, 2}, 90: {1, 2}, 91: {0, 1, 2}, 92: {0, 1, 2}, 93: {0, 1, 2}, 94: {0, 1, 2}, 95: {0, 1, 2}, 96: {0, 1, 2}, 97: {0, 1, 2}, 98: {1, 2}, 99: {1, 2}}
+Iteration 2: Best valset aggregate score so far: 0.89
+Iteration 2: Best program as per aggregate score on valset: 1
+Iteration 2: Best score on valset: 0.89
+Iteration 2: Linear pareto front program index: 1
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 2 score: 0.86
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "explicit_anonymous_access",
+    "instructions": "Does `description` explicitly say the attack can be performed by an unauthenticated attacker, anonymous visitor, or guest?",
+    "true": "Include explicit statements that ordinary website visitors can perform the attack.",
+    "false": "Merely saying \u201cremote attacker,\u201d \u201cany user,\u201d or \u201cauthentication bypass\u201d does not establish this."
+  },
+  {
+    "name": "existing_authenticated_access",
+    "instructions": "Does `description` explicitly identify an existing account or authenticated session as a prerequisite for the attacker?",
+    "true": "Include named attacker account roles and authenticated local attackers, whether ordinary or administrative.",
+    "false": "A victim being logged in, or an exploited service running under a particular account, does not count as the attacker having an account."
+  },
+  {
+    "name": "explicit_powerful_prerequisite",
+    "instructions": "Does `description` explicitly require the attacker to already have administrator, root, SYSTEM, or an equivalent powerful security role?",
+    "true": "Include an explicitly high-privileged attacker and an explicitly required right to administer security policy or site-wide interfaces.",
+    "false": "Exclude privileges gained through exploitation and permissions belonging to a victim or exploited service. Contributor, author, and subscriber roles alone do not qualify."
+  },
+  {
+    "name": "local_execution_context",
+    "instructions": "Does `description` place the attacker's activity in a local execution context on the affected device?",
+    "true": "Examples include running a local program, invoking system calls or ioctl interfaces, issuing local device commands, or executing code inside a sandbox. A trace showing a user process invoking system calls also counts.",
+    "false": "A remote request causing the server to execute code does not by itself establish local attacker access."
+  },
+  {
+    "name": "kernel_or_device_driver",
+    "instructions": "Is the vulnerable component in `description` an operating-system kernel or a hardware device driver?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "persistent_script_injection",
+    "instructions": "Does `description` describe attacker-controlled content being saved and later executing as script when someone views it?",
+    "true": "An explicit identification as stored cross-site scripting is sufficient.",
+    "false": "Reflected scripting from a request or URL alone does not count."
+  },
+  {
+    "name": "identity_or_authenticity_failure",
+    "instructions": "Does `description` concern a failure to verify identity or authenticity, such as bypassed authentication, forged credentials, or improperly checked software signatures?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "forged_victim_requests",
+    "instructions": "Does `description` describe cross-site request forgery or tricking a logged-in victim's browser into submitting an attacker-chosen action?",
+    "true": "An explicit CSRF vulnerability or missing CSRF protection counts, including attacks that cause an administrator to change settings.",
+    "false": "An attacker directly using their own authenticated session does not count merely because the action affects another user."
+  },
+  {
+    "name": "configuration_attack_surface",
+    "instructions": "Does `description` identify configuration or administrative management features as the place where the attacker supplies malicious input?",
+    "true": "Examples include editing system settings, managing security policies, configuring extensions, or changing site-wide interface messages.",
+    "false": "An administrative victim viewing attacker content does not count. A login page or an \u201cadmin\u201d pathname alone is insufficient."
+  },
+  {
+    "name": "disclosure_in_operational_output",
+    "instructions": "Does `description` say that sensitive information appears in application logs or operational task output?",
+    "true": "Include credentials or secrets exposed in diagnostic logs, automation output, or execution reports.",
+    "false": "Sensitive information returned directly by an attacker-crafted web request does not count unless it is described as log or operational output."
+  }
+]
+Iteration 3: New subsample score 48.0 is not better than old score 48.0, skipping
+privileges_required: train 400, val 200, test 210; 109s; 3 teacher calls; train labels {'H': 40, 'L': 135, 'N': 225}
+  returned: SideQuestion (side_questions); check: {'examples': 100, 'student': 0.73, 'refit_core_only': 0.76, 'side_questions': 0.85, 'metric': 'mean of metric'}
+  student  accuracy 0.710  macro F1 0.657
+  program  accuracy 0.843  macro F1 0.806
+  program - student accuracy: +0.133 [+0.076, +0.190]
+    2.044  Does `description` explicitly say that an unauthenticated attacker or guest can exploit the vulnerability?
+    2.217  Does `description` say that the attacker already needs authenticated access to the affected application or service?
+    7.391  Does `description` explicitly require the attacker to already have administrator, root, System, or other high-privilege access?
+    1.692  Does `description` place the attacker's malicious input in content that users create within the application, such as comments, posts, records, or attachments?
+    0.590  Is the vulnerable feature in `description` used to manage application settings, device configuration, database operations, or system diagnostics?
+    1.703  Does `description` describe exploitation from an attacker-controlled process or application already running on the affected host?
+    1.796  Is the vulnerable component identified in `description` as part of the Linux kernel?
+    2.227  Does `description` describe stored cross-site scripting, where attacker-supplied content is saved and later rendered as executable script?
+    2.177  Does `description` describe a victim triggering the attack by opening attacker-supplied material or carrying out a forged request?
+    2.872  Does `description` identify a way for the attacker to defeat login authentication, such as bypassing token validation or using hard-coded credentials?
+  jev call, student:  1 questions  median 0.072s  p90 0.134s  tokens 469 in / 41 out  $0.020 per 1,000 calls
+  jev call, program: 11 questions  median 0.079s  p90 0.146s  tokens 1283 in / 241 out  $0.054 per 1,000 calls
+  program / student: 11x questions, 1.1x time, 2.73x cost
+Iteration 0: Base program full valset score: 0.92 over 100 / 100 examples
+Iteration 1: Selected program 0 score: 0.92
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "web_application_surface",
+    "instructions": "Does `description` place the vulnerability in a web application interface, such as a web page, HTTP endpoint, submitted form, or web application plugin?",
+    "true": "Include authenticated administration pages and web-based uploads.",
+    "false": "A web link to an advisory or source-code repository alone does not qualify."
+  },
+  {
+    "name": "local_execution_path",
+    "instructions": "Does `description` describe exploitation through code or commands running on the affected system?",
+    "true": "Include a malicious installed app, a local process invoking system calls, or an attacker using a shell on the system.",
+    "false": "Executing commands as the result of a successful remote exploit does not by itself qualify."
+  },
+  {
+    "name": "kernel_control_interface",
+    "instructions": "Does `description` identify a local kernel control or inspection interface as the vulnerable path, such as Netlink messages, socket diagnostics, device configuration calls, or io_uring operations?",
+    "true": "These are interfaces used by processes on the host, even when they manage networking.",
+    "false": "Merely mentioning network packets, a networking driver, or a socket is insufficient."
+  },
+  {
+    "name": "file_or_document_processing",
+    "instructions": "Does `description` concern processing structured file content, such as an image, media file, XML document, archive, or capture file?",
+    "true": "Include a file-format parser or writer identified only by its library or function name.",
+    "false": "File access that is only an outcome of an attack, such as stealing server files, does not qualify."
+  },
+  {
+    "name": "victim_opens_file",
+    "instructions": "Does `description` explicitly say that a victim must open or import an attacker-supplied file to trigger the vulnerability?",
+    "true": "The victim opens or imports the file in an application.",
+    "false": "Clicking a web link, viewing an injected web page, or sending an upload to a server does not by itself qualify."
+  },
+  {
+    "name": "incoming_network_input",
+    "instructions": "Does `description` identify incoming network traffic as an input that can trigger the vulnerability?",
+    "true": "Include remote requests, injected network packets, protocol handshakes, and malicious responses from a network peer.",
+    "false": "Networking terminology in a function name or source-code path alone does not qualify. Local Netlink messages do not qualify."
+  },
+  {
+    "name": "network_proximity_requirement",
+    "instructions": "Does `description` state that the attacker must be on the same local network segment or within short-range wireless reach of the target?",
+    "true": "Include explicit same-subnet, same-link, Bluetooth-range, or nearby-radio requirements.",
+    "false": "A router product, a module name suggesting proximity, or unspecified network access alone does not establish this requirement."
+  },
+  {
+    "name": "shared_host_requirement",
+    "instructions": "Does `description` make sharing a host or computing resource with the victim a prerequisite for the attack?",
+    "true": "Include co-resident workloads exploiting shared memory, deduplication, caches, or processor resources.",
+    "false": "Merely identifying the affected operating system or describing an ordinary application on a computer is insufficient."
+  },
+  {
+    "name": "physical_manipulation_requirement",
+    "instructions": "Does `description` say exploitation requires the attacker to physically handle the target device or attach equipment directly to it?",
+    "true": "Include inserting a peripheral, accessing a hardware connector, or manipulating internal hardware when required for exploitation.",
+    "false": "A vulnerability in firmware, a vehicle, or an embedded device alone does not establish physical access."
+  },
+  {
+    "name": "application_service_access",
+    "instructions": "Does `description` require the attacker to have access to an application account, service account, or application database?",
+    "true": "Include web application roles, administrative application accounts, and access to the application's backing database.",
+    "false": "A local operating-system account or system execution privilege alone does not qualify."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 50.0 -> 57.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.95.
+Iteration 1: Valset score for new program: 0.95 (coverage 100 / 100)
+Iteration 1: Val aggregate for new program: 0.95
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 0.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 0.0, 98: 1.0, 99: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 0.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 0.0, 98: 1.0, 99: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.95
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {0, 1}, 11: {0, 1}, 12: {1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {0, 1}, 17: {0, 1}, 18: {0, 1}, 19: {1}, 20: {0, 1}, 21: {0, 1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {0, 1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {0, 1}, 36: {0, 1}, 37: {0, 1}, 38: {0, 1}, 39: {0, 1}, 40: {0, 1}, 41: {0, 1}, 42: {0, 1}, 43: {0, 1}, 44: {0, 1}, 45: {0, 1}, 46: {0, 1}, 47: {0, 1}, 48: {0, 1}, 49: {0, 1}, 50: {0, 1}, 51: {0, 1}, 52: {0, 1}, 53: {0, 1}, 54: {0, 1}, 55: {0, 1}, 56: {0, 1}, 57: {0, 1}, 58: {0, 1}, 59: {0, 1}, 60: {0, 1}, 61: {0, 1}, 62: {0, 1}, 63: {0, 1}, 64: {1}, 65: {0, 1}, 66: {0, 1}, 67: {0, 1}, 68: {0, 1}, 69: {0, 1}, 70: {0, 1}, 71: {0, 1}, 72: {0, 1}, 73: {0, 1}, 74: {0, 1}, 75: {0, 1}, 76: {0, 1}, 77: {0, 1}, 78: {0, 1}, 79: {0, 1}, 80: {0, 1}, 81: {0, 1}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0, 1}, 86: {0, 1}, 87: {0, 1}, 88: {0, 1}, 89: {0, 1}, 90: {0, 1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {0, 1}, 95: {0, 1}, 96: {0, 1}, 97: {0, 1}, 98: {0, 1}, 99: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 0.95
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.95
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 0.95
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "web_application_surface",
+    "instructions": "Does `description` place the vulnerability in a web application interface, such as a web page, HTTP endpoint, submitted form, or web application plugin?",
+    "true": "Include authenticated administration pages and web-based uploads.",
+    "false": "A web link to an advisory or source-code repository alone does not qualify."
+  },
+  {
+    "name": "local_execution_prerequisite",
+    "instructions": "Does `description` say the attacker needs to run code or commands on the affected system before triggering the vulnerability?",
+    "true": "Include an already installed malicious app, a local process making system calls, or an existing operating-system shell.",
+    "false": "Code or command execution obtained through the vulnerability is an outcome, not a prerequisite. An application login alone does not qualify."
+  },
+  {
+    "name": "kernel_control_interface",
+    "instructions": "Does `description` identify a local kernel control or inspection interface as the vulnerable path, such as Netlink messages, socket diagnostics, device configuration calls, or io_uring operations?",
+    "true": "These are interfaces used by processes on the host, even when they manage networking.",
+    "false": "Merely mentioning network packets, a networking driver, or a socket is insufficient."
+  },
+  {
+    "name": "victim_opens_file",
+    "instructions": "Does `description` explicitly say that a victim must open or import an attacker-supplied file to trigger the vulnerability?",
+    "true": "The victim opens or imports the file in an application.",
+    "false": "Clicking a web link, viewing an injected web page, or sending an upload to a server does not by itself qualify."
+  },
+  {
+    "name": "incoming_network_input",
+    "instructions": "Does `description` identify incoming network traffic as an input that can trigger the vulnerability?",
+    "true": "Include remote requests, injected network packets, protocol handshakes, and malicious responses from a network peer.",
+    "false": "Networking terminology in a function name or source-code path alone does not qualify. Local Netlink messages do not qualify."
+  },
+  {
+    "name": "application_service_access",
+    "instructions": "Does `description` require the attacker to have access to an application account, service account, or application database?",
+    "true": "Include web application roles, administrative application accounts, and access to the application's backing database.",
+    "false": "A local operating-system account or system execution privilege alone does not qualify."
+  },
+  {
+    "name": "kernel_or_driver_component",
+    "instructions": "Does `description` locate the vulnerability in an operating-system kernel or device driver?",
+    "true": "Include kernel networking and Bluetooth modules, graphics drivers, and hardware accelerator drivers.",
+    "false": "An ordinary application merely running on an operating system does not qualify."
+  },
+  {
+    "name": "endpoint_application_component",
+    "instructions": "Does `description` identify the affected software as an endpoint agent or a locally installed end-user application?",
+    "true": "Include device inventory agents, endpoint security agents, workstation login software, and desktop editors.",
+    "false": "A central management server, hosted web application, or general-purpose programming library alone does not qualify."
+  },
+  {
+    "name": "network_appliance_component",
+    "instructions": "Does `description` identify the affected product as a network appliance, such as a router, gateway, access point, or firewall?",
+    "true": "The affected product itself performs the network-appliance role.",
+    "false": "A kernel networking module or an ordinary application using a network connection does not qualify."
+  },
+  {
+    "name": "software_authenticity_check",
+    "instructions": "Does `description` concern checking the authenticity of software that the affected system loads or installs?",
+    "true": "Include verification of executable signatures, software update packages, installation packages, or dynamically loaded libraries.",
+    "false": "Authenticating a network user or verifying an ordinary network message alone does not qualify."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 53.0 -> 55.0); running full eval.
+Iteration 2: Valset score for new program: 0.94 (coverage 100 / 100)
+Iteration 2: Val aggregate for new program: 0.94
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 0.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 0.0, 98: 1.0, 99: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 0.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 0.0, 98: 1.0, 99: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.95
+Iteration 2: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {0, 1, 2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0, 1, 2}, 12: {1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {0, 1, 2}, 17: {0, 1, 2}, 18: {0, 1, 2}, 19: {1, 2}, 20: {0, 1, 2}, 21: {0, 1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {0, 1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {0, 1, 2}, 33: {0, 1, 2}, 34: {0, 1, 2}, 35: {0, 1, 2}, 36: {0, 1, 2}, 37: {0, 1, 2}, 38: {0, 1, 2}, 39: {0, 1, 2}, 40: {0, 1, 2}, 41: {0, 1, 2}, 42: {0, 1, 2}, 43: {0, 1, 2}, 44: {0, 1, 2}, 45: {0, 1, 2}, 46: {0, 1, 2}, 47: {0, 1, 2}, 48: {0, 1, 2}, 49: {0, 1, 2}, 50: {0, 1, 2}, 51: {0, 1, 2}, 52: {0, 1, 2}, 53: {0, 1, 2}, 54: {0, 1, 2}, 55: {0, 1, 2}, 56: {0, 1, 2}, 57: {0, 1, 2}, 58: {0, 1, 2}, 59: {0, 1, 2}, 60: {0, 1, 2}, 61: {0, 1, 2}, 62: {0, 1, 2}, 63: {0, 1, 2}, 64: {1, 2}, 65: {0, 1, 2}, 66: {0, 1, 2}, 67: {0, 1, 2}, 68: {0, 1, 2}, 69: {0, 1, 2}, 70: {0, 1, 2}, 71: {0, 1, 2}, 72: {0, 1, 2}, 73: {0, 1}, 74: {0, 1, 2}, 75: {0, 1, 2}, 76: {0, 1, 2}, 77: {0, 1, 2}, 78: {0, 1, 2}, 79: {0, 1, 2}, 80: {0, 1, 2}, 81: {0, 1, 2}, 82: {0, 1, 2}, 83: {0, 1, 2}, 84: {0, 1, 2}, 85: {0, 1, 2}, 86: {0, 1, 2}, 87: {0, 1, 2}, 88: {0, 1, 2}, 89: {0, 1, 2}, 90: {0, 1, 2}, 91: {0, 1, 2}, 92: {0, 1, 2}, 93: {0, 1, 2}, 94: {0, 1, 2}, 95: {0, 1, 2}, 96: {0, 1, 2}, 97: {0, 1, 2}, 98: {0, 1, 2}, 99: {0, 1, 2}}
+Iteration 2: Best valset aggregate score so far: 0.95
+Iteration 2: Best program as per aggregate score on valset: 1
+Iteration 2: Best score on valset: 0.95
+Iteration 2: Linear pareto front program index: 1
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 1 score: 0.95
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "web_application_surface",
+    "instructions": "Does `description` place the vulnerability in a web application interface, such as a web page, HTTP endpoint, submitted form, or web application plugin?",
+    "true": "Include authenticated administration pages and web-based uploads.",
+    "false": "A web link to an advisory or source-code repository alone does not qualify."
+  },
+  {
+    "name": "local_execution_path",
+    "instructions": "Does `description` describe exploitation through code or commands running on the affected system?",
+    "true": "Include a malicious installed app, a local process invoking system calls, or an attacker using a shell on the system.",
+    "false": "Executing commands as the result of a successful remote exploit does not by itself qualify."
+  },
+  {
+    "name": "kernel_control_interface",
+    "instructions": "Does `description` identify a kernel interface invoked by a process on the affected host as the vulnerable path, such as ioctl, Netlink, BPF, io_uring, or a socket send system call?",
+    "true": "Include a call trace showing a user-space system call entering the vulnerable kernel path, even when that path transmits network packets.",
+    "false": "Incoming packets or networking terminology alone do not establish a host-process interface."
+  },
+  {
+    "name": "standalone_file_tool",
+    "instructions": "Does `description` identify the affected software as a standalone tool for viewing, converting, inspecting, or editing files?",
+    "true": "Include desktop applications and command-line document or media utilities, even when the description names only a crashing function.",
+    "false": "A general-purpose library, browser engine, or server upload feature alone does not qualify."
+  },
+  {
+    "name": "victim_opens_file",
+    "instructions": "Does `description` explicitly say that a victim must open or import an attacker-supplied file to trigger the vulnerability?",
+    "true": "The victim opens or imports the file in an application.",
+    "false": "Clicking a web link, viewing an injected web page, or sending an upload to a server does not by itself qualify."
+  },
+  {
+    "name": "incoming_network_input",
+    "instructions": "Does `description` identify incoming network traffic as an input that can trigger the vulnerability?",
+    "true": "Include remote requests, injected network packets, protocol handshakes, and malicious responses from a network peer.",
+    "false": "Networking terminology in a function name or source-code path alone does not qualify. Local Netlink messages do not qualify."
+  },
+  {
+    "name": "operational_output_exposure",
+    "instructions": "Does `description` identify operational output, such as logs, task results, or diagnostic messages, as the place where sensitive information is exposed?",
+    "true": "Include secrets printed during routine execution and credentials recorded in server logs, regardless of how an attacker later accesses them.",
+    "false": "Sensitive information returned by an ordinary application query does not by itself qualify."
+  },
+  {
+    "name": "distributed_service_context",
+    "instructions": "Does `description` identify the affected product as a service platform that manages jobs, storage, or application resources across machines?",
+    "true": "Include workload schedulers, cluster-management platforms, distributed storage, and centralized application-management services.",
+    "false": "A local automation utility or reusable programming library alone does not qualify."
+  },
+  {
+    "name": "reusable_library_api",
+    "instructions": "Does `description` place the flaw in a reusable programming library or framework API used by other software?",
+    "true": "Include packages, crates, SDKs, and embedded engines whose functions are called by applications.",
+    "false": "An internal function in a standalone application or operating-system kernel does not by itself qualify."
+  },
+  {
+    "name": "application_service_access",
+    "instructions": "Does `description` require the attacker to have access to an application account, service account, or application database?",
+    "true": "Include web application roles, administrative application accounts, and access to the application's backing database.",
+    "false": "A local operating-system account or system execution privilege alone does not qualify."
+  }
+]
+Iteration 3: Accepted candidate (subsample score 55.0 -> 58.0); running full eval.
+Iteration 3: Valset score for new program: 0.94 (coverage 100 / 100)
+Iteration 3: Val aggregate for new program: 0.94
+Iteration 3: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 0.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 0.0, 98: 1.0, 99: 1.0}
+Iteration 3: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0, 33: 1.0, 34: 1.0, 35: 1.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 1.0, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 1.0, 60: 1.0, 61: 1.0, 62: 1.0, 63: 1.0, 64: 1.0, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 0.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 1.0, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 1.0, 90: 1.0, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 0.0, 98: 1.0, 99: 1.0}
+Iteration 3: Valset pareto front aggregate score: 0.95
+Iteration 3: Updated valset pareto front programs: {0: {0, 1, 2, 3}, 1: {0, 1, 2, 3}, 2: {0, 1, 2, 3}, 3: {0, 1, 2, 3}, 4: {0, 1, 2, 3}, 5: {0, 1, 2, 3}, 6: {0, 1, 2, 3}, 7: {0, 1, 2, 3}, 8: {0, 1, 2, 3}, 9: {0, 1, 2, 3}, 10: {0, 1, 2, 3}, 11: {0, 1, 2, 3}, 12: {1, 2, 3}, 13: {0, 1, 2, 3}, 14: {0, 1, 2, 3}, 15: {0, 1, 2, 3}, 16: {0, 1, 2, 3}, 17: {0, 1, 2, 3}, 18: {0, 1, 2, 3}, 19: {1, 2, 3}, 20: {0, 1, 2, 3}, 21: {0, 1, 2, 3}, 22: {0, 1, 2, 3}, 23: {0, 1, 2, 3}, 24: {0, 1, 2, 3}, 25: {0, 1, 2, 3}, 26: {0, 1, 2, 3}, 27: {0, 1, 2, 3}, 28: {0, 1, 2, 3}, 29: {0, 1, 2, 3}, 30: {0, 1, 2, 3}, 31: {0, 1, 2, 3}, 32: {0, 1, 2, 3}, 33: {0, 1, 2, 3}, 34: {0, 1, 2, 3}, 35: {0, 1, 2, 3}, 36: {0, 1, 2, 3}, 37: {0, 1, 2, 3}, 38: {0, 1, 2, 3}, 39: {0, 1, 2, 3}, 40: {0, 1, 2, 3}, 41: {0, 1, 2, 3}, 42: {0, 1, 2, 3}, 43: {0, 1, 2, 3}, 44: {0, 1, 2, 3}, 45: {0, 1, 2, 3}, 46: {0, 1, 2, 3}, 47: {0, 1, 2, 3}, 48: {0, 1, 2, 3}, 49: {0, 1, 2, 3}, 50: {0, 1, 2, 3}, 51: {0, 1, 2, 3}, 52: {0, 1, 2, 3}, 53: {0, 1, 2, 3}, 54: {0, 1, 2, 3}, 55: {0, 1, 2, 3}, 56: {0, 1, 2, 3}, 57: {0, 1, 2, 3}, 58: {0, 1, 2, 3}, 59: {0, 1, 2, 3}, 60: {0, 1, 2, 3}, 61: {0, 1, 2, 3}, 62: {0, 1, 2, 3}, 63: {0, 1, 2, 3}, 64: {1, 2, 3}, 65: {0, 1, 2, 3}, 66: {0, 1, 2, 3}, 67: {0, 1, 2, 3}, 68: {0, 1, 2, 3}, 69: {0, 1, 2, 3}, 70: {0, 1, 2, 3}, 71: {0, 1, 2, 3}, 72: {0, 1, 2, 3}, 73: {0, 1}, 74: {0, 1, 2, 3}, 75: {0, 1, 2, 3}, 76: {0, 1, 2, 3}, 77: {0, 1, 2, 3}, 78: {0, 1, 2, 3}, 79: {0, 1, 2, 3}, 80: {0, 1, 2, 3}, 81: {0, 1, 2, 3}, 82: {0, 1, 2, 3}, 83: {0, 1, 2, 3}, 84: {0, 1, 2, 3}, 85: {0, 1, 2, 3}, 86: {0, 1, 2, 3}, 87: {0, 1, 2, 3}, 88: {0, 1, 2, 3}, 89: {0, 1, 2, 3}, 90: {0, 1, 2, 3}, 91: {0, 1, 2, 3}, 92: {0, 1, 2, 3}, 93: {0, 1, 2, 3}, 94: {0, 1, 2, 3}, 95: {0, 1, 2, 3}, 96: {0, 1, 2, 3}, 97: {0, 1, 2, 3}, 98: {0, 1, 2, 3}, 99: {0, 1, 2, 3}}
+Iteration 3: Best valset aggregate score so far: 0.95
+Iteration 3: Best program as per aggregate score on valset: 1
+Iteration 3: Best score on valset: 0.95
+Iteration 3: Linear pareto front program index: 1
+Iteration 3: New program candidate index: 3
+attack_vector: train 400, val 200, test 210; 159s; 3 teacher calls; train labels {'A': 10, 'L': 85, 'N': 304, 'P': 1}
+  returned: SideQuestion (side_questions); check: {'examples': 100, 'student': 0.88, 'refit_core_only': 0.91, 'side_questions': 0.95, 'metric': 'mean of metric'}
+  student  accuracy 0.871  macro F1 0.783
+  program  accuracy 0.919  macro F1 0.842
+  program - student accuracy: +0.048 [+0.010, +0.090]
+    1.696  Does `description` place the vulnerability in a web application interface, such as a web page, HTTP endpoint, submitted form, or web application plugin?
+    0.755  Does `description` describe exploitation through code or commands running on the affected system?
+    3.572  Does `description` identify a local kernel control or inspection interface as the vulnerable path, such as Netlink messages, socket diagnostics, device configuration calls, or io_uring operations?
+    1.291  Does `description` explicitly say that a victim must open or import an attacker-supplied file to trigger the vulnerability?
+    0.576  Does `description` identify incoming network traffic as an input that can trigger the vulnerability?
+    1.031  Does `description` require the attacker to have access to an application account, service account, or application database?
+  jev call, student:  1 questions  median 0.079s  p90 0.120s  tokens 512 in / 46 out  $0.022 per 1,000 calls
+  jev call, program:  7 questions  median 0.077s  p90 0.147s  tokens 1004 in / 157 out  $0.042 per 1,000 calls
+  program / student: 7x questions, 0.97x time, 1.96x cost

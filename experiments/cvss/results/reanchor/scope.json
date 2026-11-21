@@ -1,0 +1,43 @@
+{
+ "metric": "scope",
+ "scores": {
+  "plain": {
+   "accuracy": 0.780952380952381,
+   "macro_f1": 0.7600357710651828
+  },
+  "reanchor": {
+   "accuracy": 0.9761904761904762,
+   "macro_f1": 0.9682539682539681
+  },
+  "side_questions": {
+   "accuracy": 0.9714285714285714,
+   "macro_f1": 0.9616601752677703
+  }
+ },
+ "report": {
+  "train_score_before": 0.825,
+  "train_score": 0.94,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "scope",
+    "parameter": "weights",
+    "value": {
+     "U": 7.8,
+     "C": 1.0
+    },
+    "train_score": 0.94,
+    "train_score_at_start": 0.825,
+    "observed": {
+     "calls": 400,
+     "candidates": 79
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 0
+    },
+    "train_score_original": 0.825
+   }
+  ]
+ }
+}

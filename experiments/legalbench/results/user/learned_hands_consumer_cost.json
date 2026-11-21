@@ -1,0 +1,24 @@
+{
+ "calls": 40,
+ "student": {
+  "questions": 1,
+  "median_seconds": 0.061,
+  "p90_seconds": 0.112,
+  "prompt_tokens": 652.6,
+  "completion_tokens": 31.0,
+  "cost_usd": 2.74113e-05
+ },
+ "program": {
+  "questions": 9,
+  "median_seconds": 0.071,
+  "p90_seconds": 0.13,
+  "prompt_tokens": 1304.7,
+  "completion_tokens": 204.0,
+  "cost_usd": 5.479529999999999e-05
+ },
+ "ratio": {
+  "questions": 9.0,
+  "median_seconds": 1.16,
+  "cost_usd": 2.0
+ }
+}

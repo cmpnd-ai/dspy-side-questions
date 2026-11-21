@@ -1,0 +1,129 @@
+{
+ "task": "beemo_expert_edited",
+ "rep": 0,
+ "variant": "base",
+ "answerers": {
+  "jev": {
+   "test": 0.6116666666666667,
+   "questions": [
+    {
+     "question": "Does the `prompt` ask the writer to transform or extract information from text supplied in the `prompt`?",
+     "yes_rate": 0.499,
+     "weight": -0.0
+    },
+    {
+     "question": "Does the `prompt` ask for imaginative writing?",
+     "yes_rate": 0.33,
+     "weight": -0.239
+    },
+    {
+     "question": "Does the `response` expand into background information or advice beyond what the `prompt` requests?",
+     "yes_rate": 0.215,
+     "weight": -0.001
+    },
+    {
+     "question": "Does the `response` introduce its answer by describing what it is about to provide?",
+     "yes_rate": 0.122,
+     "weight": -0.0
+    },
+    {
+     "question": "Does the `response` use broad praise or statements of significance in place of concrete explanation?",
+     "yes_rate": 0.129,
+     "weight": -0.0
+    },
+    {
+     "question": "Does the `response` repeatedly use the same sentence pattern to present different points?",
+     "yes_rate": 0.201,
+     "weight": -0.294
+    },
+    {
+     "question": "Does the `response` introduce distinctive concrete details beyond those supplied in the `prompt`?",
+     "yes_rate": 0.532,
+     "weight": 0.028
+    },
+    {
+     "question": "Does the `response` contain any noticeable spelling, grammar, punctuation, or formatting slips?",
+     "yes_rate": 0.294,
+     "weight": 0.052
+    },
+    {
+     "question": "Does the `response` change the meaning of information supplied in the `prompt`?",
+     "yes_rate": 0.239,
+     "weight": 0.177
+    },
+    {
+     "question": "Does the `response` end with a broad takeaway about the significance of what it has described?",
+     "yes_rate": 0.219,
+     "weight": 0.28
+    }
+   ]
+  },
+  "luna": {
+   "test": 0.6116666666666667,
+   "questions": [
+    {
+     "question": "Does the `prompt` ask the writer to transform or extract information from text supplied in the `prompt`?",
+     "yes_rate": 0.541,
+     "weight": -0.002
+    },
+    {
+     "question": "Does the `prompt` ask for imaginative writing?",
+     "yes_rate": 0.306,
+     "weight": -0.153
+    },
+    {
+     "question": "Does the `response` expand into background information or advice beyond what the `prompt` requests?",
+     "yes_rate": 0.362,
+     "weight": 0.121
+    },
+    {
+     "question": "Does the `response` introduce its answer by describing what it is about to provide?",
+     "yes_rate": 0.095,
+     "weight": -0.018
+    },
+    {
+     "question": "Does the `response` use broad praise or statements of significance in place of concrete explanation?",
+     "yes_rate": 0.349,
+     "weight": 0.025
+    },
+    {
+     "question": "Does the `response` repeatedly use the same sentence pattern to present different points?",
+     "yes_rate": 0.15,
+     "weight": -0.0
+    },
+    {
+     "question": "Does the `response` introduce distinctive concrete details beyond those supplied in the `prompt`?",
+     "yes_rate": 0.593,
+     "weight": -0.029
+    },
+    {
+     "question": "Does the `response` contain any noticeable spelling, grammar, punctuation, or formatting slips?",
+     "yes_rate": 0.398,
+     "weight": 0.036
+    },
+    {
+     "question": "Does the `response` change the meaning of information supplied in the `prompt`?",
+     "yes_rate": 0.329,
+     "weight": 0.112
+    },
+    {
+     "question": "Does the `response` end with a broad takeaway about the significance of what it has described?",
+     "yes_rate": 0.168,
+     "weight": 0.155
+    }
+   ]
+  }
+ },
+ "agreement": [
+  0.958,
+  0.966,
+  0.78,
+  0.932,
+  0.777,
+  0.859,
+  0.897,
+  0.814,
+  0.865,
+  0.919
+ ]
+}

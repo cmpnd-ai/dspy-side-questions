@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Third-party datasets (kept locally, too large to version)
+experiments/data/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,439 @@
+{
+ "task": "learned_hands_consumer",
+ "student_test": 0.7254901960784313,
+ "refit_test": 0.7745098039215687,
+ "runs": [
+  {
+   "variant": "base",
+   "rep": 0,
+   "test": 0.9117647058823529,
+   "questions": [
+    {
+     "question": "Is the legal problem in `text` about the rental or occupancy of someone's home?",
+     "weight": 1.67,
+     "toward": "No"
+    },
+    {
+     "question": "Does the dispute in `text` concern responsibility for household electricity, gas, water, or sewer service?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` describe a legal problem arising from buying or selling a physical item?",
+     "weight": 0.547,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` raise a complaint about a provider's handling of a paid service?",
+     "weight": 0.006,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` describe a problem with a financial account or payment transaction?",
+     "weight": 0.639,
+     "toward": "Yes"
+    },
+    {
+     "question": "Is someone in `text` seeking repayment of money or disputing an obligation to repay it?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does the legal problem in `text` involve insurance coverage, an insurance claim, or responsibility for medical bills?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` ask for help with a tax obligation or tax reporting problem?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the legal help requested in `text` about the person's rights as an employee?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the help requested in `text` about criminal charges, punishment, or government permission to drive?",
+     "weight": 0.448,
+     "toward": "No"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the central issue concerns a financial transaction, debt, payment account, or repayment agreement.\nWhether the post concerns buying or selling goods, including defective products, warranties, and misrepresentation.\nWhether the post concerns a paid service, disputed charges, refunds, or contractual performance.\nWhether insurance coverage, claims, medical bills, or taxes are at issue.\nWhether money and contracts arise within a different legal subject, especially residential tenancy, employment, family law, or criminal proceedings.\nWhether the requested help concerns financial recovery or instead licensing, professional discipline, ownership rights, or criminal classification.\n</factors>\n\n<mistakes>\nThe reader strongly overincludes residential tenancy disputes involving deposits, damage charges, repairs, rent, and lease termination.\nThe reader treats collection activity and credit damage arising from a tenancy as ordinary consumer debt issues.\nThe reader overincludes household utility disputes connected to residential occupancy.\nThe reader can confuse allegations of criminal fraud with disputes over payment or consumer remedies.\nPrivate repayment agreements and financial-platform disputes need stronger affirmative signals.\nSeller-side payment fraud and chargebacks need recognition alongside buyer-side consumer complaints.\nReferences to wages, child support, fines, or lawyer costs can distract from the actual legal subject.\n</mistakes>\n\n<questions>\n<item>\n<name>\nresidential_tenancy\n</name>\n<question>\nIs the legal problem in `text` about the rental or occupancy of someone's home?\n</question>\n<yes_means>\nIncludes residential leases, roommates' housing obligations, rent, deposits, move-out charges, landlord repairs, and debts arising from a residential tenancy.\n</yes_means>\n<no_means>\nA short vacation booking or hotel stay alone does not count as residential tenancy.\n</no_means>\n<targets>\nSeparates housing disputes from consumer and financial matters even when money, contracts, collections, or small claims are mentioned.\n</targets>\n</item>\n<item>\n<name>\nhousehold_utilities\n</name>\n<question>\nDoes the dispute in `text` concern responsibility for household electricity, gas, water, or sewer service?\n</question>\n<yes_means>\nIncludes setting up an account, unpaid balances, retroactive charges, and threatened disconnection.\n</yes_means>\n<no_means>\nInternet, cable television, and telephone services do not count for this question.\n</no_means>\n<targets>\nIdentifies household utility disputes that the reader repeatedly overincludes.\n</targets>\n</item>\n<item>\n<name>\ngoods_transaction\n</name>\n<question>\nDoes `text` describe a legal problem arising from buying or selling a physical item?\n</question>\n<yes_means>\nIncludes private sales, retail sales, vehicle purchases, title problems arising from a sale, defective goods, warranties, and sellers losing payment.\n</yes_means>\n<no_means>\nBuying real estate or being charged for damage to a landlord's furnishings does not count.\n</no_means>\n<targets>\nConsumer goods, vehicle sales, misrepresentation, and seller-side transaction losses.\n</targets>\n</item>\n<item>\n<name>\npaid_service_performance\n</name>\n<question>\nDoes `text` raise a complaint about a provider's handling of a paid service?\n</question>\n<yes_means>\nIncludes service quality, failure to perform, disputed service fees, booking cancellations, refunds, and an attorney's handling of a client's case.\n</yes_means>\n<no_means>\nA landlord's residential obligations or a report solely about professional licensing or discipline does not count.\n</no_means>\n<targets>\nService contracts and consumer remedies, including travel, memberships, repairs, internet service, and legal representation.\n</targets>\n</item>\n<item>\n<name>\nfinancial_account_or_payment\n</name>\n<question>\nDoes `text` describe a problem with a financial account or payment transaction?\n</question>\n<yes_means>\nIncludes bank accounts, checks, credit cards, payment apps, cryptocurrency exchanges, transfers, unauthorized payments, and chargebacks.\n</yes_means>\n<no_means>\nMerely mentioning that a bill was paid from a bank account does not count.\n</no_means>\n<targets>\nFinancial-platform problems, missing funds, payment security, and merchant payment disputes.\n</targets>\n</item>\n<item>\n<name>\ndebt_repayment\n</name>\n<question>\nIs someone in `text` seeking repayment of money or disputing an obligation to repay it?\n</question>\n<yes_means>\nIncludes personal debts, installment agreements, collection demands, and enforcement of a settlement payment agreement.\n</yes_means>\n<no_means>\nA request for compensation for harm alone is not a repayment demand.\n</no_means>\n<targets>\nPersonal loans, money taken by acquaintances, repayment contracts, and debt enforcement; tenancy-related answers can be distinguished using the housing question.\n</targets>\n</item>\n<item>\n<name>\ninsurance_or_medical_billing\n</name>\n<question>\nDoes the legal problem in `text` involve insurance coverage, an insurance claim, or responsibility for medical bills?\n</question>\n<yes_means>\nIncludes reimbursement, subrogation, coverage exclusions, unpaid hospital or ambulance charges, and disputes over who should pay treatment costs.\n</yes_means>\n<no_means>\nAn incidental statement that someone lacks insurance does not by itself count.\n</no_means>\n<targets>\nInsurance and medical financial obligations, including accident-related billing.\n</targets>\n</item>\n<item>\n<name>\ntax_obligation\n</name>\n<question>\nDoes `text` ask for help with a tax obligation or tax reporting problem?\n</question>\n<yes_means>\nIncludes withholding errors, tax forms, tax debts, and disputes with a tax authority.\n</yes_means>\n<no_means>\nA passing reference to possible tax consequences does not count.\n</no_means>\n<targets>\nTax issues as distinct from wage disputes or incidental financial background.\n</targets>\n</item>\n<item>\n<name>\nemployment_rights\n</name>\n<question>\nIs the legal help requested in `text` about the person's rights as an employee?\n</question>\n<yes_means>\nIncludes wages, overtime, dismissal, discrimination, and workplace treatment.\n</yes_means>\n<no_means>\nA business owner's dispute over a customer's payment does not count.\n</no_means>\n<targets>\nExcludes employment disputes despite references to cash, paychecks, or financial hardship.\n</targets>\n</item>\n<item>\n<name>\ncriminal_or_government_permission\n</name>\n<question>\nIs the help requested in `text` about criminal charges, punishment, or government permission to drive?\n</question>\n<yes_means>\nIncludes asking what crime conduct constitutes, arrests, probation, traffic fines, license suspension, and obtaining a restricted driver's license.\n</yes_means>\n<no_means>\nA transaction dispute involving fraud does not count unless the requested help concerns criminal classification or proceedings. Problems obtaining title from a vehicle seller are purchase disputes rather than permission to drive.\n</no_means>\n<targets>\nDistinguishes criminal and traffic matters from financial remedies despite references to fraud, fines, insurance paperwork, or attorney fees.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 25063,
+    "completion_tokens": 1627,
+    "total_tokens": 26690,
+    "prompt_tokens_details": {
+     "cached_tokens": 1634,
+     "cache_creation_tokens": 23426
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 141
+    }
+   }
+  },
+  {
+   "variant": "expert",
+   "rep": 0,
+   "test": 0.9117647058823529,
+   "questions": [
+    {
+     "question": "Is the dispute in `text` about someone's rights or obligations as a residential tenant, landlord, or co-tenant?",
+     "weight": 1.771,
+     "toward": "No"
+    },
+    {
+     "question": "Does `text` dispute responsibility for water, sewer, electricity, or gas charges for a residence?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` describe a dispute arising from buying, selling, repairing, or obtaining a warranty for a physical item?",
+     "weight": 0.223,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` describe a complaint about the delivery, quality, cancellation, or billing of a purchased service?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` raise a problem with a financial account or the handling of a payment?",
+     "weight": 0.37,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` concern an agreement to repay money owed to another person?",
+     "weight": 0.157,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` raise an issue about insurance benefits or responsibility for medical bills?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` ask about tax reporting, withholding, payment, or liability?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the legal issue in `text` about an employer's treatment or payment of a worker?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` describe a dispute arising from an agreement to buy a house or land?",
+     "weight": 0.0,
+     "toward": null
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nIdentify the main legal problem and the relationship between the parties, rather than treating every mention of money or a contract as decisive.\nDisputes over purchases, defective goods, refunds, warranties, and paid services generally support Yes.\nBanking, payment processing, financial accounts, personal debts, and repayment agreements generally support Yes.\nInsurance coverage, medical billing, and tax obligations generally support Yes.\nResidential tenancy issues can involve money, contracts, collections, or small claims while remaining a separate housing category.\nEmployment, family law, criminal proceedings, intellectual property, and professional discipline can involve financial consequences without belonging to the requested category.\nDistinguish disputes about financial performance of an agreement from disputes primarily about property rights, housing conditions, or regulatory requirements.\n</factors>\n\n<mistakes>\nThe reader strongly overincludes residential tenancy disputes involving deposits, damage charges, rent, repairs, and lease termination.\nThe reader treats rental debts and resulting credit-report problems as ordinary consumer-finance issues.\nThe reader overincludes disputes over responsibility for essential household utility bills associated with occupancy.\nFinancial recovery between friends and disputes involving financial platforms need stronger positive identification.\nMerchant losses from stolen cards and chargebacks belong with payment disputes even when fraud is involved.\nVehicle purchase and title-transfer disputes need to be distinguished from traffic enforcement and registration penalties.\nMentions of fraud, legal fees, wages, or recovering money can distract from a different primary legal issue.\nReal-estate purchase disputes require attention to whether the issue concerns financial forfeiture or the property and purchase rights themselves.\n</mistakes>\n\n<questions>\n<item>\n<name>\nresidential_tenancy\n</name>\n<question>\nIs the dispute in `text` about someone's rights or obligations as a residential tenant, landlord, or co-tenant?\n</question>\n<yes_means>\nInclude rent, security deposits, rental damage charges, maintenance, lease renewal, moving out, and debts arising from a residential lease.\n</yes_means>\n<no_means>\nA hotel stay, vacation booking, or home purchase alone does not count.\n</no_means>\n<targets>\nHousing disputes incorrectly classified as consumer or financial matters.\n</targets>\n</item>\n<item>\n<name>\nhousehold_utility_obligations\n</name>\n<question>\nDoes `text` dispute responsibility for water, sewer, electricity, or gas charges for a residence?\n</question>\n<yes_means>\nInclude opening or transferring accounts, accumulated service charges, and reimbursement between occupants.\n</yes_means>\n<no_means>\nInternet, cable television, and telephone service alone do not count.\n</no_means>\n<targets>\nUtility-billing disputes associated with residential occupancy.\n</targets>\n</item>\n<item>\n<name>\ngoods_transaction\n</name>\n<question>\nDoes `text` describe a dispute arising from buying, selling, repairing, or obtaining a warranty for a physical item?\n</question>\n<yes_means>\nInclude private sales, vehicle defects, and a seller's failure to supply transferable vehicle ownership documents.\n</yes_means>\n<no_means>\nReal estate and furnishings supplied under a residential lease do not count as physical-item transactions here.\n</no_means>\n<targets>\nConsumer goods, vehicle purchases, warranties, repairs, and seller obligations.\n</targets>\n</item>\n<item>\n<name>\npaid_service_performance\n</name>\n<question>\nDoes `text` describe a complaint about the delivery, quality, cancellation, or billing of a purchased service?\n</question>\n<yes_means>\nInclude travel bookings, vacation accommodation, memberships, telecommunications, parking, and hired professional services.\n</yes_means>\n<no_means>\nOrdinary residential tenancy and an employee's compensation are separate from purchasing a service here.\n</no_means>\n<targets>\nService quality, refunds, billing errors, and contractual performance.\n</targets>\n</item>\n<item>\n<name>\nfinancial_account_or_payment\n</name>\n<question>\nDoes `text` raise a problem with a financial account or the handling of a payment?\n</question>\n<yes_means>\nInclude banks, checks, cards, payment apps, cryptocurrency exchanges, unauthorized transactions, chargebacks, and access to funds.\n</yes_means>\n<no_means>\nMerely paying rent or another bill does not count unless the financial account or payment handling is itself at issue.\n</no_means>\n<targets>\nFinancial platforms, merchant payment losses, payment security, and transaction disputes.\n</targets>\n</item>\n<item>\n<name>\nprivate_repayment\n</name>\n<question>\nDoes `text` concern an agreement to repay money owed to another person?\n</question>\n<yes_means>\nInclude personal loans, mistakenly retained money, reimbursement, and installment agreements settling civil claims.\n</yes_means>\n<no_means>\nRent, household utility allocations, wages, child support, and inheritance distributions are separate issues here.\n</no_means>\n<targets>\nPersonal debts, informal repayment promises, and enforceability of repayment contracts.\n</targets>\n</item>\n<item>\n<name>\ninsurance_or_medical_billing\n</name>\n<question>\nDoes `text` raise an issue about insurance benefits or responsibility for medical bills?\n</question>\n<yes_means>\nInclude coverage, reimbursement, subrogation, unpaid treatment bills, and collection of medical debt.\n</yes_means>\n<no_means>\nA passing mention of insurance or treatment as background does not count.\n</no_means>\n<targets>\nInsurance disputes and financial obligations arising from medical care.\n</targets>\n</item>\n<item>\n<name>\ntax_obligations\n</name>\n<question>\nDoes `text` ask about tax reporting, withholding, payment, or liability?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nTax matters as a distinct positive category.\n</targets>\n</item>\n<item>\n<name>\nemployment_compensation\n</name>\n<question>\nIs the legal issue in `text` about an employer's treatment or payment of a worker?\n</question>\n<yes_means>\nInclude wages, overtime, payroll practices, dismissal, and workplace rights.\n</yes_means>\n<no_means>\nA business seeking payment from its customer is not an employer-worker dispute.\n</no_means>\n<targets>\nEmployment issues that mention money or tax-related payroll practices.\n</targets>\n</item>\n<item>\n<name>\nreal_estate_purchase\n</name>\n<question>\nDoes `text` describe a dispute arising from an agreement to buy a house or land?\n</question>\n<yes_means>\nInclude inspection problems, purchase contingencies, closing obligations, earnest money, and backing out of a purchase.\n</yes_means>\n<no_means>\nResidential rental agreements and short vacation bookings do not count.\n</no_means>\n<targets>\nReal-estate purchase context, allowing financial forfeiture disputes to be separated from other property-purchase issues.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 25104,
+    "completion_tokens": 1709,
+    "total_tokens": 26813,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_creation_tokens": 25101
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 264
+    }
+   }
+  },
+  {
+   "variant": "split",
+   "rep": 0,
+   "test": 0.9215686274509803,
+   "questions": [
+    {
+     "question": "Is the requested help in `text` about rights or obligations arising from renting a home?",
+     "weight": 1.695,
+     "toward": "No"
+    },
+    {
+     "question": "Does `text` describe a problem with the purchase or sale of a physical product?",
+     "weight": 0.112,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` describe a dispute over the performance or billing of a service someone hired or purchased?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the requested help in `text` about a bank account, financial platform, or payment transaction?",
+     "weight": 0.793,
+     "toward": "Yes"
+    },
+    {
+     "question": "Is someone in `text` seeking help collecting or resisting repayment of money claimed as a debt?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the requested help in `text` about an insurer's coverage, payment, or reimbursement rights?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the requested help in `text` about taxes owed, tax withholding, or tax reporting?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the dispute in `text` about responsibility for household electricity, gas, water, or sewer charges?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the requested help in `text` about a government-imposed penalty or permission to carry out a regulated activity?",
+     "weight": 0.114,
+     "toward": "No"
+    },
+    {
+     "question": "Is the requested help in `text` about legal rights or duties within a family or intimate relationship?",
+     "weight": 0.0,
+     "toward": null
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the central issue is a financial obligation, consumer transaction, insurance claim, tax matter, or dispute over paid services.\nWhether money is the actual subject of the requested help or merely a consequence of another legal issue.\nWhether the dispute concerns residential tenancy, including rent, deposits, repairs, and lease termination.\nWhether goods were defective, misrepresented, undelivered, or sold without proper ownership documents.\nWhether a service provider disputes charges, refunds, promised performance, or responsibility for damage.\nWhether the issue concerns financial accounts, payment authorization, chargebacks, or repayment of a debt.\nWhether a separate legal area, such as family law, employment, criminal law, or licensing, explains the issue better.\n</factors>\n\n<mistakes>\nThe reader treats residential lease disputes as consumer-contract issues, especially when deposits, damage charges, or small claims are mentioned.\nThe reader overincludes housing-related debts and utility bills because they involve money or collections.\nThe reader sometimes underrecognizes informal personal repayment disputes as financial issues.\nThe reader sometimes underrecognizes merchant-side payment disputes involving stolen cards, chargebacks, or online payment systems.\nThe reader can confuse suspected criminal misconduct with a consumer dispute when the post mentions cards or sales.\nIncidental legal fees, wages, fines, or family financial hardship can distract from the actual legal issue.\n</mistakes>\n\n<questions>\n<item>\n<name>\nResidential tenancy\n</name>\n<question>\nIs the requested help in `text` about rights or obligations arising from renting a home?\n</question>\n<yes_means>\nInclude residential rent, security deposits, landlord repair duties, move-out charges, lease renewal, eviction, and disputes over a residential lease.\n</yes_means>\n<no_means>\nA hotel or vacation booking is a travel purchase rather than residential tenancy. Merely mentioning where someone lives is insufficient.\n</no_means>\n<targets>\nNo: distinguishes residential landlord-tenant matters from consumer and financial matters.\n</targets>\n</item>\n<item>\n<name>\nGoods transaction\n</name>\n<question>\nDoes `text` describe a problem with the purchase or sale of a physical product?\n</question>\n<yes_means>\nInclude private sales, vehicle purchases, defective products, misrepresentation, warranties, delivery problems, and missing vehicle titles.\n</yes_means>\n<no_means>\nDamage to furnishings supplied with a residential lease is a tenancy issue rather than a product purchase.\n</no_means>\n<targets>\nYes: identifies consumer-goods disputes, including purchases from private sellers.\n</targets>\n</item>\n<item>\n<name>\nPaid service dispute\n</name>\n<question>\nDoes `text` describe a dispute over the performance or billing of a service someone hired or purchased?\n</question>\n<yes_means>\nInclude professional services, repairs, medical treatment, memberships, internet service, travel bookings, and storage or parking services.\n</yes_means>\n<no_means>\nSimply asking whether to hire a lawyer is insufficient. An employer paying an employee is not a customer purchasing a service for this question.\n</no_means>\n<targets>\nYes: identifies service-quality, service-contract, and billing disputes.\n</targets>\n</item>\n<item>\n<name>\nFinancial account or payment system\n</name>\n<question>\nIs the requested help in `text` about a bank account, financial platform, or payment transaction?\n</question>\n<yes_means>\nInclude checks, credit cards, payment apps, cryptocurrency exchanges, unauthorized payments, chargebacks, and access to funds.\n</yes_means>\n<no_means>\nMerely paying by card is insufficient. A landlord's resident portal is not a financial platform for this question.\n</no_means>\n<targets>\nYes: identifies financial transactions and merchant-side payment losses.\n</targets>\n</item>\n<item>\n<name>\nDebt repayment\n</name>\n<question>\nIs someone in `text` seeking help collecting or resisting repayment of money claimed as a debt?\n</question>\n<yes_means>\nInclude informal debts between friends, repayment agreements, overdue invoices, collection demands, and disputed balances.\n</yes_means>\n<no_means>\nA request for child support, unpaid wages, or a criminal fine is not debt repayment for this question. A refund for a defective purchase alone is also insufficient.\n</no_means>\n<targets>\nYes: captures informal financial obligations; combined with tenancy and utility questions, separates housing debts.\n</targets>\n</item>\n<item>\n<name>\nInsurance coverage\n</name>\n<question>\nIs the requested help in `text` about an insurer's coverage, payment, or reimbursement rights?\n</question>\n<yes_means>\nInclude claim handling, policy coverage, denied benefits, and an insurer seeking repayment of benefits already paid.\n</yes_means>\n<no_means>\nAn incidental mention of insurance or proof of insurance is insufficient.\n</no_means>\n<targets>\nYes: identifies substantive insurance issues.\n</targets>\n</item>\n<item>\n<name>\nTax obligation\n</name>\n<question>\nIs the requested help in `text` about taxes owed, tax withholding, or tax reporting?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nYes: identifies tax matters rather than financial details incidental to another dispute.\n</targets>\n</item>\n<item>\n<name>\nHousehold utility billing\n</name>\n<question>\nIs the dispute in `text` about responsibility for household electricity, gas, water, or sewer charges?\n</question>\n<yes_means>\nInclude account transfers, unpaid household utility balances, and retroactive utility bills.\n</yes_means>\n<no_means>\nInternet and cable-service disputes fall outside this question.\n</no_means>\n<targets>\nNo: identifies household utility disputes that the reader overincludes as general consumer finance.\n</targets>\n</item>\n<item>\n<name>\nGovernment penalties or authorization\n</name>\n<question>\nIs the requested help in `text` about a government-imposed penalty or permission to carry out a regulated activity?\n</question>\n<yes_means>\nInclude criminal charges, probation, traffic fines, driving privileges, vehicle-registration enforcement, and professional licensing.\n</yes_means>\n<no_means>\nTax payment obligations alone are insufficient. A seller failing to provide title documents is a sales problem unless government enforcement is also at issue.\n</no_means>\n<targets>\nNo: distinguishes fines, licensing, and criminal procedure from consumer costs.\n</targets>\n</item>\n<item>\n<name>\nFamily legal rights\n</name>\n<question>\nIs the requested help in `text` about legal rights or duties within a family or intimate relationship?\n</question>\n<yes_means>\nInclude divorce, custody, adoption, child support, guardianship, and protection from an abusive partner or relative.\n</yes_means>\n<no_means>\nA relative's involvement in an ordinary purchase or debt does not by itself make this a family-rights issue.\n</no_means>\n<targets>\nNo: separates family-law obligations and financial hardship from consumer and money disputes.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 25134,
+    "completion_tokens": 1786,
+    "total_tokens": 26920,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_creation_tokens": 25131
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 307
+    }
+   }
+  },
+  {
+   "variant": "base",
+   "rep": 1,
+   "test": 0.9117647058823529,
+   "questions": [
+    {
+     "question": "Does the dispute in `text` arise from a residential landlord\u2013tenant relationship?",
+     "weight": 1.829,
+     "toward": "No"
+    },
+    {
+     "question": "Does `text` describe a legal problem arising from buying or selling a physical product?",
+     "weight": 0.259,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` raise a question about a business's obligations toward its customers?",
+     "weight": 0.127,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` raise a legal issue about making payments, receiving payments, or repaying a debt?",
+     "weight": 0.014,
+     "toward": "Yes"
+    },
+    {
+     "question": "Is an insurance company's coverage or handling of a claim being questioned in `text`?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` ask about managing taxes, investments, or money held in a financial account?",
+     "weight": 0.216,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` describe a disagreement about who owns or may dispose of assets held by spouses or partners?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` raise a dispute about ownership rights in land or buildings?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is the requested help in `text` about a criminal investigation, criminal penalty, or government restriction on driving?",
+     "weight": 0.178,
+     "toward": "No"
+    },
+    {
+     "question": "Does `text` seek help about a person's rights as an employee?",
+     "weight": 0.0,
+     "toward": null
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the legal issue concerns purchases, sales, refunds, warranties, or consumer goods.\nWhether it concerns a business's services, billing, customer treatment, or contractual promises.\nWhether it concerns payments, banking, fraud-related financial losses, loans, or debt.\nWhether insurance coverage, claims, or reimbursement is at issue.\nWhether taxes, investments, or access to financial assets are at issue.\nWhether money is the actual subject of the dispute or merely a consequence of another legal issue.\nWhether the dispute arises from residential tenancy or rights in real property.\nWhether the main issue instead concerns criminal proceedings, driving privileges, employment, or family relationships.\n</factors>\n\n<mistakes>\nThe reader strongly overincludes landlord\u2013tenant disputes involving deposits, rent, damage charges, and lease termination fees.\nThe reader sometimes underrecognizes commercial disputes when the person seeking help is a seller or business owner rather than a consumer.\nThe reader underrecognizes customer rights issues when the immediate question concerns a business practice rather than a refund.\nFinancial assets, debts, and ownership issues can be obscured by international transfers or divorce.\nInsurance mentioned in the background can distract from a separate issue such as suspension of a driver's license.\nReferences to contracts, payment, or financial hardship can cause overinclusion of employment, professional discipline, and real-property disputes.\n</mistakes>\n\n<questions>\n<item>\n<name>\nresidential_tenancy\n</name>\n<question>\nDoes the dispute in `text` arise from a residential landlord\u2013tenant relationship?\n</question>\n<yes_means>\nInclude disputes about obtaining a residential lease, deposits, rent, rental damage charges, habitability, moving in, or moving out.\n</yes_means>\n<no_means>\nA hotel or vacation booking is not a residential tenancy for this question. Hiring a contractor to work on a home also does not count.\n</no_means>\n<targets>\nThe frequent false positives involving rental deposits, lease fees, and rental housing services.\n</targets>\n</item>\n\n<item>\n<name>\ngoods_transaction\n</name>\n<question>\nDoes `text` describe a legal problem arising from buying or selling a physical product?\n</question>\n<yes_means>\nInclude problems raised by sellers, defective products, misleading sales claims, returns, warranties, and sales through an intermediary.\n</yes_means>\n<no_means>\nBuying land or a house does not count as buying a physical product here.\n</no_means>\n<targets>\nConsumer goods disputes and commercial sales, including seller-side payment losses.\n</targets>\n</item>\n\n<item>\n<name>\nbusiness_customer_obligations\n</name>\n<question>\nDoes `text` raise a question about a business's obligations toward its customers?\n</question>\n<yes_means>\nInclude service quality, prices, billing, reservations, account access, customer communications, and promises made to customers.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nService disputes, customer-service recording rights, restaurant complaints, and business practices that may lack an explicit refund demand.\n</targets>\n</item>\n\n<item>\n<name>\npayments_and_debts\n</name>\n<question>\nDoes `text` raise a legal issue about making payments, receiving payments, or repaying a debt?\n</question>\n<yes_means>\nInclude disputed card payments, checks, unpaid invoices, loan repayment, collection demands, and responsibility for financial fraud losses.\n</yes_means>\n<no_means>\nMerely saying that a lawyer is expensive or that money is tight does not count.\n</no_means>\n<targets>\nPayment disputes, merchant losses, borrowing, and debt collection; distinguishes substantive financial issues from incidental expenses.\n</targets>\n</item>\n\n<item>\n<name>\ninsurance_decision\n</name>\n<question>\nIs an insurance company's coverage or handling of a claim being questioned in `text`?\n</question>\n<yes_means>\nInclude questions about insurance forms, reimbursement, repayment of benefits, and whether an insurer must pay.\n</yes_means>\n<no_means>\nAn insurer's decision mentioned only as background to a different dispute does not count.\n</no_means>\n<targets>\nInsurance issues and the distinction between insurance disputes and unrelated driving or liability proceedings.\n</targets>\n</item>\n\n<item>\n<name>\ntaxes_and_investments\n</name>\n<question>\nDoes `text` ask about managing taxes, investments, or money held in a financial account?\n</question>\n<yes_means>\nInclude access to investment funds, liquidating assets, and transferring money between financial accounts.\n</yes_means>\n<no_means>\nAn online customer portal used only to display bills is not a financial account here.\n</no_means>\n<targets>\nTax and investment questions, including international access and transfers obscured by identity or citizenship details.\n</targets>\n</item>\n\n<item>\n<name>\nasset_ownership\n</name>\n<question>\nDoes `text` describe a disagreement about who owns or may dispose of assets held by spouses or partners?\n</question>\n<yes_means>\nInclude disputes about selling a shared home, taking a vehicle, dividing assets, or controlling shared finances.\n</yes_means>\n<no_means>\nQuestions only about custody, visitation, or administration of child support do not count.\n</no_means>\n<targets>\nFinancial ownership issues arising during separation that the reader may dismiss as exclusively family law.\n</targets>\n</item>\n\n<item>\n<name>\nreal_property_rights\n</name>\n<question>\nDoes `text` raise a dispute about ownership rights in land or buildings?\n</question>\n<yes_means>\nInclude boundaries, mineral rights, title, and authority to transfer property rights.\n</yes_means>\n<no_means>\nFaulty construction or repair work alone does not count.\n</no_means>\n<targets>\nReal-property disputes that mention contracts, profits, or small claims but fall outside ordinary goods and services.\n</targets>\n</item>\n\n<item>\n<name>\ncriminal_or_driving_process\n</name>\n<question>\nIs the requested help in `text` about a criminal investigation, criminal penalty, or government restriction on driving?\n</question>\n<yes_means>\nInclude probation, criminal records, traffic penalties, and license suspension.\n</yes_means>\n<no_means>\nFraud mentioned as the cause of a disputed business payment does not by itself count.\n</no_means>\n<targets>\nCriminal and traffic issues where fines, insurance, or financial consequences may cause confusion.\n</targets>\n</item>\n\n<item>\n<name>\nemployment_rights\n</name>\n<question>\nDoes `text` seek help about a person's rights as an employee?\n</question>\n<yes_means>\nInclude dismissal, relocation, wages, severance, unemployment benefits, and workplace conditions.\n</yes_means>\n<no_means>\nA worker describing a dispute between the business and a customer is not seeking help about employee rights merely because they were working.\n</no_means>\n<targets>\nEmployment disputes with financial consequences, while preserving seller-side consumer and payment disputes.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 23970,
+    "completion_tokens": 1863,
+    "total_tokens": 25833,
+    "prompt_tokens_details": {
+     "cached_tokens": 1634,
+     "cache_creation_tokens": 22333
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 386
+    }
+   }
+  },
+  {
+   "variant": "expert",
+   "rep": 1,
+   "test": 0.9117647058823529,
+   "questions": [
+    {
+     "question": "Does the request for help in `text` arise from a residential landlord\u2013tenant relationship?",
+     "weight": 1.551,
+     "toward": "No"
+    },
+    {
+     "question": "Does `text` describe a dispute arising from buying, selling, returning, or obtaining warranty coverage for a product?",
+     "weight": 0.142,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` raise an issue about how a business handles a customer's service or account?",
+     "weight": 0.592,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` seek help with a bank account, investment, loan, credit account, or debt collection?",
+     "weight": 0.385,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` seek help with an insurer's coverage, claim handling, payment, or demand for repayment?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` ask about tax liability, tax reporting, or dealings with a tax authority?",
+     "weight": 0.008,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` raise a problem with a business or independent service provider receiving payment for goods or services?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` ask who owns financial assets or who is responsible for debts?",
+     "weight": 0.076,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` seek help with rights over land or real estate?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does the request for help in `text` concern child custody, visitation, or child support?",
+     "weight": 0.0,
+     "toward": null
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nIdentify the underlying legal relationship and the issue for which help is sought, rather than treating every mention of money or a contract as sufficient.\nPurchases, sales, refunds, warranties, defective goods, and misleading product descriptions support Yes.\nDisputes about paid services, billing, performance, cancellation, and customer treatment support Yes.\nBanking, payment processing, loans, debt, investments, insurance coverage, and taxes support Yes.\nCommercial disputes can qualify from either the customer's or the business's perspective.\nResidential tenancy and real-property rights are distinct from ordinary consumer contracts, even when deposits, damages, or payments are disputed.\nFamily, employment, criminal, and administrative matters require attention to whether a separate financial or consumer issue is actually discussed.\n</factors>\n\n<mistakes>\nThe reader overincludes residential lease disputes involving security deposits, repair charges, rent, and termination fees.\nThe reader sometimes treats any monetary liability or contractual language as enough, overlooking the underlying housing or property issue.\nThe reader underrecognizes financial disputes presented from a merchant's perspective, including fraudulent card payments.\nThe reader underrecognizes investment access, international fund transfers, and related tax questions.\nThe reader may miss customer-service issues when the immediate question concerns communication practices rather than a refund.\nThe reader is uncertain about financial ownership and debt issues embedded in divorce, which can qualify despite the family setting.\nInsurance mentioned as background can distract from the actual issue, such as a government license suspension.\n</mistakes>\n\n<questions>\n<item>\n<name>\nResidential tenancy\n</name>\n<question>\nDoes the request for help in `text` arise from a residential landlord\u2013tenant relationship?\n</question>\n<yes_means>\nInclude disputes about entering or ending a residential tenancy, rent, security deposits, tenant damage charges, habitability, and occupants remaining after a lease ends.\n</yes_means>\n<no_means>\nA vacation booking or a separately purchased home-related service alone does not count as a residential tenancy.\n</no_means>\n<targets>\nHousing-related false positives despite financial or contractual language.\n</targets>\n</item>\n\n<item>\n<name>\nGoods transaction\n</name>\n<question>\nDoes `text` describe a dispute arising from buying, selling, returning, or obtaining warranty coverage for a product?\n</question>\n<yes_means>\nInclude vehicles, private sales, consignment sales, and disputes raised by sellers.\n</yes_means>\n<no_means>\nMerely owning an object involved in an unrelated dispute does not count.\n</no_means>\n<targets>\nConsumer goods, sales contracts, warranties, and seller-side disputes.\n</targets>\n</item>\n\n<item>\n<name>\nCustomer service relationship\n</name>\n<question>\nDoes `text` raise an issue about how a business handles a customer's service or account?\n</question>\n<yes_means>\nInclude service quality, billing, account access, cancellation, customer communications, and complaints about a business's service. Either party may be posting.\n</yes_means>\n<no_means>\nAn employer managing an employee or a landlord managing a residential tenancy does not by itself count.\n</no_means>\n<targets>\nService disputes, customer call practices, account termination, and business responses to customer complaints.\n</targets>\n</item>\n\n<item>\n<name>\nFinancial products and debts\n</name>\n<question>\nDoes `text` seek help with a bank account, investment, loan, credit account, or debt collection?\n</question>\n<yes_means>\nInclude accessing or transferring invested funds, student loans, medical debt collection, and obligations on credit accounts.\n</yes_means>\n<no_means>\nA bank statement offered merely as proof of payment does not count.\n</no_means>\n<targets>\nFinancial matters obscured by international, medical, educational, or family context.\n</targets>\n</item>\n\n<item>\n<name>\nInsurance dispute\n</name>\n<question>\nDoes `text` seek help with an insurer's coverage, claim handling, payment, or demand for repayment?\n</question>\n<yes_means>\nInclude questions about insurance forms that could affect coverage or repayment obligations.\n</yes_means>\n<no_means>\nInsurance mentioned only as background to another issue does not count.\n</no_means>\n<targets>\nDirect insurance issues versus incidental references to insurance.\n</targets>\n</item>\n\n<item>\n<name>\nTax obligations\n</name>\n<question>\nDoes `text` ask about tax liability, tax reporting, or dealings with a tax authority?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nTax issues embedded in broader financial transactions.\n</targets>\n</item>\n\n<item>\n<name>\nBusiness receiving payment\n</name>\n<question>\nDoes `text` raise a problem with a business or independent service provider receiving payment for goods or services?\n</question>\n<yes_means>\nInclude unpaid invoices, disputed card transactions, chargebacks, and the authority to charge a customer.\n</yes_means>\n<no_means>\nEmployee wages and residential rent collection are outside this question.\n</no_means>\n<targets>\nMerchant-side financial disputes that may be mistaken for purely criminal or employment matters.\n</targets>\n</item>\n\n<item>\n<name>\nAsset ownership and financial liability\n</name>\n<question>\nDoes `text` ask who owns financial assets or who is responsible for debts?\n</question>\n<yes_means>\nInclude ownership of investments or accounts and responsibility for mortgages, credit balances, or medical bills, including within a marriage or separation.\n</yes_means>\n<no_means>\nA request solely about setting or enforcing child support does not count.\n</no_means>\n<targets>\nSubstantive financial issues embedded in divorce or other personal relationships.\n</targets>\n</item>\n\n<item>\n<name>\nReal property rights\n</name>\n<question>\nDoes `text` seek help with rights over land or real estate?\n</question>\n<yes_means>\nInclude title, boundaries, access, mineral rights, and forcing a sale of real estate.\n</yes_means>\n<no_means>\nHiring a contractor to repair a house or disputing a vacation booking alone does not count.\n</no_means>\n<targets>\nProperty-law issues that mention money, leases, or small claims without being consumer disputes.\n</targets>\n</item>\n\n<item>\n<name>\nFamily support or custody\n</name>\n<question>\nDoes the request for help in `text` concern child custody, visitation, or child support?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nFamily-law financial references that should not be confused with ordinary debt or consumer issues.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 24011,
+    "completion_tokens": 1603,
+    "total_tokens": 25614,
+    "prompt_tokens_details": {
+     "cached_tokens": 1675,
+     "cache_creation_tokens": 22333
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 202
+    }
+   }
+  },
+  {
+   "variant": "split",
+   "rep": 1,
+   "test": 0.9019607843137255,
+   "questions": [
+    {
+     "question": "Does the legal problem in `text` arise from a residential landlord\u2013tenant relationship?",
+     "weight": 1.777,
+     "toward": "No"
+    },
+    {
+     "question": "Does `text` describe a legal problem with buying, selling, returning, or repairing a physical product?",
+     "weight": 0.21,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does the requested help in `text` concern a service that a customer hired or subscribed to?",
+     "weight": 0.078,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` seek help with banking, investments, insurance, or taxes?",
+     "weight": 0.513,
+     "toward": "Yes"
+    },
+    {
+     "question": "Does `text` ask about responsibility for a debt or the collection of money owed?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is obtaining or avoiding a monetary payment a main goal of the requested help in `text`?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `text` ask what obligations follow from an agreement between parties?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does the requested help in `text` concern an investigation, charge, punishment, or restriction imposed by a public authority?",
+     "weight": 0.552,
+     "toward": "No"
+    },
+    {
+     "question": "Does the legal problem in `text` arise from divorce, child custody, child support, or handling a deceased person's affairs?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Is someone in `text` seeking help in their role as a business owner, merchant, or independent service provider?",
+     "weight": 0.0,
+     "toward": null
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the issue concerns buying or selling consumer goods.\nWhether the issue concerns paid services, billing, quality of work, or business promises.\nWhether banking, investments, insurance, taxes, borrowing, or debt are substantive issues.\nWhether the post asks about contractual obligations or recovering money.\nWhether financial details are central to the requested help or merely background.\nWhether the dispute arises from residential tenancy or real-property rights rather than ordinary consumer commerce.\nWhether the requested help primarily concerns criminal proceedings, government enforcement, family status, custody, or inheritance.\nWhether the poster is a customer, a business, or someone acting outside a commercial relationship.\n</factors>\n\n<mistakes>\nThe reader treats residential rent, deposits, damage charges, and lease-termination fees as ordinary consumer-money disputes.\nThe reader underrecognizes commercial issues when the poster is the seller or service provider rather than the customer.\nThe reader can miss consumer-service issues framed as recording consent, complaints, or threats rather than requests for refunds.\nThe reader underrecognizes investment access, international transfers, and associated tax questions.\nFinancial disputes within a divorce can qualify even though custody and child-support procedure alone do not.\nReferences to insurance, contracts, legal fees, or financial hardship can distract from a different central issue, such as license suspension or professional discipline.\n</mistakes>\n\n<questions>\n<item>\n<name>\nResidential tenancy\n</name>\n<question>\nDoes the legal problem in `text` arise from a residential landlord\u2013tenant relationship?\n</question>\n<yes_means>\nInclude rent, security deposits, residential lease termination, move-in conditions, repairs, and tenant damage charges.\n</yes_means>\n<no_means>\nA hotel or short vacation booking is a travel service rather than residential tenancy. Hiring a contractor to work on a home also does not count.\n</no_means>\n<targets>\nFalse positives on residential lease, deposit, and damage disputes.\n</targets>\n</item>\n\n<item>\n<name>\nGoods transaction\n</name>\n<question>\nDoes `text` describe a legal problem with buying, selling, returning, or repairing a physical product?\n</question>\n<yes_means>\nInclude vehicles, retail merchandise, equipment, and goods sold on someone else's behalf.\n</yes_means>\n<no_means>\nBuying or renting real estate does not count as a physical-product transaction here.\n</no_means>\n<targets>\nConsumer goods, warranties, defective products, seller misrepresentations, and merchant payment losses.\n</targets>\n</item>\n\n<item>\n<name>\nPaid service relationship\n</name>\n<question>\nDoes the requested help in `text` concern a service that a customer hired or subscribed to?\n</question>\n<yes_means>\nInclude construction, repairs, moving, telecommunications, memberships, food service, travel bookings, and professional services.\n</yes_means>\n<no_means>\nResidential tenancy and a person's work as an employee do not count as customer services here.\n</no_means>\n<targets>\nService-quality disputes and consumer relationships hidden behind procedural or regulatory questions.\n</targets>\n</item>\n\n<item>\n<name>\nFinancial services and taxes\n</name>\n<question>\nDoes `text` seek help with banking, investments, insurance, or taxes?\n</question>\n<yes_means>\nInclude access to funds, payment processing, transfers, insurance coverage, and tax consequences.\n</yes_means>\n<no_means>\nMerely mentioning a bank payment or an insurer's decision as background to a different legal problem does not count.\n</no_means>\n<targets>\nInvestment transfers, insurance reimbursement, merchant card disputes, and incidental insurance references.\n</targets>\n</item>\n\n<item>\n<name>\nDebt obligations\n</name>\n<question>\nDoes `text` ask about responsibility for a debt or the collection of money owed?\n</question>\n<yes_means>\nInclude loans, credit-card balances, medical bills, unpaid invoices, collection agencies, and allocation of debts between people.\n</yes_means>\n<no_means>\nGeneral difficulty affording a lawyer does not count.\n</no_means>\n<targets>\nBorrowing, collections, unpaid commercial bills, and financial obligations within divorce.\n</targets>\n</item>\n\n<item>\n<name>\nFinancial remedy\n</name>\n<question>\nIs obtaining or avoiding a monetary payment a main goal of the requested help in `text`?\n</question>\n<yes_means>\nInclude refunds, reimbursement, compensation, payment for goods or services, and resisting disputed charges.\n</yes_means>\n<no_means>\nMentioning expenses or financial hardship alone does not count when the requested outcome concerns something else.\n</no_means>\n<targets>\nDistinguishes substantive money disputes from posts with incidental financial details.\n</targets>\n</item>\n\n<item>\n<name>\nAgreement obligations\n</name>\n<question>\nDoes `text` ask what obligations follow from an agreement between parties?\n</question>\n<yes_means>\nInclude questions about promised terms, authorization, cancellation, signatures, breach, and enforceability, whether the agreement is written or oral.\n</yes_means>\n<no_means>\nA passing reference to having signed a contract does not count unless obligations under that agreement are at issue.\n</no_means>\n<targets>\nContract disputes across consumer, business, and housing settings.\n</targets>\n</item>\n\n<item>\n<name>\nPublic enforcement\n</name>\n<question>\nDoes the requested help in `text` concern an investigation, charge, punishment, or restriction imposed by a public authority?\n</question>\n<yes_means>\nInclude police investigations, criminal charges, probation, government fines, and driver's-license suspension.\n</yes_means>\n<no_means>\nAn ordinary civil lawsuit between private parties does not count merely because a court is involved.\n</no_means>\n<targets>\nCriminal and administrative issues that mention fines, insurance, contracts, or financial consequences.\n</targets>\n</item>\n\n<item>\n<name>\nFamily or estate setting\n</name>\n<question>\nDoes the legal problem in `text` arise from divorce, child custody, child support, or handling a deceased person's affairs?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nSeparates family and estate settings while allowing debt and financial-remedy answers to identify substantive financial disputes within them.\n</targets>\n</item>\n\n<item>\n<name>\nBusiness-side dispute\n</name>\n<question>\nIs someone in `text` seeking help in their role as a business owner, merchant, or independent service provider?\n</question>\n<yes_means>\nInclude sellers worried about payment, businesses responding to customer complaints, and providers collecting unpaid invoices.\n</yes_means>\n<no_means>\nWorking as an employee alone does not count. Acting as a residential landlord alone also does not count.\n</no_means>\n<targets>\nCommercial disputes overlooked because the poster is not the consumer, including stolen-card sales and customer complaints.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 24041,
+    "completion_tokens": 1796,
+    "total_tokens": 25837,
+    "prompt_tokens_details": {
+     "cached_tokens": 1705,
+     "cache_creation_tokens": 22333
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 349
+    }
+   }
+  }
+ ]
+}

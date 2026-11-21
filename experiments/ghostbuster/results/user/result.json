@@ -1,0 +1,4077 @@
+{
+ "report": {
+  "chosen": "side_questions",
+  "check": {
+   "examples": 222,
+   "student": 0.5225225225225225,
+   "refit_core_only": 0.9414414414414415,
+   "side_questions": 1.0,
+   "metric": "mean of metric"
+  },
+  "questions": [
+   {
+    "name": "formal_source_citations",
+    "instructions": "Does `essay` contain formal source references, such as author-year citations, author-page citations, numbered notes, or bibliographic entries?",
+    "true": "References explicitly identify sources using academic citation conventions.",
+    "false": "Merely naming a historical figure, company, literary work, or research organization does not count."
+   },
+   {
+    "name": "unnatural_word_choices",
+    "instructions": "Does `essay` contain awkward word choices that make an expression sound mistranslated or use a word in an unsuitable sense?",
+    "true": "The wording is recognizably unnatural in context, rather than merely formal or technical.",
+    "false": "Unfamiliar subject terminology and ordinary academic language alone do not count."
+   },
+   {
+    "name": "sentence_construction_problems",
+    "instructions": "Does `essay` contain noticeable sentence-construction errors, such as broken clauses, missing necessary words, agreement errors, or accidentally merged text?",
+    "true": "",
+    "false": ""
+   },
+   {
+    "name": "fluent_sentence_level_prose",
+    "instructions": "Does `essay` maintain smooth, idiomatic sentence-level prose throughout?",
+    "true": "The phrasing consistently reads naturally, even if the content is repetitive, generic, or factually questionable.",
+    "false": "Noticeably awkward stretches, abrupt grammatical breakdowns, or unnatural phrasing interrupt the fluency."
+   }
+  ],
+  "weights": [
+   2.4848633819867847,
+   4.094752251657654,
+   1.5684685093748618,
+   5.343077966825765
+  ],
+  "accepted_candidates": 1,
+  "val_scores": [
+   0.9459459459459459,
+   1.0
+  ],
+  "decision_calls": 3542
+ },
+ "returned": "SideQuestion",
+ "seconds": 59,
+ "teacher_usage": [
+  {},
+  {
+   "prompt_tokens": 58194,
+   "completion_tokens": 1533,
+   "total_tokens": 59727,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 56557
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 162
+   }
+  }
+ ],
+ "test": [
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": true
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": true
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": true
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": true
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": true
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": true
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "Human",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": false
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  },
+  {
+   "y": "Human",
+   "student": "AI",
+   "program": "Human",
+   "cites": true
+  },
+  {
+   "y": "AI",
+   "student": "AI",
+   "program": "AI",
+   "cites": false
+  }
+ ]
+}

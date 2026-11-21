@@ -1,0 +1,33 @@
+{
+ "task": "summeval",
+ "scores": {
+  "student": 0.5236590964313725,
+  "reanchor": 0.5236590964313725
+ },
+ "report": {
+  "train_score_before": 0.9329,
+  "train_score": 0.9329,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "consistency",
+    "parameter": "cuts",
+    "train_score": 0.9329,
+    "train_score_at_start": 0.9329,
+    "observed": {
+     "calls": 800,
+     "distinct": 190,
+     "min": 0.04,
+     "max": 4.0,
+     "candidates": 143
+    },
+    "fold_check": {
+     "passed": 0,
+     "failed": 0
+    },
+    "train_score_original": 0.9329,
+    "skipped": "fitted behavior did not beat the original"
+   }
+  ]
+ }
+}

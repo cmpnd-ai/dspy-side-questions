@@ -1,0 +1,230 @@
+Iteration 0: Base program full valset score: 0.9203310710605161 over 128 / 128 examples
+Iteration 1: Selected program 0 score: 0.9203310710605161
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "opposite_event_outcome",
+    "instructions": "Does `summary` describe an event outcome that is opposite to the outcome reported in `document`?",
+    "true": "An event succeeds rather than fails, occurs rather than remains unrealized, or otherwise has a reversed outcome.",
+    "false": "A detail is omitted or phrased awkwardly without reversing the event's outcome."
+  },
+  {
+    "name": "changed_participant_or_object",
+    "instructions": "Does `summary` substitute a different participant or object for the one involved in an action in `document`?",
+    "true": "The summary assigns an action or role to the wrong person, group, or thing, including confusing an object with something associated with it.",
+    "false": "A shortened name or clear pronoun still refers to the same participant or object."
+  },
+  {
+    "name": "added_background_assertion",
+    "instructions": "Does `summary` introduce a background assertion about the people or organizations that is absent from `document`?",
+    "true": "The summary adds substantive context, such as an alliance, appointment, personal history, or organizational status.",
+    "false": "The summary merely shortens background information supplied by the document."
+  },
+  {
+    "name": "invented_quoted_speech",
+    "instructions": "Does `summary` attribute quoted words to a speaker that express something absent from that speaker's statements in `document`?",
+    "true": "The quotation introduces a new position, intention, or factual assertion.",
+    "false": "Differences are limited to punctuation, shortened quotations, or wording that preserves the documented statement's meaning."
+  },
+  {
+    "name": "unsupported_statistical_breakdown",
+    "instructions": "Does `summary` introduce a statistical breakdown of a group that is absent from `document`?",
+    "true": "The summary adds demographic, origin, or other subgroup statistics that the document does not report.",
+    "false": "The document supplies the breakdown, or the summary gives only an overall figure."
+  },
+  {
+    "name": "peripheral_detail_change",
+    "instructions": "Does `summary` change a peripheral descriptive detail from `document`?",
+    "true": "A secondary detail such as appearance, clothing, or a method of communication is altered.",
+    "false": "The difference concerns the central action, its outcome, or who participated, rather than a peripheral description."
+  },
+  {
+    "name": "surface_language_defects",
+    "instructions": "Does `summary` contain broken grammar, sentence fragments, or corrupted wording?",
+    "true": "Include missing grammatical links, malformed phrases, and damaged words, regardless of whether the underlying factual meaning is recoverable.",
+    "false": "Lowercasing or unconventional punctuation alone does not qualify."
+  },
+  {
+    "name": "directly_preserved_passages",
+    "instructions": "Is `summary` composed mainly of passages preserved from `document`, allowing omissions and minor grammatical edits?",
+    "true": "The summary retains the document's clauses and their original factual associations.",
+    "false": "Shared names and topic words alone do not qualify when the summary constructs different assertions."
+  },
+  {
+    "name": "certainty_inflation",
+    "instructions": "Does `summary` present an uncertain claim in `document` as an established fact?",
+    "true": "A suspicion, allegation, prediction, or unconfirmed report becomes definite in the summary.",
+    "false": "Equivalent uncertainty remains clear from the summary's wording."
+  },
+  {
+    "name": "details_transferred_between_events",
+    "instructions": "Does `summary` attach a detail from one event in `document` to a different event?",
+    "true": "Information about a separate match, incident, transaction, or historical episode is reused as a detail of another event.",
+    "false": "The detail remains associated with its original event, even if the summary rearranges the reporting."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 28.338615635574754 -> 28.571843624228805); running full eval.
+Iteration 1: Found a better program on the valset with score 0.92187363660166.
+Iteration 1: Valset score for new program: 0.92187363660166 (coverage 128 / 128)
+Iteration 1: Val aggregate for new program: 0.92187363660166
+Iteration 1: Individual valset scores for new program: {0: 0.9907628772075071, 1: 0.9710586717811776, 2: 0.6893810831570941, 3: 1.0, 4: 1.0, 5: 0.9166666666666667, 6: 0.9966649385978656, 7: 0.9961206389002767, 8: 1.0, 9: 1.0, 10: 0.8748652086719263, 11: 0.8626450729622593, 12: 1.0, 13: 0.9039988021914398, 14: 1.0, 15: 1.0, 16: 0.7476890652013655, 17: 0.9839022259129943, 18: 0.5047604860313131, 19: 1.0, 20: 1.0, 21: 0.9037571788152313, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 0.888445173409674, 28: 0.6103170109859031, 29: 0.9927952333108009, 30: 0.9762665514072383, 31: 0.9901328930790025, 32: 1.0, 33: 0.9929617006884617, 34: 0.9976709550745475, 35: 0.9981107165100921, 36: 1.0, 37: 0.9902630662142843, 38: 1.0, 39: 1.0, 40: 0.9011937813072519, 41: 1.0, 42: 1.0, 43: 1.0, 44: 0.9097891740167483, 45: 1.0, 46: 0.5121613412768083, 47: 0.985063567795881, 48: 0.9997059745533334, 49: 1.0, 50: 1.0, 51: 1.0, 52: 0.3210302024998768, 53: 1.0, 54: 0.8163885984272159, 55: 0.9811214482771298, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.6405601297943225, 60: 1.0, 61: 0.9913845895867947, 62: 0.8856236642310297, 63: 0.8724353497006603, 64: 0.8441260458444428, 65: 1.0, 66: 0.9959274393515648, 67: 0.9999344044022173, 68: 0.9972343317289412, 69: 1.0, 70: 0.9683053329435349, 71: 0.9191751875064094, 72: 0.9474576066250661, 73: 0.9167200721669808, 74: 0.8333333333333333, 75: 0.9962696764934369, 76: 0.997639041956857, 77: 0.9959468311526937, 78: 1.0, 79: 0.9820958402666476, 80: 0.9974226948380726, 81: 1.0, 82: 0.9281221150239728, 83: 1.0, 84: 1.0, 85: 0.7904523009036364, 86: 0.6798549002008324, 87: 1.0, 88: 0.8367597037018, 89: 0.48177689251395506, 90: 0.9853971522419217, 91: 1.0, 92: 1.0, 93: 0.9875200374712952, 94: 0.9963346585896463, 95: 0.9901328930790025, 96: 0.9903097510453223, 97: 1.0, 98: 0.7087087182673717, 99: 0.22266375440384056, 100: 1.0, 101: 0.9166666666666667, 102: 0.2430406755481882, 103: 0.9850776315130786, 104: 1.0, 105: 0.9896558333790146, 106: 0.9857457823808075, 107: 0.992414994705823, 108: 1.0, 109: 0.2648310123500077, 110: 1.0, 111: 1.0, 112: 1.0, 113: 1.0, 114: 0.9912145001973818, 115: 0.9944416574318474, 116: 0.8670856912134373, 117: 1.0, 118: 0.807785344523176, 119: 0.7120021953088772, 120: 0.9982891544524932, 121: 1.0, 122: 0.9976369699751922, 123: 0.9418415389564843, 124: 0.9994678275204203, 125: 1.0, 126: 1.0, 127: 0.7273132545926131}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 0.7220835919216098, 3: 1.0, 4: 1.0, 5: 0.9166666666666667, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.9946318475045122, 11: 0.9143954528412215, 12: 1.0, 13: 0.911858029393402, 14: 1.0, 15: 1.0, 16: 0.8451534283582702, 17: 0.9839022259129943, 18: 0.5047604860313131, 19: 1.0, 20: 1.0, 21: 0.9037571788152313, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 0.888445173409674, 28: 0.7041319559445482, 29: 0.9990516898534146, 30: 1.0, 31: 0.9901328930790025, 32: 1.0, 33: 0.9990516898534146, 34: 1.0, 35: 1.0, 36: 1.0, 37: 0.9902630662142843, 38: 1.0, 39: 1.0, 40: 0.9011937813072519, 41: 1.0, 42: 1.0, 43: 1.0, 44: 0.9771313428397732, 45: 1.0, 46: 0.6990029170939595, 47: 0.9862290927269423, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 0.4099756104923189, 53: 1.0, 54: 0.8163885984272159, 55: 0.9811214482771298, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.6405601297943225, 60: 1.0, 61: 0.9964871704281201, 62: 0.9574056718715294, 63: 0.8724353497006603, 64: 0.8938792974388655, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.9683053329435349, 71: 0.9191751875064094, 72: 0.9474576066250661, 73: 0.9167200721669808, 74: 0.8342816434799186, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 0.9820958402666476, 80: 0.9974226948380726, 81: 1.0, 82: 0.9281221150239728, 83: 1.0, 84: 1.0, 85: 0.7904523009036364, 86: 0.6798549002008324, 87: 1.0, 88: 0.8367597037018, 89: 0.5484325634807463, 90: 0.9853971522419217, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.9901328930790025, 96: 0.9990516898534146, 97: 1.0, 98: 0.7087087182673717, 99: 0.22266375440384056, 100: 1.0, 101: 0.9919860401467923, 102: 0.3907281668138727, 103: 0.9850776315130786, 104: 1.0, 105: 0.9896558333790146, 106: 1.0, 107: 0.992414994705823, 108: 1.0, 109: 0.2648310123500077, 110: 1.0, 111: 1.0, 112: 1.0, 113: 1.0, 114: 1.0, 115: 1.0, 116: 0.8670856912134373, 117: 1.0, 118: 0.807785344523176, 119: 0.7195190724963153, 120: 1.0, 121: 1.0, 122: 1.0, 123: 0.9458246904914915, 124: 1.0, 125: 1.0, 126: 1.0, 127: 0.7273132545926131}
+Iteration 1: Valset pareto front aggregate score: 0.9323230600578628
+Iteration 1: Updated valset pareto front programs: {0: {0}, 1: {0}, 2: {0}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0}, 7: {0}, 8: {0, 1}, 9: {1}, 10: {0}, 11: {0}, 12: {0, 1}, 13: {0}, 14: {0, 1}, 15: {1}, 16: {0}, 17: {1}, 18: {1}, 19: {0, 1}, 20: {0, 1}, 21: {1}, 22: {1}, 23: {0, 1}, 24: {0, 1}, 25: {0, 1}, 26: {0, 1}, 27: {1}, 28: {0}, 29: {0}, 30: {0}, 31: {1}, 32: {1}, 33: {0}, 34: {0}, 35: {0}, 36: {1}, 37: {1}, 38: {1}, 39: {0, 1}, 40: {1}, 41: {0, 1}, 42: {0, 1}, 43: {1}, 44: {0}, 45: {0, 1}, 46: {0}, 47: {0}, 48: {0}, 49: {1}, 50: {0, 1}, 51: {1}, 52: {0}, 53: {0, 1}, 54: {1}, 55: {1}, 56: {1}, 57: {0, 1}, 58: {0, 1}, 59: {1}, 60: {0, 1}, 61: {0}, 62: {0}, 63: {1}, 64: {0}, 65: {0, 1}, 66: {0}, 67: {0}, 68: {0}, 69: {0, 1}, 70: {1}, 71: {1}, 72: {1}, 73: {1}, 74: {0}, 75: {0}, 76: {0}, 77: {0}, 78: {0, 1}, 79: {1}, 80: {1}, 81: {1}, 82: {1}, 83: {0, 1}, 84: {0, 1}, 85: {1}, 86: {1}, 87: {0, 1}, 88: {1}, 89: {0}, 90: {1}, 91: {0, 1}, 92: {0, 1}, 93: {0}, 94: {0}, 95: {1}, 96: {0}, 97: {0, 1}, 98: {1}, 99: {1}, 100: {1}, 101: {0}, 102: {0}, 103: {1}, 104: {0, 1}, 105: {1}, 106: {0}, 107: {1}, 108: {0, 1}, 109: {1}, 110: {0, 1}, 111: {0, 1}, 112: {0, 1}, 113: {0, 1}, 114: {0}, 115: {0}, 116: {1}, 117: {0, 1}, 118: {1}, 119: {0}, 120: {0}, 121: {1}, 122: {0}, 123: {0}, 124: {0}, 125: {1}, 126: {0, 1}, 127: {1}}
+Iteration 1: Best valset aggregate score so far: 0.92187363660166
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.92187363660166
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 0.92187363660166
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "opposite_event_outcome",
+    "instructions": "Does `summary` describe an event outcome that is opposite to the outcome reported in `document`?",
+    "true": "An event succeeds rather than fails, occurs rather than remains unrealized, or otherwise has a reversed outcome.",
+    "false": "A detail is omitted or phrased awkwardly without reversing the event's outcome."
+  },
+  {
+    "name": "changed_participant_or_object",
+    "instructions": "Does `summary` substitute a different participant or object for the one involved in an action in `document`?",
+    "true": "The summary assigns an action or role to the wrong person, group, or thing, including confusing an object with something associated with it.",
+    "false": "A shortened name or clear pronoun still refers to the same participant or object."
+  },
+  {
+    "name": "invented_quoted_speech",
+    "instructions": "Does `summary` attribute quoted words to a speaker that express something absent from that speaker's statements in `document`?",
+    "true": "The quotation introduces a new position, intention, or factual assertion.",
+    "false": "Differences are limited to punctuation, shortened quotations, or wording that preserves the documented statement's meaning."
+  },
+  {
+    "name": "peripheral_detail_change",
+    "instructions": "Does `summary` change a peripheral descriptive detail from `document`?",
+    "true": "A secondary detail such as appearance, clothing, or a method of communication is altered.",
+    "false": "The difference concerns the central action, its outcome, or who participated, rather than a peripheral description."
+  },
+  {
+    "name": "directly_preserved_passages",
+    "instructions": "Is `summary` composed mainly of passages preserved from `document`, allowing omissions and minor grammatical edits?",
+    "true": "The summary retains the document's clauses and their original factual associations.",
+    "false": "Shared names and topic words alone do not qualify when the summary constructs different assertions."
+  },
+  {
+    "name": "explicit_uncertainty_removed",
+    "instructions": "Does `summary` turn an explicitly qualified claim in `document` into an unqualified assertion?",
+    "true": "The document explicitly marks the claim as alleged, suspected, possible, predicted, or conditional, while the summary asserts that claim as fact.",
+    "false": "The summary preserves the qualification or attributes the claim to its source. Merely omitting a reporting phrase from an otherwise established fact does not qualify."
+  },
+  {
+    "name": "details_transferred_between_events",
+    "instructions": "Does `summary` attach a detail from one event in `document` to a different event?",
+    "true": "Information about a separate match, incident, transaction, or historical episode is reused as a detail of another event.",
+    "false": "The detail remains associated with its original event, even if the summary rearranges the reporting."
+  },
+  {
+    "name": "temporal_context_changed",
+    "instructions": "Does `summary` place an action in a different temporal context from the one given in `document`?",
+    "true": "A time expression is attached to the wrong action, a historical reference becomes the setting of a current event, or a planned action is described as already completed.",
+    "false": "The summary omits a time expression or uses a less specific but compatible temporal description."
+  },
+  {
+    "name": "invented_action_or_development",
+    "instructions": "Does `summary` introduce an action or development that is absent from `document`?",
+    "true": "The summary adds a substantive occurrence, decision, agreement, reward, or other development that the document never reports.",
+    "false": "An existing action is merely assigned to the wrong participant or given an inaccurate detail. Navigation prompts and formatting artifacts do not count as developments."
+  },
+  {
+    "name": "changed_defining_result",
+    "instructions": "Does `summary` give an event a defining result different from the result described in `document`?",
+    "true": "The summary changes a final score, verdict, disposition, or other defining result, even when it preserves the broad outcome such as who won.",
+    "false": "The summary simply leaves out result details or changes a peripheral description."
+  }
+]
+Iteration 2: New subsample score 26.364625532795127 is not better than old score 26.40882481970905, skipping
+Iteration 3: Selected program 1 score: 0.92187363660166
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "opposite_event_outcome",
+    "instructions": "Does `summary` describe an event outcome that is opposite to the outcome reported in `document`?",
+    "true": "An event succeeds rather than fails, occurs rather than remains unrealized, or otherwise has a reversed outcome.",
+    "false": "A detail is omitted or phrased awkwardly without reversing the event's outcome."
+  },
+  {
+    "name": "changed_participant_or_object",
+    "instructions": "Does `summary` substitute a different participant or object for the one involved in an action in `document`?",
+    "true": "The summary assigns an action or role to the wrong person, group, or thing, including confusing an object with something associated with it.",
+    "false": "A shortened name or clear pronoun still refers to the same participant or object."
+  },
+  {
+    "name": "unsupported_location_assignment",
+    "instructions": "Does `summary` assign a location to a person, object, or event that `document` never places there?",
+    "true": "Include a location borrowed from unrelated background information or from the organization reporting the story.",
+    "false": "A broader geographical description of a documented location is supported."
+  },
+  {
+    "name": "invented_quoted_speech",
+    "instructions": "Does `summary` attribute quoted words to a speaker that express something absent from that speaker's statements in `document`?",
+    "true": "The quotation introduces a new position, intention, or factual assertion.",
+    "false": "Differences are limited to punctuation, shortened quotations, or wording that preserves the documented statement's meaning."
+  },
+  {
+    "name": "numerical_fact_wrong_subject",
+    "instructions": "Does `summary` attach a numerical fact from `document` to the wrong subject?",
+    "true": "A price, performance record, age, distance, or other numerical fact is assigned to a different person, object, group, or event.",
+    "false": "The numerical fact describes the same subject, even if its formatting changes."
+  },
+  {
+    "name": "peripheral_detail_change",
+    "instructions": "Does `summary` change a peripheral descriptive detail from `document`?",
+    "true": "A secondary detail such as appearance, clothing, or a method of communication is altered.",
+    "false": "The difference concerns the central action, its outcome, or who participated, rather than a peripheral description."
+  },
+  {
+    "name": "compression_creates_new_relationship",
+    "instructions": "Does shortening or joining source phrases in `summary` create a factual relationship absent from `document`?",
+    "true": "Removed connecting words or merged clauses make the summary assert a new relationship between the remaining subjects and actions.",
+    "false": "Fragments, repetition, or missing punctuation leave the original factual relationships clear."
+  },
+  {
+    "name": "directly_preserved_passages",
+    "instructions": "Is `summary` composed mainly of passages preserved from `document`, allowing omissions and minor grammatical edits?",
+    "true": "The summary retains the document's clauses and their original factual associations.",
+    "false": "Shared names and topic words alone do not qualify when the summary constructs different assertions."
+  },
+  {
+    "name": "explicit_uncertainty_markers",
+    "instructions": "Does `summary` explicitly mark any claim as an allegation, possibility, prediction, or uncertain explanation?",
+    "true": "Include wording that identifies a claim as an accusation, suspicion, expectation, or belief rather than an established fact.",
+    "false": "Attribution of an ordinary factual statement to a source alone does not qualify."
+  },
+  {
+    "name": "details_transferred_between_events",
+    "instructions": "Does `summary` attach a detail from one event in `document` to a different event?",
+    "true": "Information about a separate match, incident, transaction, or historical episode is reused as a detail of another event.",
+    "false": "The detail remains associated with its original event, even if the summary rearranges the reporting."
+  }
+]
+Iteration 3: Accepted candidate (subsample score 28.111834662356703 -> 28.19592096941445); running full eval.
+Iteration 3: Valset score for new program: 0.9216995402289184 (coverage 128 / 128)
+Iteration 3: Val aggregate for new program: 0.9216995402289184
+Iteration 3: Individual valset scores for new program: {0: 1.0, 1: 0.984568079591119, 2: 0.6470305162190156, 3: 0.99924186431867, 4: 0.9917089893540539, 5: 0.9208460529147241, 6: 1.0, 7: 1.0, 8: 1.0, 9: 0.9440932218651131, 10: 0.8734662086233987, 11: 0.8793575540754437, 12: 1.0, 13: 0.9300048687945388, 14: 1.0, 15: 0.9904034953718596, 16: 0.7615088040235692, 17: 0.9683837580286903, 18: 0.5233199123656437, 19: 0.9915229313212142, 20: 1.0, 21: 0.9311953784222305, 22: 1.0, 23: 1.0, 24: 0.9949305551594267, 25: 1.0, 26: 1.0, 27: 0.9453292259706176, 28: 0.5592584098535962, 29: 1.0, 30: 0.978852485314091, 31: 0.9726160435071641, 32: 1.0, 33: 0.992328482376408, 34: 0.9873458589599494, 35: 1.0, 36: 1.0, 37: 0.984181243897333, 38: 0.9847567199283127, 39: 1.0, 40: 0.8552015022890453, 41: 1.0, 42: 0.9985355993850222, 43: 1.0, 44: 0.9607485693414186, 45: 1.0, 46: 0.3641454156688336, 47: 0.9842444137993316, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 0.3177892265022997, 53: 1.0, 54: 0.8537925467075996, 55: 0.8602963416724546, 56: 1.0, 57: 1.0, 58: 0.9997037575842812, 59: 0.6347476371278967, 60: 1.0, 61: 0.9932279137733486, 62: 0.8848658940070657, 63: 0.9487565643251916, 64: 0.8717253198912913, 65: 1.0, 66: 1.0, 67: 1.0, 68: 0.9884001240967154, 69: 0.9960005166188663, 70: 0.9443573058995288, 71: 0.8614561172220806, 72: 0.9642477334314935, 73: 0.9680165975842384, 74: 0.8333333333333333, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 0.9891401889468208, 80: 0.9794146051146709, 81: 0.9925377652862096, 82: 0.9557206199847545, 83: 1.0, 84: 0.9974756448632006, 85: 0.7375976610387371, 86: 0.7358049545216563, 87: 1.0, 88: 0.8490985200312033, 89: 0.4906458998011618, 90: 0.9832127235791124, 91: 1.0, 92: 0.9931299966426856, 93: 1.0, 94: 0.9992003185194954, 95: 0.9726160435071641, 96: 0.9914732304122432, 97: 0.998290420699079, 98: 0.6656255023665052, 99: 0.2299232727311753, 100: 0.9914494905566525, 101: 0.9476099074554304, 102: 0.32132504532981043, 103: 0.9774653280006628, 104: 0.9972685642509382, 105: 0.9933074371589737, 106: 0.9998641935579797, 107: 0.9930096873130013, 108: 1.0, 109: 0.319891481311503, 110: 1.0, 111: 0.999351707757835, 112: 1.0, 113: 1.0, 114: 1.0, 115: 0.9989765052727889, 116: 0.8783721809932435, 117: 0.9972685642509382, 118: 0.7811502904687043, 119: 0.7063133265380698, 120: 0.9975383507060874, 121: 0.9972337516213002, 122: 0.9993672900618883, 123: 0.9215855415397792, 124: 1.0, 125: 0.9950215587060991, 126: 0.9979376807724009, 127: 0.7854828071140707}
+Iteration 3: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 0.7220835919216098, 3: 1.0, 4: 1.0, 5: 0.9208460529147241, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.9946318475045122, 11: 0.9143954528412215, 12: 1.0, 13: 0.9300048687945388, 14: 1.0, 15: 1.0, 16: 0.8451534283582702, 17: 0.9839022259129943, 18: 0.5233199123656437, 19: 1.0, 20: 1.0, 21: 0.9311953784222305, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 0.9453292259706176, 28: 0.7041319559445482, 29: 1.0, 30: 1.0, 31: 0.9901328930790025, 32: 1.0, 33: 0.9990516898534146, 34: 1.0, 35: 1.0, 36: 1.0, 37: 0.9902630662142843, 38: 1.0, 39: 1.0, 40: 0.9011937813072519, 41: 1.0, 42: 1.0, 43: 1.0, 44: 0.9771313428397732, 45: 1.0, 46: 0.6990029170939595, 47: 0.9862290927269423, 48: 1.0, 49: 1.0, 50: 1.0, 51: 1.0, 52: 0.4099756104923189, 53: 1.0, 54: 0.8537925467075996, 55: 0.9811214482771298, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.6405601297943225, 60: 1.0, 61: 0.9964871704281201, 62: 0.9574056718715294, 63: 0.9487565643251916, 64: 0.8938792974388655, 65: 1.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 1.0, 70: 0.9683053329435349, 71: 0.9191751875064094, 72: 0.9642477334314935, 73: 0.9680165975842384, 74: 0.8342816434799186, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 0.9891401889468208, 80: 0.9974226948380726, 81: 1.0, 82: 0.9557206199847545, 83: 1.0, 84: 1.0, 85: 0.7904523009036364, 86: 0.7358049545216563, 87: 1.0, 88: 0.8490985200312033, 89: 0.5484325634807463, 90: 0.9853971522419217, 91: 1.0, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.9901328930790025, 96: 0.9990516898534146, 97: 1.0, 98: 0.7087087182673717, 99: 0.2299232727311753, 100: 1.0, 101: 0.9919860401467923, 102: 0.3907281668138727, 103: 0.9850776315130786, 104: 1.0, 105: 0.9933074371589737, 106: 1.0, 107: 0.9930096873130013, 108: 1.0, 109: 0.319891481311503, 110: 1.0, 111: 1.0, 112: 1.0, 113: 1.0, 114: 1.0, 115: 1.0, 116: 0.8783721809932435, 117: 1.0, 118: 0.807785344523176, 119: 0.7195190724963153, 120: 1.0, 121: 1.0, 122: 1.0, 123: 0.9458246904914915, 124: 1.0, 125: 1.0, 126: 1.0, 127: 0.7854828071140707}
+Iteration 3: Valset pareto front aggregate score: 0.9365958888054805
+Iteration 3: Updated valset pareto front programs: {0: {0, 2}, 1: {0}, 2: {0}, 3: {0, 1}, 4: {0, 1}, 5: {2}, 6: {0, 2}, 7: {0, 2}, 8: {0, 1, 2}, 9: {1}, 10: {0}, 11: {0}, 12: {0, 1, 2}, 13: {2}, 14: {0, 1, 2}, 15: {1}, 16: {0}, 17: {1}, 18: {2}, 19: {0, 1}, 20: {0, 1, 2}, 21: {2}, 22: {1, 2}, 23: {0, 1, 2}, 24: {0, 1}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {2}, 28: {0}, 29: {2}, 30: {0}, 31: {1}, 32: {1, 2}, 33: {0}, 34: {0}, 35: {0, 2}, 36: {1, 2}, 37: {1}, 38: {1}, 39: {0, 1, 2}, 40: {1}, 41: {0, 1, 2}, 42: {0, 1}, 43: {1, 2}, 44: {0}, 45: {0, 1, 2}, 46: {0}, 47: {0}, 48: {0, 2}, 49: {1, 2}, 50: {0, 1, 2}, 51: {1, 2}, 52: {0}, 53: {0, 1, 2}, 54: {2}, 55: {1}, 56: {1, 2}, 57: {0, 1, 2}, 58: {0, 1}, 59: {1}, 60: {0, 1, 2}, 61: {0}, 62: {0}, 63: {2}, 64: {0}, 65: {0, 1, 2}, 66: {0, 2}, 67: {0, 2}, 68: {0}, 69: {0, 1}, 70: {1}, 71: {1}, 72: {2}, 73: {2}, 74: {0}, 75: {0, 2}, 76: {0, 2}, 77: {0, 2}, 78: {0, 1, 2}, 79: {2}, 80: {1}, 81: {1}, 82: {2}, 83: {0, 1, 2}, 84: {0, 1}, 85: {1}, 86: {2}, 87: {0, 1, 2}, 88: {2}, 89: {0}, 90: {1}, 91: {0, 1, 2}, 92: {0, 1}, 93: {0, 2}, 94: {0}, 95: {1}, 96: {0}, 97: {0, 1}, 98: {1}, 99: {2}, 100: {1}, 101: {0}, 102: {0}, 103: {1}, 104: {0, 1}, 105: {2}, 106: {0}, 107: {2}, 108: {0, 1, 2}, 109: {2}, 110: {0, 1, 2}, 111: {0, 1}, 112: {0, 1, 2}, 113: {0, 1, 2}, 114: {0, 2}, 115: {0}, 116: {2}, 117: {0, 1}, 118: {1}, 119: {0}, 120: {0}, 121: {1}, 122: {0}, 123: {0}, 124: {0, 2}, 125: {1}, 126: {0, 1}, 127: {2}}
+Iteration 3: Best valset aggregate score so far: 0.92187363660166
+Iteration 3: Best program as per aggregate score on valset: 1
+Iteration 3: Best score on valset: 0.92187363660166
+Iteration 3: Linear pareto front program index: 1
+Iteration 3: New program candidate index: 2
+train 800, val 256, test 544 summaries (34 test articles); 134s
+returned: Predict; check: {'examples': 128, 'student': 0.5417788053384756, 'refit_core_only': 0.5704454164494462, 'side_questions': 0.5296193500964838, 'metric': 'dataset_metric'}
+  student  spearman 0.524 [0.465, 0.578]  kendall 0.440  mae 0.283
+  program  spearman 0.524 [0.465, 0.578]  kendall 0.440  mae 0.283
+  program - student: +0.000 [+0.000, +0.000]
+  -0.367  Does `summary` describe an event outcome that is opposite to the outcome reported in `document`?
+  -0.239  Does `summary` substitute a different participant or object for the one involved in an action in `document`?
+  -0.197  Does `summary` attribute quoted words to a speaker that express something absent from that speaker's statements in `document`?
+  +0.678  Does `summary` change a peripheral descriptive detail from `document`?
+  -0.094  Does `summary` contain broken grammar, sentence fragments, or corrupted wording?
+  +1.451  Is `summary` composed mainly of passages preserved from `document`, allowing omissions and minor grammatical edits?
+  +0.599  Does `summary` present an uncertain claim in `document` as an established fact?
+  -0.427  Does `summary` attach a detail from one event in `document` to a different event?
+teacher calls: 3

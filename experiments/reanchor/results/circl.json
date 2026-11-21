@@ -1,0 +1,37 @@
+{
+ "task": "circl",
+ "scores": {
+  "student": 0.4066901408450704,
+  "reanchor": 0.5088028169014085
+ },
+ "report": {
+  "train_score_before": 0.8881,
+  "train_score": 0.9103,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "severity",
+    "parameter": "cuts",
+    "value": [
+     0.4,
+     1.97,
+     2.5
+    ],
+    "train_score": 0.9103,
+    "train_score_at_start": 0.8881,
+    "observed": {
+     "calls": 400,
+     "distinct": 240,
+     "min": 0.22,
+     "max": 2.99,
+     "candidates": 117
+    },
+    "fold_check": {
+     "passed": 2,
+     "failed": 1
+    },
+    "train_score_original": 0.8881
+   }
+  ]
+ }
+}

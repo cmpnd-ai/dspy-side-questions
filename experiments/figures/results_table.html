@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1F1B18; --chalk: #F2F4F6; --pine: #025428;
+    --ink-600: #67605B; --ink-500: #817A75; --ink-300: #B7B1AD; --ink-200: #D1CDCA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--chalk); color: var(--ink); font-family: Archivo, Arial, sans-serif; }
+  .page { width: 1400px; padding: 40px 72px 44px; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header img { height: 30px; }
+  header .meta { font: 400 14px 'IBM Plex Mono', monospace; color: var(--ink-500); }
+  h1 { font-weight: 700; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; margin: 56px 0 14px; }
+  .lede { font-size: 19px; line-height: 1.45; color: var(--ink-600); max-width: 980px; }
+  .label { display: flex; justify-content: space-between; align-items: baseline; margin-top: 44px;
+           padding-bottom: 14px; border-bottom: 1px solid var(--ink-300); }
+  .label span:first-child { font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-600); }
+  .label span:last-child { font: 400 12px 'IBM Plex Mono', monospace; color: var(--ink-500); }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-weight: 400; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-500);
+       text-align: right; padding: 0 0 12px 24px; border-bottom: 1px solid var(--ink-200); vertical-align: bottom; }
+  th:first-child { text-align: left; padding-left: 34px; }
+  td { padding: 15px 0 15px 24px; border-bottom: 1px solid var(--ink-200); text-align: right; vertical-align: middle;
+       font: 400 18px 'IBM Plex Mono', monospace; }
+  td.name { text-align: left; padding-left: 0; font-family: Archivo, Arial, sans-serif; }
+  .name .row { display: flex; gap: 20px; align-items: flex-start; }
+  .sq { width: 14px; height: 14px; background: var(--pine); flex: none; margin-top: 6px; }
+  .sq.hollow { background: none; border: 2px solid var(--pine); }
+  .title { font-weight: 700; font-size: 20px; line-height: 1.25; }
+  .sub { font-weight: 400; font-size: 15px; color: var(--ink-600); margin-top: 3px; }
+  td.opt { font-weight: 700; }
+  td.gain { color: var(--pine); font-weight: 700; }
+  td.dim { color: var(--ink-500); }
+  .unit { font-size: 13px; color: var(--ink-500); font-weight: 400; }
+  footer { margin-top: 26px; display: flex; justify-content: space-between; gap: 48px; }
+  .notes { font-size: 14px; line-height: 1.55; color: var(--ink-600); max-width: 1000px; }
+  .notes p + p { margin-top: 6px; }
+  .key { display: flex; gap: 22px; font-size: 14px; color: var(--ink-600); white-space: nowrap; }
+  .key div { display: flex; align-items: center; gap: 8px; }
+  .key .sq { margin-top: 0; width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <table>
+    <thead>
+      <tr>
+        <th>Benchmark</th>
+        <th>Jev<br>baseline</th>
+        <th>Jev +<br>ReAnchor</th>
+        <th>Optimized</th>
+        <th>Questions<br>added</th>
+        <th>Improvement</th>
+        <th>Cost<br>per call</th>
+        <th>Time<br>per call</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name"><div class="row"><div class="sq"></div><div><div class="title">Ghostbuster</div><div class="sub">AI-written vs. student essays</div></div></div></td>
+        <td>0.512</td><td class="dim">0.967</td><td class="opt">1.000</td><td>4</td><td class="gain">+48.8 <span class="unit">pts</span></td><td>1.29×</td><td>0.96×</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq"></div><div><div class="title">Beemo, raw output</div><div class="sub">AI vs. human responses to prompts</div></div></div></td>
+        <td>0.502</td><td class="dim">0.720</td><td class="opt">0.768</td><td>10</td><td class="gain">+26.7 <span class="unit">pts</span></td><td>2.06×</td><td>1.01×</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq"></div><div><div class="title">Deceptive hotel reviews</div><div class="sub">Fake vs. genuine guest reviews</div></div></div></td>
+        <td>0.573</td><td class="dim">0.656</td><td class="opt">0.794</td><td>10</td><td class="gain">+22.0 <span class="unit">pts</span></td><td>2.28×</td><td>1.21×</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq"></div><div><div class="title">LegalBench: consumer issues</div><div class="sub">Classifying posts seeking legal help</div></div></div></td>
+        <td>0.725</td><td class="dim">0.784</td><td class="opt">0.902</td><td>8</td><td class="gain">+17.6 <span class="unit">pts</span></td><td>2.00×</td><td>1.16×</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq"></div><div><div class="title">CIRCL vulnerability severity</div><div class="sub">Rating CVEs Low to Critical, scored by QWK</div></div></div></td>
+        <td>0.407</td><td class="dim">0.509</td><td class="opt">0.532</td><td>6</td><td class="gain">+0.125</td><td>1.99×</td><td>1.08×</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq hollow"></div><div><div class="title">LegalBench: diversity 5</div><div class="sub">Federal diversity jurisdiction, many parties</div></div></div></td>
+        <td>0.833</td><td class="dim">0.971</td><td class="opt">0.971</td><td class="dim">0</td><td class="gain">+13.7 <span class="unit">pts</span></td><td class="dim">same</td><td class="dim">same</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq hollow"></div><div><div class="title">Beemo, expert-edited</div><div class="sub">AI responses polished by editors vs. human</div></div></div></td>
+        <td>0.502</td><td class="dim">0.598</td><td class="opt">0.612</td><td class="dim">0</td><td class="gain">+11.0 <span class="unit">pts</span></td><td class="dim">same</td><td class="dim">same</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq hollow"></div><div><div class="title">LegalBench: diversity 6</div><div class="sub">Federal diversity jurisdiction, more claims</div></div></div></td>
+        <td>0.853</td><td class="dim">0.951</td><td class="opt">0.951</td><td class="dim">0</td><td class="gain">+9.8 <span class="unit">pts</span></td><td class="dim">same</td><td class="dim">same</td>
+      </tr>
+      <tr>
+        <td class="name"><div class="row"><div class="sq hollow"></div><div><div class="title">SummEval</div><div class="sub">Summary consistency, scored by Spearman</div></div></div></td>
+        <td>0.524</td><td class="dim">0.524</td><td class="opt">0.544</td><td class="dim">0</td><td class="gain">+0.020</td><td class="dim">same</td><td class="dim">same</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <div class="notes">
+      <p>Scores are accuracy, except SummEval (Spearman correlation) and CIRCL (quadratic weighted kappa, which penalizes a miss by the square of its distance in levels). Jev + ReAnchor is the Jev baseline with its threshold, option weights or cut points fitted by DSPy's ReAnchor optimizer on the same training set, with no added questions.</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+ "task": "ghostbuster",
+ "questions": 4,
+ "test": 668,
+ "arms": {
+  "base": {
+   "score": 1.0,
+   "C": 10.0,
+   "auc": null,
+   "nonzero_side": 4
+  },
+  "confidence": {
+   "score": 1.0,
+   "C": 10.0,
+   "auc": null,
+   "nonzero_side": 4
+  }
+ }
+}

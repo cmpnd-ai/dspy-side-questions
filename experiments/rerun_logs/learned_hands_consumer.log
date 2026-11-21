@@ -1,0 +1,233 @@
+Iteration 0: Base program full valset score: 0.5454545454545454 over 33 / 33 examples
+Iteration 1: Selected program 0 score: 0.5454545454545454
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "residential_tenancy",
+    "instructions": "Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?",
+    "true": "Includes rent, security deposits, rental repairs, lease renewal or termination, eviction, and utility expenses shared with other occupants.",
+    "false": "A vacation booking or a dispute about ownership of a home alone does not count."
+  },
+  {
+    "name": "customer_purchase_complaint",
+    "instructions": "Does `text` describe a customer's complaint about goods or services they purchased?",
+    "true": "Includes defective goods, poor workmanship, missing deliveries, cancelled bookings, disputed charges, and refused refunds.",
+    "false": "A worker seeking payment for their own labor is not a customer complaint."
+  },
+  {
+    "name": "financial_accounts_and_borrowing",
+    "instructions": "Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?",
+    "true": "Includes credit cards, student loans, banking, investment funds, credit reports, bankruptcy, and debt collectors.",
+    "false": "An unpaid purchase price, rent payment, or wage alone does not count as a financial account or loan."
+  },
+  {
+    "name": "tax_obligations",
+    "instructions": "Does `text` raise a question about taxes owed, tax reporting, or tax withholding?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "insurance_relationship",
+    "instructions": "Does `text` describe an issue involving an insurance company's coverage or handling of a claim?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "compensation_for_work",
+    "instructions": "Does `text` seek help with compensation owed for someone's work?",
+    "true": "Includes wages, overtime, severance, and unpaid freelance or contract labor.",
+    "false": "Payment for merchandise alone does not count."
+  },
+  {
+    "name": "criminal_accountability",
+    "instructions": "Is the legal help requested in `text` about reporting, investigating, or punishing suspected criminal conduct?",
+    "true": "Includes asking what crime conduct constitutes or how to obtain police action.",
+    "false": "Calling someone a scammer while asking for a refund or payment alone does not count."
+  },
+  {
+    "name": "family_assets_and_debts",
+    "instructions": "Does `text` describe a dispute within a family or couple over ownership of assets or responsibility for debts?",
+    "true": "Includes control of a home, vehicle, savings, or debts during separation.",
+    "false": "Custody, visitation, child support, or inability to afford a lawyer alone does not count."
+  },
+  {
+    "name": "merchant_payment_dispute",
+    "instructions": "Does `text` describe a seller facing a disputed or reversed payment for something they sold?",
+    "true": "Includes chargebacks, unauthorized card transactions, and buyer refund disputes.",
+    "false": "Unpaid wages or freelance labor alone does not count."
+  },
+  {
+    "name": "customer_communication_practices",
+    "instructions": "Does `text` question how a business handles communications with its customers?",
+    "true": "Includes customer-service calls, recording conversations, responses to complaints, and information given about customer accounts.",
+    "false": "Communications solely between an employer and employee or a landlord and residential tenant do not count."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 45.0 -> 54.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.8484848484848485.
+Iteration 1: Valset score for new program: 0.8484848484848485 (coverage 33 / 33)
+Iteration 1: Val aggregate for new program: 0.8484848484848485
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.8484848484848485
+Iteration 1: Updated valset pareto front programs: {0: {1}, 1: {1}, 2: {1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {1}, 10: {1}, 11: {1}, 12: {0, 1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {0, 1}, 17: {0, 1}, 18: {1}, 19: {0, 1}, 20: {0, 1}, 21: {1}, 22: {0, 1}, 23: {0, 1}, 24: {1}, 25: {0, 1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {1}}
+Iteration 1: Best valset aggregate score so far: 0.8484848484848485
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.8484848484848485
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 0.8484848484848485
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "residential_tenancy",
+    "instructions": "Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?",
+    "true": "Includes rent, security deposits, rental repairs, lease renewal or termination, eviction, and utility expenses shared with other occupants.",
+    "false": "A vacation booking or a dispute about ownership of a home alone does not count."
+  },
+  {
+    "name": "financial_accounts_and_borrowing",
+    "instructions": "Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?",
+    "true": "Includes credit cards, student loans, banking, investment funds, credit reports, bankruptcy, and debt collectors.",
+    "false": "An unpaid purchase price, rent payment, or wage alone does not count as a financial account or loan."
+  },
+  {
+    "name": "customer_communication_practices",
+    "instructions": "Does `text` question how a business handles communications with its customers?",
+    "true": "Includes customer-service calls, recording conversations, responses to complaints, and information given about customer accounts.",
+    "false": "Communications solely between an employer and employee or a landlord and residential tenant do not count."
+  },
+  {
+    "name": "vehicle_use_enforcement",
+    "instructions": "Does `text` seek help with enforcement of rules about driving or parking a vehicle?",
+    "true": "Includes towing, wheel clamps, parking permits, traffic citations, and restrictions on a driver's license, including enforcement by private parking operators.",
+    "false": "Vehicle purchases, mechanical defects, repair bills, and insurance payments alone do not count."
+  },
+  {
+    "name": "household_utility_billing",
+    "instructions": "Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider?",
+    "true": "Includes back-billing, startup charges, and threatened disconnection by these providers.",
+    "false": "Telephone, internet, and television subscriptions do not count."
+  },
+  {
+    "name": "identity_misuse_protection",
+    "instructions": "Does `text` ask how to protect someone against misuse of their identity or personal identifying information?",
+    "true": "Includes concern that someone may use a Social Security number to open accounts, and requests for preventive credit alerts or freezes.",
+    "false": "An ordinary disagreement over an acknowledged loan or authorized account transaction does not count."
+  },
+  {
+    "name": "personal_repayment",
+    "instructions": "Does `text` describe one private individual being asked to return money that belongs to another individual?",
+    "true": "Includes personal loans, mistaken transfers, duplicate payments, and money taken from a shared payment account.",
+    "false": "Rent owed to a landlord, employment wages, and child or spousal support alone do not count."
+  },
+  {
+    "name": "goods_services_performance",
+    "instructions": "Does `text` describe an allegation that supplied goods or services failed to meet the customer's expectations or the supplier's promises?",
+    "true": "Count allegations presented by either the customer or the supplier, including disputes over safety, defects, workmanship, delivery, or service availability.",
+    "false": "A disagreement solely about whether someone paid the bill does not count."
+  },
+  {
+    "name": "refunds_and_retained_payments",
+    "instructions": "Does `text` ask about returning money already paid in connection with a purchase or agreement?",
+    "true": "Includes deposits, cancellation refunds, disputed deductions from a refund, and whether accepting a partial refund settles the dispute.",
+    "false": "A request to pay an outstanding bill or compensate a new injury alone does not count."
+  },
+  {
+    "name": "insurance_payment_obligation",
+    "instructions": "Does the help requested in `text` concern what an insurer must pay or what money an insurer can require someone to repay?",
+    "true": "Includes denied coverage, claim amounts, reimbursement demands, and questions about whether previously covered expenses can be reclaimed.",
+    "false": "An insurer's statement used only as background to a license suspension, criminal matter, or unrelated dispute does not count."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 53.0 -> 55.0); running full eval.
+Iteration 2: Found a better program on the valset with score 0.8787878787878788.
+Iteration 2: Valset score for new program: 0.8787878787878788 (coverage 33 / 33)
+Iteration 2: Val aggregate for new program: 0.8787878787878788
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 0.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 0.0, 31: 0.0, 32: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.8787878787878788
+Iteration 2: Updated valset pareto front programs: {0: {1, 2}, 1: {1, 2}, 2: {1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {1, 2}, 10: {1, 2}, 11: {1, 2}, 12: {0, 1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {0, 1, 2}, 17: {0, 1, 2}, 18: {1, 2}, 19: {0, 1, 2}, 20: {0, 1, 2}, 21: {1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {1, 2}}
+Iteration 2: Best valset aggregate score so far: 0.8787878787878788
+Iteration 2: Best program as per aggregate score on valset: 2
+Iteration 2: Best score on valset: 0.8787878787878788
+Iteration 2: Linear pareto front program index: 2
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 2 score: 0.8787878787878788
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "residential_tenancy",
+    "instructions": "Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?",
+    "true": "Includes rent, security deposits, rental repairs, lease renewal or termination, eviction, and utility expenses shared with other occupants.",
+    "false": "A vacation booking or a dispute about ownership of a home alone does not count."
+  },
+  {
+    "name": "financial_accounts_and_borrowing",
+    "instructions": "Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?",
+    "true": "Includes credit cards, student loans, banking, investment funds, credit reports, bankruptcy, and debt collectors.",
+    "false": "An unpaid purchase price, rent payment, or wage alone does not count as a financial account or loan."
+  },
+  {
+    "name": "customer_communication_practices",
+    "instructions": "Does `text` question how a business handles communications with its customers?",
+    "true": "Includes customer-service calls, recording conversations, responses to complaints, and information given about customer accounts.",
+    "false": "Communications solely between an employer and employee or a landlord and residential tenant do not count."
+  },
+  {
+    "name": "vehicle_use_enforcement",
+    "instructions": "Does `text` seek help with enforcement of rules about driving or parking a vehicle?",
+    "true": "Includes towing, wheel clamps, parking permits, traffic citations, and restrictions on a driver's license, including enforcement by private parking operators.",
+    "false": "Vehicle purchases, mechanical defects, repair bills, and insurance payments alone do not count."
+  },
+  {
+    "name": "household_utility_billing",
+    "instructions": "Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider?",
+    "true": "Includes back-billing, startup charges, and threatened disconnection by these providers.",
+    "false": "Telephone, internet, and television subscriptions do not count."
+  },
+  {
+    "name": "identity_misuse_protection",
+    "instructions": "Does `text` ask how to protect someone against misuse of their identity or personal identifying information?",
+    "true": "Includes concern that someone may use a Social Security number to open accounts, and requests for preventive credit alerts or freezes.",
+    "false": "An ordinary disagreement over an acknowledged loan or authorized account transaction does not count."
+  },
+  {
+    "name": "personal_repayment",
+    "instructions": "Does `text` describe one private individual being asked to return money that belongs to another individual?",
+    "true": "Includes personal loans, mistaken transfers, duplicate payments, and money taken from a shared payment account.",
+    "false": "Rent owed to a landlord, employment wages, and child or spousal support alone do not count."
+  },
+  {
+    "name": "real_estate_transaction",
+    "instructions": "Does the help requested in `text` concern an agreement to buy or sell real estate?",
+    "true": "Includes bids, purchase conditions, inspections, closing, earnest money, and withdrawing from a property purchase.",
+    "false": "Rental agreements, work performed by a building contractor, and questions solely about taxes on sale proceeds do not count."
+  },
+  {
+    "name": "refunds_and_retained_payments",
+    "instructions": "Does `text` ask about returning money already paid in connection with a purchase or agreement?",
+    "true": "Includes deposits, cancellation refunds, disputed deductions from a refund, and whether accepting a partial refund settles the dispute.",
+    "false": "A request to pay an outstanding bill or compensate a new injury alone does not count."
+  },
+  {
+    "name": "family_relationship_rights",
+    "instructions": "Does `text` seek help with legal rights or protection arising from a family or intimate relationship?",
+    "true": "Includes parental authority, custody, support, separation, adoption, and protection against a relative or partner's threatened conduct.",
+    "false": "A relative merely helping with an ordinary purchase, account dispute, or repayment claim does not count."
+  }
+]
+Iteration 3: New subsample score 55.0 is not better than old score 55.0, skipping
+learned_hands_consumer: train 132, val 66, test 102; 97s; 3 teacher calls
+returned: SideQuestion; check: {'examples': 33, 'student': 0.6363636363636364, 'refit_core_only': 0.6666666666666666, 'side_questions': 0.8181818181818182, 'metric': 'mean of metric'}
+  student  test accuracy 0.725  balanced 0.725
+  program  test accuracy 0.902  balanced 0.902
+  program - student: +0.176 [+0.078, +0.275]
+  +1.960  Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?
+  +1.049  Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?
+  +1.043  Does `text` question how a business handles communications with its customers?
+  +1.060  Does `text` seek help with enforcement of rules about driving or parking a vehicle?
+  +1.232  Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider?
+  +1.102  Does `text` ask how to protect someone against misuse of their identity or personal identifying information?
+  +0.341  Does `text` describe one private individual being asked to return money that belongs to another individual?
+  +0.689  Does `text` ask about returning money already paid in connection with a purchase or agreement?
+  jev call, student:  1 questions  median 0.061s  p90 0.112s  tokens 653 in / 31 out  $0.027 per 1,000 calls
+  jev call, program:  9 questions  median 0.071s  p90 0.130s  tokens 1305 in / 204 out  $0.055 per 1,000 calls
+  program / student: 9x questions, 1.16x time, 2.0x cost

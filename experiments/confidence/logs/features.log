@@ -1,0 +1,4 @@
+ghostbuster              base        score 1.000  C 10.0  AUC None  side questions kept 4/4
+ghostbuster              confidence  score 1.000  C 10.0  AUC None  side questions kept 4/4
+circl                    base        score 0.541  C 1.0  AUC 0.638  side questions kept 6/6
+circl                    confidence  score 0.533  C 1.0  AUC 0.625  side questions kept 6/6

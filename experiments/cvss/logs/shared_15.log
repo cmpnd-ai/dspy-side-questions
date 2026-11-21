@@ -1,0 +1,342 @@
+Iteration 0: Base program full valset score: 0.87125 over 100 / 100 examples
+Iteration 1: Selected program 0 score: 0.87125
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` describe attacker-supplied script or HTML being executed in a user's browser?",
+    "true": "Include stored and reflected cross-site scripting, including script execution when a page is viewed.",
+    "false": "Server-side commands or native program execution alone do not count."
+  },
+  {
+    "name": "forged_victim_request",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitation mechanism?",
+    "true": "Include CSRF described as an alternative exploitation route.",
+    "false": ""
+  },
+  {
+    "name": "operating_system_kernel",
+    "instructions": "Is the vulnerable code in `description` part of an operating-system kernel?",
+    "true": "Include kernel drivers and kernel networking subsystems.",
+    "false": "A GPU computation called a kernel is not, by that name alone, an operating-system kernel."
+  },
+  {
+    "name": "local_program_entry",
+    "instructions": "Does `description` identify an operation performed by a program running on the affected host as an attack entry point?",
+    "true": "Examples include system calls, local netlink messages, device-control operations, and a malicious app invoking local functionality.",
+    "false": "A remote request being processed internally by a server is not itself a local-program entry point."
+  },
+  {
+    "name": "file_content_processing",
+    "instructions": "Does `description` locate the vulnerability in processing attacker-controlled file content?",
+    "true": "Include image, media, document, XML, and capture-file parsing.",
+    "false": "Merely uploading or downloading a file does not establish that its contents trigger the flaw during processing."
+  },
+  {
+    "name": "network_message_entry",
+    "instructions": "Does `description` identify a network request or incoming network packet as an attack entry point?",
+    "true": "Include web parameters, HTTP headers, API endpoints, protocol handshakes, and packet injection.",
+    "false": "A networking-related function name or a local netlink message alone does not establish incoming network access."
+  },
+  {
+    "name": "explicit_attacker_login",
+    "instructions": "Does `description` explicitly require the attacker to have an existing account or authorized access before exploiting the flaw?",
+    "true": "Include authenticated attackers, an existing local user session, and required access to a database or application.",
+    "false": "A victim's login and an account obtained through exploitation do not count as the attacker's existing access."
+  },
+  {
+    "name": "elevated_starting_access",
+    "instructions": "Does `description` identify administrative or system-level access as a prerequisite for the attacker?",
+    "true": "Include an administrator role, root access, System execution privileges needed, or an explicitly high-privilege attacker.",
+    "false": "Administrative privileges gained as the result of exploitation and administrative privileges held only by a victim do not count."
+  },
+  {
+    "name": "application_content_authoring",
+    "instructions": "Does `description` place the attacker's payload in application content or settings that the attacker creates or edits?",
+    "true": "Examples include comments, posts, records, attachments, form settings, and job configurations.",
+    "false": "A payload supplied only in a transient request parameter or protocol packet does not count unless it creates or edits application content or settings."
+  },
+  {
+    "name": "native_execution_capability",
+    "instructions": "Does `description` state that exploitation can give the attacker arbitrary native-code or operating-system command execution?",
+    "true": "Include arbitrary code execution, shell command injection, and arbitrary uploads explicitly described as enabling remote code execution.",
+    "false": "Browser JavaScript execution alone does not count."
+  },
+  {
+    "name": "memory_safety_failure",
+    "instructions": "Does `description` identify a memory-safety error?",
+    "true": "Include buffer overflows, out-of-bounds accesses, use-after-free, double-free, and type confusion.",
+    "false": "Resource exhaustion, unsafe HTML rendering, and SQL injection alone do not count."
+  },
+  {
+    "name": "stated_information_exposure",
+    "instructions": "Does `description` explicitly describe information becoming accessible to an attacker?",
+    "true": "Include unauthorized file reads, memory leaks, sensitive data extraction, hard-coded secrets, and responses that reveal internal information.",
+    "false": "A program performing an invalid memory read does not by itself establish that the attacker receives the data."
+  },
+  {
+    "name": "stated_service_failure",
+    "instructions": "Does `description` identify service disruption as a possible consequence?",
+    "true": "Include crashes, hangs, resource exhaustion, denial of service, and an explicit statement that availability may be affected.",
+    "false": "A memory-safety error alone does not count unless a disruption consequence is identified."
+  },
+  {
+    "name": "authorization_gain",
+    "instructions": "Does `description` describe the attacker obtaining authority beyond their permitted access?",
+    "true": "Include authentication bypass, impersonation, account takeover, privilege escalation, and unauthorized installation of executable extensions.",
+    "false": "Exposure of information alone does not count unless the description also identifies an authorization gain."
+  },
+  {
+    "name": "unpredictable_exploit_condition",
+    "instructions": "Does `description` say exploitation depends on an unpredictable runtime condition?",
+    "true": "Examples include winning a race, matching a victim's execution timing, or relying on an uncertain memory layout.",
+    "false": "A vulnerable version, fixed configuration, crafted input, known identifier, or victim clicking a link does not alone count as an unpredictable runtime condition."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 50.25 -> 54.125); running full eval.
+Iteration 1: Found a better program on the valset with score 0.925.
+Iteration 1: Valset score for new program: 0.925 (coverage 100 / 100)
+Iteration 1: Val aggregate for new program: 0.925
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 0.875, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.875, 11: 1.0, 12: 1.0, 13: 0.875, 14: 1.0, 15: 0.875, 16: 1.0, 17: 1.0, 18: 0.875, 19: 0.75, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.75, 29: 1.0, 30: 0.875, 31: 1.0, 32: 1.0, 33: 0.875, 34: 1.0, 35: 1.0, 36: 0.75, 37: 0.875, 38: 0.75, 39: 0.875, 40: 0.875, 41: 0.75, 42: 1.0, 43: 0.875, 44: 0.875, 45: 1.0, 46: 1.0, 47: 0.875, 48: 0.875, 49: 1.0, 50: 0.75, 51: 0.875, 52: 0.875, 53: 1.0, 54: 1.0, 55: 0.75, 56: 1.0, 57: 0.75, 58: 1.0, 59: 0.875, 60: 1.0, 61: 0.875, 62: 1.0, 63: 0.75, 64: 0.75, 65: 1.0, 66: 0.875, 67: 1.0, 68: 0.875, 69: 1.0, 70: 0.75, 71: 1.0, 72: 0.75, 73: 0.5, 74: 0.75, 75: 1.0, 76: 0.75, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 0.75, 82: 1.0, 83: 1.0, 84: 1.0, 85: 0.875, 86: 1.0, 87: 0.75, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.875, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.875, 96: 1.0, 97: 0.875, 98: 1.0, 99: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 0.875, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.875, 11: 1.0, 12: 1.0, 13: 0.875, 14: 1.0, 15: 0.875, 16: 1.0, 17: 1.0, 18: 0.875, 19: 0.75, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.75, 29: 1.0, 30: 0.875, 31: 1.0, 32: 1.0, 33: 0.875, 34: 1.0, 35: 1.0, 36: 0.75, 37: 0.875, 38: 1.0, 39: 0.875, 40: 0.875, 41: 1.0, 42: 1.0, 43: 0.875, 44: 0.875, 45: 1.0, 46: 1.0, 47: 1.0, 48: 0.875, 49: 1.0, 50: 0.875, 51: 0.875, 52: 1.0, 53: 1.0, 54: 1.0, 55: 0.875, 56: 1.0, 57: 0.75, 58: 1.0, 59: 0.875, 60: 1.0, 61: 0.875, 62: 1.0, 63: 0.75, 64: 0.875, 65: 1.0, 66: 0.875, 67: 1.0, 68: 0.875, 69: 1.0, 70: 0.875, 71: 1.0, 72: 0.75, 73: 0.875, 74: 0.75, 75: 1.0, 76: 0.875, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 0.875, 82: 1.0, 83: 1.0, 84: 1.0, 85: 0.875, 86: 1.0, 87: 0.75, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.875, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.875, 96: 1.0, 97: 0.875, 98: 1.0, 99: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.94375
+Iteration 1: Updated valset pareto front programs: {0: {1}, 1: {1}, 2: {0, 1}, 3: {1}, 4: {1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {1}, 11: {0, 1}, 12: {1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {1}, 17: {1}, 18: {0, 1}, 19: {1}, 20: {1}, 21: {1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {1}, 26: {1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {1}, 36: {0, 1}, 37: {0, 1}, 38: {0}, 39: {0, 1}, 40: {1}, 41: {0}, 42: {0, 1}, 43: {0, 1}, 44: {0, 1}, 45: {1}, 46: {1}, 47: {0}, 48: {0, 1}, 49: {0, 1}, 50: {0}, 51: {0, 1}, 52: {0}, 53: {1}, 54: {1}, 55: {0}, 56: {1}, 57: {0, 1}, 58: {0, 1}, 59: {0, 1}, 60: {1}, 61: {1}, 62: {1}, 63: {0, 1}, 64: {0}, 65: {1}, 66: {1}, 67: {0, 1}, 68: {0, 1}, 69: {1}, 70: {0}, 71: {1}, 72: {1}, 73: {0}, 74: {0, 1}, 75: {1}, 76: {0}, 77: {0, 1}, 78: {1}, 79: {1}, 80: {1}, 81: {0}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0, 1}, 86: {1}, 87: {0, 1}, 88: {0, 1}, 89: {1}, 90: {1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {1}, 95: {1}, 96: {1}, 97: {0, 1}, 98: {1}, 99: {1}}
+Iteration 1: Best valset aggregate score so far: 0.925
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.925
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 0.925
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` describe attacker-supplied script or HTML being executed in a user's browser?",
+    "true": "Include stored and reflected cross-site scripting, including script execution when a page is viewed.",
+    "false": "Server-side commands or native program execution alone do not count."
+  },
+  {
+    "name": "forged_victim_request",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitation mechanism?",
+    "true": "Include CSRF described as an alternative exploitation route.",
+    "false": "Mentioning a CSRF check alone does not establish that request forgery is an exploitation route."
+  },
+  {
+    "name": "operating_system_kernel",
+    "instructions": "Is the vulnerable code in `description` part of an operating-system kernel?",
+    "true": "Include kernel drivers and kernel networking subsystems.",
+    "false": "A GPU computation called a kernel is not, by that name alone, an operating-system kernel."
+  },
+  {
+    "name": "installed_host_component",
+    "instructions": "Does `description` locate the flaw in software installed to manage, protect, or operate an individual host or device?",
+    "true": "Include endpoint agents, desktop programs, operating-system components, hardware drivers, and BIOS firmware.",
+    "false": "A website, web application plugin, general-purpose library, or remotely managed server is not enough by itself."
+  },
+  {
+    "name": "explicit_attacker_login",
+    "instructions": "Does `description` explicitly require the attacker to have an existing account or authorized access before exploiting the flaw?",
+    "true": "Include authenticated attackers, an existing local user session, and required access to a database or application.",
+    "false": "A victim's login and an account obtained through exploitation do not count as the attacker's existing access."
+  },
+  {
+    "name": "elevated_starting_access",
+    "instructions": "Does `description` identify administrative or system-level access as a prerequisite for the attacker?",
+    "true": "Include an administrator role, root access, System execution privileges needed, or an explicitly high-privilege attacker.",
+    "false": "Administrative privileges gained as the result of exploitation and administrative privileges held only by a victim do not count."
+  },
+  {
+    "name": "application_content_authoring",
+    "instructions": "Does `description` place the attacker's payload in application content or settings that the attacker creates or edits?",
+    "true": "Examples include comments, posts, records, attachments, form settings, and job configurations. Content submitted by anonymous visitors also counts.",
+    "false": "A payload supplied only in a transient request parameter or protocol packet does not count unless it creates or edits application content or settings."
+  },
+  {
+    "name": "native_execution_capability",
+    "instructions": "Does `description` state that exploitation can give the attacker arbitrary native-code or operating-system command execution?",
+    "true": "Include arbitrary code execution, shell command injection, and arbitrary uploads explicitly described as enabling remote code execution.",
+    "false": "Browser JavaScript execution alone does not count."
+  },
+  {
+    "name": "memory_safety_failure",
+    "instructions": "Does `description` identify a memory-safety error?",
+    "true": "Include buffer overflows, out-of-bounds accesses, use-after-free, double-free, and type confusion.",
+    "false": "Resource exhaustion, unsafe HTML rendering, and SQL injection alone do not count."
+  },
+  {
+    "name": "stated_information_exposure",
+    "instructions": "Does `description` explicitly describe information becoming accessible to an attacker?",
+    "true": "Include unauthorized file reads, memory disclosures, sensitive data extraction, hard-coded secrets, and statements that confidentiality may be affected.",
+    "false": "An invalid memory read or an allocation leak does not by itself establish that the attacker receives information."
+  },
+  {
+    "name": "stated_service_failure",
+    "instructions": "Does `description` identify service disruption as a possible consequence?",
+    "true": "Include crashes, panics, hangs, resource exhaustion, denial of service, and an explicit statement that availability may be affected.",
+    "false": "A memory-safety error alone does not count unless a disruption consequence is identified."
+  },
+  {
+    "name": "system_privilege_escalation",
+    "instructions": "Does `description` identify elevation of the attacker's operating-system privileges as a consequence?",
+    "true": "Include local privilege escalation and gaining root, SYSTEM, kernel, or other elevated host execution privileges.",
+    "false": "Authentication bypass, signature spoofing, and access to another application's records alone do not establish operating-system privilege escalation."
+  },
+  {
+    "name": "unpredictable_exploit_condition",
+    "instructions": "Does `description` say exploitation depends on an unpredictable runtime condition?",
+    "true": "Examples include winning a race, matching a victim's execution timing, or relying on an uncertain memory layout.",
+    "false": "A vulnerable version, fixed configuration, crafted input, known identifier, or victim clicking a link does not alone count as an unpredictable runtime condition."
+  },
+  {
+    "name": "isolation_boundary",
+    "instructions": "Does `description` place an exploitation consequence outside a sandbox, virtual machine, or comparable isolation boundary?",
+    "true": "Include reading memory outside a sandbox and escaping a guest or container into its host.",
+    "false": "Ordinary privilege escalation on the same operating system and requests to internal services alone do not count."
+  },
+  {
+    "name": "server_makes_attacker_requests",
+    "instructions": "Does `description` identify server-side request forgery as the vulnerability?",
+    "true": "Include a server being induced to issue attacker-directed requests to internal or external services.",
+    "false": "Cross-site request forgery makes a victim's browser send requests and is a different mechanism."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 54.625 -> 55.0); running full eval.
+Iteration 2: Valset score for new program: 0.91625 (coverage 100 / 100)
+Iteration 2: Val aggregate for new program: 0.91625
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 0.875, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.875, 11: 1.0, 12: 1.0, 13: 0.875, 14: 1.0, 15: 0.875, 16: 1.0, 17: 1.0, 18: 0.875, 19: 0.75, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.75, 29: 1.0, 30: 0.875, 31: 1.0, 32: 1.0, 33: 0.875, 34: 1.0, 35: 1.0, 36: 0.75, 37: 0.75, 38: 0.75, 39: 0.875, 40: 0.875, 41: 0.75, 42: 1.0, 43: 0.875, 44: 0.875, 45: 1.0, 46: 1.0, 47: 0.875, 48: 0.875, 49: 1.0, 50: 0.75, 51: 0.875, 52: 0.75, 53: 1.0, 54: 1.0, 55: 0.75, 56: 1.0, 57: 0.75, 58: 0.875, 59: 0.875, 60: 0.875, 61: 0.875, 62: 1.0, 63: 0.75, 64: 0.75, 65: 1.0, 66: 0.875, 67: 1.0, 68: 0.875, 69: 1.0, 70: 0.625, 71: 1.0, 72: 0.75, 73: 0.5, 74: 0.75, 75: 0.875, 76: 0.75, 77: 1.0, 78: 0.875, 79: 1.0, 80: 0.875, 81: 0.75, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 0.75, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.875, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.875, 96: 1.0, 97: 1.0, 98: 0.875, 99: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 0.875, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.875, 11: 1.0, 12: 1.0, 13: 0.875, 14: 1.0, 15: 0.875, 16: 1.0, 17: 1.0, 18: 0.875, 19: 0.75, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.75, 29: 1.0, 30: 0.875, 31: 1.0, 32: 1.0, 33: 0.875, 34: 1.0, 35: 1.0, 36: 0.75, 37: 0.875, 38: 1.0, 39: 0.875, 40: 0.875, 41: 1.0, 42: 1.0, 43: 0.875, 44: 0.875, 45: 1.0, 46: 1.0, 47: 1.0, 48: 0.875, 49: 1.0, 50: 0.875, 51: 0.875, 52: 1.0, 53: 1.0, 54: 1.0, 55: 0.875, 56: 1.0, 57: 0.75, 58: 1.0, 59: 0.875, 60: 1.0, 61: 0.875, 62: 1.0, 63: 0.75, 64: 0.875, 65: 1.0, 66: 0.875, 67: 1.0, 68: 0.875, 69: 1.0, 70: 0.875, 71: 1.0, 72: 0.75, 73: 0.875, 74: 0.75, 75: 1.0, 76: 0.875, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 0.875, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 0.75, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.875, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.875, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.94625
+Iteration 2: Updated valset pareto front programs: {0: {1, 2}, 1: {1, 2}, 2: {0, 1, 2}, 3: {1, 2}, 4: {1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {0, 1, 2}, 10: {1, 2}, 11: {0, 1, 2}, 12: {1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {1, 2}, 17: {1, 2}, 18: {0, 1, 2}, 19: {1, 2}, 20: {1, 2}, 21: {1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {0, 1, 2}, 25: {1, 2}, 26: {1, 2}, 27: {0, 1, 2}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {1, 2}, 32: {0, 1, 2}, 33: {0, 1, 2}, 34: {0, 1, 2}, 35: {1, 2}, 36: {0, 1, 2}, 37: {0, 1}, 38: {0}, 39: {0, 1, 2}, 40: {1, 2}, 41: {0}, 42: {0, 1, 2}, 43: {0, 1, 2}, 44: {0, 1, 2}, 45: {1, 2}, 46: {1, 2}, 47: {0}, 48: {0, 1, 2}, 49: {0, 1, 2}, 50: {0}, 51: {0, 1, 2}, 52: {0}, 53: {1, 2}, 54: {1, 2}, 55: {0}, 56: {1, 2}, 57: {0, 1, 2}, 58: {0, 1}, 59: {0, 1, 2}, 60: {1}, 61: {1, 2}, 62: {1, 2}, 63: {0, 1, 2}, 64: {0}, 65: {1, 2}, 66: {1, 2}, 67: {0, 1, 2}, 68: {0, 1, 2}, 69: {1, 2}, 70: {0}, 71: {1, 2}, 72: {1, 2}, 73: {0}, 74: {0, 1, 2}, 75: {1}, 76: {0}, 77: {0, 1, 2}, 78: {1}, 79: {1, 2}, 80: {1}, 81: {0}, 82: {0, 1, 2}, 83: {0, 1, 2}, 84: {0, 1, 2}, 85: {2}, 86: {1, 2}, 87: {0, 1, 2}, 88: {0, 1, 2}, 89: {1, 2}, 90: {1, 2}, 91: {0, 1, 2}, 92: {0, 1, 2}, 93: {0, 1, 2}, 94: {1, 2}, 95: {1, 2}, 96: {1, 2}, 97: {2}, 98: {1}, 99: {1, 2}}
+Iteration 2: Best valset aggregate score so far: 0.925
+Iteration 2: Best program as per aggregate score on valset: 1
+Iteration 2: Best score on valset: 0.925
+Iteration 2: Linear pareto front program index: 1
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 2 score: 0.91625
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` describe attacker-supplied script or HTML being executed in a user's browser?",
+    "true": "Include stored and reflected cross-site scripting, including script execution when a page is viewed.",
+    "false": "Server-side commands or native program execution alone do not count."
+  },
+  {
+    "name": "forged_victim_request",
+    "instructions": "Does `description` identify cross-site request forgery as an exploitation mechanism?",
+    "true": "Include CSRF described as an alternative exploitation route.",
+    "false": "Mentioning a CSRF check alone does not establish that request forgery is an exploitation route."
+  },
+  {
+    "name": "operating_system_kernel",
+    "instructions": "Is the vulnerable code in `description` part of an operating-system kernel?",
+    "true": "Include kernel drivers and kernel networking subsystems.",
+    "false": "A GPU computation called a kernel is not, by that name alone, an operating-system kernel."
+  },
+  {
+    "name": "explicit_attacker_login",
+    "instructions": "Does `description` explicitly require the attacker to have an existing account or authorized access before exploiting the flaw?",
+    "true": "Include authenticated attackers, an existing local user session belonging to the attacker, and required authorized access to a database or application.",
+    "false": "A victim's login, a session whose ownership is unspecified, and an account obtained through exploitation do not count as the attacker's existing access."
+  },
+  {
+    "name": "elevated_starting_access",
+    "instructions": "Does `description` identify administrative or system-level access as a prerequisite for the attacker?",
+    "true": "Include an administrator role, root access, System execution privileges needed, or an explicitly high-privilege attacker.",
+    "false": "Administrative privileges gained as the result of exploitation and administrative privileges held only by a victim do not count."
+  },
+  {
+    "name": "native_execution_capability",
+    "instructions": "Does `description` state that exploitation can give the attacker arbitrary native-code or operating-system command execution?",
+    "true": "Include arbitrary code execution, shell command injection, and arbitrary uploads explicitly described as enabling remote code execution.",
+    "false": "Browser JavaScript execution alone does not count."
+  },
+  {
+    "name": "memory_safety_failure",
+    "instructions": "Does `description` identify a memory-safety error?",
+    "true": "Include buffer overflows, out-of-bounds accesses, use-after-free, double-free, and type confusion.",
+    "false": "Resource exhaustion, unsafe HTML rendering, and SQL injection alone do not count."
+  },
+  {
+    "name": "stated_information_exposure",
+    "instructions": "Does `description` explicitly describe information becoming accessible to an attacker?",
+    "true": "Include unauthorized file reads, memory disclosures, sensitive data extraction, hard-coded secrets, and statements that confidentiality may be affected.",
+    "false": "An invalid memory read or an allocation leak does not by itself establish that the attacker receives information."
+  },
+  {
+    "name": "stated_service_failure",
+    "instructions": "Does `description` identify service disruption as a possible consequence?",
+    "true": "Include crashes, panics, hangs, resource exhaustion, denial of service, and an explicit statement that availability may be affected.",
+    "false": "A memory-safety error alone does not count unless a disruption consequence is identified."
+  },
+  {
+    "name": "exploitation_timing",
+    "instructions": "Does `description` identify exploitation that relies on execution timing?",
+    "true": "Include race conditions, winning a short execution window, and timing side channels that infer secrets from response times.",
+    "false": "A fixed configuration, carefully constructed input, ordinary victim interaction, or a protocol timeout alone does not count."
+  },
+  {
+    "name": "isolation_boundary",
+    "instructions": "Does `description` place an exploitation consequence outside a sandbox, virtual machine, or comparable isolation boundary?",
+    "true": "Include reading memory outside a sandbox and escaping a guest or container into its host.",
+    "false": "Ordinary privilege escalation on the same operating system and requests to internal services alone do not count."
+  },
+  {
+    "name": "file_processing_tool",
+    "instructions": "Does `description` locate the flaw in a tool for opening, parsing, converting, or displaying user-supplied files?",
+    "true": "Include document utilities, media converters, archive tools, and file viewers, even when the description names only an internal parsing function.",
+    "false": "A website's upload endpoint, database driver, or network-protocol parser alone does not count as a file-processing tool."
+  },
+  {
+    "name": "dangerous_file_upload",
+    "instructions": "Does `description` identify an upload restriction failure that lets an attacker upload dangerous file types?",
+    "true": "Include unrestricted file upload and uploading executable server-side files, even when execution is not explicitly stated.",
+    "false": "An upload carrying a browser-script payload alone does not establish a dangerous-file-type restriction failure."
+  },
+  {
+    "name": "database_query_injection",
+    "instructions": "Does `description` describe attacker input being interpreted as database query instructions?",
+    "true": "Include SQL injection, manipulation of query structure, and natural-language interfaces that permit attacker-directed database commands.",
+    "false": "Operating-system command injection and browser-script injection alone do not count."
+  },
+  {
+    "name": "authentication_authorization_failure",
+    "instructions": "Does `description` identify a failure to enforce authentication or access permissions?",
+    "true": "Include authentication bypass, missing authentication, missing authorization, and missing capability checks.",
+    "false": "CSRF, XSS, and code execution alone do not establish an authentication or authorization failure."
+  }
+]
+Iteration 3: Accepted candidate (subsample score 54.0 -> 54.125); running full eval.
+Iteration 3: Valset score for new program: 0.91625 (coverage 100 / 100)
+Iteration 3: Val aggregate for new program: 0.91625
+Iteration 3: Individual valset scores for new program: {0: 1.0, 1: 0.875, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.875, 11: 1.0, 12: 1.0, 13: 0.875, 14: 1.0, 15: 0.875, 16: 1.0, 17: 1.0, 18: 0.875, 19: 0.75, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.75, 29: 1.0, 30: 0.875, 31: 1.0, 32: 1.0, 33: 0.875, 34: 1.0, 35: 1.0, 36: 0.75, 37: 0.75, 38: 1.0, 39: 0.875, 40: 0.875, 41: 0.75, 42: 1.0, 43: 0.875, 44: 0.875, 45: 1.0, 46: 1.0, 47: 0.875, 48: 0.875, 49: 1.0, 50: 0.75, 51: 0.75, 52: 0.875, 53: 1.0, 54: 1.0, 55: 0.75, 56: 1.0, 57: 0.75, 58: 0.875, 59: 0.875, 60: 1.0, 61: 0.875, 62: 1.0, 63: 0.75, 64: 0.75, 65: 1.0, 66: 0.875, 67: 1.0, 68: 0.875, 69: 0.875, 70: 0.625, 71: 1.0, 72: 0.75, 73: 0.625, 74: 0.75, 75: 0.875, 76: 0.75, 77: 1.0, 78: 0.875, 79: 1.0, 80: 0.875, 81: 0.875, 82: 1.0, 83: 1.0, 84: 1.0, 85: 0.875, 86: 1.0, 87: 0.75, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.875, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.875, 96: 1.0, 97: 0.875, 98: 0.875, 99: 0.75}
+Iteration 3: New valset pareto front scores: {0: 1.0, 1: 0.875, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 0.875, 11: 1.0, 12: 1.0, 13: 0.875, 14: 1.0, 15: 0.875, 16: 1.0, 17: 1.0, 18: 0.875, 19: 0.75, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 0.75, 29: 1.0, 30: 0.875, 31: 1.0, 32: 1.0, 33: 0.875, 34: 1.0, 35: 1.0, 36: 0.75, 37: 0.875, 38: 1.0, 39: 0.875, 40: 0.875, 41: 1.0, 42: 1.0, 43: 0.875, 44: 0.875, 45: 1.0, 46: 1.0, 47: 1.0, 48: 0.875, 49: 1.0, 50: 0.875, 51: 0.875, 52: 1.0, 53: 1.0, 54: 1.0, 55: 0.875, 56: 1.0, 57: 0.75, 58: 1.0, 59: 0.875, 60: 1.0, 61: 0.875, 62: 1.0, 63: 0.75, 64: 0.875, 65: 1.0, 66: 0.875, 67: 1.0, 68: 0.875, 69: 1.0, 70: 0.875, 71: 1.0, 72: 0.75, 73: 0.875, 74: 0.75, 75: 1.0, 76: 0.875, 77: 1.0, 78: 1.0, 79: 1.0, 80: 1.0, 81: 0.875, 82: 1.0, 83: 1.0, 84: 1.0, 85: 1.0, 86: 1.0, 87: 0.75, 88: 1.0, 89: 1.0, 90: 1.0, 91: 0.875, 92: 1.0, 93: 1.0, 94: 1.0, 95: 0.875, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0}
+Iteration 3: Valset pareto front aggregate score: 0.94625
+Iteration 3: Updated valset pareto front programs: {0: {1, 2, 3}, 1: {1, 2, 3}, 2: {0, 1, 2, 3}, 3: {1, 2, 3}, 4: {1, 2, 3}, 5: {0, 1, 2, 3}, 6: {0, 1, 2, 3}, 7: {0, 1, 2, 3}, 8: {0, 1, 2, 3}, 9: {0, 1, 2, 3}, 10: {1, 2, 3}, 11: {0, 1, 2, 3}, 12: {1, 2, 3}, 13: {0, 1, 2, 3}, 14: {0, 1, 2, 3}, 15: {0, 1, 2, 3}, 16: {1, 2, 3}, 17: {1, 2, 3}, 18: {0, 1, 2, 3}, 19: {1, 2, 3}, 20: {1, 2, 3}, 21: {1, 2, 3}, 22: {0, 1, 2, 3}, 23: {0, 1, 2, 3}, 24: {0, 1, 2, 3}, 25: {1, 2, 3}, 26: {1, 2, 3}, 27: {0, 1, 2, 3}, 28: {0, 1, 2, 3}, 29: {0, 1, 2, 3}, 30: {0, 1, 2, 3}, 31: {1, 2, 3}, 32: {0, 1, 2, 3}, 33: {0, 1, 2, 3}, 34: {0, 1, 2, 3}, 35: {1, 2, 3}, 36: {0, 1, 2, 3}, 37: {0, 1}, 38: {0, 3}, 39: {0, 1, 2, 3}, 40: {1, 2, 3}, 41: {0}, 42: {0, 1, 2, 3}, 43: {0, 1, 2, 3}, 44: {0, 1, 2, 3}, 45: {1, 2, 3}, 46: {1, 2, 3}, 47: {0}, 48: {0, 1, 2, 3}, 49: {0, 1, 2, 3}, 50: {0}, 51: {0, 1, 2}, 52: {0}, 53: {1, 2, 3}, 54: {1, 2, 3}, 55: {0}, 56: {1, 2, 3}, 57: {0, 1, 2, 3}, 58: {0, 1}, 59: {0, 1, 2, 3}, 60: {1, 3}, 61: {1, 2, 3}, 62: {1, 2, 3}, 63: {0, 1, 2, 3}, 64: {0}, 65: {1, 2, 3}, 66: {1, 2, 3}, 67: {0, 1, 2, 3}, 68: {0, 1, 2, 3}, 69: {1, 2}, 70: {0}, 71: {1, 2, 3}, 72: {1, 2, 3}, 73: {0}, 74: {0, 1, 2, 3}, 75: {1}, 76: {0}, 77: {0, 1, 2, 3}, 78: {1}, 79: {1, 2, 3}, 80: {1}, 81: {0, 3}, 82: {0, 1, 2, 3}, 83: {0, 1, 2, 3}, 84: {0, 1, 2, 3}, 85: {2}, 86: {1, 2, 3}, 87: {0, 1, 2, 3}, 88: {0, 1, 2, 3}, 89: {1, 2, 3}, 90: {1, 2, 3}, 91: {0, 1, 2, 3}, 92: {0, 1, 2, 3}, 93: {0, 1, 2, 3}, 94: {1, 2, 3}, 95: {1, 2, 3}, 96: {1, 2, 3}, 97: {2}, 98: {1}, 99: {1, 2}}
+Iteration 3: Best valset aggregate score so far: 0.925
+Iteration 3: Best program as per aggregate score on valset: 1
+Iteration 3: Best score on valset: 0.925
+Iteration 3: Linear pareto front program index: 1
+Iteration 3: New program candidate index: 3
+shared pool: max 15; 15 proposed, 15 used by some metric; 248s; 3 teacher calls; val scores [0.871, 0.925, 0.916, 0.916]
+  attack_vector        side   plain 0.871  reanchor 0.890  separate 0.919  shared 0.924  (F1 0.842 -> 0.848)  3 questions
+  attack_complexity    side   plain 0.824  reanchor 0.967  separate 0.952  shared 0.967  (F1 0.488 -> 0.785)  1 questions
+  privileges_required  side   plain 0.710  reanchor 0.724  separate 0.843  shared 0.824  (F1 0.806 -> 0.802)  12 questions
+  user_interaction     side   plain 0.943  reanchor 0.943  separate 0.962  shared 0.967  (F1 0.959 -> 0.964)  14 questions
+  scope                refit  plain 0.781  reanchor 0.976  separate 0.971  shared 0.971  (F1 0.962 -> 0.962)  0 questions
+  confidentiality      side   plain 0.505  reanchor 0.643  separate 0.862  shared 0.867  (F1 0.840 -> 0.847)  9 questions
+  integrity            side   plain 0.762  reanchor 0.810  separate 0.905  shared 0.905  (F1 0.904 -> 0.904)  11 questions
+  availability         side   plain 0.743  reanchor 0.862  separate 0.919  shared 0.914  (F1 0.621 -> 0.618)  9 questions
+  [user_interaction, confidentiality, integrity, availability] Does `description` describe attacker-supplied script or HTML being executed in a user's browser?
+  [privileges_required, user_interaction, confidentiality, integrity, availability] Does `description` identify cross-site request forgery as an exploitation mechanism?
+  [attack_vector, privileges_required, user_interaction, confidentiality, integrity] Is the vulnerable code in `description` part of an operating-system kernel?
+  [user_interaction] Does `description` identify an operation performed by a program running on the affected host as an attack entry point?
+  [privileges_required, user_interaction, availability] Does `description` locate the vulnerability in processing attacker-controlled file content?
+  [privileges_required, user_interaction, confidentiality, integrity, availability] Does `description` identify a network request or incoming network packet as an attack entry point?
+  [privileges_required, user_interaction, confidentiality] Does `description` explicitly require the attacker to have an existing account or authorized access before exploiting the flaw?
+  [privileges_required, user_interaction, integrity] Does `description` identify administrative or system-level access as a prerequisite for the attacker?
+  [attack_vector, privileges_required, user_interaction, confidentiality, integrity, availability] Does `description` place the attacker's payload in application content or settings that the attacker creates or edits?
+  [privileges_required, confidentiality, integrity, availability] Does `description` state that exploitation can give the attacker arbitrary native-code or operating-system command execution?
+  [attack_vector, privileges_required, user_interaction, confidentiality, integrity, availability] Does `description` identify a memory-safety error?
+  [privileges_required, user_interaction, integrity, availability] Does `description` explicitly describe information becoming accessible to an attacker?
+  [privileges_required, user_interaction, confidentiality, integrity] Does `description` identify service disruption as a possible consequence?
+  [privileges_required, user_interaction, integrity, availability] Does `description` describe the attacker obtaining authority beyond their permitted access?
+  [attack_complexity, user_interaction] Does `description` say exploitation depends on an unpredictable runtime condition?
+  one call: plain 8 questions, shared 23 questions; 2.0x cost, 1.4x time

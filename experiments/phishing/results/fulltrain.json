@@ -1,0 +1,70 @@
+{
+ "rows": {
+  "raw core": {
+   "mean_example_score": 0.79,
+   "accuracy": 0.79,
+   "balanced_accuracy": 0.79,
+   "f1": 0.7485029940119761
+  },
+  "recalibrated core": {
+   "mean_example_score": 0.795,
+   "accuracy": 0.795,
+   "balanced_accuracy": 0.7949999999999999,
+   "f1": 0.770949720670391
+  },
+  "teacher questions": {
+   "mean_example_score": 0.9925,
+   "accuracy": 0.9925,
+   "balanced_accuracy": 0.9924999999999999,
+   "f1": 0.9925187032418953
+  },
+  "hand-written 5 (same fit)": {
+   "mean_example_score": 0.94,
+   "accuracy": 0.94,
+   "balanced_accuracy": 0.94,
+   "f1": 0.9402985074626866
+  }
+ },
+ "questions": [
+  {
+   "name": "organizational_homepage_reference",
+   "instructions": "Is the linked resource presented as an organization's main website to consult for research or reference?",
+   "true": "The message presents the destination as a public reference website, a feature associated with legitimate examples.",
+   "false": "The destination is not presented as an organization's main website for research or reference."
+  },
+  {
+   "name": "gmail_sender",
+   "instructions": "Is the email's from address an @gmail.com address?",
+   "true": "The sender uses Gmail, as in the malicious document-sharing and internal-demo examples.",
+   "false": "The sender does not use a Gmail address."
+  }
+ ],
+ "weights": [
+  -3.4643334236525805,
+  5.362756586518509
+ ],
+ "all_candidates": [
+  {
+   "side_questions": "[]"
+  },
+  {
+   "side_questions": "[\n  {\n    \"name\": \"published_google_slides\",\n    \"instructions\": \"Does link_url point to a published Google Slides presentation, with a URL containing docs.google.com/presentation/d/e/ and /pub?\",\n    \"true\": \"The destination is a published, user-created slide deck, a feature shared by the malicious workplace-document examples.\",\n    \"false\": \"The destination does not have this published Google Slides URL pattern.\"\n  },\n  {\n    \"name\": \"sharepoint_personal_document\",\n    \"instructions\": \"Does link_url point to a SharePoint document whose URL contains /personal/?\",\n    \"true\": \"The link accesses a document in an individual SharePoint account, as in the missed document-sharing example.\",\n    \"false\": \"The link does not expose this personal SharePoint document path.\"\n  },\n  {\n    \"name\": \"brand_clone_project\",\n    \"instructions\": \"Does the email describe the linked website as a clone of a recognizable commercial website, such as an Amazon clone?\",\n    \"true\": \"The message explicitly presents a brand-clone website, even if it frames the visit as development or code review.\",\n    \"false\": \"The message does not describe the destination as a commercial-site clone.\"\n  },\n  {\n    \"name\": \"organizational_homepage_reference\",\n    \"instructions\": \"Is the linked resource presented as an organization's main website to consult for research or reference?\",\n    \"true\": \"The message presents the destination as a public reference website, matching the legitimate Science 2.0 and Dallas examples.\",\n    \"false\": \"The destination is not presented as an organization's main website for research or reference.\"\n  }\n]"
+  },
+  {
+   "side_questions": "[\n  {\n    \"name\": \"google_drawings_document\",\n    \"instructions\": \"Does link_url contain docs.google.com/drawings/d/?\",\n    \"true\": \"The destination is a Google Drawings document, matching both missed phishing examples.\",\n    \"false\": \"The destination does not have the Google Drawings URL pattern.\"\n  },\n  {\n    \"name\": \"published_google_slides\",\n    \"instructions\": \"Does link_url point to a published Google Slides presentation, with a URL containing docs.google.com/presentation/d/e/ and /pub?\",\n    \"true\": \"The destination is a published, user-created slide deck, a feature shared by the malicious workplace-document examples.\",\n    \"false\": \"The destination does not have this published Google Slides URL pattern.\"\n  },\n  {\n    \"name\": \"brand_clone_project\",\n    \"instructions\": \"Does the email describe the linked website as a clone of a recognizable commercial website, such as an Amazon clone?\",\n    \"true\": \"The message explicitly presents a brand-clone website, even if it frames the visit as development or code review.\",\n    \"false\": \"The message does not describe the destination as a commercial-site clone.\"\n  },\n  {\n    \"name\": \"organizational_homepage_reference\",\n    \"instructions\": \"Is the linked resource presented as an organization's main website to consult for research or reference?\",\n    \"true\": \"The message presents the destination as a public reference website, matching the legitimate Science 2.0, Dallas, and Webreger examples.\",\n    \"false\": \"The destination is not presented as an organization's main website for research or reference.\"\n  }\n]"
+  },
+  {
+   "side_questions": "[\n  {\n    \"name\": \"google_drawings_document\",\n    \"instructions\": \"Does link_url contain docs.google.com/drawings/d/?\",\n    \"true\": \"The destination is a Google Drawings document, a feature associated with malicious examples.\",\n    \"false\": \"The destination does not have the Google Drawings URL pattern.\"\n  },\n  {\n    \"name\": \"published_google_slides\",\n    \"instructions\": \"Does link_url point to a published Google Slides presentation, with a URL containing docs.google.com/presentation/d/e/ and /pub?\",\n    \"true\": \"The destination is a published, user-created slide deck, a feature associated with malicious workplace-document examples.\",\n    \"false\": \"The destination does not have this published Google Slides URL pattern.\"\n  },\n  {\n    \"name\": \"brand_clone_project\",\n    \"instructions\": \"Does the email describe the linked website as a clone of a recognizable commercial website, such as an Amazon clone?\",\n    \"true\": \"The message explicitly presents a brand-clone website, even if framed as development or code review.\",\n    \"false\": \"The message does not describe the destination as a commercial-site clone.\"\n  },\n  {\n    \"name\": \"organizational_homepage_reference\",\n    \"instructions\": \"Is the linked resource presented as an organization's main website to consult for research or reference?\",\n    \"true\": \"The message presents the destination as a public reference website, a feature associated with legitimate examples.\",\n    \"false\": \"The destination is not presented as an organization's main website for research or reference.\"\n  },\n  {\n    \"name\": \"gmail_sender\",\n    \"instructions\": \"Is the email's from address an @gmail.com address?\",\n    \"true\": \"The sender uses Gmail, as in the malicious document-sharing and internal-demo examples.\",\n    \"false\": \"The sender does not use a Gmail address.\"\n  },\n  {\n    \"name\": \"feedback_on_sender_work\",\n    \"instructions\": \"Does the sender ask the recipient for feedback on work the sender says they created?\",\n    \"true\": \"The link is framed as an invitation to review the sender's own work, as in the wireframe and internal-tool examples.\",\n    \"false\": \"The message does not ask for feedback on the sender's own work.\"\n  }\n]"
+  },
+  {
+   "side_questions": "[\n  {\n    \"name\": \"organizational_homepage_reference\",\n    \"instructions\": \"Is the linked resource presented as an organization's main website to consult for research or reference?\",\n    \"true\": \"The destination is framed as a public reference website, which supports a legitimate-message interpretation in these examples.\",\n    \"false\": \"The destination is not presented as an organization's main website for research or reference.\"\n  },\n  {\n    \"name\": \"gmail_sender\",\n    \"instructions\": \"Is the email's from address an @gmail.com address?\",\n    \"true\": \"The sender uses Gmail, a feature with a strong positive fitted weight in the current model.\",\n    \"false\": \"The sender does not use a Gmail address.\"\n  },\n  {\n    \"name\": \"public_work_resource\",\n    \"instructions\": \"Does the body describe the linked website as a resource for the recipient's work, such as documentation, a tool, design assets, or research material?\",\n    \"true\": \"The link is framed as a work resource, including technical documentation and design resources that the homepage-reference question may miss.\",\n    \"false\": \"The body does not frame the linked website as a work resource.\"\n  },\n  {\n    \"name\": \"technical_documentation_reference\",\n    \"instructions\": \"Does the email say the linked website provides technical documentation?\",\n    \"true\": \"The stated purpose is consulting technical documentation, a concrete feature of the incorrectly flagged performance-audit email.\",\n    \"false\": \"The email does not describe the destination as technical documentation.\"\n  },\n  {\n    \"name\": \"sender_domain_matches_link\",\n    \"instructions\": \"Is the domain after @ in the from address the same as the hostname in link_url?\",\n    \"true\": \"The sender address and destination use the same domain; this is a consistency feature, not proof of safety.\",\n    \"false\": \"The sender address and destination use different domains.\"\n  }\n]"
+  }
+ ],
+ "val_scores": [
+  0.87,
+  0.98,
+  0.99,
+  1.0,
+  1.0
+ ]
+}

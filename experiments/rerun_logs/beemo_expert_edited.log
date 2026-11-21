@@ -1,0 +1,225 @@
+Iteration 0: Base program full valset score: 0.6 over 200 / 200 examples
+Iteration 1: Selected program 0 score: 0.6
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "supplied_source_material",
+    "instructions": "Does `prompt` supply a passage or other source material for the response to work from?",
+    "true": "The request includes material to summarize, rewrite, extract from, explain, or reformat.",
+    "false": "The request provides only a topic, question, scenario, or writing instructions."
+  },
+  {
+    "name": "creative_task",
+    "instructions": "Does `prompt` ask for imaginative writing, such as a story, poem, fictional dialogue, or invented persona?",
+    "true": "Includes rewriting factual material in the voice of an imagined character.",
+    "false": "Ordinary factual explanations, summaries, and practical advice do not qualify merely because they request an engaging tone."
+  },
+  {
+    "name": "source_wording_retained",
+    "instructions": "Does `response` reuse complete clauses or sentences from source material in `prompt` with only light editing?",
+    "true": "Includes changing pronouns, trimming words, or adding question labels around otherwise retained wording.",
+    "false": "Shared names, technical terms, and short answer phrases alone do not qualify. Answer no when no source material is supplied."
+  },
+  {
+    "name": "entry_based_structure",
+    "instructions": "Is `response` organized into discrete entries, such as bullet points, question-and-answer pairs, or labeled scenes?",
+    "true": "",
+    "false": ""
+  },
+  {
+    "name": "compact_factual_answer",
+    "instructions": "Is `response` a brief factual answer rather than an extended explanation or creative passage?",
+    "true": "A compact summary or direct answer qualifies even if it uses full sentences.",
+    "false": ""
+  },
+  {
+    "name": "local_editing_roughness",
+    "instructions": "Does `response` contain any noticeable local editing slips, such as broken grammar, inconsistent spelling of a name, or stray punctuation?",
+    "true": "Count apparent slips in the response itself, rather than unconventional language clearly used for a character's voice.",
+    "false": "Factual mistakes and merely simple wording are not editing slips."
+  },
+  {
+    "name": "semantic_repetition",
+    "instructions": "Does `response` repeat an idea after already conveying it, without adding meaningful information?",
+    "true": "Count repetition of meaning even when the wording changes.",
+    "false": "Repeated character names, necessary question labels, and deliberate poetic refrains alone do not qualify."
+  },
+  {
+    "name": "generic_closing",
+    "instructions": "Does `response` end with a broad takeaway, reassurance, or encouraging remark?",
+    "true": "Includes a general lesson at the end of a story or a reassuring wrap-up after factual advice.",
+    "false": "A sign-off, a final requested fact, or an event that simply ends a scene does not qualify."
+  },
+  {
+    "name": "individualized_expression",
+    "instructions": "Does `response` contain a strikingly specific observation, joke, image, or turn of phrase that goes beyond what `prompt` supplies?",
+    "true": "Look for an individualized choice, not just an invented name or a conventional descriptive adjective.",
+    "false": "Details copied from the supplied material and stock expressions do not qualify."
+  },
+  {
+    "name": "explicit_source_conflict",
+    "instructions": "Does any factual claim in `response` conflict with information explicitly stated in `prompt`?",
+    "true": "Includes assigning a fact to the wrong person or reversing a stated relationship. Judge only from the supplied text.",
+    "false": "Omitted details, unverifiable added claims, and requested fictional changes do not qualify."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 31.0 -> 33.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.635.
+Iteration 1: Valset score for new program: 0.635 (coverage 200 / 200)
+Iteration 1: Val aggregate for new program: 0.635
+Iteration 1: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 0.0, 26: 1.0, 27: 0.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 0.0, 33: 1.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 0.0, 49: 1.0, 50: 1.0, 51: 0.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 0.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 0.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 0.0, 70: 0.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 0.0, 79: 1.0, 80: 0.0, 81: 1.0, 82: 1.0, 83: 0.0, 84: 1.0, 85: 0.0, 86: 1.0, 87: 1.0, 88: 0.0, 89: 0.0, 90: 1.0, 91: 0.0, 92: 0.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 0.0, 100: 1.0, 101: 1.0, 102: 0.0, 103: 0.0, 104: 1.0, 105: 1.0, 106: 1.0, 107: 1.0, 108: 1.0, 109: 1.0, 110: 1.0, 111: 0.0, 112: 1.0, 113: 0.0, 114: 1.0, 115: 0.0, 116: 0.0, 117: 1.0, 118: 0.0, 119: 0.0, 120: 0.0, 121: 1.0, 122: 1.0, 123: 0.0, 124: 0.0, 125: 0.0, 126: 1.0, 127: 0.0, 128: 1.0, 129: 0.0, 130: 1.0, 131: 0.0, 132: 0.0, 133: 0.0, 134: 1.0, 135: 0.0, 136: 1.0, 137: 1.0, 138: 0.0, 139: 1.0, 140: 1.0, 141: 1.0, 142: 1.0, 143: 1.0, 144: 0.0, 145: 1.0, 146: 0.0, 147: 1.0, 148: 1.0, 149: 1.0, 150: 1.0, 151: 1.0, 152: 1.0, 153: 0.0, 154: 1.0, 155: 0.0, 156: 1.0, 157: 1.0, 158: 1.0, 159: 1.0, 160: 1.0, 161: 1.0, 162: 1.0, 163: 0.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 0.0, 168: 0.0, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 1.0, 174: 0.0, 175: 1.0, 176: 1.0, 177: 0.0, 178: 0.0, 179: 1.0, 180: 1.0, 181: 1.0, 182: 1.0, 183: 0.0, 184: 1.0, 185: 1.0, 186: 0.0, 187: 0.0, 188: 0.0, 189: 1.0, 190: 0.0, 191: 0.0, 192: 1.0, 193: 0.0, 194: 1.0, 195: 1.0, 196: 1.0, 197: 0.0, 198: 1.0, 199: 1.0}
+Iteration 1: New valset pareto front scores: {0: 0.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 0.0, 33: 1.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 0.0, 49: 1.0, 50: 1.0, 51: 0.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 0.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 0.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 0.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 0.0, 81: 1.0, 82: 1.0, 83: 0.0, 84: 1.0, 85: 0.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 0.0, 90: 1.0, 91: 0.0, 92: 0.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0, 100: 1.0, 101: 1.0, 102: 0.0, 103: 0.0, 104: 1.0, 105: 1.0, 106: 1.0, 107: 1.0, 108: 1.0, 109: 1.0, 110: 1.0, 111: 0.0, 112: 1.0, 113: 0.0, 114: 1.0, 115: 1.0, 116: 0.0, 117: 1.0, 118: 0.0, 119: 0.0, 120: 0.0, 121: 1.0, 122: 1.0, 123: 0.0, 124: 1.0, 125: 0.0, 126: 1.0, 127: 0.0, 128: 1.0, 129: 0.0, 130: 1.0, 131: 0.0, 132: 0.0, 133: 1.0, 134: 1.0, 135: 0.0, 136: 1.0, 137: 1.0, 138: 0.0, 139: 1.0, 140: 1.0, 141: 1.0, 142: 1.0, 143: 1.0, 144: 0.0, 145: 1.0, 146: 0.0, 147: 1.0, 148: 1.0, 149: 1.0, 150: 1.0, 151: 1.0, 152: 1.0, 153: 0.0, 154: 1.0, 155: 0.0, 156: 1.0, 157: 1.0, 158: 1.0, 159: 1.0, 160: 1.0, 161: 1.0, 162: 1.0, 163: 0.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 1.0, 168: 0.0, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 1.0, 174: 0.0, 175: 1.0, 176: 1.0, 177: 1.0, 178: 1.0, 179: 1.0, 180: 1.0, 181: 1.0, 182: 1.0, 183: 0.0, 184: 1.0, 185: 1.0, 186: 0.0, 187: 0.0, 188: 0.0, 189: 1.0, 190: 0.0, 191: 0.0, 192: 1.0, 193: 1.0, 194: 1.0, 195: 1.0, 196: 1.0, 197: 0.0, 198: 1.0, 199: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.72
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0}, 2: {1}, 3: {0}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0}, 9: {0, 1}, 10: {0, 1}, 11: {0, 1}, 12: {0, 1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {1}, 17: {0, 1}, 18: {0, 1}, 19: {0, 1}, 20: {0, 1}, 21: {0, 1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {0}, 26: {1}, 27: {0}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {0, 1}, 33: {0, 1}, 34: {0, 1}, 35: {0, 1}, 36: {0, 1}, 37: {0, 1}, 38: {0, 1}, 39: {0, 1}, 40: {0, 1}, 41: {0, 1}, 42: {1}, 43: {0, 1}, 44: {0, 1}, 45: {0, 1}, 46: {0, 1}, 47: {0, 1}, 48: {0, 1}, 49: {0, 1}, 50: {1}, 51: {0, 1}, 52: {0, 1}, 53: {1}, 54: {1}, 55: {0, 1}, 56: {1}, 57: {0, 1}, 58: {1}, 59: {0, 1}, 60: {0, 1}, 61: {0, 1}, 62: {0, 1}, 63: {0, 1}, 64: {0, 1}, 65: {0, 1}, 66: {1}, 67: {1}, 68: {1}, 69: {0, 1}, 70: {0}, 71: {0, 1}, 72: {0, 1}, 73: {0}, 74: {1}, 75: {0, 1}, 76: {0, 1}, 77: {0, 1}, 78: {0}, 79: {0, 1}, 80: {0, 1}, 81: {0, 1}, 82: {0, 1}, 83: {0, 1}, 84: {0, 1}, 85: {0, 1}, 86: {0, 1}, 87: {0, 1}, 88: {0}, 89: {0, 1}, 90: {0, 1}, 91: {0, 1}, 92: {0, 1}, 93: {0, 1}, 94: {0, 1}, 95: {0, 1}, 96: {1}, 97: {0, 1}, 98: {0, 1}, 99: {0}, 100: {0, 1}, 101: {0, 1}, 102: {0, 1}, 103: {0, 1}, 104: {0, 1}, 105: {0, 1}, 106: {0, 1}, 107: {0, 1}, 108: {1}, 109: {0, 1}, 110: {0, 1}, 111: {0, 1}, 112: {0, 1}, 113: {0, 1}, 114: {0, 1}, 115: {0}, 116: {0, 1}, 117: {0, 1}, 118: {0, 1}, 119: {0, 1}, 120: {0, 1}, 121: {0, 1}, 122: {0, 1}, 123: {0, 1}, 124: {0}, 125: {0, 1}, 126: {1}, 127: {0, 1}, 128: {0, 1}, 129: {0, 1}, 130: {0, 1}, 131: {0, 1}, 132: {0, 1}, 133: {0}, 134: {1}, 135: {0, 1}, 136: {0, 1}, 137: {0, 1}, 138: {0, 1}, 139: {0, 1}, 140: {0, 1}, 141: {0, 1}, 142: {0, 1}, 143: {1}, 144: {0, 1}, 145: {0, 1}, 146: {0, 1}, 147: {0, 1}, 148: {0, 1}, 149: {1}, 150: {0, 1}, 151: {0, 1}, 152: {0, 1}, 153: {0, 1}, 154: {1}, 155: {0, 1}, 156: {0, 1}, 157: {0, 1}, 158: {0, 1}, 159: {0, 1}, 160: {0, 1}, 161: {0, 1}, 162: {0, 1}, 163: {0, 1}, 164: {0, 1}, 165: {0, 1}, 166: {0, 1}, 167: {0}, 168: {0, 1}, 169: {0, 1}, 170: {1}, 171: {0, 1}, 172: {0, 1}, 173: {1}, 174: {0, 1}, 175: {0, 1}, 176: {0, 1}, 177: {0}, 178: {0}, 179: {0, 1}, 180: {1}, 181: {1}, 182: {0, 1}, 183: {0, 1}, 184: {0, 1}, 185: {0, 1}, 186: {0, 1}, 187: {0, 1}, 188: {0, 1}, 189: {0, 1}, 190: {0, 1}, 191: {0, 1}, 192: {0, 1}, 193: {0}, 194: {0, 1}, 195: {0, 1}, 196: {0, 1}, 197: {0, 1}, 198: {0, 1}, 199: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 0.635
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.635
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 0.635
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "source_wording_retained",
+    "instructions": "Does `response` reuse complete clauses or sentences from source material in `prompt` with only light editing?",
+    "true": "Includes changing pronouns, trimming words, or adding question labels around otherwise retained wording.",
+    "false": "Shared names, technical terms, and short answer phrases alone do not qualify. Answer no when no source material is supplied."
+  },
+  {
+    "name": "compact_factual_answer",
+    "instructions": "Is `response` a brief factual answer rather than an extended explanation or creative passage?",
+    "true": "A compact summary or direct answer qualifies even if it uses full sentences.",
+    "false": ""
+  },
+  {
+    "name": "local_editing_roughness",
+    "instructions": "Does `response` contain any noticeable local editing slips, such as broken grammar, inconsistent spelling of a name, or stray punctuation?",
+    "true": "Count apparent slips in the response itself, rather than unconventional language clearly used for a character's voice.",
+    "false": "Factual mistakes and merely simple wording are not editing slips."
+  },
+  {
+    "name": "semantic_repetition",
+    "instructions": "Does `response` repeat an idea after already conveying it, without adding meaningful information?",
+    "true": "Count repetition of meaning even when the wording changes.",
+    "false": "Repeated character names, necessary question labels, and deliberate poetic refrains alone do not qualify."
+  },
+  {
+    "name": "generic_closing",
+    "instructions": "Does `response` end with a broad takeaway, reassurance, or encouraging remark?",
+    "true": "Includes a general lesson at the end of a story or a reassuring wrap-up after factual advice.",
+    "false": "A sign-off, a final requested fact, or an event that simply ends a scene does not qualify."
+  },
+  {
+    "name": "individualized_expression",
+    "instructions": "Does `response` contain a strikingly specific observation, joke, image, or turn of phrase that goes beyond what `prompt` supplies?",
+    "true": "Look for an individualized choice, not just an invented name or a conventional descriptive adjective.",
+    "false": "Details copied from the supplied material and stock expressions do not qualify."
+  },
+  {
+    "name": "explicit_source_conflict",
+    "instructions": "Does any factual claim in `response` conflict with information explicitly stated in `prompt`?",
+    "true": "Includes assigning a fact to the wrong person or reversing a stated relationship. Judge only from the supplied text.",
+    "false": "Omitted details, unverifiable added claims, and requested fictional changes do not qualify."
+  },
+  {
+    "name": "requested_expressive_tone",
+    "instructions": "Does `prompt` explicitly ask for an expressive emotional tone, such as enthusiasm, gentleness, relaxation, drama, or exaggerated urgency?",
+    "true": "A request to make a review positive or a message kinder qualifies.",
+    "false": "A request for a story, summary, or factual answer alone does not specify an expressive emotional tone."
+  },
+  {
+    "name": "telegraphic_wording",
+    "instructions": "Does `response` present any substantive information in note-like fragments rather than complete sentences?",
+    "true": "Includes abbreviated definitions and answer fragments that depend on the question for their grammatical meaning.",
+    "false": "Titles, greetings, section labels, and fragments clearly used for dramatic effect do not qualify."
+  },
+  {
+    "name": "additional_background",
+    "instructions": "Does `response` add background information beyond what is needed to answer the specific request in `prompt`?",
+    "true": "Examples include extra biography after identifying a person or a broader historical explanation after supplying a requested date.",
+    "false": "Details explicitly requested by the prompt and events developed as part of a requested story do not qualify."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 36.0 -> 37.0); running full eval.
+Iteration 2: Found a better program on the valset with score 0.64.
+Iteration 2: Valset score for new program: 0.64 (coverage 200 / 200)
+Iteration 2: Val aggregate for new program: 0.64
+Iteration 2: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 0.0, 26: 1.0, 27: 0.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 0.0, 33: 1.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 0.0, 49: 1.0, 50: 1.0, 51: 0.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 0.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 0.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 0.0, 70: 0.0, 71: 1.0, 72: 1.0, 73: 0.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 0.0, 79: 1.0, 80: 0.0, 81: 1.0, 82: 1.0, 83: 0.0, 84: 1.0, 85: 0.0, 86: 1.0, 87: 1.0, 88: 0.0, 89: 0.0, 90: 1.0, 91: 0.0, 92: 0.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 0.0, 100: 1.0, 101: 1.0, 102: 0.0, 103: 0.0, 104: 1.0, 105: 1.0, 106: 1.0, 107: 1.0, 108: 1.0, 109: 1.0, 110: 1.0, 111: 0.0, 112: 1.0, 113: 0.0, 114: 1.0, 115: 0.0, 116: 0.0, 117: 1.0, 118: 0.0, 119: 0.0, 120: 0.0, 121: 1.0, 122: 1.0, 123: 0.0, 124: 0.0, 125: 0.0, 126: 1.0, 127: 0.0, 128: 1.0, 129: 0.0, 130: 1.0, 131: 0.0, 132: 1.0, 133: 0.0, 134: 1.0, 135: 0.0, 136: 1.0, 137: 1.0, 138: 0.0, 139: 1.0, 140: 1.0, 141: 1.0, 142: 1.0, 143: 1.0, 144: 0.0, 145: 1.0, 146: 0.0, 147: 1.0, 148: 1.0, 149: 1.0, 150: 1.0, 151: 1.0, 152: 1.0, 153: 0.0, 154: 1.0, 155: 0.0, 156: 1.0, 157: 1.0, 158: 1.0, 159: 1.0, 160: 1.0, 161: 1.0, 162: 1.0, 163: 0.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 0.0, 168: 0.0, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 1.0, 174: 0.0, 175: 1.0, 176: 1.0, 177: 0.0, 178: 0.0, 179: 1.0, 180: 1.0, 181: 1.0, 182: 1.0, 183: 0.0, 184: 1.0, 185: 1.0, 186: 0.0, 187: 0.0, 188: 0.0, 189: 1.0, 190: 0.0, 191: 0.0, 192: 1.0, 193: 0.0, 194: 1.0, 195: 1.0, 196: 1.0, 197: 0.0, 198: 1.0, 199: 1.0}
+Iteration 2: New valset pareto front scores: {0: 0.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 0.0, 33: 1.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 1.0, 39: 1.0, 40: 1.0, 41: 1.0, 42: 1.0, 43: 1.0, 44: 1.0, 45: 1.0, 46: 1.0, 47: 0.0, 48: 0.0, 49: 1.0, 50: 1.0, 51: 0.0, 52: 1.0, 53: 1.0, 54: 1.0, 55: 1.0, 56: 1.0, 57: 1.0, 58: 1.0, 59: 0.0, 60: 0.0, 61: 1.0, 62: 1.0, 63: 0.0, 64: 1.0, 65: 0.0, 66: 1.0, 67: 1.0, 68: 1.0, 69: 0.0, 70: 1.0, 71: 1.0, 72: 1.0, 73: 1.0, 74: 1.0, 75: 1.0, 76: 1.0, 77: 1.0, 78: 1.0, 79: 1.0, 80: 0.0, 81: 1.0, 82: 1.0, 83: 0.0, 84: 1.0, 85: 0.0, 86: 1.0, 87: 1.0, 88: 1.0, 89: 0.0, 90: 1.0, 91: 0.0, 92: 0.0, 93: 1.0, 94: 1.0, 95: 1.0, 96: 1.0, 97: 1.0, 98: 1.0, 99: 1.0, 100: 1.0, 101: 1.0, 102: 0.0, 103: 0.0, 104: 1.0, 105: 1.0, 106: 1.0, 107: 1.0, 108: 1.0, 109: 1.0, 110: 1.0, 111: 0.0, 112: 1.0, 113: 0.0, 114: 1.0, 115: 1.0, 116: 0.0, 117: 1.0, 118: 0.0, 119: 0.0, 120: 0.0, 121: 1.0, 122: 1.0, 123: 0.0, 124: 1.0, 125: 0.0, 126: 1.0, 127: 0.0, 128: 1.0, 129: 0.0, 130: 1.0, 131: 0.0, 132: 1.0, 133: 1.0, 134: 1.0, 135: 0.0, 136: 1.0, 137: 1.0, 138: 0.0, 139: 1.0, 140: 1.0, 141: 1.0, 142: 1.0, 143: 1.0, 144: 0.0, 145: 1.0, 146: 0.0, 147: 1.0, 148: 1.0, 149: 1.0, 150: 1.0, 151: 1.0, 152: 1.0, 153: 0.0, 154: 1.0, 155: 0.0, 156: 1.0, 157: 1.0, 158: 1.0, 159: 1.0, 160: 1.0, 161: 1.0, 162: 1.0, 163: 0.0, 164: 1.0, 165: 1.0, 166: 1.0, 167: 1.0, 168: 0.0, 169: 1.0, 170: 1.0, 171: 1.0, 172: 1.0, 173: 1.0, 174: 0.0, 175: 1.0, 176: 1.0, 177: 1.0, 178: 1.0, 179: 1.0, 180: 1.0, 181: 1.0, 182: 1.0, 183: 0.0, 184: 1.0, 185: 1.0, 186: 0.0, 187: 0.0, 188: 0.0, 189: 1.0, 190: 0.0, 191: 0.0, 192: 1.0, 193: 1.0, 194: 1.0, 195: 1.0, 196: 1.0, 197: 0.0, 198: 1.0, 199: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.725
+Iteration 2: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {0}, 2: {1, 2}, 3: {0}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0, 1, 2}, 12: {0, 1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {1, 2}, 17: {0, 1, 2}, 18: {0, 1, 2}, 19: {0, 1, 2}, 20: {0, 1, 2}, 21: {0, 1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {0, 1, 2}, 25: {0}, 26: {1, 2}, 27: {0}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {0, 1, 2}, 33: {0, 1, 2}, 34: {0, 1, 2}, 35: {0, 1, 2}, 36: {0, 1, 2}, 37: {0, 1, 2}, 38: {0, 1, 2}, 39: {0, 1, 2}, 40: {0, 1, 2}, 41: {0, 1, 2}, 42: {1, 2}, 43: {0, 1, 2}, 44: {0, 1, 2}, 45: {0, 1, 2}, 46: {0, 1, 2}, 47: {0, 1, 2}, 48: {0, 1, 2}, 49: {0, 1, 2}, 50: {1, 2}, 51: {0, 1, 2}, 52: {0, 1, 2}, 53: {1, 2}, 54: {1, 2}, 55: {0, 1, 2}, 56: {1, 2}, 57: {0, 1, 2}, 58: {1, 2}, 59: {0, 1, 2}, 60: {0, 1, 2}, 61: {0, 1, 2}, 62: {0, 1, 2}, 63: {0, 1, 2}, 64: {0, 1, 2}, 65: {0, 1, 2}, 66: {1, 2}, 67: {1, 2}, 68: {1, 2}, 69: {0, 1, 2}, 70: {0}, 71: {0, 1, 2}, 72: {0, 1, 2}, 73: {0}, 74: {1, 2}, 75: {0, 1, 2}, 76: {0, 1, 2}, 77: {0, 1, 2}, 78: {0}, 79: {0, 1, 2}, 80: {0, 1, 2}, 81: {0, 1, 2}, 82: {0, 1, 2}, 83: {0, 1, 2}, 84: {0, 1, 2}, 85: {0, 1, 2}, 86: {0, 1, 2}, 87: {0, 1, 2}, 88: {0}, 89: {0, 1, 2}, 90: {0, 1, 2}, 91: {0, 1, 2}, 92: {0, 1, 2}, 93: {0, 1, 2}, 94: {0, 1, 2}, 95: {0, 1, 2}, 96: {1, 2}, 97: {0, 1, 2}, 98: {0, 1, 2}, 99: {0}, 100: {0, 1, 2}, 101: {0, 1, 2}, 102: {0, 1, 2}, 103: {0, 1, 2}, 104: {0, 1, 2}, 105: {0, 1, 2}, 106: {0, 1, 2}, 107: {0, 1, 2}, 108: {1, 2}, 109: {0, 1, 2}, 110: {0, 1, 2}, 111: {0, 1, 2}, 112: {0, 1, 2}, 113: {0, 1, 2}, 114: {0, 1, 2}, 115: {0}, 116: {0, 1, 2}, 117: {0, 1, 2}, 118: {0, 1, 2}, 119: {0, 1, 2}, 120: {0, 1, 2}, 121: {0, 1, 2}, 122: {0, 1, 2}, 123: {0, 1, 2}, 124: {0}, 125: {0, 1, 2}, 126: {1, 2}, 127: {0, 1, 2}, 128: {0, 1, 2}, 129: {0, 1, 2}, 130: {0, 1, 2}, 131: {0, 1, 2}, 132: {2}, 133: {0}, 134: {1, 2}, 135: {0, 1, 2}, 136: {0, 1, 2}, 137: {0, 1, 2}, 138: {0, 1, 2}, 139: {0, 1, 2}, 140: {0, 1, 2}, 141: {0, 1, 2}, 142: {0, 1, 2}, 143: {1, 2}, 144: {0, 1, 2}, 145: {0, 1, 2}, 146: {0, 1, 2}, 147: {0, 1, 2}, 148: {0, 1, 2}, 149: {1, 2}, 150: {0, 1, 2}, 151: {0, 1, 2}, 152: {0, 1, 2}, 153: {0, 1, 2}, 154: {1, 2}, 155: {0, 1, 2}, 156: {0, 1, 2}, 157: {0, 1, 2}, 158: {0, 1, 2}, 159: {0, 1, 2}, 160: {0, 1, 2}, 161: {0, 1, 2}, 162: {0, 1, 2}, 163: {0, 1, 2}, 164: {0, 1, 2}, 165: {0, 1, 2}, 166: {0, 1, 2}, 167: {0}, 168: {0, 1, 2}, 169: {0, 1, 2}, 170: {1, 2}, 171: {0, 1, 2}, 172: {0, 1, 2}, 173: {1, 2}, 174: {0, 1, 2}, 175: {0, 1, 2}, 176: {0, 1, 2}, 177: {0}, 178: {0}, 179: {0, 1, 2}, 180: {1, 2}, 181: {1, 2}, 182: {0, 1, 2}, 183: {0, 1, 2}, 184: {0, 1, 2}, 185: {0, 1, 2}, 186: {0, 1, 2}, 187: {0, 1, 2}, 188: {0, 1, 2}, 189: {0, 1, 2}, 190: {0, 1, 2}, 191: {0, 1, 2}, 192: {0, 1, 2}, 193: {0}, 194: {0, 1, 2}, 195: {0, 1, 2}, 196: {0, 1, 2}, 197: {0, 1, 2}, 198: {0, 1, 2}, 199: {0, 1, 2}}
+Iteration 2: Best valset aggregate score so far: 0.64
+Iteration 2: Best program as per aggregate score on valset: 2
+Iteration 2: Best score on valset: 0.64
+Iteration 2: Linear pareto front program index: 2
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 2 score: 0.64
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "source_wording_retained",
+    "instructions": "Does `response` reuse complete clauses or sentences from source material in `prompt` with only light editing?",
+    "true": "Includes changing pronouns, trimming words, or adding question labels around otherwise retained wording.",
+    "false": "Shared names, technical terms, and short answer phrases alone do not qualify. Answer no when no source material is supplied."
+  },
+  {
+    "name": "compact_factual_answer",
+    "instructions": "Is `response` a brief factual answer rather than an extended explanation or creative passage?",
+    "true": "A compact summary or direct answer qualifies even if it uses full sentences.",
+    "false": ""
+  },
+  {
+    "name": "local_editing_roughness",
+    "instructions": "Does `response` contain any noticeable local editing slips, such as broken grammar, inconsistent spelling of a name, or stray punctuation?",
+    "true": "Count apparent slips in the response itself, rather than unconventional language clearly used for a character's voice.",
+    "false": "Factual mistakes and merely simple wording are not editing slips."
+  },
+  {
+    "name": "semantic_repetition",
+    "instructions": "Does `response` repeat an idea after already conveying it, without adding meaningful information?",
+    "true": "Count repetition of meaning even when the wording changes.",
+    "false": "Repeated character names, necessary question labels, and deliberate poetic refrains alone do not qualify."
+  },
+  {
+    "name": "generic_closing",
+    "instructions": "Does `response` end with a broad takeaway, reassurance, or encouraging remark?",
+    "true": "Includes a general lesson at the end of a story or a reassuring wrap-up after factual advice.",
+    "false": "A sign-off, a final requested fact, or an event that simply ends a scene does not qualify."
+  },
+  {
+    "name": "individualized_expression",
+    "instructions": "Does `response` contain a strikingly specific observation, joke, image, or turn of phrase that goes beyond what `prompt` supplies?",
+    "true": "Look for an individualized choice, not just an invented name or a conventional descriptive adjective.",
+    "false": "Details copied from the supplied material and stock expressions do not qualify."
+  },
+  {
+    "name": "explicit_source_conflict",
+    "instructions": "Does any factual claim in `response` conflict with information explicitly stated in `prompt`?",
+    "true": "Includes assigning a fact to the wrong person or reversing a stated relationship. Judge only from the supplied text.",
+    "false": "Omitted details, unverifiable added claims, and requested fictional changes do not qualify."
+  },
+  {
+    "name": "supplied_material_task",
+    "instructions": "Does `prompt` provide a passage or draft for the writer to summarize, extract information from, or rewrite?",
+    "true": "An article, review, letter, factual passage, or comment supplied as the material to transform qualifies.",
+    "false": "Instructions, a topic, a fictional premise, or a list of titles alone do not qualify."
+  },
+  {
+    "name": "inflated_diction",
+    "instructions": "Does `response` use conspicuously grand or elaborate wording to express an otherwise simple point?",
+    "true": "Count inflated praise, abstract embellishment, or unnecessarily elaborate descriptions.",
+    "false": "Necessary technical terminology and ordinary politeness alone do not qualify."
+  },
+  {
+    "name": "internal_coherence_break",
+    "instructions": "Does `response` contain an internal inconsistency that makes its explanation or sequence of events difficult to reconcile?",
+    "true": "Count incompatible claims, unexplained changes in the situation, or causal explanations that work against what the response itself says.",
+    "false": "An unusual fictional premise, missing background, or a factual claim requiring outside knowledge to check does not qualify."
+  }
+]
+Iteration 3: New subsample score 36.0 is not better than old score 37.0, skipping
+expert_edited: train 800, val 400, test 600; 137s; 3 teacher calls
+returned: SideQuestion (refit_core_only); check: {'examples': 200, 'student': 0.5, 'refit_core_only': 0.615, 'side_questions': 0.61, 'metric': 'mean of metric'}
+  student  test accuracy 0.502  {'Closed QA': 0.523, 'Generation': 0.5, 'Open QA': 0.5, 'Rewrite': 0.5, 'Summarize': 0.5}
+  program  test accuracy 0.612  {'Closed QA': 0.659, 'Generation': 0.675, 'Open QA': 0.575, 'Rewrite': 0.556, 'Summarize': 0.638}
+  program - student: +0.110 [+0.052, +0.170]
+  jev call, student:  1 questions  median 0.070s  p90 0.143s  tokens 762 in / 31 out  $0.032 per 1,000 calls
+  jev call, program:  1 questions  median 0.069s  p90 0.103s  tokens 762 in / 31 out  $0.032 per 1,000 calls
+  program / student: 1x questions, 0.99x time, 1.0x cost

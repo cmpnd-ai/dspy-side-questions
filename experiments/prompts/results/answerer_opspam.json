@@ -1,0 +1,129 @@
+{
+ "task": "opspam",
+ "rep": 0,
+ "variant": "base",
+ "answerers": {
+  "jev": {
+   "test": 0.8015625,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+     "yes_rate": 0.148,
+     "weight": -1.439
+    },
+    {
+     "question": "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+     "yes_rate": 0.172,
+     "weight": -0.652
+    },
+    {
+     "question": "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+     "yes_rate": 0.28,
+     "weight": -0.41
+    },
+    {
+     "question": "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+     "yes_rate": 0.083,
+     "weight": -1.298
+    },
+    {
+     "question": "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+     "yes_rate": 0.131,
+     "weight": -0.942
+    },
+    {
+     "question": "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+     "yes_rate": 0.208,
+     "weight": 0.195
+    },
+    {
+     "question": "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+     "yes_rate": 0.255,
+     "weight": 0.288
+    },
+    {
+     "question": "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+     "yes_rate": 0.408,
+     "weight": -0.274
+    },
+    {
+     "question": "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+     "yes_rate": 0.42,
+     "weight": -0.0
+    },
+    {
+     "question": "Does `review` use the hotel's full formal name in its prose?",
+     "yes_rate": 0.405,
+     "weight": 1.741
+    }
+   ]
+  },
+  "luna": {
+   "test": 0.76875,
+   "questions": [
+    {
+     "question": "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+     "yes_rate": 0.17,
+     "weight": -0.725
+    },
+    {
+     "question": "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+     "yes_rate": 0.241,
+     "weight": -0.693
+    },
+    {
+     "question": "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+     "yes_rate": 0.247,
+     "weight": -0.356
+    },
+    {
+     "question": "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+     "yes_rate": 0.172,
+     "weight": -0.584
+    },
+    {
+     "question": "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+     "yes_rate": 0.131,
+     "weight": -0.703
+    },
+    {
+     "question": "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+     "yes_rate": 0.194,
+     "weight": 0.066
+    },
+    {
+     "question": "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+     "yes_rate": 0.153,
+     "weight": 0.15
+    },
+    {
+     "question": "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+     "yes_rate": 0.398,
+     "weight": -0.196
+    },
+    {
+     "question": "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+     "yes_rate": 0.452,
+     "weight": -0.0
+    },
+    {
+     "question": "Does `review` use the hotel's full formal name in its prose?",
+     "yes_rate": 0.328,
+     "weight": 1.744
+    }
+   ]
+  }
+ },
+ "agreement": [
+  0.944,
+  0.9,
+  0.886,
+  0.892,
+  0.959,
+  0.92,
+  0.898,
+  0.956,
+  0.931,
+  0.917
+ ]
+}

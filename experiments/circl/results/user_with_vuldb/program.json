@@ -1,0 +1,211 @@
+{
+  "questions": [
+    {
+      "name": "network_input",
+      "instructions": "Do `title` or `description` describe the vulnerability being triggered through network-delivered input?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes requests to a service, network packets, and malicious responses processed by a network client.",
+        "false": "A local file, local API call, or local command alone does not establish a network attack route."
+      }
+    },
+    {
+      "name": "attacker_authentication",
+      "instructions": "Do `title` or `description` say the attacker needs an existing account or authenticated access to exploit the vulnerability?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes ordinary accounts and administrator accounts. The access must be required before exploitation.",
+        "false": "Authentication that the vulnerability itself bypasses does not count. A victim being logged in does not establish attacker authentication."
+      }
+    },
+    {
+      "name": "powerful_starting_privileges",
+      "instructions": "Do `title` or `description` say exploitation requires the attacker to already have administrator-level or similarly powerful privileges?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes administrator, root, system-management, and explicitly high-privilege roles.",
+        "false": "Privileges gained through exploitation do not count as starting privileges. Ordinary contributor or subscriber access is not administrator-level access."
+      }
+    },
+    {
+      "name": "victim_action",
+      "instructions": "Do `title` or `description` describe a person other than the attacker having to open, view, visit, approve, or otherwise interact with attacker-influenced content for exploitation to succeed?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes opening a malicious document, visiting a crafted page, viewing stored injected content, or accepting a deceptive prompt.",
+        "false": "Automatic processing by a service or network client alone is not human interaction."
+      }
+    },
+    {
+      "name": "uncontrolled_exploit_condition",
+      "instructions": "Do `title` or `description` identify a condition outside the attacker's direct control that must occur for exploitation to succeed?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Examples include winning a race, intercepting another party's traffic, or waiting for an independently occurring exceptional state.",
+        "false": "Merely constructing unusual input, choosing a payload, or targeting an affected configuration does not establish such a condition."
+      }
+    },
+    {
+      "name": "execution_or_takeover",
+      "instructions": "Do `title` or `description` identify arbitrary code execution, operating-system command execution, or takeover of the affected system as a possible consequence?",
+      "kind": "noul",
+      "criteria": {
+        "true": "An explicitly stated possibility counts. Includes arbitrary server-side execution and obtaining root or administrator control.",
+        "false": "Browser script execution, SQL injection, memory corruption, and privilege escalation alone do not establish system takeover unless that consequence is described."
+      }
+    },
+    {
+      "name": "sensitive_data_access",
+      "instructions": "Do `title` or `description` identify unauthorized access to confidential information as a consequence?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes credentials, private records, protected files, database contents, and sensitive process memory.",
+        "false": "A weakness name by itself, such as an out-of-bounds read or server-side request forgery, does not establish confidential information disclosure."
+      }
+    },
+    {
+      "name": "service_or_host_failure",
+      "instructions": "Do `title` or `description` identify a crash, hang, or denial of service affecting the application, service, or operating system as a possible consequence?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes a kernel panic, process termination, or resource exhaustion that prevents service.",
+        "false": "A memory leak, invalid result, or failed individual operation alone does not establish service failure."
+      }
+    },
+    {
+      "name": "crosses_security_authority",
+      "instructions": "Do `title` or `description` describe exploitation affecting a separately controlled security domain beyond the vulnerable component's own authority?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Examples include a guest affecting its hypervisor, one tenant compromising another tenant, or a web application executing injected script in a victim's browser.",
+        "false": "Accessing additional records or gaining a more powerful role within the same application alone does not establish a separate security authority."
+      }
+    },
+    {
+      "name": "formulaic_classification_advisory",
+      "instructions": "Do `title` or `description` use a formulaic advisory format that labels the flaw “critical” or “problematic” and then describes manipulation of a named argument or function?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The label is part of a recurring advisory-style description of the affected code and manipulation.",
+        "false": "A standalone severity label or a detailed technical explanation without that advisory format does not count."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "score",
+    "coef": [
+      0.9032379763607343,
+      0.06301865143366756,
+      0.026478113041745688,
+      -0.26292548231647195,
+      -0.22894542828358894,
+      0.03780559098350993,
+      0.42591156538165553,
+      -0.46257760809604404,
+      0.21697999434077214,
+      -0.026042752134735742,
+      -1.3653044510164902
+    ],
+    "intercept": [
+      -0.0031160763580335704
+    ],
+    "n_core": 1,
+    "n_side": 10,
+    "n_levels": 4,
+    "knots": [
+      [
+        0.6075,
+        0.5
+      ],
+      [
+        1.6777,
+        1.5
+      ],
+      [
+        2.6351,
+        2.5
+      ]
+    ]
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the severity of a software vulnerability as its CVSS v3.1 base score would.",
+      "fields": [
+        {
+          "prefix": "Title:",
+          "description": "${title}"
+        },
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "Severity:",
+          "description": "What is the severity of this vulnerability?"
+        },
+        {
+          "prefix": "Network Input:",
+          "description": "Do `title` or `description` describe the vulnerability being triggered through network-delivered input?"
+        },
+        {
+          "prefix": "Attacker Authentication:",
+          "description": "Do `title` or `description` say the attacker needs an existing account or authenticated access to exploit the vulnerability?"
+        },
+        {
+          "prefix": "Powerful Starting Privileges:",
+          "description": "Do `title` or `description` say exploitation requires the attacker to already have administrator-level or similarly powerful privileges?"
+        },
+        {
+          "prefix": "Victim Action:",
+          "description": "Do `title` or `description` describe a person other than the attacker having to open, view, visit, approve, or otherwise interact with attacker-influenced content for exploitation to succeed?"
+        },
+        {
+          "prefix": "Uncontrolled Exploit Condition:",
+          "description": "Do `title` or `description` identify a condition outside the attacker's direct control that must occur for exploitation to succeed?"
+        },
+        {
+          "prefix": "Execution Or Takeover:",
+          "description": "Do `title` or `description` identify arbitrary code execution, operating-system command execution, or takeover of the affected system as a possible consequence?"
+        },
+        {
+          "prefix": "Sensitive Data Access:",
+          "description": "Do `title` or `description` identify unauthorized access to confidential information as a consequence?"
+        },
+        {
+          "prefix": "Service Or Host Failure:",
+          "description": "Do `title` or `description` identify a crash, hang, or denial of service affecting the application, service, or operating system as a possible consequence?"
+        },
+        {
+          "prefix": "Crosses Security Authority:",
+          "description": "Do `title` or `description` describe exploitation affecting a separately controlled security domain beyond the vulnerable component's own authority?"
+        },
+        {
+          "prefix": "Formulaic Classification Advisory:",
+          "description": "Do `title` or `description` use a formulaic advisory format that labels the flaw “critical” or “problematic” and then describes manipulation of a named argument or function?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

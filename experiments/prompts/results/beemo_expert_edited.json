@@ -1,0 +1,439 @@
+{
+ "task": "beemo_expert_edited",
+ "student_test": 0.5016666666666667,
+ "refit_test": 0.6116666666666667,
+ "runs": [
+  {
+   "variant": "base",
+   "rep": 0,
+   "test": 0.64,
+   "questions": [
+    {
+     "question": "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+     "weight": 0.063,
+     "toward": "Human"
+    },
+    {
+     "question": "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does the `response` add explanatory background beyond what is needed to fulfill the `prompt`?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does the `response` repeat substantially the same idea in different wording?",
+     "weight": 0.741,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` open by announcing the kind of answer it is about to provide?",
+     "weight": 0.111,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+     "weight": 0.101,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the wording of the `response` convey an individualized speaking voice?",
+     "weight": 0.976,
+     "toward": "Human"
+    },
+    {
+     "question": "Does the `response` contain any noticeable grammatical or word-usage slips?",
+     "weight": 0.129,
+     "toward": "Human"
+    },
+    {
+     "question": "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+     "weight": 0.07,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` describe an important development mainly through broad labels rather than concrete details?",
+     "weight": 0.0,
+     "toward": null
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the `prompt` requests factual information, source-based rewriting, or creative writing.\nWhether the `response` extracts information directly or repackages it in generalized explanatory prose.\nRepetition, stock introductions, and formulaic conclusions.\nSpecificity and individuality of invented details, humor, and narrative choices.\nNaturalness of wording, sentence rhythm, and conversational voice.\nGrammatical slips, inconsistent references, and awkward phrasing.\nExpansion beyond the request, including unsupported explanations or embellishments.\nAuthorship is uncertain from text alone; polished prose and errors can occur in either class.\n</factors>\n\n<mistakes>\nThe reader strongly overpredicts AI for polished human writing, including formal letters, structured lists, and competent fiction.\nThe reader treats compliance with detailed creative instructions as stronger AI evidence than the examples support.\nHuman stories with distinctive incidental details and human humor are often mistaken for AI.\nConcise AI summaries and straightforward AI factual answers are difficult to distinguish from human answers.\nGeneric explanatory padding and repeated ideas appear more useful than formatting alone.\nGrammar errors and factual inaccuracies occur in both classes and should be captured separately from overall polish.\nThe examples include human writing with stereotypically AI-like phrasing, so no individual stock phrase should determine authorship.\n</mistakes>\n\n<questions>\n<item>\n<name>\ncreative_task\n</name>\n<question>\nDoes the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?\n</question>\n<yes_means>\nInclude fictional letters and invented plots.\n</yes_means>\n<no_means>\nOrdinary correspondence and factual explanations alone do not count.\n</no_means>\n<targets>\nTask-dependent differences in authorship signals; overclassification of human creative writing.\n</targets>\n</item>\n<item>\n<name>\nsource_condensation\n</name>\n<question>\nDoes the `prompt` ask the writer to condense or restate a supplied passage?\n</question>\n<yes_means>\nInclude summaries, simplified rewrites, and changes of viewpoint or format.\n</yes_means>\n<no_means>\nAnswering specific factual questions using a passage alone does not count as condensing or restating it.\n</no_means>\n<targets>\nThe substantial group of AI summaries and rewrites that resemble concise human writing.\n</targets>\n</item>\n<item>\n<name>\nanswer_with_padding\n</name>\n<question>\nDoes the `response` add explanatory background beyond what is needed to fulfill the `prompt`?\n</question>\n<yes_means>\nThe added material explains context, importance, or implications rather than simply supplying the requested answer.\n</yes_means>\n<no_means>\nDetails needed for a requested story or thorough explanation do not count as extra background.\n</no_means>\n<targets>\nUnrequested elaboration in factual answers; distinction between direct extraction and expansive exposition.\n</targets>\n</item>\n<item>\n<name>\nsemantic_repetition\n</name>\n<question>\nDoes the `response` repeat substantially the same idea in different wording?\n</question>\n<yes_means>\nCount repeated claims or sentiments that add little new information.\n</yes_means>\n<no_means>\nRepeated names, necessary references, and a deliberate poetic refrain alone do not count.\n</no_means>\n<targets>\nRedundant summaries, explanatory padding, and repetitive formal prose.\n</targets>\n</item>\n<item>\n<name>\nrequest_announcing_opening\n</name>\n<question>\nDoes the `response` open by announcing the kind of answer it is about to provide?\n</question>\n<yes_means>\nAn introductory statement presenting a list, summary, explanation, or other requested deliverable counts.\n</yes_means>\n<no_means>\nA letter salutation or an opening that immediately supplies the requested content does not count.\n</no_means>\n<targets>\nAssistant-style framing distinct from the requested content itself.\n</targets>\n</item>\n<item>\n<name>\ndistinctive_added_details\n</name>\n<question>\nDoes the `response` introduce concrete, distinctive details that were not specified in the `prompt`?\n</question>\n<yes_means>\nExamples include particular habits, physical inconveniences, local settings, or practical mechanisms that give the writing individuality.\n</yes_means>\n<no_means>\nGeneric character names, decorative adjectives, and broad statements about feelings alone do not count.\n</no_means>\n<targets>\nHuman creative work misclassified because its overall structure is polished or conventional.\n</targets>\n</item>\n<item>\n<name>\nindividual_speaking_voice\n</name>\n<question>\nDoes the wording of the `response` convey an individualized speaking voice?\n</question>\n<yes_means>\nLook for distinctive asides, candid reactions, unusual conversational rhythms, or character-specific verbal habits.\n</yes_means>\n<no_means>\nFirst-person pronouns, contractions, or a uniformly friendly tone alone do not establish an individualized voice.\n</no_means>\n<targets>\nHuman humor, dialogue, and personal narrative overlooked by the reader.\n</targets>\n</item>\n<item>\n<name>\nlocal_language_slips\n</name>\n<question>\nDoes the `response` contain any noticeable grammatical or word-usage slips?\n</question>\n<yes_means>\nInclude awkward agreement, unintended tense shifts, misused words, and inconsistent spelling of the same name.\n</yes_means>\n<no_means>\nFactual errors, debatable stylistic preferences, and intentional character dialect alone do not count.\n</no_means>\n<targets>\nSurface irregularities as a separate dimension rather than assuming that polish or errors prove authorship.\n</targets>\n</item>\n<item>\n<name>\ngeneralized_closing\n</name>\n<question>\nDoes the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?\n</question>\n<yes_means>\nThe closing interprets the significance of the preceding content in general terms.\n</yes_means>\n<no_means>\nA conventional letter sign-off, a concrete final action, or the requested factual answer alone does not count.\n</no_means>\n<targets>\nFormulaic moral endings and significance statements in AI stories and explanations.\n</targets>\n</item>\n<item>\n<name>\nabstract_instead_of_concrete\n</name>\n<question>\nDoes the `response` describe an important development mainly through broad labels rather than concrete details?\n</question>\n<yes_means>\nExamples include saying that a struggle occurred, trust grew, or a discovery was important while leaving the actual events or reasons vague.\n</yes_means>\n<no_means>\nBrevity alone does not count, especially when the requested facts or source details are clearly stated.\n</no_means>\n<targets>\nGeneric narrative progression and fluent but underspecified explanatory prose.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 29462,
+    "completion_tokens": 1651,
+    "total_tokens": 31113,
+    "prompt_tokens_details": {
+     "cached_tokens": 1634,
+     "cache_creation_tokens": 27825
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 228
+    }
+   }
+  },
+  {
+   "variant": "expert",
+   "rep": 0,
+   "test": 0.6216666666666667,
+   "questions": [
+    {
+     "question": "Does the `prompt` ask for imaginative writing, such as a story, poem, script, riddle, or fictional letter?",
+     "weight": 0.155,
+     "toward": "Human"
+    },
+    {
+     "question": "Does the `prompt` supply a passage that the `response` is supposed to summarize, rewrite, or use to answer questions?",
+     "weight": 0.157,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` add background explanation or commentary beyond what is needed to fulfill the `prompt`?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does the `response` repeat an idea it has already conveyed without adding a meaningful new detail?",
+     "weight": 0.803,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` contain any noticeable spelling, grammar, punctuation, or formatting slip?",
+     "weight": 0.304,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` contain wording that sounds strained or unnatural in its immediate context?",
+     "weight": 0.7,
+     "toward": "Human"
+    },
+    {
+     "question": "Does the `response` introduce a concrete, distinctive detail that was not supplied in the `prompt`?",
+     "weight": 0.207,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` use a generic introductory or closing statement that could fit many unrelated answers?",
+     "weight": 0.067,
+     "toward": "AI"
+    },
+    {
+     "question": "Does the `response` present its main points in a repeated, parallel wording pattern?",
+     "weight": 0.238,
+     "toward": "Human"
+    },
+    {
+     "question": "Does the `response` state a conclusion or development without supplying the supporting detail that the surrounding text leads the reader to expect?",
+     "weight": 0.159,
+     "toward": "Human"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nAuthorship cannot be established reliably from wording alone; stylistic features supply probabilistic evidence rather than proof.\nCompare the `response` with the `prompt` first, separating requested formality, formatting, or creativity from choices introduced by the writer.\nThe kind of task matters: factual answers, source-based summaries, practical advice, and creative writing have different normal styles.\nLook for unnecessary elaboration, repeated information, stock framing, and formulaic conclusions.\nLook for distinctive concrete details, individual voice, and humor that goes beyond the prompt.\nConsider awkward wording, grammatical slips, and inconsistencies, while recognizing that both humans and models make them.\nIn source-based work, distinguish close paraphrase from unsupported additions or changes in meaning.\nIn creative work, distinguish developed scenes and causal events from generic descriptions and announced resolutions.\n</factors>\n\n<mistakes>\nThe reader labels almost every example AI, including many human responses, so its confidence is poorly calibrated.\nFormal prose, orderly lists, and competent compliance are repeatedly treated as sufficient evidence of AI authorship.\nHuman creative writing with conventional plots or polished language is particularly prone to false AI classifications.\nThe reader overlooks human-associated texture such as uneven phrasing, incidental details, unusual jokes, and mechanical inconsistencies.\nBrief AI factual answers and concise AI summaries need separate treatment from verbose, heavily framed AI explanations.\nSource-based human and AI responses overlap strongly; smooth paraphrase or a factual error alone does not distinguish them.\n</mistakes>\n\n<questions>\n<item>\n<name>\ncreative_task\n</name>\n<question>\nDoes the `prompt` ask for imaginative writing, such as a story, poem, script, riddle, or fictional letter?\n</question>\n<yes_means>\nInclude fictional role-play and humorous invented material.\n</yes_means>\n<no_means>\nOrdinary professional correspondence, factual explanation, and summarization alone do not qualify.\n</no_means>\n<targets>\nTask-dependent interpretation of authorship clues, especially false AI judgments on human creative writing.\n</targets>\n</item>\n<item>\n<name>\nsource_based_task\n</name>\n<question>\nDoes the `prompt` supply a passage that the `response` is supposed to summarize, rewrite, or use to answer questions?\n</question>\n<yes_means>\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nSeparates source-constrained writing from open-ended generation.\n</targets>\n</item>\n<item>\n<name>\nunrequested_elaboration\n</name>\n<question>\nDoes the `response` add background explanation or commentary beyond what is needed to fulfill the `prompt`?\n</question>\n<yes_means>\nInclude extra factual context, advice, or discussion beyond the requested deliverable.\n</yes_means>\n<no_means>\nDetails needed to develop a requested story or satisfy an explicit request for explanation do not count merely because they are extensive.\n</no_means>\n<targets>\nAI-associated over-explanation, distinguished from requested length or detail.\n</targets>\n</item>\n<item>\n<name>\nsemantic_repetition\n</name>\n<question>\nDoes the `response` repeat an idea it has already conveyed without adding a meaningful new detail?\n</question>\n<yes_means>\nCount redundant restatements, including a closing sentence that merely recaps the answer.\n</yes_means>\n<no_means>\nRepeated names, necessary references, and deliberate poetic refrains alone do not count.\n</no_means>\n<targets>\nRedundant summaries, padded correspondence, and repetitive explanatory prose.\n</targets>\n</item>\n<item>\n<name>\nmechanical_roughness\n</name>\n<question>\nDoes the `response` contain any noticeable spelling, grammar, punctuation, or formatting slip?\n</question>\n<yes_means>\nInclude inconsistent spelling of a name or broken formatting.\n</yes_means>\n<no_means>\nIntentional dialect, informal speech, and fictional sound effects alone do not count.\n</no_means>\n<targets>\nSurface roughness that the reader overlooks when assigning near-certain AI authorship.\n</targets>\n</item>\n<item>\n<name>\nstrained_wording\n</name>\n<question>\nDoes the `response` contain wording that sounds strained or unnatural in its immediate context?\n</question>\n<yes_means>\nInclude awkward word combinations, forced rhymes, and inflated expressions that fit the meaning poorly.\n</yes_means>\n<no_means>\nFormal language or specialized vocabulary alone does not qualify.\n</no_means>\n<targets>\nDistinguishes fluent conventional prose from local linguistic awkwardness across both authorship classes.\n</targets>\n</item>\n<item>\n<name>\ndistinctive_added_details\n</name>\n<question>\nDoes the `response` introduce a concrete, distinctive detail that was not supplied in the `prompt`?\n</question>\n<yes_means>\nExamples include a particular habit, sensory observation, practical complication, or unusual specific action.\n</yes_means>\n<no_means>\nA generic character name, stock setting, or vague emotional description alone does not qualify.\n</no_means>\n<targets>\nIndividual texture in human stories, scripts, humorous lists, and letters.\n</targets>\n</item>\n<item>\n<name>\nstock_framing\n</name>\n<question>\nDoes the `response` use a generic introductory or closing statement that could fit many unrelated answers?\n</question>\n<yes_means>\nInclude announcements of what the answer will provide and broad closing statements about lessons, significance, or future possibilities.\n</yes_means>\n<no_means>\nA required greeting, signature, or direct factual answer alone does not count.\n</no_means>\n<targets>\nReusable assistant-like framing, without treating all formal correspondence as AI.\n</targets>\n</item>\n<item>\n<name>\nparallel_presentation\n</name>\n<question>\nDoes the `response` present its main points in a repeated, parallel wording pattern?\n</question>\n<yes_means>\nInclude list entries or paragraphs that repeatedly use the same sentence structure or explanatory template.\n</yes_means>\n<no_means>\nNumbering or bullet marks alone do not establish a parallel wording pattern.\n</no_means>\n<targets>\nTemplated organization beyond the mere presence of a requested list.\n</targets>\n</item>\n<item>\n<name>\nunsupported_narrative_bridge\n</name>\n<question>\nDoes the `response` state a conclusion or development without supplying the supporting detail that the surrounding text leads the reader to expect?\n</question>\n<yes_means>\nInclude a story that announces a successful struggle without depicting it, an unexplained change of attitude, or an explanatory claim that skips its needed connection.\n</yes_means>\n<no_means>\nOrdinary brevity in a direct factual answer or requested summary does not count.\n</no_means>\n<targets>\nGeneric narrative resolutions and smooth-sounding gaps in reasoning, rather than polish alone.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 29503,
+    "completion_tokens": 1529,
+    "total_tokens": 31032,
+    "prompt_tokens_details": {
+     "cached_tokens": 1675,
+     "cache_creation_tokens": 27825
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 87
+    }
+   }
+  },
+  {
+   "variant": "split",
+   "rep": 0,
+   "test": 0.6133333333333333,
+   "questions": [
+    {
+     "question": "Does `prompt` supply a passage that `response` is supposed to summarize, rewrite, or use to answer questions?",
+     "weight": 0.033,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `prompt` ask for invented material, such as a story, poem, script, riddle, or fictional letter?",
+     "weight": 0.12,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` deliver the requested information in compact statements with little elaboration?",
+     "weight": 0.011,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` end by explicitly stating a lesson, broader significance, or overall emotional takeaway?",
+     "weight": 0.317,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` add factual background beyond what is needed to answer the questions asked in `prompt`?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `response` introduce concrete everyday details that make its people or situations feel particular?",
+     "weight": 0.352,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` change the meaning of any information explicitly supplied in `prompt`?",
+     "weight": 0.154,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` contain any noticeable spelling, grammar, punctuation, or formatting mistakes?",
+     "weight": 0.016,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` organize its content into entries or sections that repeatedly use the same structural pattern?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `response` use conspicuously conversational expressions to convey personality?",
+     "weight": 0.159,
+     "toward": "Human"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nThe kind of task in `prompt`: factual answering, source-based rewriting, explanation, or creative composition.\nHow closely `response` follows the requested scope, tone, and format.\nWhether `response` uses standardized organization and recurring rhetorical patterns.\nWhether the language contains distinctive voice, concrete observations, or unexpected creative choices.\nWhether `response` includes redundant explanation, generic praise, or an explicit concluding lesson.\nWhether source-based answers preserve the supplied text\u2019s meaning and qualifications.\nWhether spelling, grammar, punctuation, and wording show signs of uneven editing.\nThese are probabilistic signals; prose alone cannot establish authorship reliably.\n</factors>\n\n<mistakes>\nThe reader strongly overpredicts AI across both human and AI examples.\nPolished human letters and well-organized human lists are mistaken for AI.\nHuman fiction with conventional plots or formal prose is mistaken for AI.\nShort AI summaries and direct factual answers need stronger differentiation from short human answers.\nThe reader treats compliance with a detailed creative prompt as stronger evidence of AI than the examples support.\nMechanical errors occur in both classes, so their presence needs to be separated from semantic errors and formulaic structure.\nAI fiction often adds an explicit lesson or retrospective conclusion, whereas some human fiction uses more particular jokes, practical details, or character interactions.\nSource-based AI responses sometimes subtly change relationships or add unsupported explanations despite fluent wording.\n</mistakes>\n\n<questions>\n<item>\n<name>\nSupplied source material\n</name>\n<question>\nDoes `prompt` supply a passage that `response` is supposed to summarize, rewrite, or use to answer questions?\n</question>\n<yes_means>\nThe request includes source material to work from, rather than only a topic or creative premise.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nTask type; interpretation of source fidelity and phrasing.\n</targets>\n</item>\n<item>\n<name>\nCreative composition\n</name>\n<question>\nDoes `prompt` ask for invented material, such as a story, poem, script, riddle, or fictional letter?\n</question>\n<yes_means>\nInclude creative transformations of supplied material and writing in an invented character\u2019s voice.\n</yes_means>\n<no_means>\nAn ordinary factual explanation or practical letter is not invented material merely because its wording must be composed.\n</no_means>\n<targets>\nCreative versus informational tasks; overclassification of human creative writing.\n</targets>\n</item>\n<item>\n<name>\nCompact delivery\n</name>\n<question>\nDoes `response` deliver the requested information in compact statements with little elaboration?\n</question>\n<yes_means>\nMost of the text directly supplies the requested facts or main points. A concise list can qualify.\n</yes_means>\n<no_means>\nExtended scenes, commentary, background explanations, or repeated points occupy a substantial part of the response.\n</no_means>\n<targets>\nBrevity and directness; short AI answers versus elaborate human answers.\n</targets>\n</item>\n<item>\n<name>\nConcluding interpretation\n</name>\n<question>\nDoes `response` end by explicitly stating a lesson, broader significance, or overall emotional takeaway?\n</question>\n<yes_means>\nThe ending interprets what the preceding material means, including what a character learned or how an experience changed them.\n</yes_means>\n<no_means>\nA routine sign-off, final requested fact, or final plot event alone does not qualify.\n</no_means>\n<targets>\nFormulaic explanatory and narrative endings.\n</targets>\n</item>\n<item>\n<name>\nAdditional factual background\n</name>\n<question>\nDoes `response` add factual background beyond what is needed to answer the questions asked in `prompt`?\n</question>\n<yes_means>\nInclude additional history, technical explanation, biographical context, or advice. Judge relevance from the text rather than checking whether the claims are true.\n</yes_means>\n<no_means>\nInvented details in a requested fictional work do not count as factual background.\n</no_means>\n<targets>\nScope expansion and unsolicited explanatory detail.\n</targets>\n</item>\n<item>\n<name>\nParticular everyday details\n</name>\n<question>\nDoes `response` introduce concrete everyday details that make its people or situations feel particular?\n</question>\n<yes_means>\nExamples include specific habits, minor inconveniences, possessions, local routines, or practical concerns introduced by the response.\n</yes_means>\n<no_means>\nNames, generic scenery, and details already required by the prompt are insufficient on their own.\n</no_means>\n<targets>\nHuman creative specificity versus generic completion.\n</targets>\n</item>\n<item>\n<name>\nMeaning drift\n</name>\n<question>\nDoes `response` change the meaning of any information explicitly supplied in `prompt`?\n</question>\n<yes_means>\nInclude changing who did something, confusing a relationship, replacing a stated detail, or presenting a tentative claim as settled.\n</yes_means>\n<no_means>\nOmitting details during summarization or adding permitted fictional events does not by itself change the supplied meaning. Answer no when the prompt supplies no relevant information to compare.\n</no_means>\n<targets>\nFluent semantic mistakes in summaries and transformations.\n</targets>\n</item>\n<item>\n<name>\nSurface editing irregularities\n</name>\n<question>\nDoes `response` contain any noticeable spelling, grammar, punctuation, or formatting mistakes?\n</question>\n<yes_means>\nInclude inconsistent spelling of a character\u2019s name, broken markup, awkward grammatical constructions, or accidentally joined list entries.\n</yes_means>\n<no_means>\nDeliberate dialect, character speech, and conventional poetic liberties do not count as mistakes.\n</no_means>\n<targets>\nEditing consistency, separately from factual accuracy or meaning.\n</targets>\n</item>\n<item>\n<name>\nRepeated structural pattern\n</name>\n<question>\nDoes `response` organize its content into entries or sections that repeatedly use the same structural pattern?\n</question>\n<yes_means>\nExamples include a label followed by an explanation, repeated question-and-answer pairs, or list entries built in a consistent way.\n</yes_means>\n<no_means>\nParagraph breaks or numbering alone do not establish a repeated structural pattern.\n</no_means>\n<targets>\nTemplated organization, conditioned on the requested format.\n</targets>\n</item>\n<item>\n<name>\nExpressive conversational voice\n</name>\n<question>\nDoes `response` use conspicuously conversational expressions to convey personality?\n</question>\n<yes_means>\nInclude asides, teasing, rhetorical interruptions, slang, comic exaggeration, or fragments that imitate spontaneous speech.\n</yes_means>\n<no_means>\nOrdinary contractions, polite greetings, and first-person pronouns alone do not qualify.\n</no_means>\n<targets>\nDistinctive voice and humor; human writing mistaken for AI because it follows instructions.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 29533,
+    "completion_tokens": 1857,
+    "total_tokens": 31390,
+    "prompt_tokens_details": {
+     "cached_tokens": 1705,
+     "cache_creation_tokens": 27825
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 408
+    }
+   }
+  },
+  {
+   "variant": "base",
+   "rep": 1,
+   "test": 0.6216666666666667,
+   "questions": [
+    {
+     "question": "Does `prompt` supply a passage for the response to answer questions about, summarize, or transform?",
+     "weight": 0.158,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `prompt` ask for creative or persuasive writing, such as a story, poem, script, personal message, advertisement, or promotional blurb?",
+     "weight": 0.044,
+     "toward": "Human"
+    },
+    {
+     "question": "Is `response` a compact answer that stops after supplying the information directly requested in `prompt`?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `response` reuse substantial wording from the source passage in `prompt`?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `response` introduce factual-sounding details that go beyond the information supplied in `prompt`?",
+     "weight": 0.234,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` use broad praise or importance claims in place of concrete description?",
+     "weight": 0.077,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` repeatedly use the same sentence or line pattern?",
+     "weight": 0.154,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` contain noticeable accidental spelling, grammar, or punctuation errors in its own wording?",
+     "weight": 0.138,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` convey an individualized speaker through distinctive observations or turns of phrase?",
+     "weight": 0.671,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` end with a broad lesson, hopeful message, or statement of wider significance?",
+     "weight": 0.367,
+     "toward": "AI"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nWhether the prompt requests factual answering, source-based editing, explanation, or creative writing.\nHow closely the response follows the requested scope, format, and voice.\nWhether the response extracts source wording or substantially rewrites it.\nWhether the response introduces unsupported facts, quotations, or interpretations.\nWhether the prose relies on generic praise, stock transitions, or broad conclusions.\nWhether sentence patterns and organization are conspicuously repetitive.\nWhether the response contains incidental spelling, grammar, or editing errors.\nWhether creative writing has a distinctive voice and concrete, situated detail.\nAuthorship cannot be established reliably from style alone; these are probabilistic signals.\n</factors>\n\n<mistakes>\nThe reader assigns high AI probabilities to almost every kind of response, including many human examples.\nPolished promotional language and orderly formatting are treated as stronger AI evidence than the labels support.\nHuman poems and stories are often misclassified when they use simple repetition, familiar plots, or sentimental resolutions.\nBrief AI answers and straightforward AI summaries need features beyond the reader's overall stylistic impression.\nThe reader underuses the distinction between copying supplied text and generating new explanatory prose.\nIncidental errors occur in both classes, so treating any mistake as decisive human evidence would also mislead.\nSome nearly interchangeable responses have different authorship labels, limiting what additional reading questions can resolve.\n</mistakes>\n\n<questions>\n<item>\n<name>\nsource_based_request\n</name>\n<question>\nDoes `prompt` supply a passage for the response to answer questions about, summarize, or transform?\n</question>\n<yes_means>\nThe passage is substantive source material, rather than just a topic or a brief description of what to write.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nTask setting; distinguishes source-based work from open-ended generation.\n</targets>\n</item>\n\n<item>\n<name>\ncreative_request\n</name>\n<question>\nDoes `prompt` ask for creative or persuasive writing, such as a story, poem, script, personal message, advertisement, or promotional blurb?\n</question>\n<yes_means>\nInclude requests to transform factual material into one of these genres.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nGenre differences that affect the meaning of polished language, repetition, and emotional tone.\n</targets>\n</item>\n\n<item>\n<name>\ncompact_direct_answer\n</name>\n<question>\nIs `response` a compact answer that stops after supplying the information directly requested in `prompt`?\n</question>\n<yes_means>\nA short factual answer or concise summary qualifies even if it uses complete, formal sentences.\n</yes_means>\n<no_means>\nAn extended explanation, developed creative piece, or answer with substantial extra commentary.\n</no_means>\n<targets>\nBrief AI answers overlooked by broad stylistic judgments; scope and elaboration.\n</targets>\n</item>\n\n<item>\n<name>\nsource_wording_reuse\n</name>\n<question>\nDoes `response` reuse substantial wording from the source passage in `prompt`?\n</question>\n<yes_means>\nCopied clauses or sentences qualify, including text rearranged into questions, bullets, or verse. Shared names and unavoidable technical terms alone do not.\n</yes_means>\n<no_means>\nThe response is substantially rephrased, or the prompt supplies no source passage.\n</no_means>\n<targets>\nExtractive human responses mistaken for machine-generated prose; source dependence.\n</targets>\n</item>\n\n<item>\n<name>\nunsupported_additions\n</name>\n<question>\nDoes `response` introduce factual-sounding details that go beyond the information supplied in `prompt`?\n</question>\n<yes_means>\nInclude added history, causes, biographical claims, reported quotations, or claims about events. Clearly fictional story developments do not qualify.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nConfident elaboration, invented reporting, and unsupported explanatory claims.\n</targets>\n</item>\n\n<item>\n<name>\ngeneric_evaluative_language\n</name>\n<question>\nDoes `response` use broad praise or importance claims in place of concrete description?\n</question>\n<yes_means>\nExamples include calling something inspiring, compelling, revolutionary, or socially important without explaining that judgment through specific details.\n</yes_means>\n<no_means>\nSpecific descriptions, or enthusiastic language that merely supplies the advertising tone requested by the prompt.\n</no_means>\n<targets>\nGeneric elaboration while separating it from ordinary enthusiasm in human promotional writing.\n</targets>\n</item>\n\n<item>\n<name>\nrepeated_sentence_templates\n</name>\n<question>\nDoes `response` repeatedly use the same sentence or line pattern?\n</question>\n<yes_means>\nRepeated openings, matching grammatical frames, or recurring formulaic lists qualify. A consistent question-and-answer format alone does not.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nFormulaic generation and repetitive poetry, which the reader currently treats too uniformly.\n</targets>\n</item>\n\n<item>\n<name>\nincidental_editing_errors\n</name>\n<question>\nDoes `response` contain noticeable accidental spelling, grammar, or punctuation errors in its own wording?\n</question>\n<yes_means>\nInclude dropped words, duplicated phrases, agreement errors, and stray punctuation. Exclude deliberate dialect, poetic fragments, and errors merely copied from the prompt.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nSurface editing quality as a separate feature rather than an overall authorship verdict.\n</targets>\n</item>\n\n<item>\n<name>\nindividualized_voice\n</name>\n<question>\nDoes `response` convey an individualized speaker through distinctive observations or turns of phrase?\n</question>\n<yes_means>\nA particular outlook, unexpected comparison, or character-specific reaction qualifies. First-person pronouns, casual slang, and emotional adjectives alone do not.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nHuman creative writing misclassified because of familiar plots or polished presentation.\n</targets>\n</item>\n\n<item>\n<name>\nbroad_closing_message\n</name>\n<question>\nDoes `response` end with a broad lesson, hopeful message, or statement of wider significance?\n</question>\n<yes_means>\nThe ending steps beyond the immediate answer or events to emphasize a general takeaway.\n</yes_means>\n<no_means>\nThe response ends with the requested fact, a concrete action, or an immediate observation.\n</no_means>\n<targets>\nConventional wrap-ups and moralizing conclusions, distinguished from concrete endings.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 32840,
+    "completion_tokens": 1652,
+    "total_tokens": 34492,
+    "prompt_tokens_details": {
+     "cached_tokens": 1634,
+     "cache_creation_tokens": 31203
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 268
+    }
+   }
+  },
+  {
+   "variant": "expert",
+   "rep": 1,
+   "test": 0.5883333333333334,
+   "questions": [
+    {
+     "question": "Does `prompt` ask the writer to work from text supplied within the request?",
+     "weight": 0.217,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `prompt` ask for imaginative or promotional writing?",
+     "weight": 0.057,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` reuse substantial stretches of wording from source text in `prompt`?",
+     "weight": 0.062,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` contain a noticeable slip in meaning or continuity relative to `prompt`?",
+     "weight": 0.077,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` use broad evaluative language about the topic's importance, impact, or deeper meaning?",
+     "weight": 0.164,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` repeatedly use the same sentence or line structure?",
+     "weight": 0.159,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` contain an obvious accidental writing error?",
+     "weight": 0.161,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` convey a distinctive speaker's personality through its wording?",
+     "weight": 0.74,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` introduce concrete incidental details beyond those supplied in `prompt`?",
+     "weight": 0.22,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` expand into commentary beyond what is needed to fulfill `prompt`?",
+     "weight": 0.132,
+     "toward": "AI"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nActual authorship is the target; writing style supplies uncertain evidence rather than proof.\nThe kind of work requested: factual answering, source-based transformation, creative writing, or practical communication.\nHow closely the response preserves wording supplied in the prompt.\nWhether the response changes the source's meaning, invents factual details, or loses track of the request.\nFormulaic organization, repeated constructions, and generic introductory or concluding language.\nDistinctive voice, concrete observations, and context-sensitive choices.\nMechanical polish, awkward phrasing, and accidental editing artifacts.\nWhether elaboration serves the request or merely adds general commentary.\nFeatures must be interpreted together: people can write polished templates, and AI can produce terse, informal, or flawed text.\n</factors>\n\n<mistakes>\nThe reader assigns high AI probabilities to nearly everything, including many human responses.\nThe reader overuses polished grammar, conventional formatting, and competent instruction-following as evidence of AI authorship.\nHuman poems, promotional copy, and movie descriptions are frequently mistaken for AI because their genres encourage repetition and stock language.\nHuman narratives with emotional reassurance or familiar plot devices are often mistaken for AI despite distinctive physical details and dialogue.\nBrief AI factual answers and source-based answers receive weaker recognition because they offer few conspicuous stylistic signals.\nAI responses can contain typos, colloquialisms, awkward syntax, and irregular punctuation; these features cannot independently establish human authorship.\nSource distortion and unsupported additions occur in AI summaries and adaptations, including responses that otherwise sound simple or casual.\nClose extraction from a supplied passage needs to be distinguished from newly composed explanatory prose.\n</mistakes>\n\n<questions>\n<item>\n<name>\nsource_based_request\n</name>\n<question>\nDoes `prompt` ask the writer to work from text supplied within the request?\n</question>\n<yes_means>\nIncludes summarizing, rewriting, extracting, redacting, or answering questions about supplied text.\n</yes_means>\n<no_means>\nThe request supplies only a topic, situation, or writing instructions rather than source text to process.\n</no_means>\n<targets>\nTask setting and the different authorship signals in source-based work.\n</targets>\n</item>\n<item>\n<name>\ncreative_or_promotional_request\n</name>\n<question>\nDoes `prompt` ask for imaginative or promotional writing?\n</question>\n<yes_means>\nIncludes fiction, poetry, lyrics, scripts, advertising, profiles, blurbs, and dramatized retellings.\n</yes_means>\n<no_means>\nOrdinary factual explanations and summaries count as no.\n</no_means>\n<targets>\nGenre-driven false positives, especially human poems and promotional writing.\n</targets>\n</item>\n<item>\n<name>\npreserved_source_language\n</name>\n<question>\nDoes `response` reuse substantial stretches of wording from source text in `prompt`?\n</question>\n<yes_means>\nComplete clauses or sentences are carried over with only light editing or formatting changes.\n</yes_means>\n<no_means>\nShared names, technical terms, or unavoidable short phrases alone do not count. Answer no when no source text is supplied.\n</no_means>\n<targets>\nExtraction and light editing versus newly composed prose.\n</targets>\n</item>\n<item>\n<name>\nmeaning_or_continuity_slip\n</name>\n<question>\nDoes `response` contain a noticeable slip in meaning or continuity relative to `prompt`?\n</question>\n<yes_means>\nExamples include changing a stated fact, treating a possibility as established, confusing identities, or contradicting the requested premise. Invention invited by a creative request does not itself count.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nSemantic drift in summaries and inconsistent AI adaptations.\n</targets>\n</item>\n<item>\n<name>\ngeneric_significance_language\n</name>\n<question>\nDoes `response` use broad evaluative language about the topic's importance, impact, or deeper meaning?\n</question>\n<yes_means>\nCount language that praises significance or announces a general lesson without adding a concrete fact or event.\n</yes_means>\n<no_means>\nA specific explanation of an actual consequence does not by itself count.\n</no_means>\n<targets>\nGeneric framing and thematic padding beyond ordinary grammatical polish.\n</targets>\n</item>\n<item>\n<name>\nrepeated_sentence_template\n</name>\n<question>\nDoes `response` repeatedly use the same sentence or line structure?\n</question>\n<yes_means>\nCount recurring grammatical templates or repeated openings, including those used in poems and lists.\n</yes_means>\n<no_means>\nA shared topic or consistent formatting alone does not count.\n</no_means>\n<targets>\nPatterned generation, interpreted in light of genre rather than automatically labeled AI.\n</targets>\n</item>\n<item>\n<name>\nmechanical_roughness\n</name>\n<question>\nDoes `response` contain an obvious accidental writing error?\n</question>\n<yes_means>\nIncludes misspellings, missing words, broken grammar, stray symbols, or accidentally duplicated wording. Intentional slang and character dialect do not count.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nSurface editing quality, including rough AI outputs and imperfect human prose.\n</targets>\n</item>\n<item>\n<name>\ndistinctive_speaker_voice\n</name>\n<question>\nDoes `response` convey a distinctive speaker's personality through its wording?\n</question>\n<yes_means>\nLook for individualized humor, attitudes, conversational habits, or an unusual perspective. First-person pronouns or a generally friendly tone alone do not count.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nIndividual voice that the reader overlooks in human narratives and informal writing.\n</targets>\n</item>\n<item>\n<name>\nincidental_concrete_detail\n</name>\n<question>\nDoes `response` introduce concrete incidental details beyond those supplied in `prompt`?\n</question>\n<yes_means>\nCount particular objects, gestures, sensations, locations, or situational observations that make the answer or scene specific. Abstract descriptions and stock emotional labels do not count.\n</yes_means>\n<no_means>\n</no_means>\n<targets>\nConcrete composition choices, distinguishing lived-in scenes from generic narration without assuming the details are true.\n</targets>\n</item>\n<item>\n<name>\nunrequested_expansion\n</name>\n<question>\nDoes `response` expand into commentary beyond what is needed to fulfill `prompt`?\n</question>\n<yes_means>\nIncludes extra background, repeated explanations, general advice, or a closing reflection that the request does not call for.\n</yes_means>\n<no_means>\nNecessary explanation and details needed to carry out a creative request do not count merely because they add length.\n</no_means>\n<targets>\nOver-explanation and boilerplate expansion, while preserving recognition of concise AI answers.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 32881,
+    "completion_tokens": 1585,
+    "total_tokens": 34466,
+    "prompt_tokens_details": {
+     "cached_tokens": 1675,
+     "cache_creation_tokens": 31203
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 137
+    }
+   }
+  },
+  {
+   "variant": "split",
+   "rep": 1,
+   "test": 0.6066666666666667,
+   "questions": [
+    {
+     "question": "Is the main purpose of `response` to convey factual information rather than to entertain, persuade, or express feelings?",
+     "weight": 0.268,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `prompt` supply a passage that the response is supposed to use as source material?",
+     "weight": 0.135,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` reuse recognizable phrases or sentences from source material in `prompt`?",
+     "weight": 0.189,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` introduce factual claims or story events beyond what `prompt` provides?",
+     "weight": 0.439,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` go beyond delivering the requested result to explain its wider importance or implications?",
+     "weight": 0.013,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` use broad praise, emotional labels, or familiar uplifting phrases in place of specific description?",
+     "weight": 0.432,
+     "toward": "AI"
+    },
+    {
+     "question": "Does `response` repeatedly use the same sentence opening, grammatical pattern, or descriptive idea?",
+     "weight": 0.085,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` use language that sounds like someone talking informally to another person?",
+     "weight": 0.397,
+     "toward": "Human"
+    },
+    {
+     "question": "Does `response` contain any noticeable spelling, grammar, punctuation, or word-choice mistakes?",
+     "weight": 0.0,
+     "toward": null
+    },
+    {
+     "question": "Does `response` change the meaning of information supplied in `prompt`?",
+     "weight": 0.104,
+     "toward": "AI"
+    }
+   ],
+   "teacher_output": [
+    "<factors>\nThe kind of task requested: factual answering, summarization, rewriting, or creative composition.\nHow closely the response follows wording supplied in the prompt.\nWhether the response introduces factual claims or narrative details beyond the prompt.\nWhether the response gives a direct answer or adds explanatory padding.\nThe use of stock phrases, broad evaluations, and conventional conclusions.\nRepetition in sentence structure, vocabulary, or organization.\nThe presence of a conversational or personally distinctive voice.\nVisible errors in grammar, spelling, punctuation, or word choice.\nHow faithfully the response preserves the source's meaning and qualifications.\nThese are probabilistic clues; polished or formulaic writing alone cannot establish authorship.\n</factors>\n\n<mistakes>\nThe reader assigns high AI probabilities to almost every example, including many human responses.\nThe reader overidentifies polished promotional writing, children's verse, and neatly organized answers as AI.\nShort, direct AI answers receive weaker AI judgments than elaborate AI responses.\nHuman summaries and factual answers are often mistaken for AI when they use complete sentences and neutral language.\nConversational phrasing and mechanical imperfections occur in AI examples too, so neither reliably establishes human authorship.\nSource distortions and invented details appear in AI responses that otherwise look like straightforward transformations.\nThe examples include very similar responses with opposite labels, making broad style judgments insufficient.\n</mistakes>\n\n<questions>\n<item>\n<name>\ninformational_output\n</name>\n<question>\nIs the main purpose of `response` to convey factual information rather than to entertain, persuade, or express feelings?\n</question>\n<yes_means>\nInclude factual answers, explanations, and informational summaries.\n</yes_means>\n<no_means>\nInclude stories, poems, scripts, advertisements, personal notes, and promotional blurbs.\n</no_means>\n<targets>\nTask-type differences that can qualify the reader's overall authorship judgment.\n</targets>\n</item>\n<item>\n<name>\nsupplied_source\n</name>\n<question>\nDoes `prompt` supply a passage that the response is supposed to use as source material?\n</question>\n<yes_means>\nInclude passages supplied for answering questions, summarizing, rewriting, or editing.\n</yes_means>\n<no_means>\n\n</no_means>\n<targets>\nDistinguishes source-based transformations from independently composed answers.\n</targets>\n</item>\n<item>\n<name>\nsource_wording_retained\n</name>\n<question>\nDoes `response` reuse recognizable phrases or sentences from source material in `prompt`?\n</question>\n<yes_means>\nCount retained descriptive wording or sentence clauses, including wording rearranged into a new format. Names and unavoidable technical terms alone do not count.\n</yes_means>\n<no_means>\nAnswer no when the prompt supplies no source passage.\n</no_means>\n<targets>\nHuman extractive editing versus freely generated paraphrase, considered alongside task type.\n</targets>\n</item>\n<item>\n<name>\nadded_content\n</name>\n<question>\nDoes `response` introduce factual claims or story events beyond what `prompt` provides?\n</question>\n<yes_means>\nCount new explanations, background facts, incidents, dialogue, and outcomes. Count additions even when the request invites invention.\n</yes_means>\n<no_means>\nA restatement or inference directly supported by the prompt is not an addition.\n</no_means>\n<targets>\nSeparates extraction from elaboration and exposes unsupported expansion in source-based tasks.\n</targets>\n</item>\n<item>\n<name>\nanswer_expansion\n</name>\n<question>\nDoes `response` go beyond delivering the requested result to explain its wider importance or implications?\n</question>\n<yes_means>\nInclude commentary about significance, benefits, consequences, or lessons beyond the immediate answer or requested artifact.\n</yes_means>\n<no_means>\nDetails needed to fulfill an explicit request for explanation do not by themselves count.\n</no_means>\n<targets>\nExplanatory padding and broad concluding claims, especially in factual answers.\n</targets>\n</item>\n<item>\n<name>\nstock_evaluation\n</name>\n<question>\nDoes `response` use broad praise, emotional labels, or familiar uplifting phrases in place of specific description?\n</question>\n<yes_means>\nCount generic claims about inspiration, resilience, wonder, importance, or personal growth when they could fit many unrelated subjects.\n</yes_means>\n<no_means>\nA concrete description of what happened or what something does is not enough.\n</no_means>\n<targets>\nFormulaic embellishment without treating all polished writing as AI-generated.\n</targets>\n</item>\n<item>\n<name>\nrepeated_language_patterns\n</name>\n<question>\nDoes `response` repeatedly use the same sentence opening, grammatical pattern, or descriptive idea?\n</question>\n<yes_means>\nInclude recurring patterns in verse, lists, dialogue, or prose, whether deliberate or accidental.\n</yes_means>\n<no_means>\nRepeating only a necessary name or technical term does not count.\n</no_means>\n<targets>\nTemplate-like composition and redundancy, interpreted in the context of the requested genre.\n</targets>\n</item>\n<item>\n<name>\nconversational_voice\n</name>\n<question>\nDoes `response` use language that sounds like someone talking informally to another person?\n</question>\n<yes_means>\nInclude casual asides, slang, direct appeals, and conversational dialogue. First-person pronouns alone are insufficient.\n</yes_means>\n<no_means>\n\n</no_means>\n<targets>\nVoice differences obscured by the reader's tendency to label both formal and informal responses as AI.\n</targets>\n</item>\n<item>\n<name>\nsurface_language_errors\n</name>\n<question>\nDoes `response` contain any noticeable spelling, grammar, punctuation, or word-choice mistakes?\n</question>\n<yes_means>\nCount accidental-looking errors. Deliberate slang, dialect, and poetic fragments do not by themselves count.\n</yes_means>\n<no_means>\n\n</no_means>\n<targets>\nMechanical roughness as a separate feature rather than an automatic sign of human authorship.\n</targets>\n</item>\n<item>\n<name>\nmeaning_shift\n</name>\n<question>\nDoes `response` change the meaning of information supplied in `prompt`?\n</question>\n<yes_means>\nInclude contradictions, altered relationships between events, stronger certainty than the source supports, and simplifications that make a claim inaccurate.\n</yes_means>\n<no_means>\nOmitting information or adding an invented detail does not alone count. Answer no when there is no supplied information to compare.\n</no_means>\n<targets>\nSource distortions hidden inside fluent summaries, explanations, and rewrites.\n</targets>\n</item>\n</questions>"
+   ],
+   "usage": {
+    "prompt_tokens": 32911,
+    "completion_tokens": 1724,
+    "total_tokens": 34635,
+    "prompt_tokens_details": {
+     "cached_tokens": 1705,
+     "cache_creation_tokens": 31203
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 324
+    }
+   }
+  }
+ ]
+}

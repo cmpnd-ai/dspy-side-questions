@@ -1,0 +1,360 @@
+{
+ "task": "opspam",
+ "rep": 0,
+ "round1_measurements": [
+  {
+   "name": "specific_local_geography",
+   "question": "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+   "yes_means": "Includes directions, an adjoining building, a particular street relationship, or a route to a named destination.",
+   "no_means": "Only describes a central location, proximity to attractions generally, or unspecified walking distance.",
+   "weight": 1.439,
+   "yes_rate": 0.15,
+   "gain": 1.2,
+   "most_similar": {
+    "name": "distinctive_operating_detail",
+    "agreement": 0.81
+   },
+   "matches_reader": 0.75
+  },
+  {
+   "name": "actionable_travel_advice",
+   "question": "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+   "yes_means": "Advice about transportation, parking, meals, booking, timing, or using hotel services counts.",
+   "no_means": "A general recommendation to stay at or avoid the hotel is insufficient.",
+   "weight": 0.652,
+   "yes_rate": 0.17,
+   "gain": -0.2,
+   "most_similar": {
+    "name": "distinctive_operating_detail",
+    "agreement": 0.81
+   },
+   "matches_reader": 0.73
+  },
+  {
+   "name": "physical_arrangement",
+   "question": "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+   "yes_means": "Includes a facility on a particular floor, furniture placement, a room's position in a tower, or an object in a specific part of the bathroom.",
+   "no_means": "Descriptions limited to size, cleanliness, color, comfort, or elegance do not count.",
+   "weight": 0.41,
+   "yes_rate": 0.28,
+   "gain": -0.5,
+   "most_similar": {
+    "name": "specific_local_geography",
+    "agreement": 0.72
+   },
+   "matches_reader": 0.65
+  },
+  {
+   "name": "distinctive_operating_detail",
+   "question": "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+   "yes_means": "Includes how equipment, check-in, internet access, billing, or another service actually works.",
+   "no_means": "Simply reporting that service was slow, staff were rude, equipment broke, or a request was refused is insufficient.",
+   "weight": 1.297,
+   "yes_rate": 0.08,
+   "gain": -0.2,
+   "most_similar": {
+    "name": "booking_arrangement",
+    "agreement": 0.85
+   },
+   "matches_reader": 0.81
+  },
+  {
+   "name": "booking_arrangement",
+   "question": "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+   "yes_means": "Includes a named booking service, corporate rate, membership offer, prepaid arrangement, or cancellation restriction.",
+   "no_means": "Merely booking online, calling the hotel, naming a room type, or stating a nightly price does not count.",
+   "weight": 0.942,
+   "yes_rate": 0.13,
+   "gain": -0.2,
+   "most_similar": {
+    "name": "distinctive_operating_detail",
+    "agreement": 0.85
+   },
+   "matches_reader": 0.77
+  },
+  {
+   "name": "prearrival_backstory",
+   "question": "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+   "yes_means": "Includes why this hotel was selected, what the writer hoped it would provide, or an account of researching it.",
+   "no_means": "Simply naming the trip's purpose or saying a reservation was made is insufficient.",
+   "weight": 0.195,
+   "yes_rate": 0.21,
+   "gain": 0.8,
+   "most_similar": {
+    "name": "distinctive_operating_detail",
+    "agreement": 0.76
+   },
+   "matches_reader": 0.69
+  },
+  {
+   "name": "luxury_expectation_framing",
+   "question": "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+   "yes_means": "The writer connects the hotel's claimed status, star rating, or expensive positioning to the treatment or quality expected.",
+   "no_means": "Merely calling something expensive, comfortable, or luxurious does not establish this comparison.",
+   "weight": 0.288,
+   "yes_rate": 0.25,
+   "gain": 1.6,
+   "most_similar": {
+    "name": "prearrival_backstory",
+    "agreement": 0.71
+   },
+   "matches_reader": 0.68
+  },
+  {
+   "name": "mixed_assessment",
+   "question": "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+   "weight": 0.274,
+   "yes_rate": 0.41,
+   "gain": 0.0,
+   "most_similar": {
+    "name": "generalized_evaluation",
+    "agreement": 0.69
+   },
+   "matches_reader": 0.51
+  },
+  {
+   "name": "generalized_evaluation",
+   "question": "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+   "yes_means": "General statements about quality, friendliness, cleanliness, comfort, or value dominate the review.",
+   "no_means": "Particular observations, practical information, or detailed incidents dominate, even if they support a strong overall opinion.",
+   "weight": 0.0,
+   "yes_rate": 0.42,
+   "gain": 0.0,
+   "most_similar": {
+    "name": "mixed_assessment",
+    "agreement": 0.69
+   },
+   "matches_reader": 0.65
+  },
+  {
+   "name": "formal_hotel_naming",
+   "question": "Does `review` use the hotel's full formal name in its prose?",
+   "yes_means": "A complete property-style name counts, including brand and distinctive property name or city designation where given.",
+   "no_means": "Only a shortened brand name, an informal abbreviation, or references such as \u201cthis hotel\u201d do not count.",
+   "weight": 1.741,
+   "yes_rate": 0.4,
+   "gain": 4.1,
+   "most_similar": {
+    "name": "distinctive_operating_detail",
+    "agreement": 0.57
+   },
+   "matches_reader": 0.62
+  }
+ ],
+ "arms": {
+  "round1": {
+   "test": 0.8015625,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` use the hotel's full formal name in its prose?"
+   ],
+   "pool": 10
+  },
+  "plain": {
+   "test": 0.8109375,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+    "Does `review` use the hotel's full formal name in its prose?",
+    "Does `review` say the writer has stayed at this same hotel on an earlier occasion?",
+    "Does `review` describe the writer as someone who travels or stays in hotels regularly?",
+    "Does `review` mention a separate charge for something beyond the basic room reservation?",
+    "Does `review` identify a particular source of noise heard from the guest room?",
+    "Does `review` describe a travel companion's hopes, excitement, or disappointment about the hotel experience?",
+    "Does `review` recount particular words spoken by hotel staff?",
+    "Does `review` describe a hotel-related matter that is still awaiting a future outcome when the review is written?",
+    "Does `review` describe a concrete physical sign of damage, dirt, wear, or equipment failure?",
+    "Does `review` describe activities that prospective guests could enjoy at the hotel?"
+   ],
+   "pool": 20,
+   "nominated": [
+    {
+     "name": "previous_property_stay",
+     "instructions": "Does `review` say the writer has stayed at this same hotel on an earlier occasion?",
+     "true": "An explicit previous visit or an account comparing separate stays counts.",
+     "false": "A promise to return or previous stays at other properties does not count."
+    },
+    {
+     "name": "experienced_traveler",
+     "instructions": "Does `review` describe the writer as someone who travels or stays in hotels regularly?",
+     "true": "Explicit statements about frequent travel, routine work trips, or experience staying at many hotels count.",
+     "false": "A single comparison with another hotel or a single business trip is insufficient."
+    },
+    {
+     "name": "ancillary_charges",
+     "instructions": "Does `review` mention a separate charge for something beyond the basic room reservation?",
+     "true": "Charges for parking, internet, meals, extra occupants, upgrades, or other extras count, even when no amount is given.",
+     "false": "Only the room's nightly price or a general claim that the hotel is expensive does not count."
+    },
+    {
+     "name": "identified_noise_source",
+     "instructions": "Does `review` identify a particular source of noise heard from the guest room?",
+     "true": "Examples include neighboring conversations, hallway doors, traffic, equipment, or a party.",
+     "false": "Simply calling the room noisy or quiet is insufficient."
+    },
+    {
+     "name": "firsthand_offsite_activity",
+     "instructions": "Does `review` describe the writer's actual experience at a particular place outside the hotel?",
+     "true": "An account of eating, shopping, visiting an attraction, or using another specific offsite place counts, even if the place is unnamed.",
+     "false": "Lists of nearby attractions, suggested destinations, and general statements about sightseeing do not count."
+    },
+    {
+     "name": "companion_emotional_stakes",
+     "instructions": "Does `review` describe a travel companion's hopes, excitement, or disappointment about the hotel experience?",
+     "true": "The writer attributes an emotional reaction or expectation to a spouse, child, friend, or other companion.",
+     "false": "Merely mentioning companions or describing staff as friendly does not count."
+    },
+    {
+     "name": "quoted_staff_response",
+     "instructions": "Does `review` recount particular words spoken by hotel staff?",
+     "true": "Direct quotations or a close retelling of a specific staff response count.",
+     "false": "Broad summaries such as staff being rude, helpful, or unwilling to help do not count."
+    },
+    {
+     "name": "unfolding_customer_case",
+     "instructions": "Does `review` describe a hotel-related matter that is still awaiting a future outcome when the review is written?",
+     "true": "An upcoming reserved stay, an unresolved refund request, an awaited response, or an ongoing stay with a pending problem counts.",
+     "false": "Simply saying the writer will avoid the hotel in the future does not count."
+    },
+    {
+     "name": "concrete_physical_condition",
+     "instructions": "Does `review` describe a concrete physical sign of damage, dirt, wear, or equipment failure?",
+     "true": "A particular stain, frayed fabric, leaking fixture, broken component, visible mold, or specified malfunction counts.",
+     "false": "General descriptions such as dirty, dated, uncomfortable, or poorly maintained are insufficient."
+    },
+    {
+     "name": "hypothetical_guest_uses",
+     "instructions": "Does `review` describe activities that prospective guests could enjoy at the hotel?",
+     "true": "Describing facilities as opportunities for relaxation, entertaining clients, exercising, or other potential activities counts.",
+     "false": "Only recounting activities the writer actually did, or simply recommending the hotel, does not count."
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 27860,
+    "completion_tokens": 1824,
+    "total_tokens": 29684,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_creation_tokens": 27857
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 370
+    }
+   }
+  },
+  "measured": {
+   "test": 0.8078125,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+    "Does `review` use the hotel's full formal name in its prose?",
+    "Does `review` refer to the writer's own previous experience staying at this hotel or another hotel?",
+    "Does `review` identify the personal purpose of the writer's trip?",
+    "Is `review` organized mainly as a sequence of events during the writer's visit?",
+    "Does `review` describe a hotel condition interfering with the writer's sleep?",
+    "Does `review` give a monetary amount for a room, purchase, charge, or refund?",
+    "Does `review` identify a particular food or drink encountered during the visit?",
+    "Does `review` describe something the writer personally did outside the hotel during the trip?",
+    "Does `review` use conversational asides or spoken-style interjections?",
+    "Does `review` explain how the hotel would suit a general type of customer?",
+    "Does `review` present the writer's dealings with the hotel as still ongoing when the review is being written?"
+   ],
+   "pool": 20,
+   "nominated": [
+    {
+     "name": "previous_firsthand_hotel_experience",
+     "instructions": "Does `review` refer to the writer's own previous experience staying at this hotel or another hotel?",
+     "true": "The writer describes a previous stay, a habitual travel pattern, or a comparison grounded in hotels they personally used.",
+     "false": "An unsupported claim that another hotel would be better, or a comparison based only on hotel reputation, does not count."
+    },
+    {
+     "name": "explicit_trip_context",
+     "instructions": "Does `review` identify the personal purpose of the writer's trip?",
+     "true": "Business, a conference, a family vacation, sightseeing, an anniversary, or a romantic break counts.",
+     "false": "Merely saying the writer visited Chicago or stayed at the hotel does not count."
+    },
+    {
+     "name": "chronological_stay_narrative",
+     "instructions": "Is `review` organized mainly as a sequence of events during the writer's visit?",
+     "true": "The account follows events as they unfold, such as arrival, discovering a problem, contacting staff, and leaving.",
+     "false": "A discussion organized mainly by features such as rooms, location, food, and service does not count, even if individual incidents appear."
+    },
+    {
+     "name": "sleep_interference",
+     "instructions": "Does `review` describe a hotel condition interfering with the writer's sleep?",
+     "true": "Noise, temperature, bedding, light, or another condition explicitly keeps the writer awake, wakes them, or makes sleeping difficult.",
+     "false": "Calling a room noisy or a bed uncomfortable without connecting it to sleep is insufficient."
+    },
+    {
+     "name": "explicit_monetary_amount",
+     "instructions": "Does `review` give a monetary amount for a room, purchase, charge, or refund?",
+     "true": "",
+     "false": ""
+    },
+    {
+     "name": "specific_food_or_drink",
+     "instructions": "Does `review` identify a particular food or drink encountered during the visit?",
+     "true": "A recognizable item such as a pastry, a beverage, or a particular dish counts, including something ordered but not delivered.",
+     "false": "Generic references to breakfast, restaurant food, meals, or room service do not count."
+    },
+    {
+     "name": "outside_activity_experience",
+     "instructions": "Does `review` describe something the writer personally did outside the hotel during the trip?",
+     "true": "Reports of visiting an attraction, shopping, eating elsewhere, attending an event, or encountering a problem while out count.",
+     "false": "Listing nearby destinations, describing their proximity, or expressing plans to visit them does not count."
+    },
+    {
+     "name": "casual_spoken_register",
+     "instructions": "Does `review` use conversational asides or spoken-style interjections?",
+     "true": "An aside to the reader, a self-directed remark, an informal exclamation, or a conversational interruption counts.",
+     "false": "First-person pronouns, spelling errors, and enthusiastic adjectives alone do not count."
+    },
+    {
+     "name": "general_customer_pitch",
+     "instructions": "Does `review` explain how the hotel would suit a general type of customer?",
+     "true": "The review presents benefits for a category such as couples, families, or business travelers, rather than only describing the writer's own needs.",
+     "false": "A bare recommendation to everyone or a simple statement of whom the writer traveled with does not count."
+    },
+    {
+     "name": "ongoing_hotel_interaction",
+     "instructions": "Does `review` present the writer's dealings with the hotel as still ongoing when the review is being written?",
+     "true": "The writer is awaiting the stay, still at the hotel, waiting for a promised response or refund, or describing an unresolved exchange that continues into the present.",
+     "false": "Past dissatisfaction or an intention never to return does not by itself count."
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 28610,
+    "completion_tokens": 1975,
+    "total_tokens": 30585,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_creation_tokens": 28607
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 516
+    }
+   }
+  }
+ }
+}

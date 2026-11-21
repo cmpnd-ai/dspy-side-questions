@@ -1,0 +1,159 @@
+{
+ "dataset": "cvss",
+ "n": 100,
+ "questions": 8,
+ "median_seconds": 0.09788799285888672,
+ "mean_cost_usd": 4.764774e-05,
+ "fields": {
+  "attack_vector": {
+   "labels": [
+    75,
+    3,
+    22,
+    0
+   ],
+   "raw": {
+    "accuracy": 0.88,
+    "macro_f1": 0.7392694063926942
+   },
+   "refit": {
+    "accuracy": 0.92,
+    "macro_f1": 0.8615259077927377
+   },
+   "majority": {
+    "accuracy": 0.75,
+    "macro_f1": 0.2857142857142857
+   }
+  },
+  "attack_complexity": {
+   "labels": [
+    98,
+    2
+   ],
+   "raw": {
+    "accuracy": 0.83,
+    "macro_f1": 0.5477520617185422
+   },
+   "refit": {
+    "accuracy": 0.98,
+    "macro_f1": 0.494949494949495
+   },
+   "majority": {
+    "accuracy": 0.98,
+    "macro_f1": 0.494949494949495
+   }
+  },
+  "privileges_required": {
+   "labels": [
+    50,
+    40,
+    10
+   ],
+   "raw": {
+    "accuracy": 0.69,
+    "macro_f1": 0.6240732092969908
+   },
+   "refit": {
+    "accuracy": 0.71,
+    "macro_f1": 0.6675454755426363
+   },
+   "majority": {
+    "accuracy": 0.5,
+    "macro_f1": 0.2222222222222222
+   }
+  },
+  "user_interaction": {
+   "labels": [
+    62,
+    38
+   ],
+   "raw": {
+    "accuracy": 0.9,
+    "macro_f1": 0.8938879456706281
+   },
+   "refit": {
+    "accuracy": 0.9,
+    "macro_f1": 0.8938879456706281
+   },
+   "majority": {
+    "accuracy": 0.62,
+    "macro_f1": 0.38271604938271603
+   }
+  },
+  "scope": {
+   "labels": [
+    76,
+    24
+   ],
+   "raw": {
+    "accuracy": 0.77,
+    "macro_f1": 0.7488808821923791
+   },
+   "refit": {
+    "accuracy": 0.97,
+    "macro_f1": 0.9594539802676038
+   },
+   "majority": {
+    "accuracy": 0.76,
+    "macro_f1": 0.4318181818181818
+   }
+  },
+  "confidentiality": {
+   "labels": [
+    15,
+    27,
+    58
+   ],
+   "raw": {
+    "accuracy": 0.35,
+    "macro_f1": 0.29139207715931215
+   },
+   "refit": {
+    "accuracy": 0.6,
+    "macro_f1": 0.4091208330839667
+   },
+   "majority": {
+    "accuracy": 0.58,
+    "macro_f1": 0.24472573839662448
+   }
+  },
+  "integrity": {
+   "labels": [
+    23,
+    27,
+    50
+   ],
+   "raw": {
+    "accuracy": 0.72,
+    "macro_f1": 0.6543426147888622
+   },
+   "refit": {
+    "accuracy": 0.8,
+    "macro_f1": 0.7951161095490992
+   },
+   "majority": {
+    "accuracy": 0.5,
+    "macro_f1": 0.2222222222222222
+   }
+  },
+  "availability": {
+   "labels": [
+    47,
+    0,
+    53
+   ],
+   "raw": {
+    "accuracy": 0.7,
+    "macro_f1": 0.46043417366946776
+   },
+   "refit": {
+    "accuracy": 0.8,
+    "macro_f1": 0.7996794871794872
+   },
+   "majority": {
+    "accuracy": 0.53,
+    "macro_f1": 0.3464052287581699
+   }
+  }
+ }
+}

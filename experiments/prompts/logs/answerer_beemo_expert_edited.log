@@ -1,0 +1,12 @@
+beemo_expert_edited rep 0 base: jev answers side questions, test 0.612
+beemo_expert_edited rep 0 base: luna answers side questions, test 0.612
+  agree 0.96  yes jev 0.50 luna 0.54  weight jev -0.00 luna -0.00  Does the `prompt` ask the writer to transform or extract information from text supplied in
+  agree 0.97  yes jev 0.33 luna 0.31  weight jev -0.24 luna -0.15  Does the `prompt` ask for imaginative writing?
+  agree 0.78  yes jev 0.21 luna 0.36  weight jev -0.00 luna +0.12  Does the `response` expand into background information or advice beyond what the `prompt` 
+  agree 0.93  yes jev 0.12 luna 0.10  weight jev -0.00 luna -0.02  Does the `response` introduce its answer by describing what it is about to provide?
+  agree 0.78  yes jev 0.13 luna 0.35  weight jev -0.00 luna +0.03  Does the `response` use broad praise or statements of significance in place of concrete ex
+  agree 0.86  yes jev 0.20 luna 0.15  weight jev -0.29 luna -0.00  Does the `response` repeatedly use the same sentence pattern to present different points?
+  agree 0.90  yes jev 0.53 luna 0.59  weight jev +0.03 luna -0.03  Does the `response` introduce distinctive concrete details beyond those supplied in the `p
+  agree 0.81  yes jev 0.29 luna 0.40  weight jev +0.05 luna +0.04  Does the `response` contain any noticeable spelling, grammar, punctuation, or formatting s
+  agree 0.86  yes jev 0.24 luna 0.33  weight jev +0.18 luna +0.11  Does the `response` change the meaning of information supplied in the `prompt`?
+  agree 0.92  yes jev 0.22 luna 0.17  weight jev +0.28 luna +0.15  Does the `response` end with a broad takeaway about the significance of what it has descri

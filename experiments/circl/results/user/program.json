@@ -1,0 +1,155 @@
+{
+  "questions": [
+    {
+      "name": "existing_privileges",
+      "instructions": "Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include ordinary authenticated users, contributors, administrators, and attackers already running a local application with user privileges.",
+        "false": "A victim being logged in is not an attacker privilege. Privileges obtained through the vulnerability do not count as prerequisites."
+      }
+    },
+    {
+      "name": "general_purpose_execution",
+      "instructions": "Do `title` or `description` describe the attacker being able to run arbitrary programs, operating-system commands, or server-side code?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include arbitrary native code execution, shell command injection, server-side script execution, and an explicitly identified code-execution backdoor.",
+        "false": "Browser JavaScript, IRC commands, SQL queries alone, and memory corruption without a stated execution consequence do not qualify."
+      }
+    },
+    {
+      "name": "substantial_confidentiality_loss",
+      "instructions": "Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Examples include arbitrary file reading, sensitive memory contents, plaintext passwords, or credentials granting substantial access.",
+        "false": "Exposure limited to directory names, installed-app status, endpoint documentation, or similarly narrow metadata does not qualify without further stated consequences."
+      }
+    },
+    {
+      "name": "substantial_integrity_loss",
+      "instructions": "Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include administrator account takeover, arbitrary file modification, unrestricted resource changes across tenants, and system-level privilege escalation.",
+        "false": "A narrowly specified state change, content insertion, directory creation, or unspecified access-control flaw alone does not establish broad control."
+      }
+    },
+    {
+      "name": "major_availability_loss",
+      "instructions": "Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include application outages, kernel crashes or panics, and resource exhaustion causing denial of service.",
+        "false": "An isolated failed operation, filesystem clutter, or memory-safety defect without a described outage does not by itself establish substantial unavailability."
+      }
+    },
+    {
+      "name": "privileged_platform_component",
+      "instructions": "Is the vulnerable component identified in `title` or `description` part of an operating-system kernel, device firmware, or enforcement of application isolation?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include kernel drivers, bootloaders, firmware protocol parsers, and mechanisms enforcing sandbox restrictions or entitlements.",
+        "false": "An ordinary application running on an operating system does not qualify merely because the operating system is named."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "score",
+    "coef": [
+      0.8288042207535952,
+      -0.2530411919584224,
+      0.05973230036524403,
+      -0.02212057126152311,
+      0.7820716170412759,
+      0.49062339325447774,
+      0.22477140830633424
+    ],
+    "intercept": [
+      -0.28930898219330814
+    ],
+    "n_core": 1,
+    "n_side": 6,
+    "n_levels": 4,
+    "knots": [
+      [
+        0.1453,
+        0.5
+      ],
+      [
+        1.5018,
+        1.5
+      ],
+      [
+        2.2972,
+        2.5
+      ]
+    ]
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the severity of a software vulnerability as its CVSS v3.1 base score would.",
+      "fields": [
+        {
+          "prefix": "Title:",
+          "description": "${title}"
+        },
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "Severity:",
+          "description": "What is the severity of this vulnerability?"
+        },
+        {
+          "prefix": "Existing Privileges:",
+          "description": "Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability?"
+        },
+        {
+          "prefix": "General Purpose Execution:",
+          "description": "Do `title` or `description` describe the attacker being able to run arbitrary programs, operating-system commands, or server-side code?"
+        },
+        {
+          "prefix": "Substantial Confidentiality Loss:",
+          "description": "Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information?"
+        },
+        {
+          "prefix": "Substantial Integrity Loss:",
+          "description": "Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources?"
+        },
+        {
+          "prefix": "Major Availability Loss:",
+          "description": "Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable?"
+        },
+        {
+          "prefix": "Privileged Platform Component:",
+          "description": "Is the vulnerable component identified in `title` or `description` part of an operating-system kernel, device firmware, or enforcement of application isolation?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

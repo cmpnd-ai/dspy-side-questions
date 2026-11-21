@@ -1,0 +1,44 @@
+{
+ "metric": "privileges_required",
+ "scores": {
+  "plain": {
+   "accuracy": 0.7095238095238096,
+   "macro_f1": 0.6568614407070084
+  },
+  "reanchor": {
+   "accuracy": 0.7238095238095238,
+   "macro_f1": 0.704392764857881
+  },
+  "side_questions": {
+   "accuracy": 0.8428571428571429,
+   "macro_f1": 0.8064984598067347
+  }
+ },
+ "report": {
+  "train_score_before": 0.685,
+  "train_score": 0.71,
+  "fitted": [
+   {
+    "predictor": "self",
+    "field": "privileges_required",
+    "parameter": "weights",
+    "value": {
+     "N": 1.0,
+     "L": 4.3,
+     "H": 1.0
+    },
+    "train_score": 0.71,
+    "train_score_at_start": 0.685,
+    "observed": {
+     "calls": 400,
+     "candidates": 119
+    },
+    "fold_check": {
+     "passed": 1,
+     "failed": 1
+    },
+    "train_score_original": 0.685
+   }
+  ]
+ }
+}

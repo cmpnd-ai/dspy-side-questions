@@ -1,0 +1,22 @@
+learned_hands_consumer: train 132, test 102; 8 questions; metric accuracy
+  plain             0.725   vs plain +0.000 [+0.000, +0.000]
+  plain_refit       0.775   vs plain +0.049 [-0.059, +0.157]
+  angles            0.725   vs plain +0.000 [-0.039, +0.039]
+  angles_refit      0.853   vs plain +0.127 [+0.029, +0.235]
+  angles_dir        0.765   vs plain +0.039 [-0.010, +0.098]
+  angles_dir_refit  0.882   vs plain +0.157 [+0.049, +0.265]
+  program           0.902   vs plain +0.176 [+0.078, +0.275]
+  cost angles       1 questions  tokens in 653 -> 828  1.27x cost  1.11x time
+  cost angles_dir   1 questions  tokens in 653 -> 884  1.35x cost  1.01x time
+  cost program      9 questions  tokens in 653 -> 1305  2.0x cost  1.16x time
+Classify the legal issue described in the post.
+
+Consider these questions about the item when you answer:
+- Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses? (A yes points toward No.)
+- Does `text` seek help with a financial account, loan, investment, or collection of a financial debt? (A yes points toward Yes.)
+- Does `text` question how a business handles communications with its customers? (A yes points toward Yes.)
+- Does `text` seek help with enforcement of rules about driving or parking a vehicle? (A yes points toward No.)
+- Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider? (A yes points toward No.)
+- Does `text` ask how to protect someone against misuse of their identity or personal identifying information? (A yes points toward No.)
+- Does `text` describe one private individual being asked to return money that belongs to another individual? (A yes points toward Yes.)
+- Does `text` ask about returning money already paid in connection with a purchase or agreement? (A yes points toward Yes.)

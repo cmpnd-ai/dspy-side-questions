@@ -1,0 +1,355 @@
+{
+ "task": "beemo_expert_edited",
+ "rep": 0,
+ "round1_measurements": [
+  {
+   "name": "creative_task",
+   "question": "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+   "yes_means": "Include fictional letters and invented plots.",
+   "no_means": "Ordinary correspondence and factual explanations alone do not count.",
+   "weight": 0.063,
+   "yes_rate": 0.32,
+   "gain": 0.8,
+   "most_similar": {
+    "name": "individual_speaking_voice",
+    "agreement": 0.73
+   },
+   "matches_reader": 0.68
+  },
+  {
+   "name": "source_condensation",
+   "question": "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+   "yes_means": "Include summaries, simplified rewrites, and changes of viewpoint or format.",
+   "no_means": "Answering specific factual questions using a passage alone does not count as condensing or restating it.",
+   "weight": 0.0,
+   "yes_rate": 0.4,
+   "gain": 0.0,
+   "most_similar": {
+    "name": "distinctive_added_details",
+    "agreement": 0.74
+   },
+   "matches_reader": 0.6
+  },
+  {
+   "name": "answer_with_padding",
+   "question": "Does the `response` add explanatory background beyond what is needed to fulfill the `prompt`?",
+   "yes_means": "The added material explains context, importance, or implications rather than simply supplying the requested answer.",
+   "no_means": "Details needed for a requested story or thorough explanation do not count as extra background.",
+   "weight": 0.0,
+   "yes_rate": 0.26,
+   "gain": 0.0,
+   "most_similar": {
+    "name": "request_announcing_opening",
+    "agreement": 0.71
+   },
+   "matches_reader": 0.74
+  },
+  {
+   "name": "semantic_repetition",
+   "question": "Does the `response` repeat substantially the same idea in different wording?",
+   "yes_means": "Count repeated claims or sentiments that add little new information.",
+   "no_means": "Repeated names, necessary references, and a deliberate poetic refrain alone do not count.",
+   "weight": 0.741,
+   "yes_rate": 0.27,
+   "gain": 1.5,
+   "most_similar": {
+    "name": "generalized_closing",
+    "agreement": 0.75
+   },
+   "matches_reader": 0.72
+  },
+  {
+   "name": "request_announcing_opening",
+   "question": "Does the `response` open by announcing the kind of answer it is about to provide?",
+   "yes_means": "An introductory statement presenting a list, summary, explanation, or other requested deliverable counts.",
+   "no_means": "A letter salutation or an opening that immediately supplies the requested content does not count.",
+   "weight": 0.11,
+   "yes_rate": 0.13,
+   "gain": -0.5,
+   "most_similar": {
+    "name": "individual_speaking_voice",
+    "agreement": 0.83
+   },
+   "matches_reader": 0.87
+  },
+  {
+   "name": "distinctive_added_details",
+   "question": "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+   "yes_means": "Examples include particular habits, physical inconveniences, local settings, or practical mechanisms that give the writing individuality.",
+   "no_means": "Generic character names, decorative adjectives, and broad statements about feelings alone do not count.",
+   "weight": 0.101,
+   "yes_rate": 0.5,
+   "gain": 0.1,
+   "most_similar": {
+    "name": "source_condensation",
+    "agreement": 0.74
+   },
+   "matches_reader": 0.51
+  },
+  {
+   "name": "individual_speaking_voice",
+   "question": "Does the wording of the `response` convey an individualized speaking voice?",
+   "yes_means": "Look for distinctive asides, candid reactions, unusual conversational rhythms, or character-specific verbal habits.",
+   "no_means": "First-person pronouns, contractions, or a uniformly friendly tone alone do not establish an individualized voice.",
+   "weight": 0.976,
+   "yes_rate": 0.07,
+   "gain": 1.4,
+   "most_similar": {
+    "name": "request_announcing_opening",
+    "agreement": 0.83
+   },
+   "matches_reader": 0.93
+  },
+  {
+   "name": "local_language_slips",
+   "question": "Does the `response` contain any noticeable grammatical or word-usage slips?",
+   "yes_means": "Include awkward agreement, unintended tense shifts, misused words, and inconsistent spelling of the same name.",
+   "no_means": "Factual errors, debatable stylistic preferences, and intentional character dialect alone do not count.",
+   "weight": 0.129,
+   "yes_rate": 0.38,
+   "gain": 0.3,
+   "most_similar": {
+    "name": "semantic_repetition",
+    "agreement": 0.62
+   },
+   "matches_reader": 0.62
+  },
+  {
+   "name": "generalized_closing",
+   "question": "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+   "yes_means": "The closing interprets the significance of the preceding content in general terms.",
+   "no_means": "A conventional letter sign-off, a concrete final action, or the requested factual answer alone does not count.",
+   "weight": 0.07,
+   "yes_rate": 0.21,
+   "gain": -0.5,
+   "most_similar": {
+    "name": "abstract_instead_of_concrete",
+    "agreement": 0.79
+   },
+   "matches_reader": 0.78
+  },
+  {
+   "name": "abstract_instead_of_concrete",
+   "question": "Does the `response` describe an important development mainly through broad labels rather than concrete details?",
+   "yes_means": "Examples include saying that a struggle occurred, trust grew, or a discovery was important while leaving the actual events or reasons vague.",
+   "no_means": "Brevity alone does not count, especially when the requested facts or source details are clearly stated.",
+   "weight": 0.0,
+   "yes_rate": 0.13,
+   "gain": 0.1,
+   "most_similar": {
+    "name": "individual_speaking_voice",
+    "agreement": 0.82
+   },
+   "matches_reader": 0.87
+  }
+ ],
+ "arms": {
+  "round1": {
+   "test": 0.64,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?"
+   ],
+   "pool": 10
+  },
+  "plain": {
+   "test": 0.625,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+    "Does the `response` describe an important development mainly through broad labels rather than concrete details?",
+    "Does the `prompt` ask specific factual questions whose answers are explicitly stated in a supplied reference passage?",
+    "Does the `response` state an answer in a sentence that closely mirrors the wording of a question in the `prompt`?",
+    "Does the `response` organize separate points using a recurring sentence pattern?",
+    "Does the `response` contain a conclusion or event that seems disconnected from the explanation immediately preceding it?",
+    "Does the `response` contain any apparent punctuation or formatting mistakes?",
+    "Does the `response` explicitly qualify how certain or generally applicable an answer is?",
+    "Does the `response` use language that seems poorly suited to the intended audience stated in the `prompt`?"
+   ],
+   "pool": 20,
+   "nominated": [
+    {
+     "name": "source_fact_retrieval",
+     "instructions": "Does the `prompt` ask specific factual questions whose answers are explicitly stated in a supplied reference passage?",
+     "true": "The requested information can be selected directly from the supplied passage.",
+     "false": "A request to summarize or rewrite a passage as a whole does not count."
+    },
+    {
+     "name": "retained_source_phrasing",
+     "instructions": "Does the `response` retain distinctive phrases from reference material supplied in the `prompt`?",
+     "true": "Count recognizable descriptive wording or clauses carried over from the reference material.",
+     "false": "Names, technical terms, and wording from the instructions alone do not count. Answer no when no reference material is supplied."
+    },
+    {
+     "name": "question_to_declaration",
+     "instructions": "Does the `response` state an answer in a sentence that closely mirrors the wording of a question in the `prompt`?",
+     "true": "The response reuses the question's sentence frame while inserting the requested fact.",
+     "false": "Merely mentioning the same subject or technical terms does not count."
+    },
+    {
+     "name": "elevated_decorative_language",
+     "instructions": "Does the `response` use conspicuously elevated or decorative language to express otherwise simple ideas?",
+     "true": "Count grand metaphors, ceremonial phrasing, or elaborate vocabulary where plain wording would convey the same idea.",
+     "false": "Necessary technical language does not count."
+    },
+    {
+     "name": "parallel_unit_structure",
+     "instructions": "Does the `response` organize separate points using a recurring sentence pattern?",
+     "true": "List entries, paragraphs, or question-and-answer units repeatedly use the same grammatical frame.",
+     "false": "Numbering or bullet symbols alone do not count."
+    },
+    {
+     "name": "causal_disconnect",
+     "instructions": "Does the `response` contain a conclusion or event that seems disconnected from the explanation immediately preceding it?",
+     "true": "The text makes an unexplained leap in cause, reasoning, or action.",
+     "false": "An impossible premise in fantasy does not count when events follow coherently within that premise."
+    },
+    {
+     "name": "rhyme_driven_wording",
+     "instructions": "Does the `response` contain wording that seems chosen to make a rhyme at the expense of natural meaning?",
+     "true": "Count strained expressions, odd word choices, or irrelevant additions that appear to supply an end rhyme.",
+     "false": "Ordinary rhyming and intentional comic wordplay with a clear meaning do not count. Answer no for prose without rhyme."
+    },
+    {
+     "name": "punctuation_formatting_roughness",
+     "instructions": "Does the `response` contain any apparent punctuation or formatting mistakes?",
+     "true": "Examples include misplaced punctuation, inconsistent list layout, unclosed emphasis markers, and stray spacing around punctuation.",
+     "false": "Consistent unconventional formatting, ordinary line breaks, and intentional dramatic pauses do not count."
+    },
+    {
+     "name": "explicit_qualification",
+     "instructions": "Does the `response` explicitly qualify how certain or generally applicable an answer is?",
+     "true": "Count statements about estimates, dependence on circumstances, limited information, or information being current only as of a stated time.",
+     "false": "A fictional character's uncertainty about what will happen does not count."
+    },
+    {
+     "name": "audience_register_mismatch",
+     "instructions": "Does the `response` use language that seems poorly suited to the intended audience stated in the `prompt`?",
+     "true": "For example, the vocabulary may be too technical for children or too casual for a requested professional document.",
+     "false": "Answer no when the prompt specifies no audience or communicative setting."
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 37658,
+    "completion_tokens": 1617,
+    "total_tokens": 39275,
+    "prompt_tokens_details": {
+     "cached_tokens": 1643,
+     "cache_creation_tokens": 36012
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 181
+    }
+   }
+  },
+  "measured": {
+   "test": 0.6133333333333333,
+   "kept": [
+    "Does the `prompt` ask for an imaginative composition, such as a story, poem, fictional dialogue, or humorous performance?",
+    "Does the `prompt` ask the writer to condense or restate a supplied passage?",
+    "Does the `response` repeat substantially the same idea in different wording?",
+    "Does the `response` open by announcing the kind of answer it is about to provide?",
+    "Does the `response` introduce concrete, distinctive details that were not specified in the `prompt`?",
+    "Does the wording of the `response` convey an individualized speaking voice?",
+    "Does the `response` contain any noticeable grammatical or word-usage slips?",
+    "Does the `response` end with a broad statement about a lesson, emotional transformation, or the importance of its topic?",
+    "Does the `prompt` ask specific factual questions whose answers are supplied in an accompanying passage?",
+    "Does the `prompt` explicitly prescribe a tone or speaking style for the answer?",
+    "Does the `response` reuse recognizable descriptive phrases from source material supplied in the `prompt`?",
+    "Does the `response` change the meaning of any claim in source material supplied in the `prompt`?",
+    "Does the `response` contain noticeable punctuation or formatting irregularities?",
+    "Does the `response` contain a sentence that layers supplementary explanations around its main statement?",
+    "Does the `response` use a recurring grammatical pattern across separate list entries, questions, or dialogue turns?",
+    "Does the `response` use conspicuously ornate or elevated language?",
+    "Does the `response` describe an outcome that is hard to reconcile with its own account of what happened?",
+    "Does the `response` explicitly qualify the certainty or applicability of a factual claim?"
+   ],
+   "pool": 20,
+   "nominated": [
+    {
+     "name": "source_fact_retrieval",
+     "instructions": "Does the `prompt` ask specific factual questions whose answers are supplied in an accompanying passage?",
+     "true": "The request identifies particular facts to retrieve, even if it also asks for brief explanations.",
+     "false": "A request simply to summarize or rewrite a passage does not count."
+    },
+    {
+     "name": "prescribed_register",
+     "instructions": "Does the `prompt` explicitly prescribe a tone or speaking style for the answer?",
+     "true": "Requests for formal, humorous, child-friendly, gothic, articulate, or character-specific language count.",
+     "false": "A requested document type or output format alone does not count."
+    },
+    {
+     "name": "source_phrase_reuse",
+     "instructions": "Does the `response` reuse recognizable descriptive phrases from source material supplied in the `prompt`?",
+     "true": "Count phrases describing actions, qualities, or relationships.",
+     "false": "Names, titles, technical terms, and words merely identifying the requested topic do not count. Answer no when the prompt supplies no source material."
+    },
+    {
+     "name": "source_meaning_shift",
+     "instructions": "Does the `response` change the meaning of any claim in source material supplied in the `prompt`?",
+     "true": "Count altered relationships, stronger certainty, changed attribution, or a different explanation of an event.",
+     "false": "Omitting details or using simpler words alone does not count. Answer no when the prompt supplies no source material."
+    },
+    {
+     "name": "punctuation_formatting_roughness",
+     "instructions": "Does the `response` contain noticeable punctuation or formatting irregularities?",
+     "true": "Examples include misplaced punctuation, accidental run-together list entries, unmatched formatting markers, or inconsistent spacing around punctuation.",
+     "false": "Intentional dramatic pauses, ordinary line breaks in poetry, and a consistent informal formatting style do not count."
+    },
+    {
+     "name": "layered_sentence_structure",
+     "instructions": "Does the `response` contain a sentence that layers supplementary explanations around its main statement?",
+     "true": "Look for embedded qualifications, parenthetical explanations, relative clauses, or descriptive clauses attached to a main claim.",
+     "false": "A simple list of items or actions within a sentence alone does not count."
+    },
+    {
+     "name": "parallel_entry_structure",
+     "instructions": "Does the `response` use a recurring grammatical pattern across separate list entries, questions, or dialogue turns?",
+     "true": "The wording follows a repeated sentence frame or construction, even when each entry communicates a different idea.",
+     "false": "Numbering, bullet symbols, speaker labels, or a shared topic alone do not count."
+    },
+    {
+     "name": "elevated_diction",
+     "instructions": "Does the `response` use conspicuously ornate or elevated language?",
+     "true": "Count grand, ceremonious, or literary wording where more everyday language would convey the same point.",
+     "false": "Necessary technical terminology, proper names, and ordinary professional politeness alone do not count."
+    },
+    {
+     "name": "internal_explanatory_gap",
+     "instructions": "Does the `response` describe an outcome that is hard to reconcile with its own account of what happened?",
+     "true": "Count an unexplained reversal, a solution unrelated to the stated problem, or an outcome contradicted by an earlier statement.",
+     "false": "Fantasy premises, an intentionally unresolved ending, and ordinary omission of background details alone do not count."
+    },
+    {
+     "name": "explicit_claim_qualification",
+     "instructions": "Does the `response` explicitly qualify the certainty or applicability of a factual claim?",
+     "true": "Count limits based on available information, circumstances, estimates, variation, or the need for further evidence.",
+     "false": "A fictional character expressing personal doubt or a writer using polite language alone does not count."
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 38410,
+    "completion_tokens": 2021,
+    "total_tokens": 40431,
+    "prompt_tokens_details": {
+     "cached_tokens": 1820,
+     "cache_creation_tokens": 36587
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 516
+    }
+   }
+  }
+ }
+}

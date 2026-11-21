@@ -1,0 +1,111 @@
+/Users/dbreunig/Development/cmpnd/dspy-question-decompose/.venv/lib/python3.12/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/dbreunig/Development/cmpnd/dspy-question-decompose/.venv/lib/python3.12/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/dbreunig/Development/cmpnd/dspy-question-decompose/.venv/lib/python3.12/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/dbreunig/Development/cmpnd/dspy-question-decompose/.venv/lib/python3.12/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+Iteration 0: Base program full valset score: 1.0 over 33 / 33 examples
+Iteration 1: Selected program 0 score: 1.0
+Iteration 1: Proposed new text for side_questions: [
+  {
+    "name": "opposing_parties_share_state",
+    "instructions": "In `text`, is any person bringing the lawsuit from the same state as any person being sued?",
+    "true": "A plaintiff and a defendant share a state, even if the other parties are from different states.",
+    "false": "Any shared state is confined to parties on the same side, or all parties are from different states."
+  },
+  {
+    "name": "separately_priced_claims_against_same_de",
+    "instructions": "Does `text` give separate dollar amounts for different legal claims brought by the same plaintiff against the same defendant?",
+    "true": "Include claims described as brought by both plaintiffs against a named defendant, with a separate amount attached to each legal claim.",
+    "false": "Separate amounts appear only for claims involving different defendants or different plaintiffs, or only a single overall demand is given."
+  }
+]
+Iteration 1: Accepted candidate (subsample score 57.0 -> 58.0); running full eval.
+Iteration 1: Valset score for new program: 1.0 (coverage 33 / 33)
+Iteration 1: Val aggregate for new program: 1.0
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0}
+Iteration 1: Valset pareto front aggregate score: 1.0
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {0, 1}, 11: {0, 1}, 12: {0, 1}, 13: {0, 1}, 14: {0, 1}, 15: {0, 1}, 16: {0, 1}, 17: {0, 1}, 18: {0, 1}, 19: {0, 1}, 20: {0, 1}, 21: {0, 1}, 22: {0, 1}, 23: {0, 1}, 24: {0, 1}, 25: {0, 1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}, 30: {0, 1}, 31: {0, 1}, 32: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 1.0
+Iteration 1: Best program as per aggregate score on valset: 0
+Iteration 1: Best score on valset: 1.0
+Iteration 1: Linear pareto front program index: 0
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 1.0
+Iteration 2: Proposed new text for side_questions: [
+  {
+    "name": "opposing_parties_share_state",
+    "instructions": "In `text`, is any person bringing the lawsuit from the same state as any person being sued?",
+    "true": "A plaintiff and a defendant share a state, even if the other parties are from different states.",
+    "false": "Any shared state is confined to parties on the same side, or all parties are from different states."
+  },
+  {
+    "name": "repeated_state_in_party_descriptions",
+    "instructions": "Does `text` name the same state as the home state of different people in the lawsuit?",
+    "true": "Different people are described as being from the same state, whether they are on the same side or opposing sides.",
+    "false": "Each person's stated home state is different from everyone else's."
+  }
+]
+Iteration 2: Accepted candidate (subsample score 56.0 -> 57.0); running full eval.
+Iteration 2: Valset score for new program: 1.0 (coverage 33 / 33)
+Iteration 2: Val aggregate for new program: 1.0
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 1.0, 32: 1.0}
+Iteration 2: Valset pareto front aggregate score: 1.0
+Iteration 2: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {0, 1, 2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0, 1, 2}, 12: {0, 1, 2}, 13: {0, 1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {0, 1, 2}, 17: {0, 1, 2}, 18: {0, 1, 2}, 19: {0, 1, 2}, 20: {0, 1, 2}, 21: {0, 1, 2}, 22: {0, 1, 2}, 23: {0, 1, 2}, 24: {0, 1, 2}, 25: {0, 1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {0, 1, 2}, 29: {0, 1, 2}, 30: {0, 1, 2}, 31: {0, 1, 2}, 32: {0, 1, 2}}
+Iteration 2: Best valset aggregate score so far: 1.0
+Iteration 2: Best program as per aggregate score on valset: 0
+Iteration 2: Best score on valset: 1.0
+Iteration 2: Linear pareto front program index: 0
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 2 score: 1.0
+Iteration 3: Proposed new text for side_questions: [
+  {
+    "name": "repeated_state_in_party_descriptions",
+    "instructions": "Does `text` name the same state as the home state of different people in the lawsuit?",
+    "true": "Different people are described as being from the same state, whether they are on the same side or opposing sides.",
+    "false": "Each person's stated home state is different from everyone else's."
+  },
+  {
+    "name": "different_claims_same_defendant",
+    "instructions": "Does `text` describe a plaintiff seeking damages for different kinds of wrongdoing from the same defendant?",
+    "true": "Include unrelated causes of action asserted by a plaintiff against the same defendant.",
+    "false": "Different kinds of wrongdoing are attributed only to different defendants, or only a single kind of claim is described."
+  },
+  {
+    "name": "damages_assigned_separately_to_defendant",
+    "instructions": "Does `text` assign separate damage demands to different defendants?",
+    "true": "The text identifies damages sought from one defendant separately from damages sought from another.",
+    "false": "The text presents only a shared demand against defendants together, or describes only one defendant."
+  },
+  {
+    "name": "joint_defendant_responsibility",
+    "instructions": "Does `text` expressly describe defendants as jointly responsible for the same damages?",
+    "true": "The defendants share responsibility for a common damages obligation.",
+    "false": "Merely being sued in the same lawsuit does not establish joint responsibility."
+  },
+  {
+    "name": "shared_indivisible_plaintiff_interest",
+    "instructions": "Does `text` describe the plaintiffs as enforcing a shared, indivisible right?",
+    "true": "The plaintiffs seek recovery on a common entitlement that belongs to them collectively.",
+    "false": "Suing together, asserting similar claims, or requesting similar damages alone does not establish an indivisible right."
+  },
+  {
+    "name": "federal_subject_matter",
+    "instructions": "Does `text` include a claim involving patents, copyright, trademarks, or securities fraud?",
+    "true": "",
+    "false": ""
+  }
+]
+Iteration 3: New subsample score 58.0 is not better than old score 58.0, skipping
+diversity_6: train 132, val 66, test 102; 54s; 3 teacher calls
+returned: SideQuestion; check: {'examples': 33, 'student': 0.9090909090909091, 'refit_core_only': 1.0, 'side_questions': None, 'metric': 'mean of metric'}
+  student  test accuracy 0.853  balanced 0.844
+  program  test accuracy 0.951  balanced 0.950
+  program - student: +0.098 [+0.029, +0.167]
+  jev call, student:  1 questions  median 0.063s  p90 0.120s  tokens 472 in / 31 out  $0.020 per 1,000 calls
+  jev call, program:  1 questions  median 0.063s  p90 0.114s  tokens 472 in / 31 out  $0.020 per 1,000 calls
+  program / student: 1x questions, 1.0x time, 1.0x cost

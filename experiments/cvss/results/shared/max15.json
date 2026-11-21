@@ -1,0 +1,413 @@
+{
+ "max_questions": 15,
+ "seconds": 248,
+ "pool": [
+  {
+   "name": "browser_script_injection",
+   "instructions": "Does `description` describe attacker-supplied script or HTML being executed in a user's browser?",
+   "true": "Include stored and reflected cross-site scripting, including script execution when a page is viewed.",
+   "false": "Server-side commands or native program execution alone do not count."
+  },
+  {
+   "name": "forged_victim_request",
+   "instructions": "Does `description` identify cross-site request forgery as an exploitation mechanism?",
+   "true": "Include CSRF described as an alternative exploitation route.",
+   "false": ""
+  },
+  {
+   "name": "operating_system_kernel",
+   "instructions": "Is the vulnerable code in `description` part of an operating-system kernel?",
+   "true": "Include kernel drivers and kernel networking subsystems.",
+   "false": "A GPU computation called a kernel is not, by that name alone, an operating-system kernel."
+  },
+  {
+   "name": "local_program_entry",
+   "instructions": "Does `description` identify an operation performed by a program running on the affected host as an attack entry point?",
+   "true": "Examples include system calls, local netlink messages, device-control operations, and a malicious app invoking local functionality.",
+   "false": "A remote request being processed internally by a server is not itself a local-program entry point."
+  },
+  {
+   "name": "file_content_processing",
+   "instructions": "Does `description` locate the vulnerability in processing attacker-controlled file content?",
+   "true": "Include image, media, document, XML, and capture-file parsing.",
+   "false": "Merely uploading or downloading a file does not establish that its contents trigger the flaw during processing."
+  },
+  {
+   "name": "network_message_entry",
+   "instructions": "Does `description` identify a network request or incoming network packet as an attack entry point?",
+   "true": "Include web parameters, HTTP headers, API endpoints, protocol handshakes, and packet injection.",
+   "false": "A networking-related function name or a local netlink message alone does not establish incoming network access."
+  },
+  {
+   "name": "explicit_attacker_login",
+   "instructions": "Does `description` explicitly require the attacker to have an existing account or authorized access before exploiting the flaw?",
+   "true": "Include authenticated attackers, an existing local user session, and required access to a database or application.",
+   "false": "A victim's login and an account obtained through exploitation do not count as the attacker's existing access."
+  },
+  {
+   "name": "elevated_starting_access",
+   "instructions": "Does `description` identify administrative or system-level access as a prerequisite for the attacker?",
+   "true": "Include an administrator role, root access, System execution privileges needed, or an explicitly high-privilege attacker.",
+   "false": "Administrative privileges gained as the result of exploitation and administrative privileges held only by a victim do not count."
+  },
+  {
+   "name": "application_content_authoring",
+   "instructions": "Does `description` place the attacker's payload in application content or settings that the attacker creates or edits?",
+   "true": "Examples include comments, posts, records, attachments, form settings, and job configurations.",
+   "false": "A payload supplied only in a transient request parameter or protocol packet does not count unless it creates or edits application content or settings."
+  },
+  {
+   "name": "native_execution_capability",
+   "instructions": "Does `description` state that exploitation can give the attacker arbitrary native-code or operating-system command execution?",
+   "true": "Include arbitrary code execution, shell command injection, and arbitrary uploads explicitly described as enabling remote code execution.",
+   "false": "Browser JavaScript execution alone does not count."
+  },
+  {
+   "name": "memory_safety_failure",
+   "instructions": "Does `description` identify a memory-safety error?",
+   "true": "Include buffer overflows, out-of-bounds accesses, use-after-free, double-free, and type confusion.",
+   "false": "Resource exhaustion, unsafe HTML rendering, and SQL injection alone do not count."
+  },
+  {
+   "name": "stated_information_exposure",
+   "instructions": "Does `description` explicitly describe information becoming accessible to an attacker?",
+   "true": "Include unauthorized file reads, memory leaks, sensitive data extraction, hard-coded secrets, and responses that reveal internal information.",
+   "false": "A program performing an invalid memory read does not by itself establish that the attacker receives the data."
+  },
+  {
+   "name": "stated_service_failure",
+   "instructions": "Does `description` identify service disruption as a possible consequence?",
+   "true": "Include crashes, hangs, resource exhaustion, denial of service, and an explicit statement that availability may be affected.",
+   "false": "A memory-safety error alone does not count unless a disruption consequence is identified."
+  },
+  {
+   "name": "authorization_gain",
+   "instructions": "Does `description` describe the attacker obtaining authority beyond their permitted access?",
+   "true": "Include authentication bypass, impersonation, account takeover, privilege escalation, and unauthorized installation of executable extensions.",
+   "false": "Exposure of information alone does not count unless the description also identifies an authorization gain."
+  },
+  {
+   "name": "unpredictable_exploit_condition",
+   "instructions": "Does `description` say exploitation depends on an unpredictable runtime condition?",
+   "true": "Examples include winning a race, matching a victim's execution timing, or relying on an uncertain memory layout.",
+   "false": "A vulnerable version, fixed configuration, crafted input, known identifier, or victim clicking a link does not alone count as an unpredictable runtime condition."
+  }
+ ],
+ "kept": [
+  "application_content_authoring",
+  "authorization_gain",
+  "browser_script_injection",
+  "elevated_starting_access",
+  "explicit_attacker_login",
+  "file_content_processing",
+  "forged_victim_request",
+  "local_program_entry",
+  "memory_safety_failure",
+  "native_execution_capability",
+  "network_message_entry",
+  "operating_system_kernel",
+  "stated_information_exposure",
+  "stated_service_failure",
+  "unpredictable_exploit_condition"
+ ],
+ "metrics": {
+  "attack_vector": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.88,
+    "refit": 0.92,
+    "side": 0.96
+   },
+   "shared": {
+    "accuracy": 0.9238095238095239,
+    "macro_f1": 0.8482516678168852
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.8714285714285714,
+     "macro_f1": 0.7826498510537597
+    },
+    "reanchor": {
+     "accuracy": 0.8904761904761904,
+     "macro_f1": 0.8090263790725211
+    },
+    "side_questions": {
+     "accuracy": 0.919047619047619,
+     "macro_f1": 0.841759504862953
+    }
+   },
+   "questions_used": [
+    "operating_system_kernel",
+    "application_content_authoring",
+    "memory_safety_failure"
+   ]
+  },
+  "attack_complexity": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.81,
+    "refit": 0.96,
+    "side": 0.97
+   },
+   "shared": {
+    "accuracy": 0.9666666666666667,
+    "macro_f1": 0.7854327835352504
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.8238095238095238,
+     "macro_f1": 0.6129514321295143
+    },
+    "reanchor": {
+     "accuracy": 0.9666666666666667,
+     "macro_f1": 0.8070612941330884
+    },
+    "side_questions": {
+     "accuracy": 0.9523809523809523,
+     "macro_f1": 0.4878048780487805
+    }
+   },
+   "questions_used": [
+    "unpredictable_exploit_condition"
+   ]
+  },
+  "privileges_required": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.72,
+    "refit": 0.78,
+    "side": 0.83
+   },
+   "shared": {
+    "accuracy": 0.8238095238095238,
+    "macro_f1": 0.8019985423636539
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.7095238095238096,
+     "macro_f1": 0.6568614407070084
+    },
+    "reanchor": {
+     "accuracy": 0.7238095238095238,
+     "macro_f1": 0.704392764857881
+    },
+    "side_questions": {
+     "accuracy": 0.8428571428571429,
+     "macro_f1": 0.8064984598067347
+    }
+   },
+   "questions_used": [
+    "forged_victim_request",
+    "operating_system_kernel",
+    "file_content_processing",
+    "network_message_entry",
+    "explicit_attacker_login",
+    "elevated_starting_access",
+    "application_content_authoring",
+    "native_execution_capability",
+    "memory_safety_failure",
+    "stated_information_exposure",
+    "stated_service_failure",
+    "authorization_gain"
+   ]
+  },
+  "user_interaction": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.84,
+    "refit": 0.84,
+    "side": 0.97
+   },
+   "shared": {
+    "accuracy": 0.9666666666666667,
+    "macro_f1": 0.9640155687743263
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.9428571428571428,
+     "macro_f1": 0.9388111888111889
+    },
+    "reanchor": {
+     "accuracy": 0.9428571428571428,
+     "macro_f1": 0.9388111888111889
+    },
+    "side_questions": {
+     "accuracy": 0.9619047619047619,
+     "macro_f1": 0.9585185185185185
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_request",
+    "operating_system_kernel",
+    "local_program_entry",
+    "file_content_processing",
+    "network_message_entry",
+    "explicit_attacker_login",
+    "elevated_starting_access",
+    "application_content_authoring",
+    "memory_safety_failure",
+    "stated_information_exposure",
+    "stated_service_failure",
+    "authorization_gain",
+    "unpredictable_exploit_condition"
+   ]
+  },
+  "scope": {
+   "chosen": "refit",
+   "check": {
+    "plain": 0.78,
+    "refit": 0.97,
+    "side": 0.97
+   },
+   "shared": {
+    "accuracy": 0.9714285714285714,
+    "macro_f1": 0.9616601752677703
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.780952380952381,
+     "macro_f1": 0.7600357710651828
+    },
+    "reanchor": {
+     "accuracy": 0.9761904761904762,
+     "macro_f1": 0.9682539682539681
+    },
+    "side_questions": {
+     "accuracy": 0.9714285714285714,
+     "macro_f1": 0.9616601752677703
+    }
+   },
+   "questions_used": []
+  },
+  "confidentiality": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.46,
+    "refit": 0.59,
+    "side": 0.85
+   },
+   "shared": {
+    "accuracy": 0.8666666666666667,
+    "macro_f1": 0.847021273346467
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.5047619047619047,
+     "macro_f1": 0.46716532240644176
+    },
+    "reanchor": {
+     "accuracy": 0.6428571428571429,
+     "macro_f1": 0.6284457065886047
+    },
+    "side_questions": {
+     "accuracy": 0.861904761904762,
+     "macro_f1": 0.8400423940040062
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_request",
+    "operating_system_kernel",
+    "network_message_entry",
+    "explicit_attacker_login",
+    "application_content_authoring",
+    "native_execution_capability",
+    "memory_safety_failure",
+    "stated_service_failure"
+   ]
+  },
+  "integrity": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.78,
+    "refit": 0.81,
+    "side": 0.88
+   },
+   "shared": {
+    "accuracy": 0.9047619047619048,
+    "macro_f1": 0.9040136854162899
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.7619047619047619,
+     "macro_f1": 0.7407322248013353
+    },
+    "reanchor": {
+     "accuracy": 0.8095238095238095,
+     "macro_f1": 0.8073259459588829
+    },
+    "side_questions": {
+     "accuracy": 0.9047619047619048,
+     "macro_f1": 0.9040136854162899
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_request",
+    "operating_system_kernel",
+    "network_message_entry",
+    "elevated_starting_access",
+    "application_content_authoring",
+    "native_execution_capability",
+    "memory_safety_failure",
+    "stated_information_exposure",
+    "stated_service_failure",
+    "authorization_gain"
+   ]
+  },
+  "availability": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.67,
+    "refit": 0.83,
+    "side": 0.88
+   },
+   "shared": {
+    "accuracy": 0.9142857142857143,
+    "macro_f1": 0.6183446253813543
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.7428571428571429,
+     "macro_f1": 0.5484922484922484
+    },
+    "reanchor": {
+     "accuracy": 0.861904761904762,
+     "macro_f1": 0.582461070132303
+    },
+    "side_questions": {
+     "accuracy": 0.919047619047619,
+     "macro_f1": 0.6211092246745897
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_request",
+    "file_content_processing",
+    "network_message_entry",
+    "application_content_authoring",
+    "native_execution_capability",
+    "memory_safety_failure",
+    "stated_information_exposure",
+    "authorization_gain"
+   ]
+  }
+ },
+ "cost": {
+  "plain": {
+   "questions": 8,
+   "median_seconds": 0.08602566702757031,
+   "cost_usd": 4.7761349999999996e-05
+  },
+  "shared": {
+   "questions": 23,
+   "median_seconds": 0.12070189602673054,
+   "cost_usd": 9.530535000000001e-05
+  },
+  "ratio": {
+   "median_seconds": 1.4,
+   "cost_usd": 2.0
+  }
+ }
+}

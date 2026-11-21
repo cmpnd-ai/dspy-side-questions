@@ -1,0 +1,152 @@
+{
+ "round1": {
+  "fixed": {
+   "test": 0.8015625,
+   "train_cv": 0.8265625,
+   "C": 1.0,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` use the hotel's full formal name in its prose?"
+   ],
+   "seconds": 5.6
+  },
+  "cv": {
+   "test": 0.7984375,
+   "train_cv": 0.8265625,
+   "C": 3.0,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` use the hotel's full formal name in its prose?"
+   ],
+   "seconds": 0.4
+  }
+ },
+ "plain": {
+  "fixed": {
+   "test": 0.8109375,
+   "train_cv": 0.8390625,
+   "C": 1.0,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+    "Does `review` use the hotel's full formal name in its prose?",
+    "Does `review` say the writer has stayed at this same hotel on an earlier occasion?",
+    "Does `review` describe the writer as someone who travels or stays in hotels regularly?",
+    "Does `review` mention a separate charge for something beyond the basic room reservation?",
+    "Does `review` identify a particular source of noise heard from the guest room?",
+    "Does `review` describe a travel companion's hopes, excitement, or disappointment about the hotel experience?",
+    "Does `review` recount particular words spoken by hotel staff?",
+    "Does `review` describe a hotel-related matter that is still awaiting a future outcome when the review is written?",
+    "Does `review` describe a concrete physical sign of damage, dirt, wear, or equipment failure?",
+    "Does `review` describe activities that prospective guests could enjoy at the hotel?"
+   ],
+   "seconds": 4.9
+  },
+  "cv": {
+   "test": 0.809375,
+   "train_cv": 0.84375,
+   "C": 3.0,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+    "Does `review` use the hotel's full formal name in its prose?",
+    "Does `review` say the writer has stayed at this same hotel on an earlier occasion?",
+    "Does `review` describe the writer as someone who travels or stays in hotels regularly?",
+    "Does `review` mention a separate charge for something beyond the basic room reservation?",
+    "Does `review` identify a particular source of noise heard from the guest room?",
+    "Does `review` describe a travel companion's hopes, excitement, or disappointment about the hotel experience?",
+    "Does `review` recount particular words spoken by hotel staff?",
+    "Does `review` describe a hotel-related matter that is still awaiting a future outcome when the review is written?",
+    "Does `review` describe a concrete physical sign of damage, dirt, wear, or equipment failure?",
+    "Does `review` describe activities that prospective guests could enjoy at the hotel?"
+   ],
+   "seconds": 0.6
+  }
+ },
+ "measured": {
+  "fixed": {
+   "test": 0.8078125,
+   "train_cv": 0.8328125,
+   "C": 1.0,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+    "Does `review` use the hotel's full formal name in its prose?",
+    "Does `review` refer to the writer's own previous experience staying at this hotel or another hotel?",
+    "Does `review` identify the personal purpose of the writer's trip?",
+    "Is `review` organized mainly as a sequence of events during the writer's visit?",
+    "Does `review` describe a hotel condition interfering with the writer's sleep?",
+    "Does `review` give a monetary amount for a room, purchase, charge, or refund?",
+    "Does `review` identify a particular food or drink encountered during the visit?",
+    "Does `review` describe something the writer personally did outside the hotel during the trip?",
+    "Does `review` use conversational asides or spoken-style interjections?",
+    "Does `review` explain how the hotel would suit a general type of customer?",
+    "Does `review` present the writer's dealings with the hotel as still ongoing when the review is being written?"
+   ],
+   "seconds": 4.7
+  },
+  "cv": {
+   "test": 0.81875,
+   "train_cv": 0.8359375,
+   "C": 3.0,
+   "kept": [
+    "Does `review` describe a specific spatial relationship between the hotel and a named nearby place?",
+    "Does `review` offer a concrete tip about how a future guest could handle some part of the visit?",
+    "Does `review` describe where a particular feature is positioned within the hotel or guest room?",
+    "Does `review` explain a particular mechanism or procedure involved in using a hotel service?",
+    "Does `review` identify a particular booking intermediary, rate program, or reservation restriction involved in the writer's booking?",
+    "Does `review` explain the writer's thoughts or decision-making about choosing the hotel before arrival?",
+    "Does `review` explicitly judge the experience against an expectation of luxury or upscale treatment?",
+    "Does `review` give both a favorable assessment and an unfavorable assessment of aspects of the hotel?",
+    "Does `review` mainly evaluate the hotel through broad praise or criticism?",
+    "Does `review` use the hotel's full formal name in its prose?",
+    "Does `review` refer to the writer's own previous experience staying at this hotel or another hotel?",
+    "Does `review` identify the personal purpose of the writer's trip?",
+    "Is `review` organized mainly as a sequence of events during the writer's visit?",
+    "Does `review` describe a hotel condition interfering with the writer's sleep?",
+    "Does `review` give a monetary amount for a room, purchase, charge, or refund?",
+    "Does `review` identify a particular food or drink encountered during the visit?",
+    "Does `review` describe something the writer personally did outside the hotel during the trip?",
+    "Does `review` use conversational asides or spoken-style interjections?",
+    "Does `review` explain how the hotel would suit a general type of customer?",
+    "Does `review` present the writer's dealings with the hotel as still ongoing when the review is being written?"
+   ],
+   "seconds": 0.8
+  }
+ }
+}

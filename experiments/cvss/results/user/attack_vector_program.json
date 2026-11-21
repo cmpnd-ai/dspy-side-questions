@@ -1,0 +1,182 @@
+{
+  "questions": [
+    {
+      "name": "web_application_surface",
+      "instructions": "Does `description` place the vulnerability in a web application interface, such as a web page, HTTP endpoint, submitted form, or web application plugin?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include authenticated administration pages and web-based uploads.",
+        "false": "A web link to an advisory or source-code repository alone does not qualify."
+      }
+    },
+    {
+      "name": "local_execution_path",
+      "instructions": "Does `description` describe exploitation through code or commands running on the affected system?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include a malicious installed app, a local process invoking system calls, or an attacker using a shell on the system.",
+        "false": "Executing commands as the result of a successful remote exploit does not by itself qualify."
+      }
+    },
+    {
+      "name": "kernel_control_interface",
+      "instructions": "Does `description` identify a local kernel control or inspection interface as the vulnerable path, such as Netlink messages, socket diagnostics, device configuration calls, or io_uring operations?",
+      "kind": "noul",
+      "criteria": {
+        "true": "These are interfaces used by processes on the host, even when they manage networking.",
+        "false": "Merely mentioning network packets, a networking driver, or a socket is insufficient."
+      }
+    },
+    {
+      "name": "victim_opens_file",
+      "instructions": "Does `description` explicitly say that a victim must open or import an attacker-supplied file to trigger the vulnerability?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The victim opens or imports the file in an application.",
+        "false": "Clicking a web link, viewing an injected web page, or sending an upload to a server does not by itself qualify."
+      }
+    },
+    {
+      "name": "incoming_network_input",
+      "instructions": "Does `description` identify incoming network traffic as an input that can trigger the vulnerability?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include remote requests, injected network packets, protocol handshakes, and malicious responses from a network peer.",
+        "false": "Networking terminology in a function name or source-code path alone does not qualify. Local Netlink messages do not qualify."
+      }
+    },
+    {
+      "name": "application_service_access",
+      "instructions": "Does `description` require the attacker to have access to an application account, service account, or application database?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include web application roles, administrative application accounts, and access to the application's backing database.",
+        "false": "A local operating-system account or system execution privilege alone does not qualify."
+      }
+    }
+  ],
+  "combiner": {
+    "kind": "choice",
+    "coef": [
+      [
+        0.42647755315500974,
+        0.07790349619199907,
+        0.0,
+        0.0,
+        1.6958477371339185,
+        -0.7546832719462394,
+        -3.572372380476028,
+        1.2908217539991909,
+        -0.57642852040001,
+        0.0
+      ],
+      [
+        -0.40226307018827234,
+        0.7079183793744347,
+        -0.09154138915702237,
+        -0.34279627442888505,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.13959633983987932,
+        -0.02497627424573267,
+        0.4851662252906793,
+        0.02724752084078525,
+        -1.2551183153973289,
+        0.0,
+        1.7555575662618195,
+        0.0,
+        0.0,
+        -1.030845072363535
+      ],
+      [
+        0.11402546229473454,
+        -0.12373446063487138,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "intercept": [
+      3.355203536992225,
+      -1.5714295844210484,
+      1.8874007664283872,
+      -3.6711747189999806
+    ],
+    "n_core": 4,
+    "n_side": 6,
+    "n_levels": 0,
+    "knots": []
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Rate the CVSS v3.1 base metrics of a software vulnerability from its description.",
+      "fields": [
+        {
+          "prefix": "Description:",
+          "description": "${description}"
+        },
+        {
+          "prefix": "Attack Vector:",
+          "description": "How must an attacker reach the vulnerable component?"
+        },
+        {
+          "prefix": "Web Application Surface:",
+          "description": "Does `description` place the vulnerability in a web application interface, such as a web page, HTTP endpoint, submitted form, or web application plugin?"
+        },
+        {
+          "prefix": "Local Execution Path:",
+          "description": "Does `description` describe exploitation through code or commands running on the affected system?"
+        },
+        {
+          "prefix": "Kernel Control Interface:",
+          "description": "Does `description` identify a local kernel control or inspection interface as the vulnerable path, such as Netlink messages, socket diagnostics, device configuration calls, or io_uring operations?"
+        },
+        {
+          "prefix": "Victim Opens File:",
+          "description": "Does `description` explicitly say that a victim must open or import an attacker-supplied file to trigger the vulnerability?"
+        },
+        {
+          "prefix": "Incoming Network Input:",
+          "description": "Does `description` identify incoming network traffic as an input that can trigger the vulnerability?"
+        },
+        {
+          "prefix": "Application Service Access:",
+          "description": "Does `description` require the attacker to have access to an application account, service account, or application database?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-latest",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,5835 @@
+{
+ "benchmark": "opspam",
+ "arm": "signature",
+ "program_name": "opspam-gepa-signature",
+ "train": 640,
+ "val": 320,
+ "test": 640,
+ "plain": {
+  "accuracy": 0.5734375,
+  "per_field": {
+   "verdict": 0.5734375
+  },
+  "predictions": [
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   }
+  ]
+ },
+ "gepa": {
+  "accuracy": 0.7203125,
+  "per_field": {
+   "verdict": 0.7203125
+  },
+  "predictions": [
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   }
+  ],
+  "optimization": {
+   "seconds": 212,
+   "lm_calls": {
+    "typesafe:jev-latest": {
+     "calls": 2280,
+     "cost_usd": 0.24251392199999955
+    },
+    "openai/gpt-6.1-sol": {
+     "calls": 3,
+     "cost_usd": 0.18738550000000004
+    }
+   }
+  },
+  "program": {
+   "self": "Classify the supplied hotel review as Truthful (a genuine customer account) or Deceptive (a fabricated review). The input contains a `review` string. This is a text-based review-authenticity classification task, not an investigation into whether its allegations are provable. Use only the supplied text and relevant contextual knowledge; never claim to have verified a visit. A genuine review can concern a restaurant visit or reservation telephone call without an overnight stay.\n\nDECISION PRINCIPLE\nEvaluate how the details function together, not merely whether the account is plausible, detailed, positive, negative, polished, or emotional. Correct two opposing errors: accepting plausible complaint narratives as genuine, and rejecting ordinary enthusiastic guest reviews as advertising. Fabricated reviews can contain concrete incidents, prices, dialogue, imperfections, concessions, and believable cause-and-effect. Genuine reviews can be short, generic in places, effusive, angry, repetitive, or poorly written.\n\nSilently identify the strongest authenticity cue and strongest fabrication cue, then compare their quality and interaction. Do not count details mechanically or require a fixed checklist. When evidence overlaps, use moderate probabilities rather than treating a stylistic impression as certainty.\n\nAUTHENTICITY EVIDENCE\n1. Situated, useful experience: room layout and orientation, routes through the property or neighborhood, actual use of an amenity, booking conditions, a practical upgrade recommendation, parking arrangements, or service limitations with concrete consequences.\n2. Interconnected incidental details are stronger than isolated specificity. Examples include having to step around a bathroom door to close it; low-floor street noise after a move to an executive suite; a coupon or incorrect breakfast time causing a missed benefit; discovering a Wi-Fi sign-on workaround; or an employee confirming that the original room was satisfactory before granting a view upgrade.\n3. Individual perspective and limits: distinguishing staff actually encountered from staff not seen, amenities used from those merely available, or why a drawback mattered for this particular traveler. Small qualifications need not be overt criticism. A solo traveler finding a room unnecessarily large, a guest choosing taxis rather than nearby transit, or a comparison with European room sizes can be useful grounding.\n4. Specific service interactions and observations can support authenticity even in enthusiastic reviews: how staff learned a returning guest's name, an unsolicited concierge email, an upgrade following someone cutting in line, a water feature noticed during a one-night stay, or a memorable bathroom layout.\n5. Natural travel logistics matter most when developed into consequences. A Priceline booking linked to a poor initial view and an easily granted room move is stronger than simply mentioning a business trip, cousin's graduation, wedding, spouse, or pet.\n6. A short review need not contain elaborate evidence. A concise assessment with a modest experiential anchor can be genuine. Do not automatically reject praise for a bed, bathroom, bar, breakfast, or staff just because those subjects are common.\n\nFABRICATION EVIDENCE\n1. Interchangeable praise or complaints without meaningful grounding: elegant decor, comfortable beds, friendly staff, great views, disappointing value, rude check-in, dirty bathrooms, or a vow never to return. Ask what makes the account more than a reusable hotel-review template.\n2. Brochure-like amenity catalogs and website-derived specificity. Restaurant names, menu items, suite categories, pillow choices, televisions, massages, hypoallergenic cleaning, fitness hours, and even prices are not proof of firsthand experience. Distinguish a feature inventory from an observation about its use or consequence.\n3. Staged persuasion: repeated full property names, generic luxury language, universal recommendations, declarations that the review is real, extensive-travel credentials, and repeated return promises. These are supporting cues only; genuine reviewers also make recommendations and comparisons.\n4. A smoothly assembled complaint sequence can be fabricated: high expectations, rude reception, reservation trouble, uncomfortable room, disappointing meal, unhelpful management, and final rejection. A bill corrected by a supervisor, missing cot causing bed sharing, a drink voucher, or a two-hour repair delay can all be invented. Do not let a plausible causal link override an otherwise stock narrative.\n5. Token autobiographical context does not authenticate generic praise. Examples include an unplanned graduation trip where a taxi driver selects the hotel, a wedding followed only by standard compliments, or a pet-friendly stay described through a generic history of difficulty finding accommodation.\n6. Implausible or fantastical content can provide stronger evidence than style, but do not invent factual contradictions. A bizarre account involving grape-tasting toilet water, fainting into a toilet, a rescue, and an Olympic-sized pool is very different from an ordinary dramatic complaint.\n\nIMPORTANT BOUNDARIES\n- Enthusiastic praise plus concrete spatial, visual, or service observations can be Truthful. An excited description of a separate shower, tub, and toilet compartment is not equivalent to a website amenity list. A recommendation to pay extra for a corner room because of the view is actionable experience, even when the rest is praise.\n- Conversely, prices, temperatures, times, and named menu items do not automatically make a review Truthful. A $250 Romance package and a room stuck at 75 degrees can occur in a fabricated complaint. A purported $40 Homewood stay combined with a kitchen-feature sales pitch is also Deceptive in calibration.\n- A genuine complaint may contain many problems. Do not reject it solely because it lists defects or compares the property unfavorably with luxury competitors. Look for distinctive observations, differentiated judgments, actual service processes, and narrow rather than manufactured complaints.\n- A single bounded incident, including a rude reservation call or restaurant service dispute, can be genuine. Do not require a comprehensive hotel account or proof of a completed stay.\n- Spelling errors, informal punctuation, occupational background, family circumstances, anger, sensory language, and first-person narration have little independent diagnostic value.\n- These reviews primarily concern Chicago hotels and historical stays. Do not infer deception from differences between historical and current prices, amenities, technology, branding, policies, or geography. Do not treat an uncertain walking-distance claim as conclusive. Hotel names alone are not labels.\n\nLABELED CALIBRATION: DECEPTIVE\nUse the following as pattern anchors, not keyword rules.\n- The Sheraton review about audible neighboring voices and hallway conversations, an incorrect room rate corrected only after waiting for a supervisor, and supposedly renovated but dated furnishings is Deceptive. Its restrained tone, admission of light sleeping, and realistic billing incident do not establish authenticity.\n- The complaint about a double-bed request not being guaranteed, a musty room with torn carpet and stained bathroom, and a fitness area with one broken treadmill and mismatched dumbbells is Deceptive.\n- The Omni account of reservation hassle and air conditioning that would not go below 75 degrees despite a Romance package costing over $250 is Deceptive. So is the Omni account of a room ready two hours late, an undelivered cot for a son, shared uncomfortable mattress, broken AC, and poor cereal, yogurt, and muffins.\n- The Knickerbocker narrative with a hot then overcooled room, Nix Restaurant's $14 Gooey Triple Decker Grilled Cheese and cold tomato bisque, and overly tart $14 French Martinis is Deceptive. Named dishes, exact prices, and a full-day chronology are not sufficient grounding.\n- Sheraton complaints about a banker's convention forcing a double-bed room, a drink voucher, old-washrag smell, and an internet jack repaired after two hours are Deceptive. So is the shorter rude-clerk, river-boat-noise, small-dirty-bathroom account. The elaborate marijuana investigation ending in a cleaning employee's arrest is also Deceptive.\n- Other Deceptive complaint anchors include the occupied-room/loading-dock story with 6 a.m. garbage trucks; Conrad overbooking and a hair-clogged tub or delayed check-in and musty carpeting; a Conrad missing online reservation and cold room-service meal despite its Michelin reputation; Swissotel missing towels, an iron, and a duplicate charge; Swissotel's wrong classic room/view and dismissive management; Fairmont's smoking room substituted for a non-smoking king; and Swissotel's crowded gym/pool, overpriced meal, and wrong valet car.\n- The Omni business-trip account with a musty AC filter and fitness center closing at 10:30 p.m. is Deceptive. The Hyatt hypoallergenic-room complaint combining sneezing, fuzzy television, an ethernet fee, poor pool, vacuuming maids, a dim bulb, and Bible crib notes is Deceptive.\n- Positive Deceptive anchors include generic luxurious stays at Homewood Suites, Fairmont, Conrad, and Swissotel; the Conrad family review with spelling mistakes and vague reassurance about crime; Sheraton's 'nothing bad,' great beds/pool/food, and recommendation to everyone; and Knickerbocker praise padded with generic Michigan Avenue, museum, and pier suggestions.\n- The long Omni inventory of premium suites, pillow options, televisions, sundecks, massage, and restaurant dishes is Deceptive, as is the positive Hyatt allergy-friendly-room/tea-tree-oil-cleaning account. The polished Sheraton account linking massage, indoor pool, Chi bar, wake-up call, and LB Bistro into a uniformly perfect stay is Deceptive.\n- The brief Sheraton 'traditional guest room,' slept well for a meeting, 'thank you Sheraton! -Bobby' review is Deceptive. Briefness and an ordinary business purpose do not guarantee authenticity. The Knickerbocker pet-friendly Air and Water Show account and Omni unplanned cousin-graduation/taxi-driver account are Deceptive.\n\nLABELED CALIBRATION: TRUTHFUL\n- The excited Fairmont review beginning with luxury service at the entrance, describing the king room's coffee maker, separate shower/tub/toilet compartment, ENO desserts and cheese, and a previous preference for W hotels is Truthful. Do not over-penalize exclamation marks, luxury language, named venues, or uniformly positive sentiment when the observations are personally situated.\n- The brief recommendation to pay extra for a corner room for spectacular views, with Michigan Avenue nearby and praise for staff and food, is Truthful. So is the one-night Hyatt review noticing an awesome water feature and large bar along with pillows, bed, and bathroom.\n- The short group-of-four-friends account praising location, transport, and breakfast while saying the reviewer saw little staff beyond helpful doormen is Truthful. The Hyatt review describing four pillows per bed, two fiberfill and two down, plus a room-key requirement after 10 p.m. is also Truthful.\n- The local Chicago resident's blunt Swissotel praise and dismissive opinions about the Magnificent Mile and Navy Pier is Truthful. Its cab/walking advice should not be rejected on uncertain geography. The warm short review comparing a small two-double-bed bathroom favorably with European travel is Truthful.\n- The Swissotel review contrasting nice rooms/views and cozy fireplaces with a clerk's 'I need a credit card' greeting and last call at 12:30 a.m. despite a stated 2 a.m. closing is Truthful. Actual bar use and the mismatch in closing times provide grounding.\n- The Knickerbocker heat complaint involving 99-degree weather, repeated 85-degree rooms, instructions to set the thermostat to 40, maintenance intervention, and a waived night's charge is Truthful. Likewise, the angry Knickerbocker Priceline account describes bathroom-door clearance, battered furniture, a third-level executive suite with street noise, and objection to its four-star listing.\n- The Conrad 'Barely Average Hotel at Premium Price' review is Truthful: comparisons with Dublin and Hong Kong properties, worn hallway carpet, broken phone/lightbulb, $60 breakfast for two, rationed toiletries over two days, and a billing error taking three months to resolve. A list of complaints and luxury-brand comparisons do not alone imply fabrication.\n- The Conrad Terrace restaurant account is Truthful: a seating limit until 7, $20 champagne pours, a waitress consulting two managers, and dissatisfaction with the management response rather than merely the pour. Comparisons with Peninsula/Four Seasons and the property's Le Meridien heritage do not make it advertising or invention.\n- The extensive repeat Conrad stay complaint is Truthful: nearly $400 room facing office windows, a quoted $40 upgrade differential, missing pillows, no TV sound, undelivered breakfast vouchers, kind valet/bell/housekeeping staff, and a detailed disappointing $14 continental breakfast. Its differentiated staff judgments and service interactions matter more than its length or anger.\n- The December 6, 2010, 3 p.m. reservation-call review naming Toni, describing an initial hang-up and a rushed second call, is Truthful despite no completed stay. The Knickerbocker recommendation explaining how doorman Charlie learns guests' names and other employees then use them is Truthful. So is the exuberant review about concierge Les's pre-arrival email and a suite upgrade following someone cutting in line.\n- The Homewood-style solo-traveler account is Truthful: nearby subway and free Navy Pier trolley stop, overly large room, dirty utensils but useful microwave for late food, a shortcut through the mall, nearby Uno and food court, and qualified comments on weekday meals. Its strong final recommendation does not negate practical firsthand information.\n- Truthful logistical anchors include a $100 Hotwire Hyatt stay with Division Street outings, unused nearby transit, and quick Sunday/Bears-game-day car retrieval; a $70 Priceline Sheraton move from an eighth-floor lobby-roof/parking-lot view to a 24th-floor lake view after Rasheeda checks that the original room was clean; an under-$200 AAA rate including view upgrade and breakfast vouchers; and Omni's $214 Priceline stay with an observed Wi-Fi registration workaround.\n- Other Truthful anchors include the Conrad room-1519 explanation of odd-numbered rooms and north-facing views; practical Priceline/Hotwire parking comparisons; a fifth-floor gym's concrete sun terrace with sunbeds and AC noise; and the missing-earrings story involving a daughter's ring found in a dishwasher.\n- Fairmont's family business-trip account is Truthful: room 3405, long elevator waits, President's Club Wi-Fi, $58 parking paid by the company, no pool but concierge-arranged Swissotel swimming via an underground tunnel, and bites affecting only the two people sharing one bed. Serious allegations do not independently imply deception.\n- Truthful complaints also include Hyatt breakfast-coupon/time errors, a tankless public-restroom-style toilet, an ice-bucket lid without a bucket, and a broken luggage-stand strap; Swissotel construction where protesters direct guests to the relocated entrance; coffee mugs delivered instead of wine glasses plus an out-of-sync rental movie and mold in sink vent holes; and pool scum with both ordinary and emergency phones out of service.\n- The terse Omni complaint about cold showers on three consecutive days, short enthusiastic four-night Conrad review, angry conference review about repeated chicken lunches/thin filet/salty crab cakes/the Palms/itchy bites, brief Fairmont luggage-and-greeting complaint, and five-night Omni family recommendation with a mild extra-charge caveat are all Truthful. Do not impose a minimum detail requirement.\n\nOUTPUT\nReturn only this JSON structure, with no explanatory prose or markdown:\n{\"verdict\":{\"confidence\":0.0,\"value\":\"Truthful or Deceptive\",\"probabilities\":{\"Deceptive\":0.0,\"Truthful\":0.0}}}\nReplace placeholders with your assessment. Probabilities must be between 0 and 1 and sum to 1. `value` must select the more probable class. `confidence` must equal the absolute difference between the two probabilities, not the probability of the selected class. Reserve extreme probabilities for unusually strong evidence; ordinary ambiguity merits moderate confidence."
+  }
+ },
+ "gepa_reanchor": {
+  "accuracy": 0.7203125,
+  "per_field": {
+   "verdict": 0.7203125
+  },
+  "predictions": [
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Deceptive"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   },
+   {
+    "verdict": "Truthful"
+   }
+  ],
+  "optimization": {
+   "seconds": 42,
+   "lm_calls": {
+    "typesafe:jev-latest": {
+     "calls": 55040,
+     "cost_usd": 9.253089846000423
+    },
+    "openai/gpt-6.1-sol": {
+     "calls": 0,
+     "cost_usd": 0.0
+    }
+   }
+  }
+ },
+ "inference": {
+  "plain": {
+   "calls": 40,
+   "median_seconds": 0.0763395830290392,
+   "cost_usd": 2.6171249999999994e-05,
+   "jev_calls_per_call": 1.0
+  },
+  "gepa": {
+   "calls": 40,
+   "median_seconds": 0.08886293740943074,
+   "cost_usd": 0.00016997925,
+   "jev_calls_per_call": 1.0
+  }
+ }
+}

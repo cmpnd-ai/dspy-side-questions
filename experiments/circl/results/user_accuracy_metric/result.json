@@ -1,0 +1,1562 @@
+{
+ "report": {
+  "chosen": "refit_core_only",
+  "check": {
+   "examples": 100,
+   "student": 0.49,
+   "refit_core_only": 0.54,
+   "side_questions": null,
+   "metric": "mean of metric"
+  },
+  "questions": [],
+  "weights": [],
+  "accepted_candidates": 1,
+  "val_scores": [
+   0.46,
+   0.38
+  ],
+  "decision_calls": 1900
+ },
+ "returned": "SideQuestion",
+ "seconds": 130,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 12550,
+   "completion_tokens": 1901,
+   "total_tokens": 14451,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 10913
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 332
+   }
+  },
+  {
+   "prompt_tokens": 13252,
+   "completion_tokens": 1970,
+   "total_tokens": 15222,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 11615
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 367
+   }
+  },
+  {
+   "prompt_tokens": 20873,
+   "completion_tokens": 2008,
+   "total_tokens": 22881,
+   "prompt_tokens_details": {
+    "cached_tokens": 1634,
+    "cache_creation_tokens": 19236
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 332
+   }
+  }
+ ],
+ "test": [
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 0,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 0,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 0,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 0,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 1,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 1,
+   "program": 0
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  }
+ ]
+}

@@ -1,0 +1,1119 @@
+{
+ "task": "personal_jurisdiction",
+ "n": 50,
+ "labels": [
+  "Yes",
+  "No"
+ ],
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 22,
+   "n_val": 11,
+   "n_test": 17,
+   "seconds": 118,
+   "jev_calls": 138,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"defendant_home_in_forum\",\n    \"instructions\": \"Does `text` identify the state where the lawsuit is filed as the defendant's home state when sued?\",\n    \"true\": \"The person being sued lives in, is domiciled in, is a citizen of, or is described as being from the forum state. A completed move there counts.\",\n    \"false\": \"Only the plaintiff or another person lives there, the defendant merely visits or does business there, or the defendant only plans to move there.\"\n  },\n  {\n    \"name\": \"completed_move_to_forum\",\n    \"instructions\": \"Does `text` say that the defendant has moved to the state where the lawsuit is filed?\",\n    \"true\": \"The move is described as completed by the time of the lawsuit.\",\n    \"false\": \"A future intention to move, a temporary visit, or a move by the plaintiff does not count.\"\n  },\n  {\n    \"name\": \"wrongful_conduct_in_forum\",\n    \"instructions\": \"In `text`, did the defendant's allegedly wrongful conduct occur in the state where the lawsuit is filed?\",\n    \"true\": \"The defendant's conduct giving rise to the claim occurred there, such as a collision, fight, or fraudulent interaction.\",\n    \"false\": \"The plaintiff merely experienced a later injury there, or the defendant visited there on an unrelated occasion.\"\n  },\n  {\n    \"name\": \"underlying_transaction_in_forum\",\n    \"instructions\": \"In `text`, did the sale or service transaction underlying the lawsuit take place in the state where the lawsuit is filed?\",\n    \"true\": \"The particular purchase or service involved in the claim occurred in the forum state.\",\n    \"false\": \"Unrelated sales, general advertising, and a product's later arrival in the state do not count. Answer no when the claim involves no sale or service transaction.\"\n  },\n  {\n    \"name\": \"forum_marketing\",\n    \"instructions\": \"Does `text` say that the defendant markets goods or services to people in the state where the lawsuit is filed?\",\n    \"true\": \"Advertising expressly covers the forum, whether through a named state, a region containing it, or nationwide marketing.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"unrelated_forum_activities\",\n    \"instructions\": \"Does `text` describe the defendant's activities in or directed toward the lawsuit state that are unrelated to the events underlying the claim?\",\n    \"true\": \"Examples include unrelated travel, business trips, or advertising that did not lead to the disputed transaction.\",\n    \"false\": \"The defendant's home address alone is not an activity. Activities that produced the particular claim do not count as unrelated.\"\n  },\n  {\n    \"name\": \"plaintiff_home_in_forum\",\n    \"instructions\": \"Does `text` identify the state where the lawsuit is filed as the plaintiff's home state when suing?\",\n    \"true\": \"This includes a plaintiff who moved to the forum before filing.\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"product_carried_into_forum\",\n    \"instructions\": \"Does `text` describe a buyer or later owner bringing the product involved in the claim into the state where the lawsuit is filed?\",\n    \"true\": \"The product reaches the forum through a buyer's travel or a later owner's transfer rather than delivery there by the defendant.\",\n    \"false\": \"Answer no if no product is involved or the described transportation goes to a different state.\"\n  },\n  {\n    \"name\": \"injury_in_forum\",\n    \"instructions\": \"In `text`, did the injury or loss underlying the claim occur in the state where the lawsuit is filed?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_in_forum\",\n    \"instructions\": \"Does `text` identify the state where the lawsuit is filed as the defendant's home state when sued?\",\n    \"true\": \"The person being sued lives in, is domiciled in, is a citizen of, or is described as being from the forum state. A completed move there counts. Recognizable misspellings of a state name refer to that state.\",\n    \"false\": \"Only the plaintiff or another person lives there, the defendant merely visits or does business there, or the defendant only plans to move there.\"\n  },\n  {\n    \"name\": \"defendant_home_elsewhere\",\n    \"instructions\": \"Does `text` affirmatively identify the person being sued as currently having a home in a state other than the state where the lawsuit is filed?\",\n    \"true\": \"The defendant's stated residence, citizenship, or place of origin identifies another state as home, taking any completed move into account.\",\n    \"false\": \"A different state's appearance as a travel destination, workplace, former residence, or another person's home is insufficient.\"\n  },\n  {\n    \"name\": \"defendant_changed_residence\",\n    \"instructions\": \"Does `text` describe the person being sued completing a move to a new home after the events underlying the lawsuit?\",\n    \"true\": \"The defendant actually relocates before being sued, regardless of the destination.\",\n    \"false\": \"Plans to move, vacation travel, returning to an existing home, and a move by the plaintiff do not count.\"\n  },\n  {\n    \"name\": \"defendant_claim_conduct_in_forum\",\n    \"instructions\": \"Does `text` place the defendant's act giving rise to the lawsuit in the state where the lawsuit is filed?\",\n    \"true\": \"Examples include committing the alleged fraud, participating in the collision or fight, or selling the allegedly defective item there.\",\n    \"false\": \"A later injury in the forum alone does not place the defendant's act there.\"\n  },\n  {\n    \"name\": \"deliberate_forum_commercial_activity\",\n    \"instructions\": \"Does `text` describe the defendant deliberately seeking or conducting business in the state where the lawsuit is filed?\",\n    \"true\": \"Operating a business, making sales, providing services, or directing advertising to the forum counts. Express nationwide marketing includes the forum.\",\n    \"false\": \"A customer's independent transportation or resale of a product into the forum does not count.\"\n  },\n  {\n    \"name\": \"claim_unrelated_to_forum_contacts\",\n    \"instructions\": \"Does `text` describe defendant activities connected to the lawsuit state that are separate from the events giving rise to the claim?\",\n    \"true\": \"Examples include a separate vacation stop, unrelated work travel, or forum advertising unrelated to the disputed purchase.\",\n    \"false\": \"The defendant's home alone is not an activity. The disputed sale or wrongful act itself is not a separate activity.\"\n  },\n  {\n    \"name\": \"plaintiff_based_forum_connection\",\n    \"instructions\": \"Does `text` identify the state where the lawsuit is filed as the home of the person bringing the lawsuit?\",\n    \"true\": \"The plaintiff resides there when filing, including after a completed move.\",\n    \"false\": \"The defendant's residence or the plaintiff's temporary visit alone does not count.\"\n  },\n  {\n    \"name\": \"customer_transported_product_to_forum\",\n    \"instructions\": \"Does `text` describe a purchaser or later owner independently carrying or transferring the disputed product into the state where the lawsuit is filed?\",\n    \"true\": \"The product reaches the forum through customer travel or subsequent private transfers rather than the defendant's delivery there.\",\n    \"false\": \"Transportation to another state does not count. Answer no when no product is involved.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.9090909090909091,
+    0.9090909090909091,
+    0.9090909090909091
+   ],
+   "questions": [],
+   "weights": [],
+   "combiner": {
+    "coef": [
+     [
+      0.030245731931326895,
+      -0.8428893537537356
+     ],
+     [
+      -0.030245731931326895,
+      0.8428893537537356
+     ]
+    ],
+    "intercept": [
+     -0.5935562882890962,
+     0.5935562882890962
+    ]
+   },
+   "test_acc": {
+    "raw": 0.7058823529411765,
+    "baseline": 0.7058823529411765,
+    "final": 0.7058823529411765
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 22,
+   "n_val": 11,
+   "n_test": 17,
+   "seconds": 124,
+   "jev_calls": 155,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"defendant_home_in_forum\",\n    \"instructions\": \"Does `text` identify the state where suit is filed as the defendant's home state when the lawsuit is brought?\",\n    \"true\": \"The defendant lives, resides, or is domiciled there, or is identified as its citizen. For a corporate defendant, incorporation or principal place of business qualifies.\",\n    \"false\": \"The state is only the plaintiff's home, an individual defendant's employer's home, a travel destination, or a former home superseded by a move.\"\n  },\n  {\n    \"name\": \"defendant_relocated_to_forum\",\n    \"instructions\": \"Does `text` say that the defendant moved to the state where suit is filed?\",\n    \"true\": \"The defendant established a new home there, including after the events underlying the lawsuit.\",\n    \"false\": \"A temporary visit or a move by the plaintiff does not qualify.\"\n  },\n  {\n    \"name\": \"forum_commercial_activity\",\n    \"instructions\": \"Does `text` describe the defendant conducting or seeking business in the state where suit is filed?\",\n    \"true\": \"Examples include operating a business, performing work, selling goods, soliciting customers, or marketing to residents of that state.\",\n    \"false\": \"A customer's independently carrying a product into the state does not qualify.\"\n  },\n  {\n    \"name\": \"claim_linked_forum_activity\",\n    \"instructions\": \"Does `text` connect the plaintiff's claim to a specific activity the defendant undertook in, or directed toward, the state where suit is filed?\",\n    \"true\": \"The claim concerns a forum transaction, forum-directed solicitation, or conduct occurring in the forum.\",\n    \"false\": \"Separate business activity, an unrelated vacation, or a planned destination beyond the accident site does not establish this connection.\"\n  },\n  {\n    \"name\": \"forum_directed_product_promotion\",\n    \"instructions\": \"Does `text` describe the defendant promoting the product or service involved in the lawsuit to customers in the state where suit is filed?\",\n    \"true\": \"Direct solicitation and marketing expressly covering the forum qualify, including nationwide marketing.\",\n    \"false\": \"Merely selling locally to a visitor from the forum does not qualify.\"\n  },\n  {\n    \"name\": \"injury_in_forum\",\n    \"instructions\": \"Does `text` place the plaintiff's injury or loss in the state where suit is filed?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"separate_forum_contacts\",\n    \"instructions\": \"Does `text` describe the defendant having contacts with the state where suit is filed that concern activities separate from the events underlying the claim?\",\n    \"true\": \"Examples include unrelated work, marketing outside the particular transaction, or recreational travel separate from the disputed incident.\",\n    \"false\": \"Contacts consisting solely of the transaction or conduct underlying the claim do not qualify.\"\n  },\n  {\n    \"name\": \"plaintiff_home_in_forum\",\n    \"instructions\": \"Does `text` identify the state where suit is filed as the plaintiff's home state?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"temporary_forum_travel\",\n    \"instructions\": \"Does `text` describe the defendant visiting or traveling to the state where suit is filed on a temporary trip?\",\n    \"true\": \"Business trips, vacations, and scheduled temporary visits qualify.\",\n    \"false\": \"Moving there to establish a home is distinct from a temporary trip.\"\n  }\n]",
+    "[\n  {\n    \"name\": \"defendant_home_in_forum\",\n    \"instructions\": \"Does `text` identify the state where suit is filed as the defendant's home state when the lawsuit is brought?\",\n    \"true\": \"The defendant lives, resides, or is domiciled there, or is identified as its citizen. A new home established after the disputed events qualifies. For a corporate defendant, incorporation or principal place of business qualifies.\",\n    \"false\": \"The state is only the plaintiff's home, an individual defendant's employer's home, a travel destination, or a former home superseded by a move.\"\n  },\n  {\n    \"name\": \"underlying_conduct_in_forum\",\n    \"instructions\": \"Does `text` place the defendant's allegedly harmful conduct in the state where suit is filed?\",\n    \"true\": \"The defendant's disputed act, such as causing a collision, participating in a fight, or making a fraudulent representation, occurred there.\",\n    \"false\": \"An unrelated visit, a destination beyond the incident, or the plaintiff's later experience of injury there does not place the defendant's conduct there.\"\n  },\n  {\n    \"name\": \"disputed_transaction_in_forum\",\n    \"instructions\": \"Does `text` place the sale or service transaction underlying the lawsuit in the state where suit is filed?\",\n    \"true\": \"The defendant sold the particular product or provided the disputed service there, even if the plaintiff later took the product elsewhere.\",\n    \"false\": \"Other sales, general advertising, and the plaintiff's residence do not establish the location of the disputed transaction.\"\n  },\n  {\n    \"name\": \"solicitation_to_plaintiff_in_forum\",\n    \"instructions\": \"Does `text` describe the defendant directing a sales pitch to the plaintiff while the plaintiff was in the state where suit is filed?\",\n    \"true\": \"A call, message, or other direct solicitation to the plaintiff in the forum qualifies, including when the plaintiff later travels elsewhere to buy.\",\n    \"false\": \"General advertising alone or a sales conversation occurring while the plaintiff visits another state does not qualify.\"\n  },\n  {\n    \"name\": \"plaintiff_reached_by_forum_marketing\",\n    \"instructions\": \"Does `text` describe the plaintiff as a customer in the forum market to which the defendant advertises the product involved in the lawsuit?\",\n    \"true\": \"The plaintiff belongs to the forum customer base covered by the described advertising. Nationwide advertising includes the plaintiff's forum state.\",\n    \"false\": \"Advertising in the forum does not qualify when the plaintiff's purchase and residence are connected only to other states.\"\n  },\n  {\n    \"name\": \"independent_product_transport\",\n    \"instructions\": \"Does `text` describe a purchaser or reseller independently carrying or transferring the disputed product into the state where suit is filed?\",\n    \"true\": \"The product reaches the forum through the purchaser's travel or subsequent resale rather than delivery by the defendant.\",\n    \"false\": \"A shipment by the defendant into the forum does not qualify.\"\n  },\n  {\n    \"name\": \"unrelated_forum_activity\",\n    \"instructions\": \"Does `text` describe the defendant's activity in the forum as a separate episode from the transaction or incident underlying the lawsuit?\",\n    \"true\": \"Examples include recreational visits, separate business appointments, or work in the forum apart from the disputed event.\",\n    \"false\": \"The disputed sale, the allegedly harmful act, and solicitation of the plaintiff for the disputed purchase are part of the underlying episode.\"\n  },\n  {\n    \"name\": \"underlying_events_elsewhere\",\n    \"instructions\": \"Does `text` locate the events underlying the plaintiff's claim entirely outside the state where suit is filed?\",\n    \"true\": \"The described disputed transaction, allegedly harmful conduct, and injury all occur elsewhere. Separate advertising or travel in the forum does not change their locations.\",\n    \"false\": \"A described part of the underlying events occurs in the forum, including solicitation of the plaintiff there.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.6363636363636364,
+    0.7272727272727273,
+    0.7272727272727273
+   ],
+   "questions": [
+    {
+     "name": "defendant_home_in_forum",
+     "instructions": "Does `text` identify the state where suit is filed as the defendant's home state when the lawsuit is brought?",
+     "true": "The defendant lives, resides, or is domiciled there, or is identified as its citizen. For a corporate defendant, incorporation or principal place of business qualifies.",
+     "false": "The state is only the plaintiff's home, an individual defendant's employer's home, a travel destination, or a former home superseded by a move."
+    }
+   ],
+   "weights": [
+    1.066091670553981
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.42950078688456517,
+      -0.3424711274022125,
+      1.066091670553981
+     ],
+     [
+      -0.42950078688456517,
+      0.3424711274022125,
+      -1.066091670553981
+     ]
+    ],
+    "intercept": [
+     0.19485161026814243,
+     -0.19485161026814243
+    ]
+   },
+   "test_acc": {
+    "raw": 0.9411764705882353,
+    "baseline": 0.8235294117647058,
+    "final": 1.0
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 22,
+   "n_val": 12,
+   "n_test": 16,
+   "seconds": 115,
+   "jev_calls": 144,
+   "teacher_calls": 3,
+   "candidates": [
+    "[]",
+    "[\n  {\n    \"name\": \"defendant_home_forum\",\n    \"instructions\": \"In `text`, is the state where the lawsuit is filed the defendant's current home state?\",\n    \"true\": \"The defendant is described as living in, residing in, being a citizen of, or being from that state. For a corporate defendant, the state is its place of incorporation or principal place of business.\",\n    \"false\": \"The state is merely a travel destination, a planned future home, or the home of another party or the defendant's employer.\"\n  },\n  {\n    \"name\": \"plaintiff_home_forum\",\n    \"instructions\": \"In `text`, is the lawsuit filed in the plaintiff's home state?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"underlying_conduct_in_forum\",\n    \"instructions\": \"In `text`, did the defendant perform the act or make the transaction underlying the claim in the state where the lawsuit is filed?\",\n    \"true\": \"Includes committing the alleged tort or selling the allegedly defective product in the forum state.\",\n    \"false\": \"An injury occurring in the forum after conduct or a transaction elsewhere is not itself an act performed there by the defendant.\"\n  },\n  {\n    \"name\": \"business_operations_in_forum\",\n    \"instructions\": \"Does `text` describe the defendant conducting business in the state where the lawsuit is filed?\",\n    \"true\": \"Includes operating a shop, making sales, performing services, or making business visits there.\",\n    \"false\": \"Advertising alone, a customer's residence, and a customer's transportation of a product into the state do not count as conducting business there.\"\n  },\n  {\n    \"name\": \"forum_directed_advertising\",\n    \"instructions\": \"Does `text` describe the defendant advertising to customers in the state where the lawsuit is filed?\",\n    \"true\": \"\",\n    \"false\": \"\"\n  },\n  {\n    \"name\": \"injury_in_forum\",\n    \"instructions\": \"In `text`, did the plaintiff suffer the injury underlying the lawsuit in the state where the lawsuit is filed?\",\n    \"true\": \"The injury-producing event occurred there.\",\n    \"false\": \"The plaintiff's residence alone does not establish that the injury occurred there.\"\n  },\n  {\n    \"name\": \"unrelated_forum_activity\",\n    \"instructions\": \"Does `text` describe activities by the defendant in the forum state that are unrelated to the dispute being sued over?\",\n    \"true\": \"Includes unrelated vacations, business trips, or commercial activities in the state where suit is filed.\",\n    \"false\": \"Activities that produced the claim are related, even if the defendant was traveling when they occurred.\"\n  },\n  {\n    \"name\": \"product_carried_by_others\",\n    \"instructions\": \"In `text`, was the product involved in the claim brought into the forum state by a buyer or subsequent owner?\",\n    \"true\": \"Includes a buyer carrying a purchase home or later owners transporting or reselling it into the forum, even if the original seller knew the buyer's destination.\",\n    \"false\": \"Delivery or shipment into the forum arranged by the defendant is not transportation by a buyer or subsequent owner.\"\n  }\n]"
+   ],
+   "val_scores": [
+    0.8333333333333334,
+    0.9166666666666666
+   ],
+   "questions": [
+    {
+     "name": "defendant_home_forum",
+     "instructions": "In `text`, is the state where the lawsuit is filed the defendant's current home state?",
+     "true": "The defendant is described as living in, residing in, being a citizen of, or being from that state. For a corporate defendant, the state is its place of incorporation or principal place of business.",
+     "false": "The state is merely a travel destination, a planned future home, or the home of another party or the defendant's employer."
+    }
+   ],
+   "weights": [
+    1.1908575432259665
+   ],
+   "combiner": {
+    "coef": [
+     [
+      0.04782423293697669,
+      -0.848127331455997,
+      1.1908575432259665
+     ],
+     [
+      -0.04782423293697669,
+      0.848127331455997,
+      -1.1908575432259665
+     ]
+    ],
+    "intercept": [
+     -1.056605413044914,
+     1.056605413044914
+    ]
+   },
+   "test_acc": {
+    "raw": 0.8125,
+    "baseline": 0.8125,
+    "final": 0.875
+   }
+  }
+ ],
+ "rows": [
+  {
+   "index": "0",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.31302749497822224,
+    0.6869725050217778
+   ],
+   "final": [
+    0.31302749497822224,
+    0.6869725050217778
+   ]
+  },
+  {
+   "index": "1",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.20621686876057127,
+    0.7937831312394287
+   ],
+   "final": [
+    0.20621686876057127,
+    0.7937831312394287
+   ]
+  },
+  {
+   "index": "2",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.19019503019039022,
+    0.8098049698096099
+   ],
+   "final": [
+    0.19019503019039022,
+    0.8098049698096099
+   ]
+  },
+  {
+   "index": "5",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.01,
+    0.99
+   ],
+   "baseline": [
+    0.19019503019039022,
+    0.8098049698096099
+   ],
+   "final": [
+    0.19019503019039022,
+    0.8098049698096099
+   ]
+  },
+  {
+   "index": "7",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.9461625911016088,
+    0.053837408898391094
+   ],
+   "final": [
+    0.9461625911016088,
+    0.053837408898391094
+   ]
+  },
+  {
+   "index": "10",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.14,
+    0.86
+   ],
+   "baseline": [
+    0.2588812118686614,
+    0.7411187881313387
+   ],
+   "final": [
+    0.2588812118686614,
+    0.7411187881313387
+   ]
+  },
+  {
+   "index": "16",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.57,
+    0.43
+   ],
+   "baseline": [
+    0.5502376148128867,
+    0.44976238518711326
+   ],
+   "final": [
+    0.5502376148128867,
+    0.44976238518711326
+   ]
+  },
+  {
+   "index": "19",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.52,
+    0.48
+   ],
+   "baseline": [
+    0.5026599902717719,
+    0.4973400097282281
+   ],
+   "final": [
+    0.5026599902717719,
+    0.4973400097282281
+   ]
+  },
+  {
+   "index": "22",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.63,
+    0.37
+   ],
+   "baseline": [
+    0.6132579075373469,
+    0.3867420924626531
+   ],
+   "final": [
+    0.6132579075373469,
+    0.3867420924626531
+   ]
+  },
+  {
+   "index": "23",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.87,
+    0.13
+   ],
+   "baseline": [
+    0.9041164807153589,
+    0.09588351928464114
+   ],
+   "final": [
+    0.9041164807153589,
+    0.09588351928464114
+   ]
+  },
+  {
+   "index": "29",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.36,
+    0.64
+   ],
+   "baseline": [
+    0.3783464906165831,
+    0.621653509383417
+   ],
+   "final": [
+    0.3783464906165831,
+    0.621653509383417
+   ]
+  },
+  {
+   "index": "36",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.23617136569596997,
+    0.76382863430403
+   ],
+   "final": [
+    0.23617136569596997,
+    0.76382863430403
+   ]
+  },
+  {
+   "index": "37",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.05,
+    0.95
+   ],
+   "baseline": [
+    0.21723383396279156,
+    0.7827661660372084
+   ],
+   "final": [
+    0.21723383396279156,
+    0.7827661660372084
+   ]
+  },
+  {
+   "index": "40",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.73,
+    0.27
+   ],
+   "baseline": [
+    0.731274077866068,
+    0.268725922133932
+   ],
+   "final": [
+    0.731274077866068,
+    0.268725922133932
+   ]
+  },
+  {
+   "index": "43",
+   "fold": 0,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.9152467586750944,
+    0.08475324132490562
+   ],
+   "final": [
+    0.9152467586750944,
+    0.08475324132490562
+   ]
+  },
+  {
+   "index": "47",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.08,
+    0.92
+   ],
+   "baseline": [
+    0.2315935981749361,
+    0.7684064018250639
+   ],
+   "final": [
+    0.2315935981749361,
+    0.7684064018250639
+   ]
+  },
+  {
+   "index": "49",
+   "fold": 0,
+   "y": 1,
+   "raw": [
+    0.55,
+    0.45
+   ],
+   "baseline": [
+    0.5306691150392308,
+    0.4693308849607693
+   ],
+   "final": [
+    0.5306691150392308,
+    0.4693308849607693
+   ]
+  },
+  {
+   "index": "4",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.76,
+    0.24
+   ],
+   "baseline": [
+    0.8638083777002712,
+    0.13619162229972867
+   ],
+   "final": [
+    0.9608219198286451,
+    0.03917808017135487
+   ]
+  },
+  {
+   "index": "6",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.1092695836153417,
+    0.8907304163846582
+   ],
+   "final": [
+    0.07472436961331373,
+    0.9252756303866864
+   ]
+  },
+  {
+   "index": "9",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.98,
+    0.02
+   ],
+   "baseline": [
+    0.9760783069649968,
+    0.023921693035003355
+   ],
+   "final": [
+    0.9756723657640481,
+    0.024327634235951905
+   ]
+  },
+  {
+   "index": "12",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.1092695836153417,
+    0.8907304163846582
+   ],
+   "final": [
+    0.07772677453214276,
+    0.9222732254678573
+   ]
+  },
+  {
+   "index": "15",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.25,
+    0.75
+   ],
+   "baseline": [
+    0.5149076803376634,
+    0.4850923196623365
+   ],
+   "final": [
+    0.37313454286288283,
+    0.6268654571371172
+   ]
+  },
+  {
+   "index": "17",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.9344354782645531,
+    0.06556452173544688
+   ],
+   "final": [
+    0.8852669616192834,
+    0.11473303838071655
+   ]
+  },
+  {
+   "index": "20",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.09,
+    0.91
+   ],
+   "baseline": [
+    0.2639637602329497,
+    0.7360362397670503
+   ],
+   "final": [
+    0.1750627304448647,
+    0.8249372695551352
+   ]
+  },
+  {
+   "index": "26",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.04,
+    0.96
+   ],
+   "baseline": [
+    0.13925826823876528,
+    0.8607417317612348
+   ],
+   "final": [
+    0.09992100247624458,
+    0.9000789975237553
+   ]
+  },
+  {
+   "index": "27",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.31,
+    0.69
+   ],
+   "baseline": [
+    0.578346108881102,
+    0.42165389111889784
+   ],
+   "final": [
+    0.43645093401984764,
+    0.5635490659801524
+   ]
+  },
+  {
+   "index": "31",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.28508640053587186,
+    0.7149135994641282
+   ],
+   "final": [
+    0.5419932711159132,
+    0.4580067288840867
+   ]
+  },
+  {
+   "index": "32",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.15,
+    0.85
+   ],
+   "baseline": [
+    0.37718636943675515,
+    0.6228136305632449
+   ],
+   "final": [
+    0.3701441604304675,
+    0.6298558395695325
+   ]
+  },
+  {
+   "index": "33",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.88,
+    0.12
+   ],
+   "baseline": [
+    0.9196472751139118,
+    0.08035272488608826
+   ],
+   "final": [
+    0.8576756928249056,
+    0.14232430717509437
+   ]
+  },
+  {
+   "index": "34",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.11,
+    0.89
+   ],
+   "baseline": [
+    0.30520716499941575,
+    0.6947928350005842
+   ],
+   "final": [
+    0.2038237439275185,
+    0.7961762560724814
+   ]
+  },
+  {
+   "index": "35",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.91,
+    0.09
+   ],
+   "baseline": [
+    0.9344354782645531,
+    0.06556452173544688
+   ],
+   "final": [
+    0.9828344051700783,
+    0.017165594829921662
+   ]
+  },
+  {
+   "index": "39",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.21831274525637534,
+    0.7816872547436248
+   ],
+   "final": [
+    0.14157679471392584,
+    0.8584232052860742
+   ]
+  },
+  {
+   "index": "42",
+   "fold": 1,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.1092695836153417,
+    0.8907304163846582
+   ],
+   "final": [
+    0.07472436961331373,
+    0.9252756303866864
+   ]
+  },
+  {
+   "index": "44",
+   "fold": 1,
+   "y": 0,
+   "raw": [
+    0.78,
+    0.22
+   ],
+   "baseline": [
+    0.8730824734456832,
+    0.12691752655431668
+   ],
+   "final": [
+    0.9622736020366283,
+    0.03772639796337171
+   ]
+  },
+  {
+   "index": "3",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.14759155489357312,
+    0.8524084451064269
+   ],
+   "final": [
+    0.47252967110566324,
+    0.5274703288943368
+   ]
+  },
+  {
+   "index": "8",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.93,
+    0.07
+   ],
+   "baseline": [
+    0.9570000578098808,
+    0.042999942190119024
+   ],
+   "final": [
+    0.9826048144781273,
+    0.017395185521872646
+   ]
+  },
+  {
+   "index": "11",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.1,
+    0.9
+   ],
+   "baseline": [
+    0.18247928818507506,
+    0.817520711814925
+   ],
+   "final": [
+    0.12301386771655072,
+    0.8769861322834493
+   ]
+  },
+  {
+   "index": "13",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.41,
+    0.59
+   ],
+   "baseline": [
+    0.4129958545180232,
+    0.5870041454819769
+   ],
+   "final": [
+    0.7034684503907518,
+    0.2965315496092482
+   ]
+  },
+  {
+   "index": "14",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.81,
+    0.19
+   ],
+   "baseline": [
+    0.8285972384016277,
+    0.17140276159837234
+   ],
+   "final": [
+    0.6905608949007238,
+    0.30943910509927613
+   ]
+  },
+  {
+   "index": "18",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.49,
+    0.51
+   ],
+   "baseline": [
+    0.4824901384000209,
+    0.517509861599979
+   ],
+   "final": [
+    0.29969711142622846,
+    0.7003028885737715
+   ]
+  },
+  {
+   "index": "21",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.34,
+    0.66
+   ],
+   "baseline": [
+    0.3573682493917041,
+    0.6426317506082959
+   ],
+   "final": [
+    0.2028341013780372,
+    0.7971658986219629
+   ]
+  },
+  {
+   "index": "24",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.86,
+    0.14
+   ],
+   "baseline": [
+    0.8858710402230725,
+    0.11412895977692743
+   ],
+   "final": [
+    0.9346391766013267,
+    0.06536082339867332
+   ]
+  },
+  {
+   "index": "25",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.02,
+    0.98
+   ],
+   "baseline": [
+    0.09768492523688935,
+    0.9023150747631106
+   ],
+   "final": [
+    0.09841603939505844,
+    0.9015839606049416
+   ]
+  },
+  {
+   "index": "28",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.27,
+    0.73
+   ],
+   "baseline": [
+    0.3054698524702691,
+    0.694530147529731
+   ],
+   "final": [
+    0.17001355125042697,
+    0.829986448749573
+   ]
+  },
+  {
+   "index": "30",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.06,
+    0.94
+   ],
+   "baseline": [
+    0.14759155489357312,
+    0.8524084451064269
+   ],
+   "final": [
+    0.12521863568779745,
+    0.8747813643122025
+   ]
+  },
+  {
+   "index": "38",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.07,
+    0.93
+   ],
+   "baseline": [
+    0.15702112320392808,
+    0.8429788767960719
+   ],
+   "final": [
+    0.10665430253178126,
+    0.8933456974682187
+   ]
+  },
+  {
+   "index": "41",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.11329946758807978,
+    0.8867005324119203
+   ],
+   "final": [
+    0.0991768863158365,
+    0.9008231136841636
+   ]
+  },
+  {
+   "index": "45",
+   "fold": 2,
+   "y": 0,
+   "raw": [
+    0.97,
+    0.03
+   ],
+   "baseline": [
+    0.9875110216451634,
+    0.012488978354836732
+   ],
+   "final": [
+    0.9979047224284588,
+    0.002095277571541178
+   ]
+  },
+  {
+   "index": "46",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.03,
+    0.97
+   ],
+   "baseline": [
+    0.11329946758807978,
+    0.8867005324119203
+   ],
+   "final": [
+    0.0929736499510325,
+    0.9070263500489674
+   ]
+  },
+  {
+   "index": "48",
+   "fold": 2,
+   "y": 1,
+   "raw": [
+    0.38,
+    0.62
+   ],
+   "baseline": [
+    0.38862230288414495,
+    0.611377697115855
+   ],
+   "final": [
+    0.2142290287989337,
+    0.7857709712010663
+   ]
+  }
+ ],
+ "jev_prompt_tokens": 306041,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 5662,
+   "completion_tokens": 1568,
+   "total_tokens": 7230,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 4016
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 211
+   }
+  },
+  {
+   "prompt_tokens": 9258,
+   "completion_tokens": 1810,
+   "total_tokens": 11068,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7612
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 474
+   }
+  },
+  {
+   "prompt_tokens": 9152,
+   "completion_tokens": 2002,
+   "total_tokens": 11154,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7506
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 480
+   }
+  },
+  {
+   "prompt_tokens": 5737,
+   "completion_tokens": 1745,
+   "total_tokens": 7482,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 4091
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 432
+   }
+  },
+  {
+   "prompt_tokens": 9290,
+   "completion_tokens": 1933,
+   "total_tokens": 11223,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7644
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 9290,
+   "completion_tokens": 1892,
+   "total_tokens": 11182,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7644
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 487
+   }
+  },
+  {
+   "prompt_tokens": 5716,
+   "completion_tokens": 1407,
+   "total_tokens": 7123,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 4070
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 257
+   }
+  },
+  {
+   "prompt_tokens": 8880,
+   "completion_tokens": 1965,
+   "total_tokens": 10845,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7234
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 8880,
+   "completion_tokens": 1888,
+   "total_tokens": 10768,
+   "prompt_tokens_details": {
+    "cached_tokens": 1643,
+    "cache_creation_tokens": 7234
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 403
+   }
+  }
+ ]
+}
