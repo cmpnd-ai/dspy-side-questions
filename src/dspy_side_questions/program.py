@@ -15,7 +15,8 @@ from dspy.signatures.signature import ensure_signature
 
 from dspy_side_questions.combiner import Combiner
 from dspy_side_questions.decisions import (answer_vector, decide, decision_config, decision_fields,
-                                           original_question, uncorrected, with_questions)
+                                           is_decision_signature, original_question, uncorrected,
+                                           with_questions)
 from dspy_side_questions.questions import Question
 
 
@@ -117,12 +118,16 @@ def set_path(module, path: str, value) -> None:
 
 
 def find_predict(student) -> tuple[str, Any]:
-    """The student's one Predict and its named_parameters path ("self" for a bare Predict)."""
+    """The student's decision Predict and its named_parameters path ("self" for a bare Predict).
+
+    A decision Predict has only Noul, Choice or Score outputs. The student may hold other Predicts,
+    which run unchanged."""
     if isinstance(student, dspy.Predict):
         return "self", student
-    found = student.named_predictors()
+    found = [(path, p) for path, p in student.named_predictors() if is_decision_signature(p.signature)]
     if len(found) != 1:
-        raise ValueError("Side questions support a program with exactly one Predict.")
+        raise ValueError(f"Side questions support a program with exactly one decision Predict, whose outputs are "
+                         f"all Noul, Choice or Score. This program has {len(found)}.")
     return found[0]
 
 
@@ -154,6 +159,47 @@ class _FixedPredict:
 
     def __call__(self, *args, **kwargs):
         return self.local.prediction
+
+
+class _Captured(BaseException):
+    """Carries the Predict's inputs out of the student's forward. A BaseException, so a forward that
+    catches Exception does not swallow it."""
+
+    def __init__(self, inputs):
+        self.inputs = inputs
+
+
+class _CapturePredict:
+    def __call__(self, *args, **kwargs):
+        raise _Captured(kwargs)
+
+
+class InputCapture:
+    """The inputs the student's forward passes to its Predict, for each example.
+
+    Runs the forward on example.inputs() and stops it at the Predict call, so the optimizer asks its
+    questions about what the Predict would actually see. Results are cached per example."""
+
+    def __init__(self, student, path: str, input_fields: list[str]):
+        self.program = replace_predict(student, path, _CapturePredict())
+        self.fields = input_fields
+        self.cache: dict[str, dict[str, Any]] = {}
+
+    def __call__(self, example) -> dict[str, Any]:
+        from dspy_side_questions.backend import example_id
+
+        key = example_id(example.inputs().toDict())
+        if key not in self.cache:
+            try:
+                self.program(**example.inputs())
+            except _Captured as captured:
+                missing = [k for k in self.fields if k not in captured.inputs]
+                if missing:
+                    raise ValueError(f"The student's forward called its Predict without {missing}.") from None
+                self.cache[key] = {k: captured.inputs[k] for k in self.fields}
+            else:
+                raise ValueError("The student's forward returned without calling its Predict.")
+        return self.cache[key]
 
 
 class ProgramRunner:

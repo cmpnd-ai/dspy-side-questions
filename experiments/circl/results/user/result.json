@@ -13,6 +13,15 @@
   },
   "questions": [],
   "weights": {},
+  "reanchored": {
+   "severity": {
+    "cuts": [
+     1e-06,
+     1.9573025020740165,
+     2.6632880003741115
+    ]
+   }
+  },
   "accepted_candidates": 2,
   "val_scores": [
    0.9,
@@ -21,7 +30,7 @@
   ],
   "decision_calls": 2000
  },
- "returned": "SideQuestionsPredict",
+ "returned": "Predict",
  "seconds": 121,
  "teacher_usage": [
   {

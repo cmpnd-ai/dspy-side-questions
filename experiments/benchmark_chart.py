@@ -12,7 +12,6 @@ import os
 import sys
 
 import numpy as np
-from scipy.stats import spearmanr
 from sklearn.metrics import cohen_kappa_score
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,7 +19,6 @@ from chart_style import MONO, MONO_MEDIUM, ROOT, SANS, SANS_MEDIUM, canvas, plt,
 
 accuracy = lambda rows, key: float(np.mean([r[key] == r["y"] for r in rows]))
 qwk = lambda rows, key: float(cohen_kappa_score([r["y"] for r in rows], [r[key] for r in rows], weights="quadratic"))
-spearman = lambda rows, key: float(spearmanr([r[key] for r in rows], [r["y"] for r in rows]).statistic)
 
 # (title, metric name, score function, result file, test-rows key, cost file, ReAnchor task)
 BENCHMARKS = [
@@ -36,8 +34,6 @@ BENCHMARKS = [
      "test", "legalbench/results/user/learned_hands_consumer_cost.json", "learned_hands_consumer"),
     ("CIRCL vulnerability severity", "QWK", qwk, "circl/results/user/result.json", "test",
      "circl/results/user/cost.json", "circl"),
-    ("SummEval consistency", "Spearman", spearman, "summeval/results/user/result.json", "rows",
-     "summeval/results/user/cost.json", "summeval"),
 ]
 
 

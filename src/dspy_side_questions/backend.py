@@ -6,7 +6,7 @@ import hashlib
 import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Protocol
+from typing import Any, Callable, Protocol
 
 import dspy
 import numpy as np
@@ -26,21 +26,23 @@ class DSPyDecisionBackend:
     """Asks questions through a dspy.Predict, so requests match the optimized program's.
 
     The student's signature, without its output fields, gives the instructions and inputs. Each
-    question becomes one decision output field of a single Predict call.
+    question becomes one decision output field of a single Predict call. The student's demos go
+    with every request.
     """
 
-    def __init__(self, signature, lm):
+    def __init__(self, signature, lm, demos=()):
         self.base = signature
         for name in list(signature.output_fields):
             self.base = self.base.delete(name)
         self.lm = lm
+        self.demos = list(demos)
         self.calls = 0
         self._lock = threading.Lock()
 
     def ask(self, inputs, questions):
         predict = dspy.Predict(with_questions(self.base, questions))
         predict.set_lm(self.lm)
-        result = predict(demos=[], **inputs)
+        result = predict(demos=self.demos, **inputs)
         with self._lock:
             self.calls += 1
         return {q.name: answer_vector(q, getattr(result, q.name)) for q in questions}
@@ -57,14 +59,19 @@ class Prober:
     questions in a candidate change. Only missing answers are requested, one request per example.
     """
 
-    def __init__(self, backend: DecisionBackend, input_keys: list[str], workers: int = 8):
+    def __init__(self, backend: DecisionBackend, inputs: list[str] | Callable[[Any], dict[str, Any]],
+                 workers: int = 8):
+        """inputs: the input field names to read from each example, or a function that returns an
+        example's inputs."""
         self.backend = backend
-        self.input_keys = input_keys
+        self.inputs = inputs
         self.workers = workers
         self.cache: dict[tuple[str, str], list[float]] = {}
 
     def inputs_of(self, example) -> dict[str, Any]:
-        return {k: example[k] for k in self.input_keys}
+        if callable(self.inputs):
+            return self.inputs(example)
+        return {k: example[k] for k in self.inputs}
 
     def answers(self, examples, questions: list[Question]) -> list[np.ndarray]:
         """One (n_examples, q.size) array per question. Missing answers are fetched in parallel."""

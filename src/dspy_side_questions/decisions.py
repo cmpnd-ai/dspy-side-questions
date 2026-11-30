@@ -65,6 +65,13 @@ def decision_fields(signature) -> list[str]:
     return list(signature.output_fields)
 
 
+def is_decision_signature(signature) -> bool:
+    """Whether every output field is a Noul, Choice or Score."""
+    fields = signature.output_fields.values()
+    return bool(fields) and all(isinstance(f.annotation, type) and issubclass(f.annotation, (Noul, Choice, Score))
+                                for f in fields)
+
+
 def decision_config(predict, name: str) -> dict:
     """The field's decision parameters from Predict.fields: threshold, weights or cuts."""
     return {k: v for k, v in (predict.fields.get(name) or {}).items() if k in DECISION_PARAMETERS}

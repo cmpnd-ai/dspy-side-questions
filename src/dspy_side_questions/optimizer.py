@@ -18,7 +18,8 @@ from dspy_side_questions.backend import DSPyDecisionBackend, Prober, example_id
 from dspy_side_questions.decisions import (decide, decision_config, decision_fields, forced_decision,
                                            original_question, uncorrected)
 from dspy_side_questions.fitting import FieldFit
-from dspy_side_questions.program import ProgramRunner, SideQuestionsPredict, find_predict, replace_predict
+from dspy_side_questions.program import (InputCapture, ProgramRunner, SideQuestionsPredict, find_predict,
+                                         replace_predict)
 from dspy_side_questions.reflection import InstructionProposer, llm_proposer, task_context_from_signature
 
 
@@ -48,7 +49,10 @@ class _Run:
         self.originals = {n: original_question(predict, n) for n in self.names}
         self.kinds = {n: decision_type(self.signature.output_fields[n]) for n in self.names}
         self.configs = {n: decision_config(predict, n) for n in self.names}
-        self.prober = Prober(DSPyDecisionBackend(self.signature, lm), list(self.signature.input_fields))
+        fields = list(self.signature.input_fields)
+        # A wrapper may transform its inputs, so its forward supplies what the Predict sees.
+        inputs = fields if self.path == "self" else InputCapture(student, self.path, fields)
+        self.prober = Prober(DSPyDecisionBackend(self.signature, lm, predict.demos), inputs)
         self.runner = ProgramRunner(student, self.path)
         self.metric, self.map = metric, map_fn
         self._answer_scores = {n: {} for n in self.names}
@@ -56,10 +60,12 @@ class _Run:
     def raw_answers(self, examples) -> dict[str, np.ndarray]:
         return dict(zip(self.names, self.prober.answers(examples, list(self.originals.values()))))
 
-    def predictions(self, examples, corrected: dict) -> list:
-        """The Predict-level prediction for each example, from each field's corrected answers."""
+    def predictions(self, examples, corrected: dict, configs: dict | None = None) -> list:
+        """The Predict-level prediction for each example, from each field's corrected answers and its
+        decision parameters (the student's own by default)."""
         raw = self.raw_answers(examples)
-        return [dspy.Prediction(**{n: decide(self.kinds[n], self.originals[n], self.configs[n], corrected[n][i],
+        configs = configs or self.configs
+        return [dspy.Prediction(**{n: decide(self.kinds[n], self.originals[n], configs[n], corrected[n][i],
                                              raw[n][i]) for n in self.names}) for i in range(len(examples))]
 
     def outputs(self, examples, preds) -> list:
@@ -111,10 +117,11 @@ class SideQuestions(Teleprompter):
     supervision. To fit a field's combiner, the metric scores every possible answer to that field on
     each training example, with the program's other fields at the student's answers. After the search,
     each field picks one of three options on a check set the search never saw: the student's answer,
-    its answer reanchored (recalibrated with no side questions), or its side-question combiner. Fields
-    are chosen one at a time to maximize the metric, preferring the simpler option on ties. compile()
-    returns a copy of the student, with its Predict replaced by a SideQuestionsPredict unless every
-    field keeps the student's answer. `report` records the comparison.
+    its answer reanchored (DSPy's threshold, cuts or weights, refitted on the metric), or its
+    side-question combiner. Fields are chosen one at a time to maximize the metric, preferring the
+    simpler option on ties. compile() returns a copy of the student. A reanchored field gets new
+    decision parameters on the student's Predict; the Predict becomes a SideQuestionsPredict only when
+    a field uses side questions. `report` records the comparison.
 
     Args:
         metric: Per-example metric, as in dspy.Evaluate: metric(example, prediction) -> a number, or a
@@ -180,7 +187,7 @@ class SideQuestions(Teleprompter):
         best = result.best_candidate
         questions, options = self._options(run, adapter, best, checkset)
         chosen, selected = self._select(run, options, checkset)
-        kept, combiners = self._keep(run, questions, options, chosen)
+        kept, combiners, configs = self._keep(run, questions, options, chosen)
 
         def uniform(option):
             return self._check_score(run, options, checkset, {n: option if option in options[n] else "student"
@@ -195,10 +202,11 @@ class SideQuestions(Teleprompter):
                       "selected": selected, "metric": "dataset_metric" if self.dataset_metric else "mean of metric"},
             "questions": [q.to_side_json() for q in kept],
             "weights": {n: combiners[n].side_weights() for n in side_fields},
+            "reanchored": {n: configs[n] for n in run.names if chosen[n] == "reanchor_only"},
             "accepted_candidates": len(result.candidates) - 1, "val_scores": result.val_aggregate_scores,
             "decision_calls": run.prober.backend.calls,
         }
-        program = self._build(run, student, kept, combiners, chosen)
+        program = self._build(run, student, kept, combiners, configs, chosen)
         program._compiled = True
         return program
 
@@ -238,24 +246,27 @@ class SideQuestions(Teleprompter):
         return adapter, result
 
     def _options(self, run: _Run, adapter: SideQuestionsAdapter, best, checkset):
-        """Each field's options on the check set: {option: (combiner, corrected answers)}."""
-        empty = {COMPONENT: "[]"}
+        """Each field's options on the check set: {option: (combiner, decision parameters, corrected answers)}.
+        reanchor_only keeps the model's answer and changes only its decision parameters."""
         questions = adapter.questions(best)
         adapter.prefetch(checkset, best)
         raw = run.raw_answers(checkset)
         side = run.prober.side_matrix(checkset, questions)
-        none = np.zeros((len(checkset), 0))
         options = {}
         for n in run.names:
-            reanchor, comb = adapter.combiner(n, empty), adapter.combiner(n, best)
-            options[n] = {"student": (None, [uncorrected(run.originals[n], r) for r in raw[n]]),
-                          "reanchor_only": (reanchor, reanchor.predict(raw[n], none))}
+            answers = [uncorrected(run.originals[n], r) for r in raw[n]]
+            options[n] = {"student": (None, run.configs[n], answers)}
+            reanchor = adapter.fields[n].reanchor()
+            if reanchor is not None:
+                options[n]["reanchor_only"] = (None, reanchor, answers)
+            comb = adapter.combiner(n, best)
             if questions and any(abs(w) > 1e-6 for w in comb.side_weights()):
-                options[n]["side_questions"] = (comb, comb.predict(raw[n], side))
+                options[n]["side_questions"] = (comb, run.configs[n], comb.predict(raw[n], side))
         return questions, options
 
     def _check_score(self, run: _Run, options, checkset, choice: dict) -> float:
-        preds = run.predictions(checkset, {n: options[n][c][1] for n, c in choice.items()})
+        preds = run.predictions(checkset, {n: options[n][c][2] for n, c in choice.items()},
+                                {n: options[n][c][1] for n, c in choice.items()})
         return self._score(checkset, run.outputs(checkset, preds))
 
     def _select(self, run: _Run, options, checkset):
@@ -276,23 +287,31 @@ class SideQuestions(Teleprompter):
 
     @staticmethod
     def _keep(run: _Run, questions, options, chosen):
-        """The side questions a chosen side-question combiner uses, and each field's final combiner."""
+        """The side questions a chosen side-question combiner uses, each field's final combiner (None
+        without side questions), and each field's decision parameters."""
         side_fields = [n for n in run.names if chosen[n] == "side_questions"]
         keep = sorted({i for n in side_fields for i, w in enumerate(options[n]["side_questions"][0].side_weights())
                        if abs(w) > 1e-6})
-        combiners = {n: None if chosen[n] == "student" else
-                     options[n]["side_questions"][0].drop_side(keep) if chosen[n] == "side_questions" else
-                     options[n]["reanchor_only"][0] for n in run.names}
-        return [questions[i] for i in keep], combiners
+        combiners = {n: options[n]["side_questions"][0].drop_side(keep) if n in side_fields else None
+                     for n in run.names}
+        configs = {n: options[n][chosen[n]][1] for n in run.names}
+        return [questions[i] for i in keep], combiners, configs
 
     @staticmethod
-    def _build(run: _Run, student, kept, combiners, chosen):
-        """A copy of the student, with its Predict replaced unless every field keeps the student's answer."""
-        if all(c == "student" for c in chosen.values()):
-            return student.deepcopy()
+    def _build(run: _Run, student, kept, combiners, configs, chosen):
+        """A copy of the student. Reanchored fields get DSPy decision parameters on the student's own
+        Predict. The Predict becomes a SideQuestionsPredict only when a field uses side questions."""
+        if not any(c == "side_questions" for c in chosen.values()):
+            program = student.deepcopy()
+            _, predict = find_predict(program)
+            for n in run.names:
+                if chosen[n] == "reanchor_only":
+                    predict.fields[n] = {**(predict.fields.get(n) or {}), **configs[n]}
+            return program
         replacement = SideQuestionsPredict(run.signature, kept, combiners)
         replacement.ask.lm = run.predict.lm
+        replacement.ask.demos = list(run.predict.demos)
         for n in run.names:
-            if run.configs[n]:
-                replacement.ask.fields[n] = dict(run.configs[n])
+            if configs[n]:
+                replacement.ask.fields[n] = dict(configs[n])
         return replace_predict(student, run.path, replacement)

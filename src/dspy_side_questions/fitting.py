@@ -41,6 +41,7 @@ class FieldFit:
         self._fits: dict[str, Combiner] = {}
         self._oof_preds: dict[str, dict[str, np.ndarray]] = {}
         self._penalties: dict[str, float] = {}
+        self._reanchor: dict | None | bool = False
         self.folds = self._assign_folds(n_folds, seed)
 
     def _assign_folds(self, n_folds: int, seed: int) -> np.ndarray | None:
@@ -162,6 +163,31 @@ class FieldFit:
                 break
         return [] if cuts == list(target) else knots(cuts)
 
+    def reanchor(self) -> dict | None:
+        """The field's reanchored decision parameters, in DSPy's Predict.fields form: a threshold (Noul),
+        cuts on the mean level index (Score) or a weight per option (Choice). None when the fit reverses
+        the model's answer, which no decision parameter can express.
+
+        Noul and Score convert the combiner with no side questions exactly. Choice fits a restricted
+        combiner, one scale on the log probabilities plus a bias per option, which converts exactly
+        into weights."""
+        if self._reanchor is False:
+            kind = self.original.kind
+            if kind == "choice":
+                original, m = self.original_answers(self.fitset), self.targets(self.fitset)
+                self._reanchor = _choice_weights(original, m, [str(label) for label in self.original.labels])
+            else:
+                comb = self.combiner("[]")
+                slope, bias = float(comb.coef[0]), float(comb.intercept[0])
+                if slope < 0:
+                    self._reanchor = None
+                elif kind == "noul":
+                    p = 1 / (1 + np.exp(bias / slope)) if slope > 0 else (0.0 if bias >= 0 else 1.0)
+                    self._reanchor = {"threshold": float(p)}
+                else:
+                    self._reanchor = {"cuts": _invert_cuts(comb, self.target_cuts, self.original.size)}
+        return self._reanchor
+
     def oof_predictions(self, text: str) -> dict[str, np.ndarray]:
         """Cross-fitted prediction per fit-set example id, cached per list."""
         if text not in self._oof_preds:
@@ -188,3 +214,80 @@ class FieldFit:
                 if eid in oof:
                     pred[i] = oof[eid]
         return qs, comb, original, side, pred
+
+
+def _invert_cuts(comb: Combiner, target_cuts: list[float], n_levels: int) -> list[float]:
+    """Cuts on the raw mean level index that make the same decisions as the combiner's value against
+    target_cuts. The combiner's value never falls as the raw index rises, so bisection finds each cut.
+    DSPy needs ordered cuts strictly inside the index range."""
+    top = n_levels - 1
+    value = lambda x: float(comb.predict(_level_vector(x, n_levels), np.zeros((1, 0)))[0])
+    cuts = []
+    for c in target_cuts:
+        lo, hi = 0.0, float(top)
+        if value(lo) >= c:
+            x = 0.0
+        elif value(hi) < c:
+            x = float(top)
+        else:
+            for _ in range(60):
+                mid = (lo + hi) / 2
+                lo, hi = (lo, mid) if value(mid) >= c else (mid, hi)
+            x = hi
+        cuts.append(x)
+    eps = 1e-6
+    out = []
+    for x in cuts:
+        x = min(max(x, eps), top - eps)
+        if out and x <= out[-1]:
+            x = out[-1] + eps
+        out.append(x)
+    return out
+
+
+def _level_vector(x: float, n_levels: int) -> np.ndarray:
+    """A probability vector over the levels whose mean index is x."""
+    v = np.zeros((1, n_levels))
+    lo = int(np.floor(x))
+    if lo >= n_levels - 1:
+        v[0, -1] = 1.0
+    else:
+        v[0, lo], v[0, lo + 1] = 1 - (x - lo), x - lo
+    return v
+
+
+def _choice_weights(original: np.ndarray, scores: np.ndarray, labels: list[str]) -> dict | None:
+    """Fit softmax(scale * log p + bias) to the metric's best answers; weight = exp(bias / scale).
+
+    Scaling every log probability by the same positive number keeps the winner, so the decision is the
+    option with the highest p * weight, which is how DSPy applies Choice weights."""
+    from scipy.optimize import minimize
+
+    rows, y, w = metric_targets("choice", scores)
+    if not len(rows):
+        return None
+    L = np.log(np.clip(original[rows], EPS, 1))
+    y = y.astype(int)
+    k = L.shape[1]
+    ridge = 1e-3
+
+    def loss(theta):
+        scale, bias = theta[0], theta[1:]
+        z = scale * L + bias
+        z -= z.max(1, keepdims=True)
+        p = np.exp(z)
+        p /= p.sum(1, keepdims=True)
+        nll = -(w * np.log(np.clip(p[np.arange(len(y)), y], 1e-12, 1))).sum() / w.sum()
+        d = p.copy()
+        d[np.arange(len(y)), y] -= 1
+        d *= (w / w.sum())[:, None]
+        grad = np.concatenate([[(d * L).sum()], d.sum(0) + 2 * ridge * bias])
+        return nll + ridge * (bias ** 2).sum(), grad
+
+    theta = minimize(loss, np.concatenate([[1.0], np.zeros(k)]), jac=True, method="L-BFGS-B").x
+    scale, bias = float(theta[0]), theta[1:]
+    if scale <= 1e-6:
+        return None
+    logw = bias / scale
+    weights = np.exp(logw - logw.max())
+    return {"weights": {label: float(v) for label, v in zip(labels, weights)}}

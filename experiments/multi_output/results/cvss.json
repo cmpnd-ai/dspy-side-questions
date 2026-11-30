@@ -2,7 +2,7 @@
  "case": "cvss",
  "report": {
   "chosen": {
-   "attack_vector": "side_questions",
+   "attack_vector": "reanchor_only",
    "attack_complexity": "reanchor_only",
    "privileges_required": "reanchor_only",
    "user_interaction": "side_questions",
@@ -14,9 +14,9 @@
   "check": {
    "examples": 40,
    "student": 0.753125,
-   "reanchor_only": 0.84375,
+   "reanchor_only": 0.865625,
    "side_questions": 0.896875,
-   "selected": 0.903125,
+   "selected": 0.90625,
    "metric": "mean of metric"
   },
   "questions": [
@@ -94,20 +94,6 @@
    }
   ],
   "weights": {
-   "attack_vector": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    3.033606300378676,
-    0.0,
-    0.7305257063754799,
-    0.0,
-    0.0,
-    1.0183437706227687,
-    0.38906163364283497,
-    0.0
-   ],
    "user_interaction": [
     1.8710684200144128,
     0.0,
@@ -165,6 +151,35 @@
     0.0
    ]
   },
+  "reanchored": {
+   "attack_vector": {
+    "weights": {
+     "N": 1.0,
+     "A": 0.135178082023548,
+     "L": 0.17339218117860458,
+     "P": 0.037968521071713106
+    }
+   },
+   "attack_complexity": {
+    "weights": {
+     "L": 1.0,
+     "H": 0.0029208062829976875
+    }
+   },
+   "privileges_required": {
+    "weights": {
+     "N": 0.5464220572127486,
+     "L": 1.0,
+     "H": 0.08985556880481381
+    }
+   },
+   "scope": {
+    "weights": {
+     "U": 1.0,
+     "C": 0.16615731143432183
+    }
+   }
+  },
   "accepted_candidates": 1,
   "val_scores": [
    0.84375,
@@ -175,7 +190,7 @@
  "seconds": 115,
  "overall": {
   "student": 0.76875,
-  "program": 0.9010416666666666
+  "program": 0.896875
  },
  "per_field": {
   "student": {
@@ -189,7 +204,7 @@
    "availability": 0.7
   },
   "program": {
-   "attack_vector": 0.95,
+   "attack_vector": 0.9166666666666666,
    "attack_complexity": 0.9416666666666667,
    "privileges_required": 0.7583333333333333,
    "user_interaction": 0.9416666666666667,

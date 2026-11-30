@@ -1,19 +1,19 @@
-# `SideQuestions`: A Prototype DSPy Optimizer for System One Programs
+# `SideQuestions`: A DSPy Optimizer for System One Programs
 
-`dspy-side-questions` is a DSPy optimizer for programs that call decision models, like Jev. It writes extra yes/no questions about each input and asks them in the same call as a program's original questions. For each output, a small regression model fitted on your metric combines the answers into the final decision.
+`dspy-side-questions` is a DSPy optimizer for programs that call system one (a.k.a decision models), like Jev. `SideQuestions` reviews program traces and creates additional yes/no questions, whose answers might inform the final output. It evaluates these candidate questions for their ability to contribute valuable information to the program, then compiles a final list of questions and writes a small regression model to compile the answers into final decisions.
 
-For example, if our question is:
+For example, if our program's question is:
 
 - Was this hotel review written by someone who did not actually stay at the hotel?
 
-We can improve our performance by asking the following questions as well:
+We can improve performance by asking the following questions as well:
 
 - Does the review identify a specific booking channel or rewards program used to arrange the stay?
 - Does the review tell a connected sequence of events, one incident leading to the next?
 - Is the review mainly broad judgments about quality, comfort, cleanliness, service, or location?
 - Does the review compare this experience with the author's own previous hotel experiences?
 
-In our benchmarks, this raised accuracy by up to 28 points, at about twice the cost per call and 1.0 to 1.2 times the latency.
+In our benchmarks, this raised accuracy by up to 28 points, at about twice the cost per call and 1.0 to 1.2 times the latency. Thanks to the caching behavior of system one models, adding additional questions does not scale our cost or latency linearly.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/hotel-reviews-dark.svg">
@@ -22,13 +22,13 @@ In our benchmarks, this raised accuracy by up to 28 points, at about twice the c
 
 ## How SideQuestions Works
 
-Decision models, also called System One models, are fast, cheap models that return structured answers to decisions as probabilities. They read an input once and answer typed questions about it: yes/no (`Noul`), one of several options (`Choice`), a level on an ordered scale (`Score`), and more.
+System One models are fast, cheap models that return structured answers to decisions as probabilities. They read an input once and answer typed questions about it: yes/no (`Noul`), one of several options (`Choice`), a level on an ordered scale (`Score`), and more.
 
-One way decision models achieve their speed is by abstaining from reasoning. A reasoning LLM can work through a question from several angles before it answers, searching for approaches before landing on a final response. Decision models answer each question in a single pass, so they struggle when an answer benefits from combining several clues.
+One way system one models achieve their speed is by abstaining from reasoning. A reasoning LLM can work through a question from several angles before it answers, searching for approaches before landing on a final response. System one models answer each question in a single pass, so they struggle when an answer benefits from combining several clues.
 
-Decision models also bill differently. A request has one [state](https://docs.typesafe.ai/concepts/state.md), the task description and the input, plus any number of questions. The model reads the state once and evaluates each question against it [independently](https://docs.typesafe.ai/cookbooks/parallel_questions.md) of the other questions. For example, Jev [charges per input token](https://docs.typesafe.ai/models.md), so the state is paid for once per request, and each added question costs only its own tokens. In [our measurements](https://github.com/cmpnd-ai/dspy-side-questions/blob/main/experiments/opspam/results/user/cost.json) from [`experiments/jev_cost.py`](https://github.com/cmpnd-ai/dspy-side-questions/blob/main/experiments/jev_cost.py), each added question costs about 70 to 80 input tokens, so a call with 11 questions costs about twice as much as a call with one.
+System one models also bill differently. A request has one [state](https://docs.typesafe.ai/concepts/state.md), the task description and the input, plus any number of questions. The model reads the state once and evaluates each question against it [independently](https://docs.typesafe.ai/cookbooks/parallel_questions.md) of the other questions. For example, Jev [charges per input token](https://docs.typesafe.ai/models.md), so the state is paid for once per request, and each added question costs only its own tokens. In [our measurements](https://github.com/cmpnd-ai/dspy-side-questions/blob/main/experiments/opspam/results/user/cost.json) from [`experiments/jev_cost.py`](https://github.com/cmpnd-ai/dspy-side-questions/blob/main/experiments/jev_cost.py), each added question costs about 70 to 80 input tokens, so a call with 11 questions costs about twice as much as a call with only one.
 
-The new questions deliver new information, but we need to apply that information to our original questions. To do this, `SideQuestions` builds a small regression model to combine the answers. Its inputs are the original answer and each new answer, a probability from 0.0 to 1.0. `SideQuestions` fits the regression against your metric, with a weight for each answer. For each training example, the metric scores every possible answer to the original question, and the regression learns to favor the answers that score well. An L1 penalty sets the weight of an unhelpful question to exactly zero, and cross-validation on the training examples picks the penalty's strength.
+New questions can provide new information, but we need to apply that information to our original questions. To do this, `SideQuestions` builds a small regression model to combine the answers. Its inputs are the original answer and each new answer, a probability from 0.0 to 1.0. `SideQuestions` fits the regression against your metric, with a weight for each answer. For each training example, the metric scores every possible answer to the original question, and the regression learns to favor the answers that score well. An L1 penalty sets the weight of an unhelpful question to exactly zero, and cross-validation on the training examples picks the penalty's strength.
 
 The optimized program is a `SideQuestionsPredict` module, whose `forward` method does the combining. `forward` sends the original questions and the side questions to the decision model in one request, then multiplies the answers by their weights, adds the results, and converts the sum back into a probability or a level. The output field's threshold, choice weights or score cuts then turn that number into a decision, so the optimized program returns the same types as the original. 
 
@@ -40,13 +40,15 @@ Let's consider a program that tries to detect fake hotel reviews:
 import dspy
 from dspy.experimental import Choice
 
+Verdict = Choice[("Deceptive", "Fabricated by someone who did not stay at the hotel."),
+                 ("Truthful", "Written by a real guest about an actual stay.")]
+
 
 class Review(dspy.Signature):
     """Decide whether an online hotel review is a genuine guest review or a fake one."""
 
     review: str = dspy.InputField(desc="A review of a Chicago hotel.")
-    verdict: Choice[("Deceptive", "Fabricated by someone who did not stay at the hotel."),
-                    ("Truthful", "Written by a real guest about an actual stay.")] = dspy.OutputField(
+    verdict: Verdict = dspy.OutputField(
         desc="Was this hotel review written by someone who did not actually stay at the hotel?")
 
 
@@ -56,9 +58,9 @@ program.set_lm(dspy.LM("typesafe:jev-latest"))
 
 When run, the above will ask a decision model one question, “Was this hotel review written by someone who did not actually stay at the hotel?”
 
-A decision model reads the review once and answers with a probability, and on its own it gets 57% of reviews right. Fake reviews leave clues that a decision model can spot, but a decision model might not connect those clues to its verdict. 
+A system one model reads the review once and answers with a probability, and on its own it gets 57% of reviews right. Fake reviews have clues that a system one model can spot, but a it might not connect those clues to its verdict. 
 
-The optimizer shows a reflection LLM the program's mistakes and asks it to write yes/no questions about those clues:
+The optimizer shows a reflection LLM the program's mistakes and asks it to write yes/no questions about those clues. For example:
 
 - Is the review mainly broad judgments about quality, comfort, cleanliness, service or location?
 - Does the review name the booking channel or rewards program used for the stay?
@@ -77,13 +79,6 @@ pip install dspy-side-questions
 ```
 
 The decision LM and the reflection LM each need their provider's key in the environment, such as `TYPESAFE_API_KEY` for Jev.
-
-To work on the package or run the benchmarks, install it from a clone. `requirements.txt` installs the package in editable mode and adds the libraries the experiment scripts use.
-
-```bash
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
 
 ## Usage
 
@@ -144,23 +139,22 @@ optimizer = SideQuestions(triage_score, reflection_lm=dspy.LM("openai/gpt-6-luna
 program = optimizer.compile(student, trainset=train, valset=val)
 ```
 
-### Requirements on the student
+### Known Limitations
 
-- The student is a `dspy.Predict`, or a module that holds exactly one `Predict`.
+- The student must be a `dspy.Predict`, or a module that holds exactly one `Predict`.
 - Every output field is typed as `Noul`, `Choice` or `Score`. The signature may have several.
-- The `Predict` has a decision LM, set with `set_lm` or `dspy.configure`.
-- The `Predict`'s input fields are read from each example.
-- The metric scores the student's output, like any DSPy metric. Examples need gold labels only if the metric reads them.
 
 ### What `compile` returns
 
-`compile` holds half the valset out of the search (`check_fraction=0.5`). After the search, each output picks one of three options on that held-out check set:
+`compile` holds half the valset out of the search (`check_fraction=0.5`). On that held-out half, it scores three options for each output:
 
-1. `student`: the student's answer, unchanged;
-2. `reanchor_only`: the student's answer reanchored, which means recalibrated on the trainset by a combiner with no side questions;
-3. `side_questions`: a combiner over the answer and the best candidate's side questions.
+1. `student`: the student's answer, unchanged.
+2. `reanchor_only`: the student's answer [reanchored](https://www.cmpnd.ai/blog/building-jev-programs-with-dspy.html), with no side questions.
+3. `side_questions`: the student's answer combined with the winning side questions.
 
-`compile` picks one output at a time and switches an output away from the student's answer only when the switch raises the metric. On ties it keeps the simpler option. `compile` returns a copy of the student. Unless every output keeps the student's answer, the copy's `Predict` is replaced by a `SideQuestionsPredict` module that asks only the side questions its chosen combiners use. A wrapper module keeps its own `forward`.
+Each output keeps the option with the highest score. On ties, it keeps the simpler option.
+
+`compile` returns a copy of the student. If side questions are found that improve performance, the copy's `Predict` becomes a `SideQuestionsPredict` that asks those side questions in the same call as the original questions. An output that keeps `reanchor_only` also gets a `SideQuestionsPredict`, with no side questions. If every output keeps `student`, the copy is unchanged.
 
 ### Reading the report
 
@@ -193,7 +187,7 @@ program = optimizer.compile(student, trainset=train, valset=val)
 
 `SideQuestionsPredict` keeps the student's signature and output types. It applies each field's threshold, Choice weights or Score cuts from `Predict.fields`. `program.save(path)` writes JSON. To restore it, build the student again, then call `with_side_questions(student).load(path)`. `with_side_questions` swaps the student's `Predict` for an empty `SideQuestionsPredict`, which `load` fills in.
 
-### Main options
+### Options
 
 | Argument | Default | Meaning |
 | --- | --- | --- |
@@ -212,15 +206,6 @@ program = optimizer.compile(student, trainset=train, valset=val)
 | `n_folds` | 5 | Cross-fitting folds for scoring trainset examples. |
 | `num_threads` | 8 | Concurrent metric calls. |
 
-## How it works
-
-- **One call per input.** The optimizer adds each side question to the student's signature as a Noul output field, so every original question and side question goes to the decision LM in one request.
-- **Cached answers.** `Prober` caches answers per (input, question), so a new candidate pays only for its new questions. System One models such as Jev answer each question independently of the others in the request, so the cache is exact. A generative LLM writes all its answers in one response, so its answers can shift with the other questions, and the cache is an approximation during the search.
-- **One combiner per output.** Each output gets its own `Combiner` over its original answer and every side question, so outputs can rely on different questions. `Combiner` fits an L1 logistic regression for Noul outputs, a multinomial L1 logistic regression for Choice outputs, and an L1 linear regression on the expected level for Score outputs. Score outputs also fit their cut points. L1 drives useless questions to zero weight, and `compile` drops them so production calls do not pay for them.
-- **Fitting against the metric.** For each output and training example, the metric scores every possible answer: both values of a Noul, each Choice option, each Score level. The program's other outputs stay at the student's answers. Each answer that beats the example's worst answer becomes a fit row, weighted by its margin. With a 0/1 metric over gold labels, this is an ordinary fit on the labels. The scores are computed once and cached, so an LM-judge metric costs one call per possible answer per training example.
-- **Held-out search signal.** Each output's combiner scores trainset examples with cross-fitted predictions, and the metric combines the outputs into one score per example. GEPA's minibatch scores and the failures shown to the reflection LM are therefore held-out errors.
-- **Reflection prompt.** `llm_proposer`, the default instruction proposer, frames the question list as twenty questions written in advance. It asks for broad questions that apply to most inputs and split them along dimensions that matter for the original questions. With several outputs, the reflection LM sees every original question and writes one list that serves all of them. To replace it, pass `instruction_proposer=` to `SideQuestions`, as with GEPA. `default_proposer_instructions()` returns the prompt for building variants.
-
 ## Results
 
 Each benchmark below follows one protocol: one train/val/test split, one `compile` call with default settings, and a test-set comparison of the student and the returned program. `openai/gpt-6.1-sol` is the reflection LM. Brackets give 95% bootstrap intervals.
@@ -231,7 +216,7 @@ Each benchmark below follows one protocol: one train/val/test split, one `compil
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-light.svg" width="100%" alt="Bar chart of seven benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on six of the seven.">
+  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-light.svg" width="100%" alt="Bar chart of six benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on five of the six.">
 </picture>
 
 | Benchmark | Output | Returned | Student → program on test |
@@ -242,9 +227,8 @@ Each benchmark below follows one protocol: one train/val/test split, one `compil
 | Ghostbuster essays | Choice | 4 side questions | accuracy 0.512 → 1.000, +0.488 [+0.452, +0.525] |
 | LegalBench learned_hands_consumer | Choice | 8 side questions | accuracy 0.725 → 0.912, +0.186 [+0.078, +0.294] |
 | CIRCL vulnerability severity | Score | Reanchor only | QWK 0.407 → 0.496, +0.090 [+0.027, +0.150] |
-| SummEval consistency | Score | Reanchor only | Spearman 0.524 → 0.633, +0.109 [+0.037, +0.183] |
 
-Side questions help most when the decision model ranks the inputs poorly. When it ranks them well and only its cutoff is wrong, reanchoring alone fixes the cutoff without extra questions. On SummEval, reanchoring raises Spearman mostly by moving high predictions to the top of the scale, where they tie.
+Side questions help most when the decision model ranks the inputs poorly. When it ranks them well and only its cutoff is wrong, reanchoring alone fixes the cutoff without extra questions.
 
 ### Across decision models, on deceptive hotel reviews
 
@@ -266,7 +250,7 @@ These runs use a small slice of each benchmark (120 train, 80 val, 120 test) and
 | Benchmark | Outputs | Student → program on test | Choices |
 | --- | --- | --- | --- |
 | Deceptive hotel reviews and polarity | 1 Choice, 1 Noul | 0.754 → 0.912 | verdict: side questions; polarity: student |
-| CVSS v3.1 base metrics | 8 Choice | 0.769 → 0.901 | 5 side questions, 3 reanchor only |
+| CVSS v3.1 base metrics | 8 Choice | 0.769 → 0.897 | 4 side questions, 4 reanchor only |
 | Measuring Hate Speech items | 3 Score | 0.807 → 0.879 | 2 side questions, 1 reanchor only |
 
 Each output makes its own choice. In the CVSS run, confidentiality rose from 0.517 to 0.858 with side questions, and scope rose from 0.767 to 0.975 with reanchoring alone. The polarity output was already at 0.967 and kept the student's answer.
@@ -309,7 +293,6 @@ The benchmark scripts need the editable install from `requirements.txt`. They re
 .venv/bin/python experiments/legalbench/run_user.py learned_hands_consumer
 .venv/bin/python experiments/circl/run_user.py
 .venv/bin/python experiments/cvss/run_user.py                 # optional: metric names
-.venv/bin/python experiments/summeval/run_user.py
 ```
 
 `experiments/multi_output/smoke.py <cvss|reviews|hate>` runs the several-output checks. `experiments/students/run.py <djev|clef-flash|pplx-decider|deepseek>` runs the decision-model comparison and also reads `LUNAROUTE_API_KEY`.

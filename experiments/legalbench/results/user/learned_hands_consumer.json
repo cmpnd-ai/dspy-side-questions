@@ -7,7 +7,7 @@
   "check": {
    "examples": 33,
    "student": 0.6363636363636364,
-   "reanchor_only": 0.6666666666666666,
+   "reanchor_only": 0.696969696969697,
    "side_questions": 0.7878787878787878,
    "selected": 0.7878787878787878,
    "metric": "mean of metric"
@@ -74,6 +74,7 @@
     1.0703851189584175
    ]
   },
+  "reanchored": {},
   "accepted_candidates": 3,
   "val_scores": [
    0.5454545454545454,
