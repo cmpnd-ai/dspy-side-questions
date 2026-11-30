@@ -41,13 +41,14 @@ THEMES = {
 }
 
 
-def canvas(theme: str, width: float, height: float):
-    """A figure whose axes are in inches from the top left."""
+def canvas(theme: str, width: float, height: float, side: float = 0.0):
+    """A figure whose axes are in inches from the top left. `side` inches are cropped from each side,
+    so content drawn from x = side to width - side fills the figure."""
     t = THEMES[theme]
-    fig = plt.figure(figsize=(width, height), dpi=200)
+    fig = plt.figure(figsize=(width - 2 * side, height), dpi=200)
     fig.patch.set_facecolor(t["bg"])
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, width)
+    ax.set_xlim(side, width - side)
     ax.set_ylim(height, 0)
     ax.axis("off")
     return fig, ax, t

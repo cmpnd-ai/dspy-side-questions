@@ -60,8 +60,8 @@ def draw(groups, theme, path):
     head_h, row_h, bar_h, gap = 0.42, 0.315, 0.205, 0.3
     top = 0.7
     W = 12.0
-    H = top + len(groups) * (head_h + 3 * row_h + gap) + 0.75
-    fig, ax, t = canvas(theme, W, H)
+    H = top + len(groups) * (head_h + 3 * row_h + gap) + 1.05
+    fig, ax, t = canvas(theme, W, H, side=left - 0.02)
 
     ax.text(left, 0.42, "Benchmarks on Jev", fontproperties=SANS_MEDIUM, fontsize=14.5, color=t["ink"], va="center")
     y = top
@@ -98,7 +98,7 @@ def draw(groups, theme, path):
                 ha="center", va="center")
     for i, line in enumerate(("Scores on held-out test sets. Questions per call, median latency of 40 sequential calls,",
                               "cost per 1,000 calls. ReAnchor sends the same request as Jev.")):
-        ax.text(left, H - 0.42 + i * 0.2, line, fontproperties=MONO, fontsize=10, color=t["muted"], va="center")
+        ax.text(left, H - 0.72 + i * 0.2, line, fontproperties=MONO, fontsize=10, color=t["muted"], va="center")
     save(fig, path)
 
 

@@ -30,10 +30,9 @@ def load():
 
 
 def draw(rows, theme, path):
-    W, H = 12.0, 3.05
-    fig, ax, t = canvas(theme, W, H)
-
+    W, H = 12.0, 3.35
     left, label_w = 0.42, 2.6
+    fig, ax, t = canvas(theme, W, H, side=left - 0.02)
     x0 = left + label_w            # bar origin
     scale = 5.1                    # inches for 100%
     acc_x, lat_x, cost_x = 9.05, 10.35, 11.58
@@ -63,7 +62,7 @@ def draw(rows, theme, path):
         ax.text(x0 + p / 100 * scale, bottom + 0.25, f"{p}%", fontproperties=MONO, fontsize=10.5, color=t["muted"],
                 ha="center", va="center")
 
-    ax.text(left, H - 0.22, "640 held-out reviews from Ott et al. (2011, 2013), median latency of 40 sequential calls, "
+    ax.text(left, H - 0.52, "640 held-out reviews from Ott et al. (2011, 2013), median latency of 40 sequential calls, "
             "cost per 1,000 reviews", fontproperties=MONO, fontsize=10, color=t["muted"], va="center")
     save(fig, path)
 
