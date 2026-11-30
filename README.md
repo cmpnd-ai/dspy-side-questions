@@ -13,7 +13,7 @@ We can improve performance by asking the following questions as well:
 - Is the review mainly broad judgments about quality, comfort, cleanliness, service, or location?
 - Does the review compare this experience with the author's own previous hotel experiences?
 
-In our benchmarks, this raised accuracy by up to 28 points, at about twice the cost per call and 1.0 to 1.2 times the latency. Thanks to the caching behavior of system one models, adding additional questions does not scale our cost or latency linearly.
+In our benchmarks, this raised accuracy by up to 49 points, at about twice the cost per call and 1.0 to 1.2 times the latency. Thanks to the caching behavior of system one models, adding additional questions does not scale our cost or latency linearly.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/hero-dark.svg">
@@ -22,15 +22,20 @@ In our benchmarks, this raised accuracy by up to 28 points, at about twice the c
 
 ## How SideQuestions Works
 
-System One models are fast, cheap models that return structured answers to decisions as probabilities. They read an input once and answer typed questions about it: yes/no (`Noul`), one of several options (`Choice`), a level on an ordered scale (`Score`), and more.
+System one models differ from LLMs, in three important ways:
 
-One way system one models achieve their speed is by abstaining from reasoning. A reasoning LLM can work through a question from several angles before it answers, searching for approaches before landing on a final response. System one models answer each question in a single pass, so they struggle when an answer benefits from combining several clues.
+- **They are fast, cheap and structured.** They read an input once and return typed answers as probabilities: yes/no (`Noul`), one of several options (`Choice`), a level on an ordered scale (`Score`), and more.
+- **Extra questions cost little.** A request has one [state](https://docs.typesafe.ai/concepts/state.md), the task description and the input, plus any number of questions. The model reads the state once and answers each question against it [independently](https://docs.typesafe.ai/cookbooks/parallel_questions.md). A call with 11 questions costs about twice as much as a call with one.
+- **They do not reason.** An LLM can work through a question from several angles before it answers. A system one model answers each question in one pass, so it struggles when a question is more complicated or can benefit from multiple assessments.
 
-System one models also bill differently. A request has one [state](https://docs.typesafe.ai/concepts/state.md), the task description and the input, plus any number of questions. The model reads the state once and evaluates each question against it [independently](https://docs.typesafe.ai/cookbooks/parallel_questions.md) of the other questions. For example, Jev [charges per input token](https://docs.typesafe.ai/models.md), so the state is paid for once per request, and each added question costs only its own tokens. In [our measurements](https://github.com/cmpnd-ai/dspy-side-questions/blob/main/experiments/opspam/results/user/cost.json) from [`experiments/jev_cost.py`](https://github.com/cmpnd-ai/dspy-side-questions/blob/main/experiments/jev_cost.py), each added question costs about 70 to 80 input tokens, so a call with 11 questions costs about twice as much as a call with only one.
+`SideQuestions` is an optimizer built for these unique attributes of system one models. It works like this:
 
-New questions can provide new information, but we need to apply that information to our original questions. To do this, `SideQuestions` builds a small regression model to combine the answers. Its inputs are the original answer and each new answer, a probability from 0.0 to 1.0. `SideQuestions` fits the regression against your metric, with a weight for each answer. For each training example, the metric scores every possible answer to the original question, and the regression learns to favor the answers that score well. An L1 penalty sets the weight of an unhelpful question to exactly zero, and cross-validation on the training examples picks the penalty's strength.
+1. `SideQuestions` runs the program on training examples and scores each output with your metric.
+2. A reflection LLM reviews the results and suggests yes/no side questions that could help the program answer correctly.
+3. The decision model answers the suggested questions on the training examples. `SideQuestions` measures how much each answer helps, gives it a weight, and drops questions that add nothing.
+4. A small regression model combines the original answer with the accepted side answers to produce the final answer.
 
-The optimized program is a `SideQuestionsPredict` module, whose `forward` method does the combining. `forward` sends the original questions and the side questions to the decision model in one request, then multiplies the answers by their weights, adds the results, and converts the sum back into a probability or a level. The output field's threshold, choice weights or score cuts then turn that number into a decision, so the optimized program returns the same types as the original. 
+GEPA runs this loop several times, evolving new lists of side questions from the best lists so far. At the end, a held-out check set decides for each output whether to use the side questions, a reanchored answer or the student's original answer.
 
 ## SideQuestions in Action
 
@@ -249,8 +254,6 @@ On the full CVSS split (400 train, 200 val, 210 test), one shared list of 15 sid
 
 Measured on Jev, a call with 11 questions costs about twice as much as a one-question call and takes 1.0 to 1.2 times as long. Each added question adds about 70 to 80 input tokens and 20 output tokens.
 
-`BRIEF.md` records the original design and the facts it rests on.
-
 ## Repository layout
 
 | Path | Contents |
@@ -265,7 +268,6 @@ Measured on Jev, a call with 11 questions costs about twice as much as a one-que
 | `experiments/jev_cost.py` | Per-call cost and latency of the student against the returned program. |
 | `experiments/download_data.py` | Downloads the datasets. `experiments/README.md` lists the sources. |
 | `experiments/data/` | Local copies of the datasets. Git ignores this folder. |
-| `BRIEF.md` | Design background. |
 
 ## Running the benchmarks
 
