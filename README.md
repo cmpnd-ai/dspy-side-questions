@@ -2,8 +2,6 @@
 
 `dspy-side-questions` is a DSPy optimizer for programs that call system one (a.k.a decision models), like Jev. `SideQuestions` reviews program traces and creates additional yes/no questions, whose answers might inform the final output. It evaluates these candidate questions for their ability to contribute valuable information to the program, then compiles a final list of questions and writes a small regression model to compile the answers into final decisions.
 
-<img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/side-questions.gif" width="100%" alt="Animation of one SideQuestions compile call in five steps. The student program asks Jev one question and misses two of three training reviews. A reflection LM reads the misses and writes yes/no side questions into the program. The program gains a regression, which fits a weight to each question from Jev's answers on the training reviews and gives an unhelpful question zero weight. The loop repeats and the third review turns right. On held-out hotel reviews, test accuracy rises from 0.573 for the student and 0.656 for the reanchored student to 0.795 with side questions.">
-
 For example, if our program's question is:
 
 - Was this hotel review written by someone who did not actually stay at the hotel?
@@ -38,6 +36,8 @@ System one models differ from LLMs, in three important ways:
 4. A small regression model combines the original answer with the accepted side answers to produce the final answer.
 
 GEPA runs this loop several times, evolving new lists of side questions from the best lists so far. At the end, a held-out check set decides for each output whether to use the side questions, a reanchored answer or the student's original answer.
+
+<img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/side-questions.gif" width="100%" alt="Animation of one SideQuestions compile call in five steps. The student program asks Jev one question and misses two of three training reviews. A reflection LM reads the misses and writes yes/no side questions into the program. The program gains a regression, which fits a weight to each question from Jev's answers on the training reviews and gives an unhelpful question zero weight. The loop repeats and the third review turns right. On held-out hotel reviews, test accuracy rises from 0.573 for the student and 0.656 for the reanchored student to 0.795 with side questions.">
 
 ## SideQuestions in Action
 
