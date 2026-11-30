@@ -66,3 +66,60 @@ def write_all(draw, name):
     draw("light", os.path.join(out, f"{name}.png"))
     draw("light", os.path.join(out, f"{name}-light.svg"))
     draw("dark", os.path.join(out, f"{name}-dark.svg"))
+
+
+def grouped(groups, title, columns, footnote, theme, path, percent=False):
+    """Horizontal bars in labeled groups, with a value, its gain over the group's first row, and text columns.
+
+    groups: (title, subtitle or None, metric name, rows); rows: (label, color, value, {column: text}).
+    columns: the text column names, drawn right of the gain. Values run from 0 to 1, shown as scores
+    or, with percent, as percentages."""
+    fmt = (lambda v: f"{v:.1%}") if percent else (lambda v: f"{v:.3f}")
+    gain_fmt = (lambda d: f"{d * 100:+.1f}") if percent else (lambda d: f"{d:+.3f}")
+    tick_fmt = (lambda v: f"{v:.0%}") if percent else (lambda v: f"{v:.1f}")
+    left, x0, right = 0.42, 3.3, 11.58        # label column, bar origin, right edge
+    gain_x = right - 1.0 * len(columns)
+    val_x = gain_x - 0.85
+    scale = val_x - x0 - 0.85                 # inches for a score of 1
+    col_x = [right - (len(columns) - 1 - i) * 1.0 for i in range(len(columns))]
+    head_h, sub_h, row_h, bar_h, gap = 0.42, 0.28, 0.315, 0.205, 0.3
+    top = 0.7
+    H = top + sum(head_h + (sub_h if sub else 0) + len(rows) * row_h + gap for _, sub, _, rows in groups) + 1.05
+    fig, ax, t = canvas(theme, 12.0, H, side=left - 0.02)
+
+    ax.text(left, 0.42, title, fontproperties=SANS_MEDIUM, fontsize=14.5, color=t["ink"], va="center")
+    y = top
+    for name, sub, metric, rows in groups:
+        ax.text(left, y + head_h * 0.55, name, fontproperties=SANS_MEDIUM, fontsize=12.5, color=t["ink"], va="center")
+        for x, h in [(val_x, metric), (gain_x, "gain")] + list(zip(col_x, columns)):
+            ax.text(x, y + head_h * 0.6, h, fontproperties=MONO, fontsize=10, color=t["muted"], ha="right", va="center")
+        y += head_h
+        if sub:
+            ax.text(left, y + sub_h * 0.4, sub, fontproperties=SANS, fontsize=11, color=t["label"], va="center")
+            y += sub_h
+        ax.plot([left, right], [y, y], color=t["rule"], lw=1.2)
+        group_top = y
+        base = rows[0][2]
+        for i, (label, color, value, texts) in enumerate(rows):
+            mid = y + row_h / 2
+            ax.text(left, mid, label, fontproperties=SANS, fontsize=12, color=t["label"], va="center")
+            ax.add_patch(plt.Rectangle((x0, mid - bar_h / 2), max(value, 0) * scale, bar_h, color=t[color], lw=0))
+            ax.text(val_x, mid, fmt(value), fontproperties=MONO_MEDIUM, fontsize=12, color=t["ink"], ha="right",
+                    va="center")
+            if i:
+                ax.text(gain_x, mid, gain_fmt(value - base),
+                        fontproperties=MONO, fontsize=12, color=t["muted"], ha="right", va="center")
+            for x, c in zip(col_x, columns):
+                ax.text(x, mid, texts.get(c, ""), fontproperties=MONO, fontsize=12, color=t["muted"], ha="right",
+                        va="center")
+            y += row_h
+            ax.plot([left, right], [y, y], color=t["rule"], lw=1.2)
+        ax.plot([x0, x0], [group_top, y], color=t["axis"], lw=1.4)
+        y += gap
+
+    for v in (0, 0.2, 0.4, 0.6, 0.8, 1.0):
+        ax.text(x0 + v * scale, y - gap + 0.22, tick_fmt(v), fontproperties=MONO,
+                fontsize=10, color=t["muted"], ha="center", va="center")
+    for i, line in enumerate(footnote):
+        ax.text(left, H - 0.72 + i * 0.2, line, fontproperties=MONO, fontsize=10, color=t["muted"], va="center")
+    save(fig, path)

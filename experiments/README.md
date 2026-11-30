@@ -27,10 +27,10 @@ Every script makes live decision-LM and reflection-LM calls, except the chart, a
 | `cvss/run_user.py [metric ...]` | One compile per CVSS v3.1 base metric. |
 | `summeval/run_user.py` | Summary consistency, one Score field. `summeval/task.py` holds the task text and loader. |
 | `multi_output/smoke.py <cvss\|reviews\|hate>` | Small runs on students with several output fields. |
-| `students/run.py <djev\|clef-flash\|pplx-decider\|deepseek>` | The hotel-review benchmark on other decision models. `students/luna_baseline.py` runs GPT-6-Luna on it. |
+| `students/run.py <djev\|clef-flash\|pplx-decider\|deepseek>` | The hotel-review benchmark on other decision models. `students/luna_baseline.py` runs GPT-6-Luna on it, and `luna_baseline.py` runs it on Beemo and Ghostbuster. |
 | `reanchor/run.py [task ...]` | ReAnchor on each benchmark's student, for the chart's ReAnchor bars. |
 | `jev_cost.py` | Per-call cost and latency, imported by the runners. |
-| `benchmark_chart.py`, `hero_chart.py` | The README charts, drawn from the saved results. `chart_style.py` holds their look. |
+| `hero_chart.py`, `benchmark_chart.py`, `students_chart.py`, `multi_output_chart.py` | The README charts, drawn from the saved results. `chart_style.py` holds their look and layout. |
 
 ### Research scripts
 
@@ -86,6 +86,7 @@ Some splits are built on a script's first run. `circl/run_user.py` writes `circl
 - `cvss/run_user.py` before `multi_output/smoke.py cvss`, which reads `cvss/vectors.csv`.
 - `cvss/reanchor.py` before `cvss/shared.py`, which reads `cvss/results/reanchor/`.
 - The runners and `reanchor/run.py` before `benchmark_chart.py`, which reads both sets of results.
+- The runners, `luna_baseline.py` and `students/luna_baseline.py` before `hero_chart.py`.
 - `opspam/run_user.py` before `students/run.py`, which reuses its saved program.
 - The runners before `ablation/*` and `confidence/*`, which load each benchmark's saved `results/user/` program.
 - `prompts/nominate.py` before `prompts/selection.py`, which reads its question pools.

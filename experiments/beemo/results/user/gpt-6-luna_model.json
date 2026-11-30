@@ -1,0 +1,2421 @@
+{
+ "model": "openai/gpt-6-luna",
+ "test": 600,
+ "accuracy": 0.5366666666666666,
+ "errors": 0,
+ "usage": {
+  "calls": 600,
+  "prompt_tokens": 1006.6983333333334,
+  "completion_tokens": 112.55333333333333,
+  "priced_calls": 600,
+  "cost_usd_per_call": 0.00016873799999999998,
+  "cost_usd_total": 0.1012428
+ },
+ "latency": {
+  "calls": 40,
+  "median_seconds": 1.531,
+  "p90_seconds": 1.781
+ },
+ "test_predictions": [
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "AI"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  },
+  {
+   "y": "Human",
+   "pred": "Human"
+  },
+  {
+   "y": "AI",
+   "pred": "AI"
+  }
+ ]
+}
