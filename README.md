@@ -75,44 +75,7 @@ Jev answers these side questions in the same request as the original question, s
 
 A program with several outputs shares one list of side questions, and each output gets its own regression model. The regression's L1 penalty gives unhelpful questions zero weight, and the returned program stops asking them.
 
-## Results
-
-Each benchmark below follows one protocol: one train/val/test split, one `compile` call with default settings, and a test-set comparison of the student and the returned program. `openai/gpt-6.1-sol` is the reflection LM.
-
-### Across benchmarks, on Jev
-
-`jev-latest` is the decision LM. The chart compares each result with DSPy's `ReAnchor`, which recalibrates the student's answer without adding questions.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-light.svg" width="100%" alt="Bar chart of six benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on five of the six.">
-</picture>
-
-Side questions help most when the decision model ranks the inputs poorly. When it ranks them well and only its cutoff is wrong, reanchoring alone fixes the cutoff without extra questions.
-
-### Across decision models, on deceptive hotel reviews
-
-These runs repeat the hotel-review benchmark with three other decision models through the LunaRoute gateway.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/decision-models-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/decision-models-light.svg" width="100%" alt="Bar chart of hotel-review accuracy on four decision models. SideQuestions raises jev-latest from 0.573 to 0.795, clef-flash from 0.502 to 0.759, djev from 0.502 to 0.730 and pplx-decider-v1.3 from 0.566 to 0.836. Reusing Jev's side questions scores 0.750, 0.745 and 0.823 on the other three.">
-</picture>
-
-The side questions also transfer between models. The questions found on Jev, with the combiner refitted to each model's answers, score 0.750 on clef-flash, 0.745 on djev and 0.823 on pplx-decider. Each of those is within 1.5 points of a fresh `compile` on the same model.
-
-### Several outputs
-
-These runs use a small slice of each benchmark (120 train, 80 val, 120 test) and two proposals, with `jev-latest` as the decision LM. The metric is the mean over outputs of a per-output score: 1 if correct for Choice and Noul, and 1 minus the level error over the scale's length for Score.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/several-outputs-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/several-outputs-light.svg" width="100%" alt="Bar chart of three several-output benchmarks on Jev. Hotel reviews and polarity rise from 0.754 to 0.912, CVSS v3.1 base metrics from 0.769 to 0.897, and Measuring Hate Speech items from 0.807 to 0.879.">
-</picture>
-
-Each output makes its own choice. In the CVSS run, confidentiality rose from 0.517 to 0.858 with side questions, and scope rose from 0.767 to 0.975 with reanchoring alone. The polarity output was already at 0.967 and kept the student's answer.
-
-On the full CVSS split (400 train, 200 val, 210 test), one shared list of 15 side questions came within one point of eight separate single-output compiles, at 0.31 times their cost per CVE. Over three searches, its mean accuracy across the eight metrics was 0.910 to 0.913, against 0.917 for the separate compiles. The largest gap on any single metric was 2.4 to 5.2 points, usually on availability. The results are in [`experiments/cvss/results/shared/`](https://github.com/cmpnd-ai/dspy-side-questions/tree/main/experiments/cvss/results/shared/).
+---
 
 ## Install
 
@@ -249,6 +212,47 @@ Each output keeps the option with the highest score. On ties, it keeps the simpl
 | `class_weight` | `None` | `"balanced"` reweights rare labels for Noul and Choice outputs. |
 | `n_folds` | 5 | Cross-fitting folds for scoring trainset examples. |
 | `num_threads` | 8 | Concurrent metric calls. |
+
+---
+
+## Results
+
+Each benchmark below follows one protocol: one train/val/test split, one `compile` call with default settings, and a test-set comparison of the student and the returned program. `openai/gpt-6.1-sol` is the reflection LM.
+
+### Across benchmarks, on Jev
+
+`jev-latest` is the decision LM. The chart compares each result with DSPy's `ReAnchor`, which recalibrates the student's answer without adding questions.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-dark.svg">
+  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-light.svg" width="100%" alt="Bar chart of six benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on five of the six.">
+</picture>
+
+Side questions help most when the decision model ranks the inputs poorly. When it ranks them well and only its cutoff is wrong, reanchoring alone fixes the cutoff without extra questions.
+
+### Across decision models, on deceptive hotel reviews
+
+These runs repeat the hotel-review benchmark with three other decision models through the LunaRoute gateway.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/decision-models-dark.svg">
+  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/decision-models-light.svg" width="100%" alt="Bar chart of hotel-review accuracy on four decision models. SideQuestions raises jev-latest from 0.573 to 0.795, clef-flash from 0.502 to 0.759, djev from 0.502 to 0.730 and pplx-decider-v1.3 from 0.566 to 0.836. Reusing Jev's side questions scores 0.750, 0.745 and 0.823 on the other three.">
+</picture>
+
+The side questions also transfer between models. The questions found on Jev, with the combiner refitted to each model's answers, score 0.750 on clef-flash, 0.745 on djev and 0.823 on pplx-decider. Each of those is within 1.5 points of a fresh `compile` on the same model.
+
+### Several outputs
+
+These runs use a small slice of each benchmark (120 train, 80 val, 120 test) and two proposals, with `jev-latest` as the decision LM. The metric is the mean over outputs of a per-output score: 1 if correct for Choice and Noul, and 1 minus the level error over the scale's length for Score.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/several-outputs-dark.svg">
+  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/several-outputs-light.svg" width="100%" alt="Bar chart of three several-output benchmarks on Jev. Hotel reviews and polarity rise from 0.754 to 0.912, CVSS v3.1 base metrics from 0.769 to 0.897, and Measuring Hate Speech items from 0.807 to 0.879.">
+</picture>
+
+Each output makes its own choice. In the CVSS run, confidentiality rose from 0.517 to 0.858 with side questions, and scope rose from 0.767 to 0.975 with reanchoring alone. The polarity output was already at 0.967 and kept the student's answer.
+
+On the full CVSS split (400 train, 200 val, 210 test), one shared list of 15 side questions came within one point of eight separate single-output compiles, at 0.31 times their cost per CVE. Over three searches, its mean accuracy across the eight metrics was 0.910 to 0.913, against 0.917 for the separate compiles. The largest gap on any single metric was 2.4 to 5.2 points, usually on availability. The results are in [`experiments/cvss/results/shared/`](https://github.com/cmpnd-ai/dspy-side-questions/tree/main/experiments/cvss/results/shared/).
 
 # Running the benchmarks
 
