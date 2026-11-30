@@ -1,113 +1,140 @@
 {
  "report": {
-  "chosen": "side_questions",
+  "chosen": {
+   "verdict": "side_questions"
+  },
   "check": {
    "examples": 160,
-   "student": 0.625,
-   "refit_core_only": 0.65625,
-   "side_questions": 0.85625,
+   "student": 0.63125,
+   "reanchor_only": 0.675,
+   "side_questions": 0.86875,
+   "selected": 0.86875,
    "metric": "mean of metric"
   },
   "questions": [
    {
-    "name": "overall_negative",
-    "instructions": "Does `review` give an unfavorable overall assessment of the hotel?",
-    "true": "The overall verdict is dissatisfaction, even if some features receive praise.",
-    "false": "The overall verdict is favorable or neutral, even if the review mentions drawbacks."
+    "name": "negative_assessment",
+    "instructions": "Does `review` express an overall unfavorable assessment of the hotel?",
+    "true": "The overall verdict is dissatisfaction, even if the reviewer mentions some good features.",
+    "false": "The overall verdict is favorable or neutral."
    },
    {
     "name": "booking_channel",
-    "instructions": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?",
-    "true": "Includes a named booking website, travel operator, airline arrangement, or points program actually used by the reviewer.",
-    "false": "Merely says the reviewer booked a room, read recommendations, or usually prefers a hotel brand."
+    "instructions": "Does `review` identify a booking intermediary or a rewards program used to arrange the stay?",
+    "true": "Includes a booking website, travel agent, tour operator, airline arrangement, or points redemption actually connected to this stay.",
+    "false": "Merely mentions researching hotels online or belonging to a hotel chain's program."
    },
    {
-    "name": "physical_relationships",
-    "instructions": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?",
-    "true": "Examples include a room facing a particular direction, a facility reached through a corridor, or a shop across the street.",
-    "false": "Broad descriptions such as central location, downtown, beautiful view, or close to attractions alone."
+    "name": "specific_costs",
+    "instructions": "Does `review` state a specific monetary amount for a room, upgrade, parking, food, or another hotel-related expense?",
+    "true": "An exact or approximate monetary amount qualifies.",
+    "false": "Only qualitative descriptions such as expensive, cheap, or good value."
    },
    {
-    "name": "qualified_verdict",
-    "instructions": "Does `review` acknowledge a concrete feature that goes against its overall verdict?",
-    "true": "A favorable review identifies a drawback, or an unfavorable review identifies something that worked well.",
-    "false": "A merely hypothetical concession or vague introductory courtesy does not count."
+    "name": "spatial_observation",
+    "instructions": "Does `review` describe where a particular hotel feature or nearby place is situated relative to something else?",
+    "true": "Examples include a facility reached through a corridor, a room facing a particular direction, or a shop across the street. A broad claim that the hotel is centrally located is insufficient.",
+    "false": "Only names facilities or attractions, or says generally that the location is convenient."
    },
    {
-    "name": "sequential_story",
-    "instructions": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?",
-    "true": "The review narrates actions and consequences, rather than simply covering different aspects of the hotel.",
-    "false": "A list of observations about the room, staff, location, and facilities is not itself a connected story."
+    "name": "generic_evaluation",
+    "instructions": "Does `review` rely mainly on broad evaluations such as comfortable, dirty, friendly, luxurious, or disappointing?",
+    "true": "Broad judgments carry the review, even if it includes a trip duration or names the hotel.",
+    "false": "The review mainly conveys particular observations, transactions, or events."
    },
    {
-    "name": "general_evaluations",
-    "instructions": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?",
-    "true": "Most of its substance is evaluative, even if it includes a little trip context or mentions particular amenities.",
-    "false": "Concrete observations, transactions, or incidents supply most of its substance."
+    "name": "engages_other_reviews",
+    "instructions": "Does `review` explicitly respond to something said in other guest reviews?",
+    "true": "Agrees with, disputes, or discusses a claim attributed to another review.",
+    "false": "Only mentions general recommendations, hotel advertising, or having researched the hotel."
    },
    {
     "name": "physical_particulars",
-    "instructions": "Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size?",
-    "true": "Descriptions of materials, colors, components, shapes, equipment types, or particular signs of damage or dirt count.",
-    "false": "Merely calling a room spacious, a bed comfortable, decor attractive, or a bathroom dirty does not count. Simply naming an amenity does not count."
+    "instructions": "Does `review` describe a particular physical characteristic of a hotel object or fixture?",
+    "true": "Describes its material, shape, color, construction, arrangement, or a specific mark or defect. Examples include how a bathroom fitting is built or how bedding differs.",
+    "false": "Only says an object is nice, clean, dirty, comfortable, large, small, old, or modern, or merely names an amenity."
    },
    {
     "name": "compressed_conversational_style",
-    "instructions": "Does `review` use a compressed, conversational writing style resembling a quick personal message?",
-    "true": "Sentence fragments, shorthand, asides, and abrupt informal observations can establish this style.",
-    "false": "An isolated typo, exclamation mark, or use of first person is insufficient."
+    "instructions": "Does `review` use a compressed, note-like writing style?",
+    "true": "Uses sentence fragments, clipped phrases, texting shorthand, or ellipses to present impressions like informal notes.",
+    "false": "Uses mostly complete flowing sentences. Misspellings or grammatical errors alone are insufficient."
    },
    {
-    "name": "firsthand_hotel_comparison",
-    "instructions": "Does `review` compare this experience with the author's own previous hotel experiences?",
-    "true": "A previous visit to this property or firsthand experience at another hotel counts, including a stated former favorite.",
-    "false": "Comparisons based only on reputation, star ratings, advertisements, or what a luxury hotel ought to provide do not count."
+    "name": "prior_hotel_comparison",
+    "instructions": "Does `review` compare this hotel with the reviewer's previous experience of other hotels?",
+    "true": "Connects the comparison to a named hotel or chain, another destination, or a recognizable category of hotels the reviewer has experienced.",
+    "false": "Only uses a general superlative, such as calling this the best hotel ever, without identifying a comparison context."
    },
    {
-    "name": "staff_treatment_focus",
-    "instructions": "Is the way hotel employees treated the reviewer a central subject of `review`?",
-    "true": "Employee courtesy, attentiveness, responsiveness, or handling of a request is a substantial focus.",
-    "false": "A passing statement that staff were friendly or unhelpful among otherwise unrelated observations does not count."
+    "name": "expectation_disappointment_frame",
+    "instructions": "Does `review` explicitly contrast the experience with a favorable expectation the reviewer had beforehand?",
+    "true": "The reviewer expected a better experience because of reputation, advertising, price, recommendations, or prior impressions, and describes being let down.",
+    "false": "Expresses dissatisfaction without an explicit beforehand expectation, or reports that favorable expectations were met."
    }
   ],
-  "weights": [
-   1.0923493577552033,
-   1.8743239479088536,
-   0.9971532978410824,
-   0.5458051472572987,
-   1.4105422430895365,
-   2.0564446869796926,
-   0.36305394882780095,
-   2.962422171007444,
-   0.482550922261869,
-   0.3070244892978137
-  ],
+  "weights": {
+   "verdict": [
+    0.6807332741354617,
+    1.849025895447085,
+    0.20341783134804514,
+    0.8676242485377406,
+    1.320360460342923,
+    2.480802577583893,
+    0.38484530700499053,
+    7.266265473052894,
+    0.6853313875985305,
+    0.7024764192953927
+   ]
+  },
   "accepted_candidates": 3,
   "val_scores": [
    0.68125,
    0.8125,
-   0.825,
-   0.79375
+   0.84375,
+   0.75625
   ],
-  "decision_calls": 3512
+  "decision_calls": 3352
  },
- "returned": "SideQuestion",
- "seconds": 56,
+ "returned": "SideQuestionsPredict",
+ "seconds": 131,
  "teacher_usage": [
-  {},
   {
-   "prompt_tokens": 25863,
-   "completion_tokens": 1879,
-   "total_tokens": 27742,
+   "prompt_tokens": 18124,
+   "completion_tokens": 1673,
+   "total_tokens": 19797,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 24226
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 16474
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 394
+    "reasoning_tokens": 269
    }
   },
-  {}
+  {
+   "prompt_tokens": 26025,
+   "completion_tokens": 1788,
+   "total_tokens": 27813,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 24375
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 355
+   }
+  },
+  {
+   "prompt_tokens": 18367,
+   "completion_tokens": 1761,
+   "total_tokens": 20128,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 16717
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 301
+   }
+  }
  ],
  "test": [
   {
@@ -238,7 +265,7 @@
   {
    "y": "Deceptive",
    "student": "Deceptive",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -253,12 +280,12 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -268,7 +295,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -288,7 +315,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -318,12 +345,12 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -333,12 +360,12 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -358,7 +385,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -373,7 +400,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -398,12 +425,12 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -453,7 +480,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -468,7 +495,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -508,7 +535,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -548,7 +575,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -558,7 +585,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -588,7 +615,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -603,7 +630,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -643,7 +670,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -713,7 +740,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -748,7 +775,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -763,7 +790,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -778,7 +805,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -808,7 +835,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -823,7 +850,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -923,7 +950,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -1008,7 +1035,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1018,7 +1045,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1048,12 +1075,12 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
    "student": "Deceptive",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1098,7 +1125,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -1118,7 +1145,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -1128,7 +1155,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1143,7 +1170,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1213,7 +1240,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1223,7 +1250,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -1298,17 +1325,17 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -1328,7 +1355,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1423,7 +1450,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1453,7 +1480,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -1468,7 +1495,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1648,7 +1675,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1663,7 +1690,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1703,7 +1730,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -1918,12 +1945,12 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -1983,7 +2010,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2003,7 +2030,7 @@
   {
    "y": "Deceptive",
    "student": "Deceptive",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2038,7 +2065,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -2073,7 +2100,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -2148,12 +2175,12 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2178,7 +2205,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2233,7 +2260,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -2303,7 +2330,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -2318,7 +2345,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -2353,7 +2380,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2383,7 +2410,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2448,7 +2475,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2468,7 +2495,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -2478,7 +2505,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
@@ -2488,7 +2515,7 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
@@ -2498,17 +2525,17 @@
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Deceptive",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Deceptive",
    "student": "Deceptive",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -2553,7 +2580,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -2613,7 +2640,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -2703,7 +2730,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -2758,7 +2785,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -2768,7 +2795,7 @@
   {
    "y": "Truthful",
    "student": "Deceptive",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -2808,12 +2835,12 @@
   {
    "y": "Truthful",
    "student": "Deceptive",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -2843,7 +2870,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -2888,7 +2915,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -2928,7 +2955,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -2943,7 +2970,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -3068,7 +3095,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -3078,7 +3105,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -3133,7 +3160,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -3188,7 +3215,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -3198,12 +3225,12 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",
@@ -3253,7 +3280,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -3268,7 +3295,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Deceptive"
+   "program": "Truthful"
   },
   {
    "y": "Truthful",
@@ -3288,7 +3315,7 @@
   {
    "y": "Truthful",
    "student": "Truthful",
-   "program": "Truthful"
+   "program": "Deceptive"
   },
   {
    "y": "Truthful",

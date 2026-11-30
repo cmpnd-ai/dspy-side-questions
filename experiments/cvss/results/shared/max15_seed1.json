@@ -1,0 +1,420 @@
+{
+ "max_questions": 15,
+ "seed": 1,
+ "seconds": 237,
+ "pool": [
+  {
+   "name": "browser_script_injection",
+   "instructions": "Does `description` identify cross-site scripting or the injection of attacker-controlled scripts into web content viewed by other users?",
+   "true": "Includes stored, reflected, and DOM-based XSS. Browser scripts count even when described as arbitrary code execution.",
+   "false": "Native program execution, operating-system command injection, and SQL injection alone do not count."
+  },
+  {
+   "name": "forged_victim_requests",
+   "instructions": "Does `description` identify cross-site request forgery or describe abusing a victim's authenticated browser to submit an attacker-chosen request?",
+   "true": "Count CSRF even when the description also names a resulting vulnerability, such as XSS.",
+   "false": ""
+  },
+  {
+   "name": "kernel_or_driver_component",
+   "instructions": "Is the vulnerable component in `description` an operating-system kernel or a device driver?",
+   "true": "Networking code inside a kernel counts.",
+   "false": "An ordinary application merely running on the operating system does not count."
+  },
+  {
+   "name": "local_document_processing",
+   "instructions": "Does `description` concern a local application or command-line tool processing an attacker-supplied document, image, or media file?",
+   "true": "Includes viewers, converters, and parsers used by local tools, even if opening the file is only implicit in their function.",
+   "false": "Uploading a file directly to a server endpoint does not by itself count as local document processing."
+  },
+  {
+   "name": "network_message_entry",
+   "instructions": "Does `description` describe attacker-controlled input arriving through a network request, network response, or protocol message?",
+   "true": "Includes HTTP parameters, web URLs, API requests, and malicious server responses.",
+   "false": "A networking-related function or source-file name alone does not establish a network message entry point."
+  },
+  {
+   "name": "ordinary_attacker_access",
+   "instructions": "Does `description` identify the attacker as already having an ordinary account, contributor permissions, or unprivileged local access?",
+   "true": "An unprivileged local user still has local access. Contributor-level publishing permissions count as ordinary access.",
+   "false": "A victim's account and privileges obtained after successful exploitation do not count as the attacker's existing access."
+  },
+  {
+   "name": "elevated_attacker_start",
+   "instructions": "Does `description` state that exploitation starts with the attacker holding administrator, root, System, or comparable elevated privileges?",
+   "true": "Count elevated execution privileges explicitly described as needed for exploitation.",
+   "false": "Privileges gained through the attack, privileges of the vulnerable service, and privileges held only by a victim do not count."
+  },
+  {
+   "name": "timing_dependent_mechanism",
+   "instructions": "Does `description` describe exploiting a race window or extracting information from timing differences?",
+   "true": "Includes coordinating concurrent operations and timing side-channel attacks.",
+   "false": "A crafted payload, vulnerable deployment setting, or use-after-free label alone does not establish a timing-dependent mechanism."
+  },
+  {
+   "name": "native_execution_or_takeover",
+   "instructions": "Does `description` describe gaining native code execution, operating-system command execution, higher system privileges, or control of another user's account?",
+   "true": "Includes remote code execution, local privilege escalation, and account takeover.",
+   "false": "Browser JavaScript execution through XSS alone does not count."
+  },
+  {
+   "name": "protected_information_access",
+   "instructions": "Does `description` describe exposing protected information to the attacker, such as private records, credentials, files, or process memory?",
+   "true": "Count an information-exposure vulnerability even when the exact exposed data is unspecified.",
+   "false": "An invalid memory read that merely causes a fault does not by itself establish information exposure to the attacker."
+  },
+  {
+   "name": "filesystem_changes",
+   "instructions": "Does `description` describe attacker-controlled creation, replacement, modification, or deletion of filesystem content?",
+   "true": "Includes arbitrary file uploads, update-package tampering, path traversal used for writing, and privileged file deletion.",
+   "false": "Reading files, changing a database record, or injecting browser scripts into web content alone does not count."
+  },
+  {
+   "name": "operational_failure",
+   "instructions": "Does `description` describe a crash, hang, denial of service, or exhaustion or leakage of computing resources?",
+   "true": "Includes kernel faults, infinite loops, excessive allocation, and memory left allocated after an error.",
+   "false": "A leak of confidential information alone is not a computing-resource leak."
+  },
+  {
+   "name": "memory_safety_flaw",
+   "instructions": "Does `description` identify an out-of-bounds memory operation, buffer overflow or underflow, use-after-free, or other memory-corruption flaw?",
+   "true": "Count invalid memory accesses even when the description leaves their exploitability uncertain.",
+   "false": "Resource leaks, excessive allocation, and file path traversal alone do not count."
+  },
+  {
+   "name": "persisted_attacker_content",
+   "instructions": "Does `description` involve saving attacker-controlled content through an application's editing, publishing, import, or upload features?",
+   "true": "Includes stored XSS, malicious post content, edited widgets, imported form content, and uploaded files.",
+   "false": "A malicious link or reflected request parameter alone does not count as saved content."
+  },
+  {
+   "name": "authentication_or_authorization_failure",
+   "instructions": "Does `description` identify a failure in checking identity, account eligibility, permissions, or access to a protected operation?",
+   "true": "Includes authentication bypass, unauthorized registration, missing authorization, insecure object references, and incorrectly assigned permissions.",
+   "false": "Input validation failures such as XSS or memory corruption alone do not count as identity or permission-checking failures."
+  }
+ ],
+ "kept": [
+  "authentication_or_authorization_failure",
+  "browser_script_injection",
+  "elevated_attacker_start",
+  "filesystem_changes",
+  "forged_victim_requests",
+  "kernel_or_driver_component",
+  "local_document_processing",
+  "memory_safety_flaw",
+  "native_execution_or_takeover",
+  "network_message_entry",
+  "operational_failure",
+  "ordinary_attacker_access",
+  "persisted_attacker_content",
+  "protected_information_access",
+  "timing_dependent_mechanism"
+ ],
+ "metrics": {
+  "attack_vector": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.88,
+    "refit": 0.92,
+    "side": 0.96
+   },
+   "shared": {
+    "accuracy": 0.9285714285714286,
+    "macro_f1": 0.8524976519288968
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.8714285714285714,
+     "macro_f1": 0.7826498510537597
+    },
+    "reanchor": {
+     "accuracy": 0.8904761904761904,
+     "macro_f1": 0.8090263790725211
+    },
+    "side_questions": {
+     "accuracy": 0.919047619047619,
+     "macro_f1": 0.841759504862953
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "kernel_or_driver_component",
+    "operational_failure",
+    "memory_safety_flaw"
+   ]
+  },
+  "attack_complexity": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.81,
+    "refit": 0.96,
+    "side": 0.97
+   },
+   "shared": {
+    "accuracy": 0.9619047619047619,
+    "macro_f1": 0.7044334975369458
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.8238095238095238,
+     "macro_f1": 0.6129514321295143
+    },
+    "reanchor": {
+     "accuracy": 0.9666666666666667,
+     "macro_f1": 0.8070612941330884
+    },
+    "side_questions": {
+     "accuracy": 0.9523809523809523,
+     "macro_f1": 0.4878048780487805
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "kernel_or_driver_component",
+    "timing_dependent_mechanism",
+    "native_execution_or_takeover",
+    "protected_information_access",
+    "persisted_attacker_content"
+   ]
+  },
+  "privileges_required": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.72,
+    "refit": 0.78,
+    "side": 0.84
+   },
+   "shared": {
+    "accuracy": 0.8380952380952381,
+    "macro_f1": 0.8269736842105263
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.7095238095238096,
+     "macro_f1": 0.6568614407070084
+    },
+    "reanchor": {
+     "accuracy": 0.7238095238095238,
+     "macro_f1": 0.704392764857881
+    },
+    "side_questions": {
+     "accuracy": 0.8428571428571429,
+     "macro_f1": 0.8064984598067347
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_requests",
+    "kernel_or_driver_component",
+    "local_document_processing",
+    "network_message_entry",
+    "ordinary_attacker_access",
+    "elevated_attacker_start",
+    "timing_dependent_mechanism",
+    "native_execution_or_takeover",
+    "filesystem_changes",
+    "operational_failure",
+    "memory_safety_flaw",
+    "persisted_attacker_content",
+    "authentication_or_authorization_failure"
+   ]
+  },
+  "user_interaction": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.84,
+    "refit": 0.84,
+    "side": 0.96
+   },
+   "shared": {
+    "accuracy": 0.9523809523809523,
+    "macro_f1": 0.9481481481481482
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.9428571428571428,
+     "macro_f1": 0.9388111888111889
+    },
+    "reanchor": {
+     "accuracy": 0.9428571428571428,
+     "macro_f1": 0.9388111888111889
+    },
+    "side_questions": {
+     "accuracy": 0.9619047619047619,
+     "macro_f1": 0.9585185185185185
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "local_document_processing",
+    "ordinary_attacker_access",
+    "protected_information_access"
+   ]
+  },
+  "scope": {
+   "chosen": "refit",
+   "check": {
+    "plain": 0.78,
+    "refit": 0.97,
+    "side": 0.97
+   },
+   "shared": {
+    "accuracy": 0.9714285714285714,
+    "macro_f1": 0.9616601752677703
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.780952380952381,
+     "macro_f1": 0.7600357710651828
+    },
+    "reanchor": {
+     "accuracy": 0.9761904761904762,
+     "macro_f1": 0.9682539682539681
+    },
+    "side_questions": {
+     "accuracy": 0.9714285714285714,
+     "macro_f1": 0.9616601752677703
+    }
+   },
+   "questions_used": []
+  },
+  "confidentiality": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.46,
+    "refit": 0.59,
+    "side": 0.83
+   },
+   "shared": {
+    "accuracy": 0.8476190476190476,
+    "macro_f1": 0.8276045276045276
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.5047619047619047,
+     "macro_f1": 0.46716532240644176
+    },
+    "reanchor": {
+     "accuracy": 0.6428571428571429,
+     "macro_f1": 0.6284457065886047
+    },
+    "side_questions": {
+     "accuracy": 0.861904761904762,
+     "macro_f1": 0.8400423940040062
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_requests",
+    "kernel_or_driver_component",
+    "local_document_processing",
+    "network_message_entry",
+    "ordinary_attacker_access",
+    "elevated_attacker_start",
+    "timing_dependent_mechanism",
+    "native_execution_or_takeover",
+    "filesystem_changes",
+    "operational_failure",
+    "memory_safety_flaw",
+    "authentication_or_authorization_failure"
+   ]
+  },
+  "integrity": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.78,
+    "refit": 0.81,
+    "side": 0.88
+   },
+   "shared": {
+    "accuracy": 0.9095238095238095,
+    "macro_f1": 0.9096323058729073
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.7619047619047619,
+     "macro_f1": 0.7407322248013353
+    },
+    "reanchor": {
+     "accuracy": 0.8095238095238095,
+     "macro_f1": 0.8073259459588829
+    },
+    "side_questions": {
+     "accuracy": 0.9047619047619048,
+     "macro_f1": 0.9040136854162899
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_requests",
+    "kernel_or_driver_component",
+    "network_message_entry",
+    "elevated_attacker_start",
+    "native_execution_or_takeover",
+    "protected_information_access",
+    "operational_failure",
+    "memory_safety_flaw",
+    "authentication_or_authorization_failure"
+   ]
+  },
+  "availability": {
+   "chosen": "side",
+   "check": {
+    "plain": 0.67,
+    "refit": 0.83,
+    "side": 0.89
+   },
+   "shared": {
+    "accuracy": 0.8952380952380953,
+    "macro_f1": 0.603988603988604
+   },
+   "separate": {
+    "plain": {
+     "accuracy": 0.7428571428571429,
+     "macro_f1": 0.5484922484922484
+    },
+    "reanchor": {
+     "accuracy": 0.861904761904762,
+     "macro_f1": 0.582461070132303
+    },
+    "side_questions": {
+     "accuracy": 0.919047619047619,
+     "macro_f1": 0.6211092246745897
+    }
+   },
+   "questions_used": [
+    "browser_script_injection",
+    "forged_victim_requests",
+    "kernel_or_driver_component",
+    "local_document_processing",
+    "network_message_entry",
+    "ordinary_attacker_access",
+    "timing_dependent_mechanism",
+    "native_execution_or_takeover",
+    "protected_information_access",
+    "filesystem_changes",
+    "operational_failure",
+    "memory_safety_flaw",
+    "persisted_attacker_content",
+    "authentication_or_authorization_failure"
+   ]
+  }
+ },
+ "cost": {
+  "plain": {
+   "questions": 8,
+   "median_seconds": 0.0751429374795407,
+   "cost_usd": 4.7761349999999996e-05
+  },
+  "shared": {
+   "questions": 23,
+   "median_seconds": 0.10247845808044076,
+   "cost_usd": 9.807735e-05
+  },
+  "ratio": {
+   "median_seconds": 1.36,
+   "cost_usd": 2.05
+  }
+ }
+}

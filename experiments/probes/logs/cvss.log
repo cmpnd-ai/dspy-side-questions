@@ -1,9 +1,0 @@
-cvss: 100 items, 8 questions in one call; median 0.10s per call
-  attack_vector        labels [75, 3, 22, 0]         accuracy raw 0.880  refit 0.920  majority 0.750  macro F1 raw 0.739
-  attack_complexity    labels [98, 2]                accuracy raw 0.830  refit 0.980  majority 0.980  macro F1 raw 0.548
-  privileges_required  labels [50, 40, 10]           accuracy raw 0.690  refit 0.710  majority 0.500  macro F1 raw 0.624
-  user_interaction     labels [62, 38]               accuracy raw 0.900  refit 0.900  majority 0.620  macro F1 raw 0.894
-  scope                labels [76, 24]               accuracy raw 0.770  refit 0.970  majority 0.760  macro F1 raw 0.749
-  confidentiality      labels [15, 27, 58]           accuracy raw 0.350  refit 0.600  majority 0.580  macro F1 raw 0.291
-  integrity            labels [23, 27, 50]           accuracy raw 0.720  refit 0.800  majority 0.500  macro F1 raw 0.654
-  availability         labels [47, 0, 53]            accuracy raw 0.700  refit 0.800  majority 0.530  macro F1 raw 0.460

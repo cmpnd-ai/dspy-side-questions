@@ -20,9 +20,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(EXP, "prompts"))
+ROOT = os.path.dirname(EXP)
 sys.path.insert(0, EXP)
-from one_call import ROOT  # also loads API keys
+
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(ROOT, ".env"))  # API keys; variables already set take precedence
 
 import dspy
 import numpy as np
@@ -32,7 +35,9 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import cohen_kappa_score, f1_score
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
-from sideq import DSPyJevBackend, Question
+from dspy_side_questions.backend import DSPyDecisionBackend
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import Question
 
 DATA = os.path.join(EXP, "data")
 N = 100
@@ -166,9 +171,9 @@ def main(dataset):
 
     jev = dspy.LM("typesafe:jev-latest")
     sig = dspy.Signature({**{k: (str, dspy.InputField()) for k in inputs},
-                          questions[0].name: (DSPyJevBackend.annotation(questions[0]),
+                          questions[0].name: (annotation(questions[0]),
                                               dspy.OutputField(desc=questions[0].instructions))}, instructions)
-    backend = DSPyJevBackend(sig, jev)
+    backend = DSPyDecisionBackend(sig, jev)
 
     def ask(row):
         t = time.time()

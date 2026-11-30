@@ -1,61 +1,103 @@
 {
  "machine": "expert_edited",
  "report": {
-  "chosen": "refit_core_only",
+  "chosen": {
+   "author": "side_questions"
+  },
   "check": {
    "examples": 200,
    "student": 0.5,
-   "refit_core_only": 0.615,
-   "side_questions": 0.61,
+   "reanchor_only": 0.62,
+   "side_questions": 0.635,
+   "selected": 0.635,
    "metric": "mean of metric"
   },
-  "questions": [],
-  "weights": [],
+  "questions": [
+   {
+    "name": "answer_restates_question",
+    "instructions": "Does the opening of `response` turn the question asked in `prompt` into a full declarative answer using much of the same phrasing?",
+    "true": "The opening repeats the question's subject and relationship while supplying the answer.",
+    "false": "Merely mentioning the topic does not count."
+   },
+   {
+    "name": "specific_fact_request",
+    "instructions": "Does `prompt` ask for a specific factual identification, such as a name, date, place, or title?",
+    "true": "Include factual identification questions accompanied by requests for explanation or additional details.",
+    "false": "A request merely to summarize a passage or compose new writing does not count."
+   },
+   {
+    "name": "semantic_redundancy",
+    "instructions": "Does `response` express essentially the same point again in different words?",
+    "true": "Count repeated claims or descriptions that add little new meaning.",
+    "false": "Repeating a required name, maintaining a poem's refrain, or discussing different aspects of the same topic alone does not count."
+   },
+   {
+    "name": "abstract_evaluation",
+    "instructions": "Does `response` explicitly describe the broader emotional, moral, or social significance of its subject?",
+    "true": "Count statements about character, dignity, personal growth, belonging, hope, or similar abstract significance.",
+    "false": "A concrete event, physical description, or practical consequence alone does not count."
+   },
+   {
+    "name": "distinctive_authorial_aside",
+    "instructions": "Does `response` include a distinctive aside, joke, or personal judgment?",
+    "true": "Count an identifiable departure from straightforward explanation or plot delivery that gives the speaker an individual attitude.",
+    "false": "Generic enthusiasm, conventional reassurance, and merely using first-person pronouns do not count."
+   }
+  ],
+  "weights": {
+   "author": [
+    0.10331341323898983,
+    0.00563389647932986,
+    0.2246270863765753,
+    0.14384964870506473,
+    0.4999169426607427
+   ]
+  },
   "accepted_candidates": 2,
   "val_scores": [
    0.6,
-   0.635,
-   0.64
+   0.595,
+   0.61
   ],
-  "decision_calls": 4196
+  "decision_calls": 3996
  },
- "returned": "SideQuestion",
- "seconds": 137,
+ "returned": "SideQuestionsPredict",
+ "seconds": 151,
  "teacher_usage": [
   {
-   "prompt_tokens": 31027,
-   "completion_tokens": 1954,
-   "total_tokens": 32981,
+   "prompt_tokens": 31040,
+   "completion_tokens": 1852,
+   "total_tokens": 32892,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
+    "cached_tokens": 1647,
     "cache_creation_tokens": 29390
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 467
+    "reasoning_tokens": 448
    }
   },
   {
-   "prompt_tokens": 32916,
-   "completion_tokens": 1699,
-   "total_tokens": 34615,
+   "prompt_tokens": 33105,
+   "completion_tokens": 1776,
+   "total_tokens": 34881,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 31279
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 31455
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 253
+    "reasoning_tokens": 409
    }
   },
   {
-   "prompt_tokens": 38103,
-   "completion_tokens": 1563,
-   "total_tokens": 39666,
+   "prompt_tokens": 38063,
+   "completion_tokens": 1734,
+   "total_tokens": 39797,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 36466
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 36413
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 190
+    "reasoning_tokens": 277
    }
   }
  ],
@@ -153,7 +195,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -198,7 +240,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -233,7 +275,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -313,7 +355,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -323,12 +365,12 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -358,7 +400,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -373,7 +415,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -403,7 +445,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -438,7 +480,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -453,7 +495,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -478,7 +520,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -528,7 +570,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -548,12 +590,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -693,7 +735,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -723,7 +765,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -738,7 +780,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -773,7 +815,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -793,7 +835,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -803,7 +845,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -953,7 +995,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -978,7 +1020,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -988,7 +1030,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1078,7 +1120,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1098,7 +1140,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1163,7 +1205,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1203,7 +1245,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1228,7 +1270,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1243,7 +1285,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1278,12 +1320,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1298,7 +1340,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1313,7 +1355,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1328,7 +1370,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1353,7 +1395,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1378,7 +1420,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1458,12 +1500,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1563,7 +1605,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1578,7 +1620,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1603,7 +1645,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1723,12 +1765,12 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1738,12 +1780,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1788,7 +1830,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1863,7 +1905,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1893,7 +1935,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1913,7 +1955,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1983,7 +2025,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2023,7 +2065,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2058,7 +2100,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2083,12 +2125,12 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2163,7 +2205,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2173,7 +2215,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2193,7 +2235,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2208,7 +2250,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2228,7 +2270,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2268,7 +2310,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2278,7 +2320,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2303,7 +2345,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2323,7 +2365,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2423,7 +2465,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2458,7 +2500,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2493,7 +2535,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2503,7 +2545,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2513,7 +2555,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2538,7 +2580,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2558,7 +2600,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2568,12 +2610,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2593,12 +2635,12 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2643,12 +2685,12 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2658,7 +2700,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2713,7 +2755,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2778,7 +2820,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2908,7 +2950,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2918,7 +2960,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2948,7 +2990,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",

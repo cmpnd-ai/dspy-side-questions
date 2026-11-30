@@ -24,7 +24,8 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 from dspy.teleprompt.reanchor.reanchor import ReAnchor
-from sideq import DSPyJevBackend, SideQuestion
+from dspy_side_questions import SideQuestionsPredict
+from dspy_side_questions.decisions import annotation
 
 QUESTIONS = {q.name: q for q in CVSS_QUESTIONS}
 INSTRUCTIONS = "Rate the CVSS v3.1 base metrics of a software vulnerability from its description."
@@ -38,7 +39,7 @@ for name in sys.argv[1:] or list(QUESTIONS):
     train = [ex(r) for r in rows.itertuples() if r.part == "train"]
     test = [ex(r) for r in rows.itertuples() if r.part == "test"]
     sig = dspy.Signature({"description": (str, dspy.InputField()),
-                          name: (DSPyJevBackend.annotation(q), dspy.OutputField(desc=q.instructions))}, INSTRUCTIONS)
+                          name: (annotation(q), dspy.OutputField(desc=q.instructions))}, INSTRUCTIONS)
     jev = dspy.LM("typesafe:jev-latest")
     student = dspy.Predict(sig)
     student.set_lm(jev)
@@ -51,7 +52,7 @@ for name in sys.argv[1:] or list(QUESTIONS):
     arms = {"plain": student, "reanchor": calibrated}
     path = os.path.join(HERE, f"results/user/{name}_program.json")
     if os.path.exists(path):
-        program = SideQuestion(sig)
+        program = SideQuestionsPredict(sig)
         program.load(path)
         program.ask.lm = jev
         arms["side_questions"] = program

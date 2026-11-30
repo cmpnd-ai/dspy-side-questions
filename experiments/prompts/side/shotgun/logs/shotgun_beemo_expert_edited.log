@@ -1,4 +1,0 @@
-beemo_expert_edited rep 0 base     test 0.615  C=0.1  kept 1/10  mean |corr| 0.262  yes 0.376
-beemo_expert_edited rep 0 shotgun  test 0.633  C=0.3  kept 5/10  mean |corr| 0.202  yes 0.32
-beemo_expert_edited rep 1 base     test 0.608  C=1.0  kept 8/10  mean |corr| 0.302  yes 0.367
-beemo_expert_edited rep 1 shotgun  test 0.602  C=0.3  kept 4/10  mean |corr| 0.289  yes 0.331

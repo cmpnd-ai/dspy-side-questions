@@ -25,11 +25,12 @@ from sklearn.metrics import cohen_kappa_score
 
 from dspy.teleprompt.reanchor.reanchor import ReAnchor
 from loaders import load_circl, load_ghostbuster
-from sideq import DSPyJevBackend, Question
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import Question
 
 def load_summeval():
     import importlib.util
-    spec = importlib.util.spec_from_file_location("summeval_run", os.path.join(EXP, "summeval", "run.py"))
+    spec = importlib.util.spec_from_file_location("summeval_task", os.path.join(EXP, "summeval", "task.py"))
     R = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(R)
     docs, rows = R.load()
@@ -38,7 +39,7 @@ def load_summeval():
     core = Question("consistency", R.QUESTION, "score", R.LEVELS)
     sig = dspy.Signature({"document": (str, dspy.InputField(desc="The source news article.")),
                           "summary": (str, dspy.InputField(desc="A machine-written summary of the article.")),
-                          "consistency": (DSPyJevBackend.annotation(core), dspy.OutputField(desc=R.QUESTION))},
+                          "consistency": (annotation(core), dspy.OutputField(desc=R.QUESTION))},
                          R.INSTRUCTIONS)
     return (sig, [to_ex(r) for r in rows if 2 <= split[r["doc_id"]] < 5], [to_ex(r) for r in rows if split[r["doc_id"]] < 2])
 

@@ -14,13 +14,15 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import run as LB  # task configs, data loading and API keys
+import tasks as LB  # task configs, data loading and API keys
 
 import dspy
 import numpy as np
 from sklearn.metrics import balanced_accuracy_score
 
-from sideq import DSPyJevBackend, Question, SideQuestion, SideQuestions
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import Question
 
 
 def accuracy(example, pred, trace=None):
@@ -48,7 +50,7 @@ val = [ex(r) for r, p in zip(rows, part) if p >= 7]
 
 core = Question("answer", cfg["question"], "choice", cfg.get("criteria", LB.YN))
 Task = dspy.Signature({cfg["key"]: (str, dspy.InputField(desc=cfg["input_desc"])),
-                       "answer": (DSPyJevBackend.annotation(core), dspy.OutputField(desc=cfg["question"]))},
+                       "answer": (annotation(core), dspy.OutputField(desc=cfg["question"]))},
                       cfg["instructions"])
 student = dspy.Predict(Task)
 student.set_lm(dspy.LM("typesafe:jev-latest"))
@@ -78,8 +80,8 @@ for name, p in preds.items():
 acc = {n: np.mean([a == b for a, b in zip(p, y)]) for n, p in preds.items()}
 print(f"  program - student: {acc['program'] - acc['student']:+.3f} "
       f"[{np.percentile(diffs, 2.5):+.3f}, {np.percentile(diffs, 97.5):+.3f}]")
-for q, w in zip(optimizer.report["questions"], optimizer.report["weights"]):
-    print(f"  {w:+.3f}  {q['instructions']}")
+for q, w in zip(optimizer.report["questions"], next(iter(optimizer.report["weights"].values()), [])):
+    print(f"  {w:.3f}  {q['instructions']}")
 
 out = f"{LB.S}/legalbench/results/user"
 os.makedirs(out, exist_ok=True)
@@ -87,7 +89,7 @@ json.dump({"task": task, "report": optimizer.report, "returned": type(program)._
            "teacher_usage": [h.get("usage") for h in teacher_lm.history],
            "test": [{"y": a, "student": s, "program": p} for a, s, p in zip(y, preds["student"], preds["program"])]},
           open(f"{out}/{task}.json", "w"), indent=1, default=str)
-if isinstance(program, SideQuestion):
+if isinstance(program, SideQuestionsPredict):
     program.save(f"{out}/{task}_program.json")
 
 # Cost and latency of one Jev call, student against returned program.

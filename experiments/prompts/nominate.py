@@ -22,9 +22,12 @@ from one_call import BASE, ROOT, TASKS  # also loads API keys
 import dspy
 import numpy as np
 
-from sideq import (COMPONENT, DSPyJevBackend, Prober, SideQuestionAdapter, _teacher_signature,
-                   core_question_from_predict, decide, dump_questions, llm_teacher, parse_questions,
-                   task_context_from_signature)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question
+from dspy_side_questions.questions import dump_questions, parse_questions
+from dspy_side_questions.reflection import _proposer_signature, llm_proposer, task_context_from_signature
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
 STEP4 = """4. Review the questions asked so far. Each comes with a weight that shows how strongly its answers
@@ -59,9 +62,9 @@ rep = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 sig, train, test = TASKS[task]()
 predict = dspy.Predict(sig)
 name = list(sig.output_fields)[0]
-core = core_question_from_predict(predict, name)
+core = original_question(predict, name)
 kind = decision_type(sig.output_fields[name])
-prober = Prober(DSPyJevBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
+prober = Prober(DSPyDecisionBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
 context = task_context_from_signature(sig)
 
 
@@ -72,8 +75,8 @@ def accuracy(examples, corrected):
 
 
 def adapter_for(teacher=None, max_questions=10):
-    return SideQuestionAdapter(prober, core, name, train, teacher, max_questions, 1.0, seed=0, task_context=context,
-                               n_folds=5, score_fn=lambda ex, pred: accuracy(ex, pred))
+    return LabelFit(prober, core, name, train, teacher, max_questions, 1.0, seed=0, task_context=context,
+                    n_folds=5, score_fn=lambda ex, pred: accuracy(ex, pred))
 
 
 def test_accuracy(candidate, max_questions=10):
@@ -114,7 +117,7 @@ def measurements(candidate):
 
 
 def nominate(instructions, questions_so_far, examples):
-    propose = dspy.Predict(_teacher_signature().with_instructions(instructions))
+    propose = dspy.Predict(_proposer_signature().with_instructions(instructions))
     options = {"noul": "yes/no", "choice": "pick one option", "score": "position on an ordered scale, lowest first"}
     lm = dspy.LM("openai/gpt-6.1-sol")
     with dspy.context(lm=lm):
@@ -131,7 +134,7 @@ seed = {COMPONENT: "[]"}
 ref = adapter_for()
 batch = random.Random(f"{task}-minibatch-{rep}").sample(train, min(60, len(train)))
 reflective = ref.make_reflective_dataset(seed, ref.evaluate(batch, seed, capture_traces=True), [COMPONENT])
-round1 = adapter_for(llm_teacher(dspy.LM("openai/gpt-6.1-sol"))).propose_new_texts(seed, reflective, [COMPONENT])
+round1 = adapter_for(llm_proposer(dspy.LM("openai/gpt-6.1-sol"))).propose_new_texts(seed, reflective, [COMPONENT])
 r1_qs = ref.questions(round1)
 
 # Round 2 sees the same minibatch, now scored with the round 1 questions.

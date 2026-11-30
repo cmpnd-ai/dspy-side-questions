@@ -8,7 +8,7 @@ A candidate is {"side_questions": <JSON list>, "core_question": <text>}. Each GE
    core question from them and their weights, with the prompt of experiments/ablation/rewrite_core.py.
 The proposal returns both components, so the next round's side questions see the rewritten core.
 Each candidate is scored by refitting its combiner (core answer plus side questions) on train, as in
-SideQuestionAdapter. GEPA's Pareto selection picks parents and merge crosses components between lineages.
+LabelFit. GEPA's Pareto selection picks parents and merge crosses components between lineages.
 The best candidate is scored on the test set as the core alone (refitted) and the core with its side questions.
 Results go to experiments/evolve/results/<task>.json.
 """
@@ -31,8 +31,12 @@ from gepa.utils.stop_condition import MaxCandidateProposalsStopper
 from sklearn.metrics import cohen_kappa_score
 
 from loaders import load_circl, load_ghostbuster
-from sideq import (COMPONENT, DSPyJevBackend, Prober, Question, SideQuestionAdapter, core_question_from_predict,
-                   decide, llm_teacher, _uncorrected, task_context_from_signature)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question, uncorrected
+from dspy_side_questions.questions import Question
+from dspy_side_questions.reflection import llm_proposer, task_context_from_signature
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
 LOADERS = {"opspam": TASKS["opspam"], "beemo_model": TASKS["beemo_model"],
@@ -54,20 +58,20 @@ class RewriteCore(dspy.Signature):
 
 
 class CoreAndSideAdapter:
-    """Delegates each candidate to a SideQuestionAdapter built for its core question."""
+    """Delegates each candidate to a LabelFit built for its core question."""
 
     def __init__(self, base_core: Question, make_adapter, reflection_lm, task: str):
         self.base_core, self.make_adapter, self.task = base_core, make_adapter, task
         self.rewrite = dspy.Predict(RewriteCore)
         self.rewrite.set_lm(reflection_lm)
-        self._subs: dict[str, SideQuestionAdapter] = {}
+        self._subs: dict[str, LabelFit] = {}
         self.rewrites: list[dict] = []
 
     def core(self, candidate) -> Question:
         b = self.base_core
         return Question(b.name, candidate[CORE], b.kind, b.criteria)
 
-    def sub(self, candidate) -> SideQuestionAdapter:
+    def sub(self, candidate) -> LabelFit:
         text = candidate[CORE]
         if text not in self._subs:
             self._subs[text] = self.make_adapter(self.core(candidate))
@@ -87,9 +91,9 @@ class CoreAndSideAdapter:
         coef = np.array(comb.coef)
         core = self.core(candidate)
         ordinal = core.kind == "score"
-        weight = lambda j: float(coef[comb.n_core + j]) if ordinal else float(np.abs(coef[:, comb.n_core + j]).max())
-        toward = lambda j: (("higher" if coef[comb.n_core + j] > 0 else "lower") + " level" if ordinal
-                            else str(core.labels[int(np.argmax(coef[:, comb.n_core + j]))]))
+        weight = lambda j: float(coef[comb.n_original + j]) if ordinal else float(np.abs(coef[:, comb.n_original + j]).max())
+        toward = lambda j: (("higher" if coef[comb.n_original + j] > 0 else "lower") + " level" if ordinal
+                            else str(core.labels[int(np.argmax(coef[:, comb.n_original + j]))]))
         kept = sorted([j for j in range(len(qs)) if abs(weight(j)) > 1e-6], key=lambda j: -abs(weight(j)))
         if not kept:
             return candidate[CORE]
@@ -98,7 +102,7 @@ class CoreAndSideAdapter:
             lines.append(f"- {qs[j].instructions} (A yes points toward {toward(j)}; weight {abs(weight(j)):.2f}.)")
             for k, v in (qs[j].criteria or {}).items():
                 lines.append(f"    {'Yes' if k == 'true' else 'No'} if: {v}")
-        core_weight = abs(float(coef[0])) if ordinal else float(np.abs(coef[:, :comb.n_core]).max())
+        core_weight = abs(float(coef[0])) if ordinal else float(np.abs(coef[:, :comb.n_original]).max())
         core_text = f"{core.instructions} (weight {core_weight:.2f})"
         if core.criteria:
             core_text += f"\nAnswer options: {json.dumps(core.criteria)}"
@@ -119,12 +123,12 @@ task = sys.argv[1]
 rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 sig, train, test = LOADERS[task]()
 name = list(sig.output_fields)[0]
-base_core = core_question_from_predict(dspy.Predict(sig), name)
+base_core = original_question(dspy.Predict(sig), name)
 kind = decision_type(sig.output_fields[name])
 ordinal = base_core.kind == "score"
 jev = dspy.LM("typesafe:jev-latest")
 teacher_lm = dspy.LM("openai/gpt-6.1-sol")
-prober = Prober(DSPyJevBackend(sig, jev), list(sig.input_fields))
+prober = Prober(DSPyDecisionBackend(sig, jev), list(sig.input_fields))
 
 # Search on train; GEPA's valset is a held-out quarter of train, so the test set stays untouched.
 order = np.random.default_rng(0).permutation(len(train))
@@ -143,8 +147,8 @@ def make_adapter(core):
         raw = prober.answers(examples, [core])[0]
         return [per_example(e, dspy.Prediction(**{name: decide(kind, core, {}, corrected[i], raw[i])}))
                 for i, e in enumerate(examples)]
-    return SideQuestionAdapter(prober, core, name, fitset, llm_teacher(teacher_lm), 10, None, seed=0, n_folds=5,
-                               score_fn=score_fn, task_context=task_context_from_signature(sig))
+    return LabelFit(prober, core, name, fitset, llm_proposer(teacher_lm), 10, None, seed=0, n_folds=5,
+                    score_fn=score_fn, task_context=task_context_from_signature(sig))
 
 
 adapter = CoreAndSideAdapter(base_core, make_adapter, teacher_lm, sig.instructions)
@@ -171,7 +175,7 @@ def dataset_score(examples, sub, side_text):
 best = result.best_candidate
 base_sub, best_sub = adapter.sub(seed), adapter.sub(best)
 raw = prober.answers(test, [base_core])[0]
-student = [dspy.Prediction(**{name: decide(kind, base_core, {}, _uncorrected(base_core, raw[i]), raw[i])}) for i in range(len(test))]
+student = [dspy.Prediction(**{name: decide(kind, base_core, {}, uncorrected(base_core, raw[i]), raw[i])}) for i in range(len(test))]
 scores = {
     "student": (cohen_kappa_score([getattr(e, name) for e in test], [getattr(p, name).level for p in student],
                                   weights="quadratic") if ordinal

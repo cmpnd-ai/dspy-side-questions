@@ -1,7 +1,7 @@
 """One shared pool of side questions for a student with several decision fields (Choice or Score).
 
 The student's fields are asked in one Jev call. GEPA searches over one list of side questions asked in the
-same call. Each field gets its own SideQuestionAdapter: its core answer plus every side question, with the
+same call. Each field gets its own LabelFit: its core answer plus every side question, with the
 L1 penalty chosen per field by cross-validation (and fitted cuts for Score fields). A candidate's score on an
 example is the mean of the fields' per-example scores. The teacher is SideQuestions' default teacher; its
 question input lists every field's question.
@@ -17,7 +17,11 @@ import numpy as np
 from gepa.core.adapter import EvaluationBatch
 from gepa.utils.stop_condition import MaxCandidateProposalsStopper
 
-from sideq import COMPONENT, DSPyJevBackend, Prober, SideQuestionAdapter, dump_questions, llm_teacher, parse_questions
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.questions import dump_questions, parse_questions
+from dspy_side_questions.reflection import llm_proposer
+from label_fit import LabelFit
 
 
 def level_of(core, value):
@@ -42,8 +46,8 @@ class SharedAdapter:
         self.max_questions, self.task_context = max_questions, task_context
         self.names = [q.name for q in cores]
         self.shared_core = _SharedCore(cores)
-        self.subs = {q.name: SideQuestionAdapter(prober, q, q.name, fitset, None, max_questions, None, seed=0, n_folds=5,
-                                                 score_fn=score_fns[q.name]) for q in cores}
+        self.subs = {q.name: LabelFit(prober, q, q.name, fitset, None, max_questions, None, seed=0, n_folds=5,
+                                      score_fn=score_fns[q.name]) for q in cores}
 
     def questions(self, candidate):
         return parse_questions(candidate[COMPONENT], self.max_questions, reserved=set(self.names))
@@ -100,9 +104,9 @@ def search(sig, cores, train, val, score_fns, teacher_lm, jev, max_questions=15,
     base = sig
     for name in list(sig.output_fields)[1:]:
         base = base.delete(name)
-    prober = Prober(DSPyJevBackend(base, jev), list(sig.input_fields))
+    prober = Prober(DSPyDecisionBackend(base, jev), list(sig.input_fields))
     lines = [f"Task description: {sig.instructions}", "Input fields:"] + [f"- {k}" for k in sig.input_fields]
-    adapter = SharedAdapter(prober, cores, train, llm_teacher(teacher_lm), max_questions, "\n".join(lines), score_fns)
+    adapter = SharedAdapter(prober, cores, train, llm_proposer(teacher_lm), max_questions, "\n".join(lines), score_fns)
     prober.answers(list(train) + list(val), cores)
     result = gepa.optimize(seed_candidate={COMPONENT: "[]"}, trainset=train, valset=searchset, adapter=adapter,
                            reflection_minibatch_size=min(minibatch, len(train)),

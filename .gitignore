@@ -21,3 +21,13 @@ experiments/data/
 .idea/
 .vscode/
 *.swp
+
+# Build output
+build/
+dist/
+
+# Run logs from the experiment scripts
+experiments/**/logs/
+
+# Private research journal
+NOTES.md

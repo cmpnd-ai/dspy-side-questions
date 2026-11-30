@@ -1,66 +1,70 @@
 {
  "report": {
-  "chosen": "side_questions",
+  "chosen": {
+   "author": "side_questions"
+  },
   "check": {
    "examples": 222,
-   "student": 0.5225225225225225,
-   "refit_core_only": 0.9414414414414415,
+   "student": 0.527027027027027,
+   "reanchor_only": 0.954954954954955,
    "side_questions": 1.0,
+   "selected": 1.0,
    "metric": "mean of metric"
   },
   "questions": [
    {
     "name": "formal_source_citations",
-    "instructions": "Does `essay` contain formal source references, such as author-year citations, author-page citations, numbered notes, or bibliographic entries?",
-    "true": "References explicitly identify sources using academic citation conventions.",
-    "false": "Merely naming a historical figure, company, literary work, or research organization does not count."
+    "instructions": "Does `essay` include formal source citations, such as author\u2013date references, author\u2013page references, numbered notes, or bibliography entries?",
+    "true": "A source is identified through a recognizable citation convention, even if the formatting is imperfect.",
+    "false": "Merely mentioning a famous person, organization, book, or unnamed study does not qualify."
    },
    {
-    "name": "unnatural_word_choices",
-    "instructions": "Does `essay` contain awkward word choices that make an expression sound mistranslated or use a word in an unsuitable sense?",
-    "true": "The wording is recognizably unnatural in context, rather than merely formal or technical.",
-    "false": "Unfamiliar subject terminology and ordinary academic language alone do not count."
+    "name": "awkward_grammar",
+    "instructions": "Does `essay` contain sentences with noticeably awkward grammar?",
+    "true": "Examples include broken sentence construction, missing necessary words, agreement errors, or tangled clauses.",
+    "false": "Long sentences or formal language alone do not qualify."
    },
    {
-    "name": "sentence_construction_problems",
-    "instructions": "Does `essay` contain noticeable sentence-construction errors, such as broken clauses, missing necessary words, agreement errors, or accidentally merged text?",
-    "true": "",
-    "false": ""
+    "name": "strained_word_choice",
+    "instructions": "Does `essay` use words in combinations that sound unnatural for their intended meaning?",
+    "true": "The wording suggests an unsuitable synonym or a strained expression rather than an ordinary technical term.",
+    "false": "Unfamiliar subject vocabulary alone does not qualify."
    },
    {
-    "name": "fluent_sentence_level_prose",
-    "instructions": "Does `essay` maintain smooth, idiomatic sentence-level prose throughout?",
-    "true": "The phrasing consistently reads naturally, even if the content is repetitive, generic, or factually questionable.",
-    "false": "Noticeably awkward stretches, abrupt grammatical breakdowns, or unnatural phrasing interrupt the fluency."
+    "name": "uniformly_polished_prose",
+    "instructions": "Does `essay` maintain smooth, edited-sounding prose throughout?",
+    "true": "The writing consistently reads fluently, including transitions between ideas.",
+    "false": "Noticeable rough patches interrupt the fluency, even if other passages sound polished."
    }
   ],
-  "weights": [
-   2.4848633819867847,
-   4.094752251657654,
-   1.5684685093748618,
-   5.343077966825765
-  ],
+  "weights": {
+   "author": [
+    1.8998501123951435,
+    5.612580329686098,
+    2.1493160776257962,
+    3.133391844751967
+   ]
+  },
   "accepted_candidates": 1,
   "val_scores": [
    0.9459459459459459,
    1.0
   ],
-  "decision_calls": 3542
+  "decision_calls": 2435
  },
- "returned": "SideQuestion",
- "seconds": 59,
+ "returned": "SideQuestionsPredict",
+ "seconds": 48,
  "teacher_usage": [
-  {},
   {
-   "prompt_tokens": 58194,
-   "completion_tokens": 1533,
-   "total_tokens": 59727,
+   "prompt_tokens": 48695,
+   "completion_tokens": 1312,
+   "total_tokens": 50007,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 56557
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 47045
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 162
+    "reasoning_tokens": 129
    }
   }
  ],

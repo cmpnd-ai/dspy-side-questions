@@ -1,24 +1,83 @@
 {
-  "questions": [],
-  "combiner": {
-    "kind": "choice",
-    "coef": [
-      [
-        -0.0,
-        -0.19746620337663923
+  "questions": [
+    {
+      "name": "answer_restates_question",
+      "instructions": "Does the opening of `response` turn the question asked in `prompt` into a full declarative answer using much of the same phrasing?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The opening repeats the question's subject and relationship while supplying the answer.",
+        "false": "Merely mentioning the topic does not count."
+      }
+    },
+    {
+      "name": "specific_fact_request",
+      "instructions": "Does `prompt` ask for a specific factual identification, such as a name, date, place, or title?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Include factual identification questions accompanied by requests for explanation or additional details.",
+        "false": "A request merely to summarize a passage or compose new writing does not count."
+      }
+    },
+    {
+      "name": "semantic_redundancy",
+      "instructions": "Does `response` express essentially the same point again in different words?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count repeated claims or descriptions that add little new meaning.",
+        "false": "Repeating a required name, maintaining a poem's refrain, or discussing different aspects of the same topic alone does not count."
+      }
+    },
+    {
+      "name": "abstract_evaluation",
+      "instructions": "Does `response` explicitly describe the broader emotional, moral, or social significance of its subject?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count statements about character, dignity, personal growth, belonging, hope, or similar abstract significance.",
+        "false": "A concrete event, physical description, or practical consequence alone does not count."
+      }
+    },
+    {
+      "name": "distinctive_authorial_aside",
+      "instructions": "Does `response` include a distinctive aside, joke, or personal judgment?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Count an identifiable departure from straightforward explanation or plot delivery that gives the speaker an individual attitude.",
+        "false": "Generic enthusiasm, conventional reassurance, and merely using first-person pronouns do not count."
+      }
+    }
+  ],
+  "combiners": {
+    "author": {
+      "kind": "choice",
+      "coef": [
+        [
+          -0.0,
+          -0.20341274064485465,
+          0.10331341323898983,
+          0.00563389647932986,
+          0.2246270863765753,
+          0.14384964870506473,
+          -0.4999169426607427
+        ],
+        [
+          0.0,
+          0.20341274064485465,
+          -0.10331341323898983,
+          -0.00563389647932986,
+          -0.2246270863765753,
+          -0.14384964870506473,
+          0.4999169426607427
+        ]
       ],
-      [
-        0.0,
-        0.19746620337663923
-      ]
-    ],
-    "intercept": [
-      -0.5371006476203338,
-      0.5371006476203338
-    ],
-    "n_core": 2,
-    "n_side": 0,
-    "n_levels": 0
+      "intercept": [
+        -0.6041530938774103,
+        0.6041530938774103
+      ],
+      "n_original": 2,
+      "n_side": 5,
+      "n_levels": 0,
+      "knots": []
+    }
   },
   "ask": {
     "traces": [],
@@ -38,6 +97,26 @@
         {
           "prefix": "Author:",
           "description": "Was this response written by an AI language model rather than a person?"
+        },
+        {
+          "prefix": "Answer Restates Question:",
+          "description": "Does the opening of `response` turn the question asked in `prompt` into a full declarative answer using much of the same phrasing?"
+        },
+        {
+          "prefix": "Specific Fact Request:",
+          "description": "Does `prompt` ask for a specific factual identification, such as a name, date, place, or title?"
+        },
+        {
+          "prefix": "Semantic Redundancy:",
+          "description": "Does `response` express essentially the same point again in different words?"
+        },
+        {
+          "prefix": "Abstract Evaluation:",
+          "description": "Does `response` explicitly describe the broader emotional, moral, or social significance of its subject?"
+        },
+        {
+          "prefix": "Distinctive Authorial Aside:",
+          "description": "Does `response` include a distinctive aside, joke, or personal judgment?"
         }
       ]
     },

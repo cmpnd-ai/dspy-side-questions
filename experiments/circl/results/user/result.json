@@ -1,104 +1,63 @@
 {
  "report": {
-  "chosen": "side_questions",
+  "chosen": {
+   "severity": "reanchor_only"
+  },
   "check": {
    "examples": 100,
-   "student": 0.4872560732775787,
-   "refit_core_only": 0.6132943143812709,
-   "side_questions": 0.6461323763955342,
+   "student": 0.48209975864843124,
+   "reanchor_only": 0.6092099704267004,
+   "side_questions": 0.5592608326253186,
+   "selected": 0.6092099704267004,
    "metric": "dataset_metric"
   },
-  "questions": [
-   {
-    "name": "existing_privileges",
-    "instructions": "Do `title` or `description` say the attacker needs an existing account, assigned role, or execution privileges before exploiting the vulnerability?",
-    "true": "Include ordinary authenticated users, contributors, administrators, and attackers already running a local application with user privileges.",
-    "false": "A victim being logged in is not an attacker privilege. Privileges obtained through the vulnerability do not count as prerequisites."
-   },
-   {
-    "name": "general_purpose_execution",
-    "instructions": "Do `title` or `description` describe the attacker being able to run arbitrary programs, operating-system commands, or server-side code?",
-    "true": "Include arbitrary native code execution, shell command injection, server-side script execution, and an explicitly identified code-execution backdoor.",
-    "false": "Browser JavaScript, IRC commands, SQL queries alone, and memory corruption without a stated execution consequence do not qualify."
-   },
-   {
-    "name": "substantial_confidentiality_loss",
-    "instructions": "Do `title` or `description` describe disclosure that gives the attacker substantial access to sensitive information?",
-    "true": "Examples include arbitrary file reading, sensitive memory contents, plaintext passwords, or credentials granting substantial access.",
-    "false": "Exposure limited to directory names, installed-app status, endpoint documentation, or similarly narrow metadata does not qualify without further stated consequences."
-   },
-   {
-    "name": "substantial_integrity_loss",
-    "instructions": "Do `title` or `description` describe broad unauthorized control over protected accounts, files, or application resources?",
-    "true": "Include administrator account takeover, arbitrary file modification, unrestricted resource changes across tenants, and system-level privilege escalation.",
-    "false": "A narrowly specified state change, content insertion, directory creation, or unspecified access-control flaw alone does not establish broad control."
-   },
-   {
-    "name": "major_availability_loss",
-    "instructions": "Do `title` or `description` describe an attack that can make the affected application or system substantially unavailable?",
-    "true": "Include application outages, kernel crashes or panics, and resource exhaustion causing denial of service.",
-    "false": "An isolated failed operation, filesystem clutter, or memory-safety defect without a described outage does not by itself establish substantial unavailability."
-   },
-   {
-    "name": "privileged_platform_component",
-    "instructions": "Is the vulnerable component identified in `title` or `description` part of an operating-system kernel, device firmware, or enforcement of application isolation?",
-    "true": "Include kernel drivers, bootloaders, firmware protocol parsers, and mechanisms enforcing sandbox restrictions or entitlements.",
-    "false": "An ordinary application running on an operating system does not qualify merely because the operating system is named."
-   }
-  ],
-  "weights": [
-   -0.2530411919584224,
-   0.05973230036524403,
-   -0.02212057126152311,
-   0.7820716170412759,
-   0.49062339325447774,
-   0.22477140830633424
-  ],
+  "questions": [],
+  "weights": {},
   "accepted_candidates": 2,
   "val_scores": [
-   0.8955555555555555,
-   0.9055555555555556,
-   0.9088888888888889
+   0.9,
+   0.9111111111111111,
+   0.9111111111111111
   ],
-  "decision_calls": 2100
+  "decision_calls": 2000
  },
- "returned": "SideQuestion",
- "seconds": 136,
+ "returned": "SideQuestionsPredict",
+ "seconds": 121,
  "teacher_usage": [
   {
-   "prompt_tokens": 12466,
-   "completion_tokens": 1859,
-   "total_tokens": 14325,
+   "prompt_tokens": 12479,
+   "completion_tokens": 2082,
+   "total_tokens": 14561,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
+    "cached_tokens": 1647,
     "cache_creation_tokens": 10829
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 258
+    "reasoning_tokens": 516
    }
   },
   {
-   "prompt_tokens": 11969,
-   "completion_tokens": 1837,
-   "total_tokens": 13806,
+   "prompt_tokens": 11982,
+   "completion_tokens": 1767,
+   "total_tokens": 13749,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
+    "cached_tokens": 1647,
     "cache_creation_tokens": 10332
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 263
+    "reasoning_tokens": 130
    }
   },
   {
-   "prompt_tokens": 20284,
-   "completion_tokens": 2058,
-   "total_tokens": 22342,
+   "prompt_tokens": 20082,
+   "completion_tokens": 1936,
+   "total_tokens": 22018,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 18647
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 18432
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 413
+    "reasoning_tokens": 287
    }
   }
  ],
@@ -156,6 +115,121 @@
   {
    "y": 0,
    "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 0,
+   "student": 2,
    "program": 2
   },
   {
@@ -177,121 +251,6 @@
    "y": 0,
    "student": 2,
    "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 0
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 0,
-   "student": 2,
-   "program": 2
   },
   {
    "y": 0,
@@ -361,7 +320,7 @@
   {
    "y": 0,
    "student": 3,
-   "program": 3
+   "program": 2
   },
   {
    "y": 0,
@@ -371,12 +330,12 @@
   {
    "y": 0,
    "student": 2,
-   "program": 1
+   "program": 2
   },
   {
    "y": 0,
    "student": 0,
-   "program": 0
+   "program": 1
   },
   {
    "y": 0,
@@ -396,7 +355,7 @@
   {
    "y": 0,
    "student": 2,
-   "program": 3
+   "program": 2
   },
   {
    "y": 0,
@@ -436,7 +395,7 @@
   {
    "y": 0,
    "student": 1,
-   "program": 0
+   "program": 1
   },
   {
    "y": 0,
@@ -491,31 +450,6 @@
   {
    "y": 1,
    "student": 3,
-   "program": 3
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 3,
    "program": 2
   },
   {
@@ -535,92 +469,7 @@
   },
   {
    "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
    "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 3,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
    "program": 1
   },
   {
@@ -635,51 +484,6 @@
   },
   {
    "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 3
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
    "student": 2,
    "program": 1
   },
@@ -691,71 +495,6 @@
   {
    "y": 1,
    "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 2,
    "program": 1
   },
   {
@@ -785,6 +524,16 @@
   },
   {
    "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
    "student": 1,
    "program": 1
   },
@@ -800,242 +549,277 @@
   },
   {
    "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 1,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 3
-  },
-  {
-   "y": 2,
-   "student": 3,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 2,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 2,
    "student": 3,
    "program": 3
   },
   {
-   "y": 2,
-   "student": 2,
-   "program": 3
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
+   "y": 1,
    "student": 2,
    "program": 1
   },
   {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 2,
+   "y": 1,
    "student": 1,
    "program": 1
   },
   {
-   "y": 2,
+   "y": 1,
    "student": 2,
-   "program": 2
+   "program": 1
   },
   {
-   "y": 2,
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
    "student": 3,
    "program": 3
   },
   {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 3,
-   "program": 3
-  },
-  {
-   "y": 2,
+   "y": 1,
    "student": 1,
    "program": 1
   },
   {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 2,
+   "y": 1,
    "student": 1,
    "program": 1
   },
   {
-   "y": 2,
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
    "student": 1,
    "program": 1
   },
   {
-   "y": 2,
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
    "student": 1,
    "program": 1
   },
   {
-   "y": 2,
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
    "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
    "program": 1
   },
   {
@@ -1045,7 +829,22 @@
   },
   {
    "y": 2,
-   "student": 1,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
    "program": 1
   },
   {
@@ -1056,17 +855,7 @@
   {
    "y": 2,
    "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
+   "program": 1
   },
   {
    "y": 2,
@@ -1087,6 +876,176 @@
    "y": 2,
    "student": 3,
    "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 3,
+   "program": 3
   },
   {
    "y": 2,
@@ -1136,7 +1095,7 @@
   {
    "y": 2,
    "student": 2,
-   "program": 3
+   "program": 2
   },
   {
    "y": 2,
@@ -1156,7 +1115,12 @@
   {
    "y": 2,
    "student": 2,
-   "program": 2
+   "program": 1
+  },
+  {
+   "y": 2,
+   "student": 2,
+   "program": 1
   },
   {
    "y": 2,
@@ -1171,11 +1135,6 @@
   {
    "y": 2,
    "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
    "program": 1
   },
   {
@@ -1186,7 +1145,7 @@
   {
    "y": 2,
    "student": 2,
-   "program": 2
+   "program": 1
   },
   {
    "y": 2,
@@ -1197,21 +1156,6 @@
    "y": 2,
    "student": 3,
    "program": 2
-  },
-  {
-   "y": 2,
-   "student": 2,
-   "program": 2
-  },
-  {
-   "y": 2,
-   "student": 1,
-   "program": 1
-  },
-  {
-   "y": 2,
-   "student": 3,
-   "program": 3
   },
   {
    "y": 2,
@@ -1225,60 +1169,25 @@
   },
   {
    "y": 2,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 3,
    "student": 3,
    "program": 3
   },
   {
-   "y": 3,
+   "y": 2,
    "student": 2,
    "program": 2
   },
   {
-   "y": 3,
-   "student": 2,
-   "program": 1
-  },
-  {
-   "y": 3,
-   "student": 3,
-   "program": 3
-  },
-  {
-   "y": 3,
-   "student": 3,
-   "program": 2
-  },
-  {
-   "y": 3,
-   "student": 3,
-   "program": 3
-  },
-  {
-   "y": 3,
-   "student": 3,
-   "program": 3
-  },
-  {
-   "y": 3,
-   "student": 3,
-   "program": 3
-  },
-  {
-   "y": 3,
-   "student": 3,
-   "program": 3
-  },
-  {
-   "y": 3,
+   "y": 2,
    "student": 1,
    "program": 1
   },
   {
+   "y": 2,
+   "student": 2,
+   "program": 2
+  },
+  {
    "y": 3,
    "student": 3,
    "program": 3
@@ -1286,22 +1195,37 @@
   {
    "y": 3,
    "student": 2,
-   "program": 3
+   "program": 2
   },
   {
    "y": 3,
-   "student": 1,
+   "student": 2,
    "program": 1
   },
   {
    "y": 3,
-   "student": 2,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
    "program": 2
   },
   {
    "y": 3,
    "student": 3,
    "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
   },
   {
    "y": 3,
@@ -1316,6 +1240,41 @@
   {
    "y": 3,
    "student": 3,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 3,
+   "student": 2,
+   "program": 2
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 3,
+   "program": 3
+  },
+  {
+   "y": 3,
+   "student": 1,
+   "program": 1
+  },
+  {
+   "y": 3,
+   "student": 3,
    "program": 3
   },
   {
@@ -1346,7 +1305,7 @@
   {
    "y": 3,
    "student": 3,
-   "program": 3
+   "program": 2
   },
   {
    "y": 3,
@@ -1356,7 +1315,7 @@
   {
    "y": 3,
    "student": 2,
-   "program": 3
+   "program": 2
   },
   {
    "y": 3,
@@ -1391,7 +1350,7 @@
   {
    "y": 3,
    "student": 2,
-   "program": 2
+   "program": 1
   },
   {
    "y": 3,
@@ -1471,7 +1430,7 @@
   {
    "y": 3,
    "student": 2,
-   "program": 2
+   "program": 1
   },
   {
    "y": 3,
@@ -1531,7 +1490,7 @@
   {
    "y": 3,
    "student": 2,
-   "program": 2
+   "program": 1
   },
   {
    "y": 3,

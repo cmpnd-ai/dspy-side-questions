@@ -1,0 +1,169 @@
+{
+ "case": "reviews",
+ "report": {
+  "chosen": {
+   "verdict": "side_questions",
+   "positive": "student"
+  },
+  "check": {
+   "examples": 40,
+   "student": 0.7625,
+   "reanchor_only": 0.8125,
+   "side_questions": 0.85,
+   "selected": 0.85,
+   "metric": "mean of metric"
+  },
+  "questions": [
+   {
+    "name": "spatial_observations",
+    "instructions": "Does `review` describe a concrete spatial relationship, such as where hotel facilities are located, what faces the room, or how to reach a nearby place?",
+    "true": "An identifiable relationship or route is described.",
+    "false": "General claims about a convenient location or a beautiful view alone do not qualify."
+   },
+   {
+    "name": "physical_function_details",
+    "instructions": "Does `review` describe how a particular room feature or hotel fixture worked in use?",
+    "true": "Examples include shower performance, a faulty light, available storage space, or operating a room appliance.",
+    "false": "Simply calling the room clean, comfortable, spacious, or attractive does not qualify."
+   },
+   {
+    "name": "service_access_details",
+    "instructions": "Does `review` explain a procedure or condition for obtaining a hotel service or benefit?",
+    "true": "Examples include signing up for a benefit, requesting vouchers, arranging early arrival, or using guest equipment.",
+    "false": "Merely saying that a service or amenity exists does not qualify."
+   },
+   {
+    "name": "booking_channel",
+    "instructions": "Does `review` identify how the writer booked the stay, such as a booking website, a travel deal provider, or direct hotel reservations?",
+    "true": "",
+    "false": ""
+   },
+   {
+    "name": "specific_money_details",
+    "instructions": "Does `review` give a specific monetary amount for a room, purchase, fee, or billing dispute?",
+    "true": "",
+    "false": ""
+   },
+   {
+    "name": "travel_backstory",
+    "instructions": "Does `review` explain the personal circumstances that led the writer to take the trip or choose this hotel?",
+    "true": "This includes the purpose of the trip, a celebration, travel companions' needs, or expectations that motivated the choice.",
+    "false": "A bare statement that the writer stayed at the hotel does not qualify."
+   },
+   {
+    "name": "full_hotel_identification",
+    "instructions": "Does `review` refer to the property using an extended hotel name that includes its brand or distinctive name together with Chicago or additional formal title words?",
+    "true": "",
+    "false": "A shortened reference such as just the brand name or \u201cthis hotel\u201d does not qualify."
+   },
+   {
+    "name": "generic_evaluations_dominate",
+    "instructions": "Does `review` mainly evaluate the hotel using broad descriptions that could fit many hotels?",
+    "true": "The substance is chiefly judgments such as friendly service, dirty rooms, good location, or luxurious surroundings.",
+    "false": "Concrete observations, practical information, or a particular incident provide most of the substance."
+   },
+   {
+    "name": "narrative_progression",
+    "instructions": "Does `review` tell the stay as a sequence of events unfolding from arrival onward?",
+    "true": "The writer moves through what happened next rather than primarily grouping observations by hotel feature.",
+    "false": "A brief mention of arrival followed by an amenity list does not qualify."
+   },
+   {
+    "name": "staff_response_outcome",
+    "instructions": "Does `review` report what happened after the writer made a specific request or complaint to hotel staff?",
+    "true": "A response, attempted fix, refusal, or explicitly missing follow-up qualifies.",
+    "false": "General descriptions of staff as helpful or rude do not qualify."
+   },
+   {
+    "name": "repeat_stay",
+    "instructions": "Does `review` say the writer had stayed at this same hotel before the visit being reviewed?",
+    "true": "",
+    "false": ""
+   },
+   {
+    "name": "informal_compressed_style",
+    "instructions": "Does `review` use a noticeably conversational, compressed style with sentence fragments, shorthand, or abrupt asides?",
+    "true": "",
+    "false": "Isolated spelling mistakes alone do not qualify."
+   },
+   {
+    "name": "hotel_complaint_present",
+    "instructions": "Does `review` express any dissatisfaction with the hotel's facilities, service, location, or value?",
+    "true": "Even a minor criticism within an otherwise enthusiastic review qualifies.",
+    "false": ""
+   },
+   {
+    "name": "favorable_return_intention",
+    "instructions": "Does `review` explicitly say the writer would like to stay at this hotel again?",
+    "true": "An expressed wish, plan, or willingness to return qualifies.",
+    "false": "Praise or a recommendation without a personal intention to return does not qualify."
+   }
+  ],
+  "weights": {
+   "verdict": [
+    0.7661884564420652,
+    0.04836579703275269,
+    1.5231304468523383,
+    1.2010017478273562,
+    0.038440296228321014,
+    0.5102368221165815,
+    1.1376879836320606,
+    0.8200152957013589,
+    1.710902267040831,
+    0.5260181856492026,
+    0.4543059196421101,
+    0.9589186756093202,
+    0.3631706355821806,
+    0.09466233347487554
+   ]
+  },
+  "accepted_candidates": 1,
+  "val_scores": [
+   0.85,
+   0.9375
+  ],
+  "decision_calls": 480
+ },
+ "seconds": 69,
+ "overall": {
+  "student": 0.7541666666666667,
+  "program": 0.9125
+ },
+ "per_field": {
+  "student": {
+   "verdict": 0.5416666666666666,
+   "positive": 0.9666666666666667
+  },
+  "program": {
+   "verdict": 0.8583333333333333,
+   "positive": 0.9666666666666667
+  }
+ },
+ "round_trip_same": 5,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 22481,
+   "completion_tokens": 1813,
+   "total_tokens": 24294,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 20831
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 130
+   }
+  },
+  {
+   "prompt_tokens": 33635,
+   "completion_tokens": 2090,
+   "total_tokens": 35725,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 31985
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 340
+   }
+  }
+ ]
+}

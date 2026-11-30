@@ -1,7 +1,7 @@
 """Shotgun prompt: the default prompt with its one-sentence job replaced by an information-gathering ask.
 
 Usage: shotgun.py <task> [reps]
-The only difference between the two arms is the teacher's instructions. Both arms use llm_teacher with
+The only difference between the two arms is the teacher's instructions. Both arms use llm_proposer with
 the same inputs: the same 60-example minibatch scored by the refitted core, no questions so far, and
 max_questions=10. Both are fitted on the train set with the cross-validated penalty and scored on the test set.
 - base: the default twenty-questions prompt.
@@ -23,8 +23,11 @@ from one_call import BASE, ROOT, TASKS  # also loads API keys
 import dspy
 import numpy as np
 
-from sideq import (COMPONENT, DSPyJevBackend, Prober, SideQuestionAdapter, core_question_from_predict, decide,
-                   llm_teacher, task_context_from_signature)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question
+from dspy_side_questions.reflection import llm_proposer, task_context_from_signature
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
 OLD_JOB = """Your job is to write the questions whose answers would tell you the most about the right answer
@@ -39,9 +42,9 @@ task = sys.argv[1]
 reps = int(sys.argv[2]) if len(sys.argv) > 2 else 2
 sig, train, test = TASKS[task]()
 name = list(sig.output_fields)[0]
-core = core_question_from_predict(dspy.Predict(sig), name)
+core = original_question(dspy.Predict(sig), name)
 kind = decision_type(sig.output_fields[name])
-prober = Prober(DSPyJevBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
+prober = Prober(DSPyDecisionBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
 context = task_context_from_signature(sig)
 
 
@@ -52,8 +55,8 @@ def accuracy(examples, corrected):
 
 
 def adapter_for(teacher=None, C=None):
-    return SideQuestionAdapter(prober, core, name, train, teacher, 10, C, seed=0, task_context=context, n_folds=5,
-                               score_fn=lambda ex, pred: accuracy(ex, pred))
+    return LabelFit(prober, core, name, train, teacher, 10, C, seed=0, task_context=context, n_folds=5,
+                    score_fn=lambda ex, pred: accuracy(ex, pred))
 
 
 def evaluate(candidate):
@@ -81,7 +84,7 @@ for rep in range(reps):
     reflective = ref.make_reflective_dataset(seed, ref.evaluate(batch, seed, capture_traces=True), [COMPONENT])
 
     def propose(variant):
-        teacher = llm_teacher(dspy.LM("openai/gpt-6.1-sol"), VARIANTS[variant])
+        teacher = llm_proposer(dspy.LM("openai/gpt-6.1-sol"), VARIANTS[variant])
         return adapter_for(teacher, C=1.0).propose_new_texts(seed, reflective, [COMPONENT])
 
     with ThreadPoolExecutor(len(VARIANTS)) as pool:

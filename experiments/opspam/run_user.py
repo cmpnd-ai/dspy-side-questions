@@ -18,14 +18,14 @@ sys.path.insert(0, ROOT)
 
 import dspy
 import numpy as np
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 from sklearn.metrics import balanced_accuracy_score
 
-env = dotenv_values(os.path.join(ROOT, "../grand-comfort-bench/.env"))
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(ROOT, ".env"))  # API keys; variables already set take precedence
 
-from sideq import DSPyJevBackend, Question, SideQuestion, SideQuestions
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import Question
 
 QUESTION = "Was this hotel review written by someone who did not actually stay at the hotel?"
 CRITERIA = {"Deceptive": "Fabricated by someone who did not stay at the hotel.",
@@ -44,7 +44,7 @@ val = [ex(r) for r in rows if int(r["fold"]) == 5]
 
 core = Question("verdict", QUESTION, "choice", CRITERIA)
 Review = dspy.Signature({"review": (str, dspy.InputField(desc="A review of a Chicago hotel.")),
-                         "verdict": (DSPyJevBackend.annotation(core), dspy.OutputField(desc=QUESTION))},
+                         "verdict": (annotation(core), dspy.OutputField(desc=QUESTION))},
                         "Decide whether an online hotel review is a genuine guest review or a fake one.")
 student = dspy.Predict(Review)
 student.set_lm(dspy.LM("typesafe:jev-latest"))
@@ -75,8 +75,8 @@ for name, p in preds.items():
           f"positive {by_pol['positive']:.3f}  negative {by_pol['negative']:.3f}")
 print(f"  program - student: {acc['program'] - acc['student']:+.3f} "
       f"[{np.percentile(diffs, 2.5):+.3f}, {np.percentile(diffs, 97.5):+.3f}]")
-for q, w in zip(optimizer.report["questions"], optimizer.report["weights"]):
-    print(f"  {w:+.3f}  {q['instructions']}")
+for q, w in zip(optimizer.report["questions"], next(iter(optimizer.report["weights"].values()), [])):
+    print(f"  {w:.3f}  {q['instructions']}")
 
 out = os.path.join(ROOT, "experiments/opspam/results/user")
 os.makedirs(out, exist_ok=True)
@@ -84,7 +84,7 @@ json.dump({"report": optimizer.report, "returned": type(program).__name__, "seco
            "teacher_usage": [h.get("usage") for h in teacher_lm.history],
            "test": [{"y": a, "student": s, "program": p} for a, s, p in zip(y, preds["student"], preds["program"])]},
           open(f"{out}/result.json", "w"), indent=1, default=str)
-if isinstance(program, SideQuestion):
+if isinstance(program, SideQuestionsPredict):
     program.save(f"{out}/program.json")
 
 # Cost and latency of one Jev call, student against returned program.

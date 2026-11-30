@@ -1,16 +1,36 @@
 {
   "questions": [],
-  "combiner": {
-    "kind": "score",
-    "coef": [
-      1.025807770117796
-    ],
-    "intercept": [
-      -0.07625008795399113
-    ],
-    "n_core": 1,
-    "n_side": 0,
-    "n_levels": 5
+  "combiners": {
+    "consistency": {
+      "kind": "score",
+      "coef": [
+        0.9851493362573576
+      ],
+      "intercept": [
+        0.11292250285965544
+      ],
+      "n_original": 1,
+      "n_side": 0,
+      "n_levels": 5,
+      "knots": [
+        [
+          0.5262,
+          0.5
+        ],
+        [
+          2.2811,
+          1.5
+        ],
+        [
+          2.5438,
+          2.5
+        ],
+        [
+          2.9562,
+          3.5
+        ]
+      ]
+    }
   },
   "ask": {
     "traces": [],

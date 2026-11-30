@@ -1,4 +1,7 @@
-"""Compare two LegalBench runs on the same folds: balanced accuracy per task and macro mean with paired bootstrap."""
+"""Compare two LegalBench runs on the same folds: balanced accuracy per task and macro mean with paired bootstrap.
+
+Usage: compare.py [run_a run_b]    (paths under experiments/; default legalbench/results/v1 legalbench/results/v3)
+"""
 
 import glob
 import json
@@ -9,7 +12,10 @@ import numpy as np
 from sklearn.metrics import balanced_accuracy_score
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/
-A, B = (f"{S}/{d}" for d in (sys.argv[1:3] if len(sys.argv) > 2 else ("legalbench/results/v3", "legalbench/results/latest")))
+A, B = (f"{S}/{d}" for d in (sys.argv[1:3] if len(sys.argv) > 2 else ("legalbench/results/v1", "legalbench/results/v3")))
+for d in (A, B):
+    if not glob.glob(f"{d}/*.json"):
+        sys.exit(f"No results in {d}/.")
 
 
 def load(d):

@@ -1,4 +1,0 @@
-opspam rep 0 base     test 0.798  C=3.0  kept 9/10  mean |corr| 0.174  yes 0.251
-opspam rep 0 shotgun  test 0.761  C=1.0  kept 9/10  mean |corr| 0.163  yes 0.263
-opspam rep 1 base     test 0.750  C=3.0  kept 10/10  mean |corr| 0.143  yes 0.313
-opspam rep 1 shotgun  test 0.748  C=1.0  kept 10/10  mean |corr| 0.214  yes 0.383

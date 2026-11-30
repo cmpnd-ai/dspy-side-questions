@@ -2,8 +2,8 @@
  "calls": 40,
  "student": {
   "questions": 1,
-  "median_seconds": 0.074,
-  "p90_seconds": 0.127,
+  "median_seconds": 0.064,
+  "p90_seconds": 0.106,
   "prompt_tokens": 764.1,
   "completion_tokens": 31.0,
   "cost_usd": 3.2093249999999996e-05
@@ -11,14 +11,14 @@
  "program": {
   "questions": 11,
   "median_seconds": 0.075,
-  "p90_seconds": 0.111,
-  "prompt_tokens": 1576.1,
-  "completion_tokens": 234.0,
-  "cost_usd": 6.619725e-05
+  "p90_seconds": 0.152,
+  "prompt_tokens": 1519.1,
+  "completion_tokens": 227.0,
+  "cost_usd": 6.380324999999999e-05
  },
  "ratio": {
   "questions": 11.0,
-  "median_seconds": 1.01,
-  "cost_usd": 2.06
+  "median_seconds": 1.17,
+  "cost_usd": 1.99
  }
 }

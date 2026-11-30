@@ -12,21 +12,20 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-sys.path.insert(0, "/Users/dbreunig/Development/cmpnd/dspy-question-decompose")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/
 
 import dspy
 import numpy as np
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 from scipy.stats import kendalltau, spearmanr
 
-env = dotenv_values("/Users/dbreunig/Development/cmpnd/grand-comfort-bench/.env")
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(os.path.dirname(S), ".env"))  # API keys; variables already set take precedence
 
-import run as R  # data loading, instructions and levels
-from sideq import DSPyJevBackend, Question, SideQuestion, SideQuestions
+import task as R  # data loading, instructions and levels
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import Question
 
 
 def closeness(example, pred, trace=None):
@@ -48,7 +47,7 @@ val = [to_ex(r) for r in rows if split[r["doc_id"]] == 5]
 core = Question("consistency", R.QUESTION, "score", R.LEVELS)
 Consistency = dspy.Signature({"document": (str, dspy.InputField(desc="The source news article.")),
                               "summary": (str, dspy.InputField(desc="A machine-written summary of the article.")),
-                              "consistency": (DSPyJevBackend.annotation(core), dspy.OutputField(desc=R.QUESTION))},
+                              "consistency": (annotation(core), dspy.OutputField(desc=R.QUESTION))},
                              R.INSTRUCTIONS)
 student = dspy.Predict(Consistency)
 student.set_lm(dspy.LM("typesafe:jev-latest"))
@@ -86,7 +85,7 @@ for k, v in values.items():
 d = np.array([b["program"] - b["student"] for b in boot])
 print(f"  program - student: {spearmanr(values['program'], y).statistic - spearmanr(values['student'], y).statistic:+.3f} "
       f"[{np.percentile(d, 2.5):+.3f}, {np.percentile(d, 97.5):+.3f}]")
-for q, w in zip(optimizer.report["questions"], optimizer.report["weights"]):
+for q, w in zip(optimizer.report["questions"], next(iter(optimizer.report["weights"].values()), [])):
     print(f"  {w:+.3f}  {q['instructions']}")
 print(f"teacher calls: {len(teacher_lm.history)}")
 
@@ -96,7 +95,7 @@ json.dump({"report": optimizer.report, "returned": type(program).__name__, "seco
            "rows": [{"doc_id": ex.doc_id, "y": float(yy), "student": float(s), "program": float(p)}
                     for ex, yy, s, p in zip(test, y, values["student"], values["program"])]},
           open(f"{S}/summeval/results/user/result.json", "w"), indent=1, default=str)
-if isinstance(program, SideQuestion):
+if isinstance(program, SideQuestionsPredict):
     program.save(f"{S}/summeval/results/user/program.json")
 
 # Cost and latency of one Jev call, student against returned program.

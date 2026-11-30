@@ -1,133 +1,138 @@
 {
  "machine": "model",
  "report": {
-  "chosen": "side_questions",
+  "chosen": {
+   "author": "side_questions"
+  },
   "check": {
    "examples": 200,
    "student": 0.5,
-   "refit_core_only": 0.695,
-   "side_questions": 0.78,
+   "reanchor_only": 0.72,
+   "side_questions": 0.75,
+   "selected": 0.75,
    "metric": "mean of metric"
   },
   "questions": [
    {
-    "name": "task_performance_framing",
-    "instructions": "Does the `response` include an assistant-like acknowledgment or announcement that it is providing the requested output?",
-    "true": "A preface offering the requested rewrite, summary, poem, or explanation qualifies.",
-    "false": "A greeting within a requested letter or dialogue, or a factual introduction such as \u201cThe layers are as follows,\u201d does not qualify."
-   },
-   {
-    "name": "mechanical_roughness",
-    "instructions": "Does the `response` contain any noticeable proofreading irregularity, such as a typo, inconsistent spelling, awkward grammar, or stray spacing?",
-    "true": "Judge surface execution rather than factual accuracy. Deliberate dialect or casual language by itself does not qualify.",
+    "name": "assistant_framing",
+    "instructions": "Does `response` include an introductory remark announcing that it is providing the requested output?",
+    "true": "Count acknowledgments and introductions describing the answer that follows. Do not count an opening that belongs naturally inside the requested story, letter, or explanation.",
     "false": ""
    },
    {
-    "name": "distinctive_voice",
-    "instructions": "Does the `response` contain a distinctive joke, surprising comparison, or quirky observation beyond simply restating the `prompt`?",
-    "true": "The response contributes a specific expressive choice of its own.",
-    "false": "Generic enthusiasm, conventional imagery, incoherent claims, and merely declaring a requested personality trait do not qualify."
+    "name": "editing_roughness",
+    "instructions": "Does `response` contain any noticeable proofreading slip in its own wording?",
+    "true": "Count misspellings, missing words, agreement errors, accidental word substitutions, and inconsistent character names.",
+    "false": "Do not count intentional dialect, casual language, or an error merely reproduced from the source passage."
    },
    {
-    "name": "creative_task",
-    "instructions": "Does the `prompt` ask for imaginative writing, such as a story, poem, invented dialogue, or fictional persona?",
-    "true": "Includes rewriting existing material into an imagined character's voice or fictional scene.",
-    "false": "A factual explanation, summary, or ordinary question-and-answer conversion alone does not qualify."
+    "name": "redundant_ideas",
+    "instructions": "Does `response` restate an idea it has already expressed without adding meaningful information?",
+    "true": "Count redundant explanations or conclusions. Deliberate poetic refrains and repetition required by the prompt do not count.",
+    "false": ""
    },
    {
-    "name": "explanatory_expansion",
-    "instructions": "Does the `response` add background explanations or interpretations beyond what the `prompt` asks it to provide?",
-    "true": "Includes explaining the meaning of a simple answer, adding general background to a narrow question, or appending unsolicited guidance.",
-    "false": "Fictional details needed to fulfill a creative request do not qualify."
+    "name": "abrupt_cutoff",
+    "instructions": "Does `response` stop abruptly in the middle of an unfinished sentence?",
+    "true": "The ending appears cut off before the sentence can complete its thought.",
+    "false": "A complete but unresolved story ending, a list fragment, or an intentional poetic line does not count."
    },
    {
-    "name": "semantic_breakdown",
-    "instructions": "Does any passage in the `response` break down in meaning, making it difficult to understand what the writer is claiming?",
-    "true": "Includes disconnected assertions, nonsensical causal explanations, and garbled phrases whose intended meaning is unclear.",
-    "false": "An understandable factual mistake, ordinary typo, unusual metaphor, or intentionally absurd fictional event alone does not qualify."
+    "name": "semantic_mismatch",
+    "instructions": "Does `response` contain a description or explanation whose meaning clashes with the surrounding situation?",
+    "true": "Count confused roles, incompatible descriptions, broken causal explanations, or imagery that makes little sense in context.",
+    "false": "An unusual but understandable metaphor, deliberate fantasy, or a typo with an obvious intended meaning does not count."
    },
    {
-    "name": "substantive_redundancy",
-    "instructions": "Does the `response` repeat a substantive point it has already made?",
-    "true": "The same information or conclusion reappears in different wording without adding a meaningful distinction.",
-    "false": "Required repeated terms, poetic refrains, and a brief opening that introduces later details do not qualify by themselves."
+    "name": "conversational_aside",
+    "instructions": "Does `response` include an informal aside that sounds like someone spontaneously commenting to the reader?",
+    "true": "Count self-corrections, parenthetical observations, teasing remarks, or offhand admissions in the writer's or narrator's voice.",
+    "false": "A routine greeting, generic encouragement, or ordinary dialogue between fictional characters does not count by itself."
    },
    {
-    "name": "minimal_source_transformation",
-    "instructions": "Is the `response` mainly a selection or light editing of material supplied in the `prompt`?",
-    "true": "Includes extracting answers, trimming sentences, joining source fragments, or adding line breaks while leaving the source's expression largely intact.",
-    "false": "Answer no when the prompt supplies no source material, or when the response substantially recasts the material in fresh prose."
+    "name": "stock_language",
+    "instructions": "Does `response` use stock phrases that could fit many unrelated responses of the same kind?",
+    "true": "Count ready-made expressions of appreciation, enthusiasm, importance, adventure, or personal growth.",
+    "false": "Necessary technical terminology and ordinary connective phrases do not count."
    },
    {
-    "name": "generic_polite_padding",
-    "instructions": "Does the `response` contain stock expressions of politeness, reassurance, enthusiasm, or praise that could be reused unchanged for an unrelated topic?",
-    "true": "Look for reusable full phrases or sentences rather than topic-specific information.",
-    "false": "An ordinary salutation or signature alone does not qualify."
+    "name": "source_compression",
+    "instructions": "Does `response` condense supplied material into a compact account of its main points?",
+    "true": "The response selects and compresses information from text supplied in `prompt`, rather than mainly adding new material or dramatizing it.",
+    "false": "Answer no when `prompt` supplies no source passage. A nearly full-length rewording alone does not count as compression."
    },
    {
-    "name": "explicit_qualification",
-    "instructions": "Does the `response` explicitly qualify its answer by mentioning uncertainty, exceptions, competing interpretations, or limits on its knowledge?",
-    "true": "Includes caveats about changing information, alternative definitions, individual variation, and model training limitations.",
-    "false": "A fictional character expressing uncertainty within a story does not qualify."
+    "name": "direct_reference_answer",
+    "instructions": "Does `response` answer a factual question in an impersonal reference-book style?",
+    "true": "The response mainly states or explains facts about the requested subject.",
+    "false": "Summaries of supplied passages, practical advice, fictional writing, and personal correspondence do not count."
+   },
+   {
+    "name": "unrequested_caution",
+    "instructions": "Does `response` add a caution or qualification beyond what `prompt` asks for?",
+    "true": "Count added warnings, limitations, uncertainty statements, and reminders to consider other circumstances.",
+    "false": "A caution explicitly requested in `prompt`, or simply retained from supplied source material, does not count."
    }
   ],
-  "weights": [
-   1.6726576802955793,
-   1.601251076327295,
-   1.1585933432597062,
-   0.29956165702353116,
-   0.2673457517040315,
-   1.209797154708225,
-   0.7966679428229938,
-   0.11349999884028895,
-   0.20708684677610337,
-   0.0038840308882886407
-  ],
+  "weights": {
+   "author": [
+    1.3604208168589322,
+    1.5156182382080197,
+    1.0006003667764218,
+    1.3452987517346489,
+    0.6722134648154727,
+    1.1512176413853996,
+    0.04900775983334914,
+    0.25936160963797145,
+    0.1583322907419231,
+    0.11094293010791532
+   ]
+  },
   "accepted_candidates": 2,
   "val_scores": [
    0.695,
-   0.75,
-   0.755
+   0.72,
+   0.76
   ],
-  "decision_calls": 4200
+  "decision_calls": 4000
  },
- "returned": "SideQuestion",
- "seconds": 146,
+ "returned": "SideQuestionsPredict",
+ "seconds": 155,
  "teacher_usage": [
   {
-   "prompt_tokens": 31228,
-   "completion_tokens": 1766,
-   "total_tokens": 32994,
+   "prompt_tokens": 31241,
+   "completion_tokens": 1721,
+   "total_tokens": 32962,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
+    "cached_tokens": 1647,
     "cache_creation_tokens": 29591
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 226
+    "reasoning_tokens": 310
    }
   },
   {
-   "prompt_tokens": 34875,
-   "completion_tokens": 1747,
-   "total_tokens": 36622,
+   "prompt_tokens": 35049,
+   "completion_tokens": 1882,
+   "total_tokens": 36931,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 33238
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 33399
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 434
+    "reasoning_tokens": 391
    }
   },
   {
-   "prompt_tokens": 39403,
-   "completion_tokens": 1782,
-   "total_tokens": 41185,
+   "prompt_tokens": 39508,
+   "completion_tokens": 1855,
+   "total_tokens": 41363,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 37766
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 37858
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 309
+    "reasoning_tokens": 474
    }
   }
  ],
@@ -220,7 +225,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -320,7 +325,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -385,12 +390,12 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -415,7 +420,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -450,7 +455,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -475,7 +480,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -510,7 +515,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -520,12 +525,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -540,7 +545,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -605,7 +610,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -640,7 +645,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -800,12 +805,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -880,17 +885,17 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -900,12 +905,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -915,7 +920,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -940,7 +945,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1070,12 +1075,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1095,7 +1100,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1115,7 +1120,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1130,7 +1135,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1150,7 +1155,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1195,7 +1200,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1225,7 +1230,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1295,7 +1300,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1315,7 +1320,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1370,7 +1375,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1400,7 +1405,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -1580,12 +1585,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -1595,7 +1600,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1605,7 +1610,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1635,7 +1640,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1710,7 +1715,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1740,7 +1745,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -1785,7 +1790,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1800,12 +1805,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1920,12 +1925,12 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -1985,12 +1990,12 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2045,7 +2050,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2065,7 +2070,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2095,7 +2100,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2220,7 +2225,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2315,7 +2320,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2335,7 +2340,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2350,7 +2355,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2365,17 +2370,17 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2460,7 +2465,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2500,7 +2505,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2570,7 +2575,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "Human",
@@ -2585,7 +2590,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "AI",
@@ -2640,7 +2645,7 @@
   {
    "y": "AI",
    "student": "AI",
-   "program": "AI"
+   "program": "Human"
   },
   {
    "y": "Human",
@@ -2655,7 +2660,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2905,7 +2910,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",
@@ -2925,7 +2930,7 @@
   {
    "y": "Human",
    "student": "AI",
-   "program": "Human"
+   "program": "AI"
   },
   {
    "y": "AI",

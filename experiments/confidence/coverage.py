@@ -27,7 +27,7 @@ from dspy.teleprompt.reanchor.reanchor import ReAnchor
 from sklearn.metrics import roc_auc_score
 
 from loaders import load_circl, load_ghostbuster
-from sideq import SideQuestion
+from dspy_side_questions import SideQuestionsPredict
 
 BENCHMARKS = {
     "opspam": (TASKS["opspam"], "opspam/results/user/program.json"),
@@ -74,7 +74,7 @@ for task in sys.argv[1:] or list(BENCHMARKS):
         metric = lambda e, p, trace=None, name=name: float(getattr(p, name).value == getattr(e, name))
         right = lambda d, y: d.value == y
     calibrated = ReAnchor(metric, num_threads=8).compile(student, trainset=train)
-    side = SideQuestion(sig)
+    side = SideQuestionsPredict(sig)
     side.load(os.path.join(EXP, program_path))
     side.set_lm(jev)
 

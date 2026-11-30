@@ -1,4 +1,7 @@
-dspy==3.5.0
-scikit-learn>=1.8
+-e .
+matplotlib
+pandas
+playwright
+pyarrow
+python-dotenv
 scipy
-numpy

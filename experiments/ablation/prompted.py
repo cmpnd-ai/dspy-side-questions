@@ -32,8 +32,11 @@ from sklearn.metrics import cohen_kappa_score
 
 from jev_cost import measure
 from loaders import load_circl, load_ghostbuster
-from sideq import (COMPONENT, DSPyJevBackend, Prober, SideQuestion, SideQuestionAdapter, core_question_from_predict,
-                   decide)
+from dspy_side_questions import SideQuestionsPredict
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
 LOADERS = {"opspam": TASKS["opspam"], "beemo_model": TASKS["beemo_model"],
@@ -45,12 +48,12 @@ PROGRAMS = {"opspam": "opspam/results/user/program.json", "beemo_model": "beemo/
 task = sys.argv[1]
 sig, train, test = LOADERS[task]()
 name = list(sig.output_fields)[0]
-core = core_question_from_predict(dspy.Predict(sig), name)
+core = original_question(dspy.Predict(sig), name)
 kind = decision_type(sig.output_fields[name])
 ordinal = core.kind == "score"
 jev = dspy.LM("typesafe:jev-latest")
 
-program = SideQuestion(sig)
+program = SideQuestionsPredict(sig)
 program.load(os.path.join(EXP, PROGRAMS[task]))
 program.ask.lm = jev
 comb = program.combiner
@@ -60,13 +63,13 @@ coef = np.array(comb.coef)
 def toward(j):
     """The answer a yes to side question j points toward, from the sign of its weight."""
     if ordinal:
-        return "higher severity" if coef[comb.n_core + j] > 0 else "lower severity"
-    w = coef[:, comb.n_core + j]
+        return "higher severity" if coef[comb.n_original + j] > 0 else "lower severity"
+    w = coef[:, comb.n_original + j]
     return str(core.labels[int(np.argmax(w))])
 
 
-kept = [(j, q) for j, q in enumerate(program.questions) if (abs(coef[comb.n_core + j]) if ordinal
-                                                              else np.abs(coef[:, comb.n_core + j]).max()) > 1e-6]
+kept = [(j, q) for j, q in enumerate(program.questions) if (abs(coef[comb.n_original + j]) if ordinal
+                                                              else np.abs(coef[:, comb.n_original + j]).max()) > 1e-6]
 angles = "\n".join(f"- {q.instructions}" for _, q in kept)
 angles_dir = "\n".join(f"- {q.instructions} (A yes points toward {toward(j)}.)" for j, q in kept)
 signatures = {"plain": sig,
@@ -99,11 +102,11 @@ for label, s in signatures.items():
     student = dspy.Predict(s)
     student.set_lm(jev)
     students[label] = student
-    prober = Prober(DSPyJevBackend(s, jev), list(s.input_fields))
+    prober = Prober(DSPyDecisionBackend(s, jev), list(s.input_fields))
     preds = predict_fn(prober)
-    adapter = SideQuestionAdapter(prober, core, name, train, None, 10, None, seed=0, n_folds=5,
-                                  score_fn=lambda ex, c, preds=preds: [per_example(e, p) for e, p in zip(ex, preds(ex, c))])
-    refit = SideQuestion(s, [], adapter.combiner({COMPONENT: "[]"}))
+    adapter = LabelFit(prober, core, name, train, None, 10, None, seed=0, n_folds=5,
+                       score_fn=lambda ex, c, preds=preds: [per_example(e, p) for e, p in zip(ex, preds(ex, c))])
+    refit = SideQuestionsPredict(s, [], adapter.combiner({COMPONENT: "[]"}))
     refit.ask.lm = jev
     arms[label] = student
     arms[f"{label}_refit"] = refit

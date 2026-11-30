@@ -20,14 +20,12 @@ sys.path.insert(0, ROOT)
 import dspy
 import numpy as np
 import pandas as pd
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 
-env = dotenv_values(os.path.join(ROOT, "../grand-comfort-bench/.env"))
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(ROOT, ".env"))  # API keys; variables already set take precedence
 
 from dspy.experimental import Choice
-from sideq import SideQuestion, SideQuestions
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
 
 QUESTION = "Was this response written by an AI language model rather than a person?"
 N_PROMPTS = 900
@@ -37,6 +35,8 @@ def accuracy(example, pred, trace=None):
     return float(pred.author.value == example.author)
 
 
+if len(sys.argv) != 2 or sys.argv[1] not in ("model", "expert_edited"):
+    sys.exit("Usage: run_user.py <model|expert_edited>")
 machine = sys.argv[1]
 d = pd.read_csv(os.path.join(ROOT, "experiments/data/beemo/responses.csv"))
 d = d[d.kind.isin(["human", machine])]
@@ -85,8 +85,8 @@ for name, p in preds.items():
     print(f"  {name:<8} test accuracy {acc[name]:.3f}  {by_cat}")
 print(f"  program - student: {acc['program'] - acc['student']:+.3f} "
       f"[{np.percentile(diffs, 2.5):+.3f}, {np.percentile(diffs, 97.5):+.3f}]")
-for q, w in zip(optimizer.report["questions"], optimizer.report["weights"]):
-    print(f"  {w:+.3f}  {q['instructions']}")
+for q, w in zip(optimizer.report["questions"], next(iter(optimizer.report["weights"].values()), [])):
+    print(f"  {w:.3f}  {q['instructions']}")
 
 out = os.path.join(ROOT, "experiments/beemo/results/user")
 os.makedirs(out, exist_ok=True)
@@ -94,7 +94,7 @@ json.dump({"machine": machine, "report": optimizer.report, "returned": type(prog
            "teacher_usage": [h.get("usage") for h in teacher_lm.history],
            "test": [{"y": a, "student": s, "program": p} for a, s, p in zip(y, preds["student"], preds["program"])]},
           open(f"{out}/{machine}.json", "w"), indent=1, default=str)
-if isinstance(program, SideQuestion):
+if isinstance(program, SideQuestionsPredict):
     program.save(f"{out}/{machine}_program.json")
 
 # Cost and latency of one Jev call, student against returned program.

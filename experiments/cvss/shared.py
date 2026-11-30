@@ -1,6 +1,9 @@
 """One shared pool of side questions for all eight CVSS metrics.
 
-Usage: shared.py [max_questions]    (default 15)
+Usage: shared.py [max_questions] [seed]    (defaults 15 and 0)
+
+seed sets GEPA's minibatch sampling, so reruns with other seeds measure the spread between searches.
+The split stays fixed. Seed 0 writes max<n>.json; other seeds write max<n>_seed<seed>.json.
 
 The student asks the eight metric questions in one Jev call. GEPA searches over one list of side questions
 asked in the same call. Each metric gets its own combiner: its core answer plus every side question, with the
@@ -34,8 +37,12 @@ from gepa.core.adapter import EvaluationBatch
 from gepa.utils.stop_condition import MaxCandidateProposalsStopper
 from sklearn.metrics import f1_score
 
-from sideq import (COMPONENT, DSPyJevBackend, Prober, SideQuestionAdapter, _example_id, dump_questions, llm_teacher,
-                   parse_questions)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import dump_questions, parse_questions
+from dspy_side_questions.reflection import llm_proposer
+from label_fit import LabelFit
 
 INSTRUCTIONS = "Rate the CVSS v3.1 base metrics of a software vulnerability from its description."
 CORES = list(CVSS_QUESTIONS)
@@ -43,11 +50,11 @@ NAMES = [q.name for q in CORES]
 
 
 class SharedAdapter:
-    """GEPA adapter: one side-question list, one SideQuestionAdapter per metric for fitting and scoring."""
+    """GEPA adapter: one side-question list, one LabelFit per metric for fitting and scoring."""
 
     def __init__(self, prober, fitset, teacher, max_questions, task_context):
         self.prober, self.teacher, self.max_questions, self.task_context = prober, teacher, max_questions, task_context
-        self.subs = {q.name: SideQuestionAdapter(prober, q, q.name, fitset, None, max_questions, None, seed=0, n_folds=5)
+        self.subs = {q.name: LabelFit(prober, q, q.name, fitset, None, max_questions, None, seed=0, n_folds=5)
                      for q in CORES}
 
     def questions(self, candidate):
@@ -101,6 +108,7 @@ class _SharedCore:
 SHARED_CORE = _SharedCore()
 
 max_questions = int(sys.argv[1]) if len(sys.argv) > 1 else 15
+seed = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 rows = pd.read_csv(os.path.join(EXP, "data/cvss/vectors.csv"))
 ex = lambda r: dspy.Example(description=r.description, **{n: getattr(r, n) for n in NAMES}).with_inputs("description")
 split = {p: [ex(r) for r in rows.itertuples() if r.part == p] for p in ("train", "val", "test")}
@@ -111,17 +119,17 @@ checkset, searchset = [val[i] for i in order[:100]], [val[i] for i in order[100:
 
 jev = dspy.LM("typesafe:jev-latest")
 sig = dspy.Signature({"description": (str, dspy.InputField()),
-                      NAMES[0]: (DSPyJevBackend.annotation(CORES[0]), dspy.OutputField(desc=CORES[0].instructions))},
+                      NAMES[0]: (annotation(CORES[0]), dspy.OutputField(desc=CORES[0].instructions))},
                      INSTRUCTIONS)
-prober = Prober(DSPyJevBackend(sig, jev), ["description"])
+prober = Prober(DSPyDecisionBackend(sig, jev), ["description"])
 teacher_lm = dspy.LM("openai/gpt-6.1-sol")
 task_context = f"Task description: {INSTRUCTIONS}\nInput fields:\n- description"
-adapter = SharedAdapter(prober, train, llm_teacher(teacher_lm), max_questions, task_context)
+adapter = SharedAdapter(prober, train, llm_proposer(teacher_lm), max_questions, task_context)
 
 t0 = time.time()
 prober.answers(train + val + test, CORES)  # all eight core answers, one call per item
 result = gepa.optimize(seed_candidate={COMPONENT: "[]"}, trainset=train, valset=searchset, adapter=adapter,
-                       reflection_minibatch_size=60, stop_callbacks=MaxCandidateProposalsStopper(3), seed=0)
+                       reflection_minibatch_size=60, stop_callbacks=MaxCandidateProposalsStopper(3), seed=seed)
 seconds = round(time.time() - t0)
 
 best = result.best_candidate
@@ -152,7 +160,7 @@ for name, sub in adapter.subs.items():
 separate = {n: json.load(open(os.path.join(HERE, f"results/reanchor/{n}.json")))["scores"] for n in NAMES}
 print(f"shared pool: max {max_questions}; {len(pool)} proposed, {len(kept)} used by some metric; {seconds}s; "
       f"{len(teacher_lm.history)} teacher calls; val scores {[round(v, 3) for v in result.val_aggregate_scores]}")
-out = {"max_questions": max_questions, "seconds": seconds, "pool": [q.to_side_json() for q in pool],
+out = {"max_questions": max_questions, "seed": seed, "seconds": seconds, "pool": [q.to_side_json() for q in pool],
        "kept": sorted(kept), "metrics": {}}
 for name, sub in adapter.subs.items():
     y = sub.labels(test)
@@ -172,8 +180,8 @@ for q in pool:
 
 # Cost and latency: one call with the eight metrics, with and without the kept side questions.
 plain_lm, shared_lm = dspy.LM("typesafe:jev-latest", cache=False), dspy.LM("typesafe:jev-latest", cache=False)
-runs = {"plain": (DSPyJevBackend(sig, plain_lm), CORES, plain_lm),
-        "shared": (DSPyJevBackend(sig, shared_lm), CORES + [q for q in pool if q.name in kept], shared_lm)}
+runs = {"plain": (DSPyDecisionBackend(sig, plain_lm), CORES, plain_lm),
+        "shared": (DSPyDecisionBackend(sig, shared_lm), CORES + [q for q in pool if q.name in kept], shared_lm)}
 timing = {k: [] for k in runs}
 for i, e in enumerate(test[:41]):
     for k in (list(runs) if i % 2 == 0 else list(runs)[::-1]):
@@ -188,4 +196,5 @@ out["cost"] = cost
 print(f"  one call: plain {cost['plain']['questions']} questions, shared {cost['shared']['questions']} questions; "
       f"{cost['ratio']['cost_usd']}x cost, {cost['ratio']['median_seconds']}x time")
 os.makedirs(os.path.join(HERE, "results/shared"), exist_ok=True)
-json.dump(out, open(os.path.join(HERE, f"results/shared/max{max_questions}.json"), "w"), indent=1, default=str)
+suffix = "" if seed == 0 else f"_seed{seed}"
+json.dump(out, open(os.path.join(HERE, f"results/shared/max{max_questions}{suffix}.json"), "w"), indent=1, default=str)

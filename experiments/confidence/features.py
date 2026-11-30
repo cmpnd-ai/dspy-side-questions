@@ -26,10 +26,13 @@ import numpy as np
 from dspy.adapters.types.decision import decision_type
 from sklearn.metrics import cohen_kappa_score, roc_auc_score
 
-import sideq
 from loaders import load_circl, load_ghostbuster
-from sideq import (COMPONENT, DSPyJevBackend, Prober, Question, SideQuestionAdapter, choice_confidence,
-                   core_question_from_predict, decide, dump_questions, score_confidence)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.combiner import Combiner
+from dspy_side_questions.decisions import choice_confidence, decide, original_question, score_confidence
+from dspy_side_questions.questions import Question, dump_questions
+from label_fit import LabelFit
 
 BENCHMARKS = {
     "opspam": (TASKS["opspam"], "opspam/results/user/program.json"),
@@ -39,19 +42,19 @@ BENCHMARKS = {
     "circl": (load_circl, "circl/results/user/program.json"),
 }
 
-_base_features = sideq.Combiner.core_features
+_base_features = Combiner.original_features
 USE_CONFIDENCE = False
 
 
-def core_features(self, core):
-    f = _base_features(self, core)
+def original_features(self, original):
+    f = _base_features(self, original)
     if not USE_CONFIDENCE:
         return f
-    conf = np.array([(score_confidence if self.kind == "score" else choice_confidence)(row) for row in core])[:, None]
+    conf = np.array([(score_confidence if self.kind == "score" else choice_confidence)(row) for row in original])[:, None]
     return np.column_stack([f, conf, conf * f])
 
 
-sideq.Combiner.core_features = core_features
+Combiner.original_features = original_features
 
 out_dir = os.path.join(HERE, "results")
 os.makedirs(out_dir, exist_ok=True)
@@ -60,12 +63,12 @@ for task in sys.argv[1:] or list(BENCHMARKS):
     sig, train, test = load()
     name = list(sig.output_fields)[0]
     predict = dspy.Predict(sig)
-    core = core_question_from_predict(predict, name)
+    core = original_question(predict, name)
     kind = decision_type(sig.output_fields[name])
     config = {"cuts": [i + 0.5 for i in range(core.size - 1)]} if core.kind == "score" else {}
     saved = json.load(open(os.path.join(EXP, program_path)))
     questions = [Question(**q) for q in saved["questions"]]
-    prober = Prober(DSPyJevBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
+    prober = Prober(DSPyDecisionBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
 
     if core.kind == "score":
         metric = lambda e, p: 1 - ((p.level - getattr(e, name)) / 3) ** 2
@@ -87,8 +90,8 @@ for task in sys.argv[1:] or list(BENCHMARKS):
     out = {"task": task, "questions": len(questions), "test": len(test), "arms": {}}
     for arm in ("base", "confidence"):
         USE_CONFIDENCE = arm == "confidence"
-        adapter = SideQuestionAdapter(prober, core, name, train, None, len(questions), None,
-                                      score_fn=score_fn, target_cuts=config.get("cuts"))
+        adapter = LabelFit(prober, core, name, train, None, len(questions), None,
+                           score_fn=score_fn, target_cuts=config.get("cuts"))
         candidate = {COMPONENT: dump_questions(questions)}
         comb = adapter.combiner(candidate)
         ds = decisions(test, comb.predict(raw_test, side_test))
@@ -96,7 +99,9 @@ for task in sys.argv[1:] or list(BENCHMARKS):
         conf = [d.confidence for d in ds]
         out["arms"][arm] = {"score": float(final(ys, ds)), "C": adapter.penalty(candidate),
                             "auc": float(roc_auc_score(correct, conf)) if 0 < sum(correct) < len(correct) else None,
-                            "nonzero_side": int((np.abs(np.atleast_2d(comb.coef)[:, -len(questions):]).max(0) > 1e-6).sum())}
+                            # Side questions are the last columns; the confidence arm adds features before them.
+                            "nonzero_side": int((np.abs(np.atleast_2d(comb.coef)[:, -len(questions):]).max(0) > 1e-6).sum())
+                            if questions else 0}
         a = out["arms"][arm]
         print(f"{task:<24} {arm:<11} score {a['score']:.3f}  C {a['C']}  AUC {a['auc'] and round(a['auc'], 3)}  "
               f"side questions kept {a['nonzero_side']}/{len(questions)}", flush=True)

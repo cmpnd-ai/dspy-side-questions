@@ -28,7 +28,11 @@ from sklearn.metrics import cohen_kappa_score
 
 from jev_cost import measure
 from loaders import load_circl, load_ghostbuster
-from sideq import COMPONENT, DSPyJevBackend, Prober, SideQuestion, SideQuestionAdapter, core_question_from_predict, decide
+from dspy_side_questions import SideQuestionsPredict
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
 LOADERS = {"opspam": TASKS["opspam"], "beemo_model": TASKS["beemo_model"],
@@ -54,12 +58,12 @@ class RewriteCore(dspy.Signature):
 task = sys.argv[1]
 sig, train, test = LOADERS[task]()
 name = list(sig.output_fields)[0]
-core = core_question_from_predict(dspy.Predict(sig), name)
+core = original_question(dspy.Predict(sig), name)
 kind = decision_type(sig.output_fields[name])
 ordinal = core.kind == "score"
 jev = dspy.LM("typesafe:jev-latest")
 
-program = SideQuestion(sig)
+program = SideQuestionsPredict(sig)
 program.load(os.path.join(EXP, PROGRAMS[task]))
 program.ask.lm = jev
 comb = program.combiner
@@ -67,13 +71,13 @@ coef = np.array(comb.coef)
 
 
 def weight(j):
-    return float(coef[comb.n_core + j]) if ordinal else float(np.abs(coef[:, comb.n_core + j]).max())
+    return float(coef[comb.n_original + j]) if ordinal else float(np.abs(coef[:, comb.n_original + j]).max())
 
 
 def toward(j):
     if ordinal:
-        return "higher severity" if coef[comb.n_core + j] > 0 else "lower severity"
-    return str(core.labels[int(np.argmax(coef[:, comb.n_core + j]))])
+        return "higher severity" if coef[comb.n_original + j] > 0 else "lower severity"
+    return str(core.labels[int(np.argmax(coef[:, comb.n_original + j]))])
 
 
 kept = sorted([(j, q) for j, q in enumerate(program.questions) if abs(weight(j)) > 1e-6], key=lambda x: -abs(weight(x[0])))
@@ -82,7 +86,7 @@ for j, q in kept:
     lines.append(f"- {q.instructions} (A yes points toward {toward(j)}; weight {abs(weight(j)):.2f}.)")
     for k, v in (q.criteria or {}).items():
         lines.append(f"    {'Yes' if k == 'true' else 'No'} if: {v}")
-core_weight = abs(float(coef[0])) if ordinal else float(np.abs(coef[:, :comb.n_core]).max())
+core_weight = abs(float(coef[0])) if ordinal else float(np.abs(coef[:, :comb.n_original]).max())
 core_text = f"{core.instructions} (weight {core_weight:.2f})"
 if core.criteria:
     core_text += f"\nAnswer options: {json.dumps(core.criteria)}"
@@ -116,16 +120,16 @@ def dataset_score(examples, preds):
 
 arms, students = {}, {}
 for label, s in (("plain", sig), ("rewritten", rewritten)):
-    q = core_question_from_predict(dspy.Predict(s), name)
+    q = original_question(dspy.Predict(s), name)
     student = dspy.Predict(s)
     student.set_lm(jev)
     students[label] = student
-    prober = Prober(DSPyJevBackend(s, jev), list(s.input_fields))
+    prober = Prober(DSPyDecisionBackend(s, jev), list(s.input_fields))
     preds = predict_fn(prober, q)
-    adapter = SideQuestionAdapter(prober, q, name, train, None, 10, None, seed=0, n_folds=5,
-                                  score_fn=lambda ex, c, preds=preds: [per_example(e, p) for e, p in zip(ex, preds(ex, c))],
-                                  target_cuts=None)
-    refit = SideQuestion(s, [], adapter.combiner({COMPONENT: "[]"}))
+    adapter = LabelFit(prober, q, name, train, None, 10, None, seed=0, n_folds=5,
+                       score_fn=lambda ex, c, preds=preds: [per_example(e, p) for e, p in zip(ex, preds(ex, c))],
+                       target_cuts=None)
+    refit = SideQuestionsPredict(s, [], adapter.combiner({COMPONENT: "[]"}))
     refit.ask.lm = jev
     arms[label] = student
     arms[f"{label}_refit"] = refit

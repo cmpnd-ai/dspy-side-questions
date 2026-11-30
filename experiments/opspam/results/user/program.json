@@ -1,135 +1,138 @@
 {
   "questions": [
     {
-      "name": "overall_negative",
-      "instructions": "Does `review` give an unfavorable overall assessment of the hotel?",
+      "name": "negative_assessment",
+      "instructions": "Does `review` express an overall unfavorable assessment of the hotel?",
       "kind": "noul",
       "criteria": {
-        "true": "The overall verdict is dissatisfaction, even if some features receive praise.",
-        "false": "The overall verdict is favorable or neutral, even if the review mentions drawbacks."
+        "true": "The overall verdict is dissatisfaction, even if the reviewer mentions some good features.",
+        "false": "The overall verdict is favorable or neutral."
       }
     },
     {
       "name": "booking_channel",
-      "instructions": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?",
+      "instructions": "Does `review` identify a booking intermediary or a rewards program used to arrange the stay?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes a named booking website, travel operator, airline arrangement, or points program actually used by the reviewer.",
-        "false": "Merely says the reviewer booked a room, read recommendations, or usually prefers a hotel brand."
+        "true": "Includes a booking website, travel agent, tour operator, airline arrangement, or points redemption actually connected to this stay.",
+        "false": "Merely mentions researching hotels online or belonging to a hotel chain's program."
       }
     },
     {
-      "name": "physical_relationships",
-      "instructions": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?",
+      "name": "specific_costs",
+      "instructions": "Does `review` state a specific monetary amount for a room, upgrade, parking, food, or another hotel-related expense?",
       "kind": "noul",
       "criteria": {
-        "true": "Examples include a room facing a particular direction, a facility reached through a corridor, or a shop across the street.",
-        "false": "Broad descriptions such as central location, downtown, beautiful view, or close to attractions alone."
+        "true": "An exact or approximate monetary amount qualifies.",
+        "false": "Only qualitative descriptions such as expensive, cheap, or good value."
       }
     },
     {
-      "name": "qualified_verdict",
-      "instructions": "Does `review` acknowledge a concrete feature that goes against its overall verdict?",
+      "name": "spatial_observation",
+      "instructions": "Does `review` describe where a particular hotel feature or nearby place is situated relative to something else?",
       "kind": "noul",
       "criteria": {
-        "true": "A favorable review identifies a drawback, or an unfavorable review identifies something that worked well.",
-        "false": "A merely hypothetical concession or vague introductory courtesy does not count."
+        "true": "Examples include a facility reached through a corridor, a room facing a particular direction, or a shop across the street. A broad claim that the hotel is centrally located is insufficient.",
+        "false": "Only names facilities or attractions, or says generally that the location is convenient."
       }
     },
     {
-      "name": "sequential_story",
-      "instructions": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?",
+      "name": "generic_evaluation",
+      "instructions": "Does `review` rely mainly on broad evaluations such as comfortable, dirty, friendly, luxurious, or disappointing?",
       "kind": "noul",
       "criteria": {
-        "true": "The review narrates actions and consequences, rather than simply covering different aspects of the hotel.",
-        "false": "A list of observations about the room, staff, location, and facilities is not itself a connected story."
+        "true": "Broad judgments carry the review, even if it includes a trip duration or names the hotel.",
+        "false": "The review mainly conveys particular observations, transactions, or events."
       }
     },
     {
-      "name": "general_evaluations",
-      "instructions": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?",
+      "name": "engages_other_reviews",
+      "instructions": "Does `review` explicitly respond to something said in other guest reviews?",
       "kind": "noul",
       "criteria": {
-        "true": "Most of its substance is evaluative, even if it includes a little trip context or mentions particular amenities.",
-        "false": "Concrete observations, transactions, or incidents supply most of its substance."
+        "true": "Agrees with, disputes, or discusses a claim attributed to another review.",
+        "false": "Only mentions general recommendations, hotel advertising, or having researched the hotel."
       }
     },
     {
       "name": "physical_particulars",
-      "instructions": "Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size?",
+      "instructions": "Does `review` describe a particular physical characteristic of a hotel object or fixture?",
       "kind": "noul",
       "criteria": {
-        "true": "Descriptions of materials, colors, components, shapes, equipment types, or particular signs of damage or dirt count.",
-        "false": "Merely calling a room spacious, a bed comfortable, decor attractive, or a bathroom dirty does not count. Simply naming an amenity does not count."
+        "true": "Describes its material, shape, color, construction, arrangement, or a specific mark or defect. Examples include how a bathroom fitting is built or how bedding differs.",
+        "false": "Only says an object is nice, clean, dirty, comfortable, large, small, old, or modern, or merely names an amenity."
       }
     },
     {
       "name": "compressed_conversational_style",
-      "instructions": "Does `review` use a compressed, conversational writing style resembling a quick personal message?",
+      "instructions": "Does `review` use a compressed, note-like writing style?",
       "kind": "noul",
       "criteria": {
-        "true": "Sentence fragments, shorthand, asides, and abrupt informal observations can establish this style.",
-        "false": "An isolated typo, exclamation mark, or use of first person is insufficient."
+        "true": "Uses sentence fragments, clipped phrases, texting shorthand, or ellipses to present impressions like informal notes.",
+        "false": "Uses mostly complete flowing sentences. Misspellings or grammatical errors alone are insufficient."
       }
     },
     {
-      "name": "firsthand_hotel_comparison",
-      "instructions": "Does `review` compare this experience with the author's own previous hotel experiences?",
+      "name": "prior_hotel_comparison",
+      "instructions": "Does `review` compare this hotel with the reviewer's previous experience of other hotels?",
       "kind": "noul",
       "criteria": {
-        "true": "A previous visit to this property or firsthand experience at another hotel counts, including a stated former favorite.",
-        "false": "Comparisons based only on reputation, star ratings, advertisements, or what a luxury hotel ought to provide do not count."
+        "true": "Connects the comparison to a named hotel or chain, another destination, or a recognizable category of hotels the reviewer has experienced.",
+        "false": "Only uses a general superlative, such as calling this the best hotel ever, without identifying a comparison context."
       }
     },
     {
-      "name": "staff_treatment_focus",
-      "instructions": "Is the way hotel employees treated the reviewer a central subject of `review`?",
+      "name": "expectation_disappointment_frame",
+      "instructions": "Does `review` explicitly contrast the experience with a favorable expectation the reviewer had beforehand?",
       "kind": "noul",
       "criteria": {
-        "true": "Employee courtesy, attentiveness, responsiveness, or handling of a request is a substantial focus.",
-        "false": "A passing statement that staff were friendly or unhelpful among otherwise unrelated observations does not count."
+        "true": "The reviewer expected a better experience because of reputation, advertising, price, recommendations, or prior impressions, and describes being let down.",
+        "false": "Expresses dissatisfaction without an explicit beforehand expectation, or reports that favorable expectations were met."
       }
     }
   ],
-  "combiner": {
-    "kind": "choice",
-    "coef": [
-      [
-        0.5085400608423539,
-        -0.12756620509972166,
-        1.0923493577552033,
-        -1.8743239479088536,
-        -0.9971532978410824,
-        -0.5458051472572987,
-        1.4105422430895365,
-        2.0564446869796926,
-        0.36305394882780095,
-        -2.962422171007444,
-        -0.482550922261869,
-        -0.3070244892978137
+  "combiners": {
+    "verdict": {
+      "kind": "choice",
+      "coef": [
+        [
+          0.6754886359277701,
+          -0.0,
+          0.6807332741354617,
+          -1.849025895447085,
+          -0.20341783134804514,
+          -0.8676242485377406,
+          1.320360460342923,
+          -2.480802577583893,
+          0.38484530700499053,
+          -7.266265473052894,
+          -0.6853313875985305,
+          0.7024764192953927
+        ],
+        [
+          -0.6754886359277701,
+          0.0,
+          -0.6807332741354617,
+          1.849025895447085,
+          0.20341783134804514,
+          0.8676242485377406,
+          -1.320360460342923,
+          2.480802577583893,
+          -0.38484530700499053,
+          7.266265473052894,
+          0.6853313875985305,
+          -0.7024764192953927
+        ]
       ],
-      [
-        -0.5085400608423539,
-        0.12756620509972166,
-        -1.0923493577552033,
-        1.8743239479088536,
-        0.9971532978410824,
-        0.5458051472572987,
-        -1.4105422430895365,
-        -2.0564446869796926,
-        -0.36305394882780095,
-        2.962422171007444,
-        0.482550922261869,
-        0.3070244892978137
-      ]
-    ],
-    "intercept": [
-      -0.23332555973523442,
-      0.23332555973523442
-    ],
-    "n_core": 2,
-    "n_side": 10,
-    "n_levels": 0
+      "intercept": [
+        1.2286212971557418,
+        -1.2286212971557418
+      ],
+      "n_original": 2,
+      "n_side": 10,
+      "n_levels": 0,
+      "knots": []
+    }
   },
   "ask": {
     "traces": [],
@@ -147,44 +150,44 @@
           "description": "Was this hotel review written by someone who did not actually stay at the hotel?"
         },
         {
-          "prefix": "Overall Negative:",
-          "description": "Does `review` give an unfavorable overall assessment of the hotel?"
+          "prefix": "Negative Assessment:",
+          "description": "Does `review` express an overall unfavorable assessment of the hotel?"
         },
         {
           "prefix": "Booking Channel:",
-          "description": "Does `review` identify a specific booking channel or rewards program used to arrange the stay?"
+          "description": "Does `review` identify a booking intermediary or a rewards program used to arrange the stay?"
         },
         {
-          "prefix": "Physical Relationships:",
-          "description": "Does `review` describe where a room, hotel feature, or nearby place is situated relative to something else?"
+          "prefix": "Specific Costs:",
+          "description": "Does `review` state a specific monetary amount for a room, upgrade, parking, food, or another hotel-related expense?"
         },
         {
-          "prefix": "Qualified Verdict:",
-          "description": "Does `review` acknowledge a concrete feature that goes against its overall verdict?"
+          "prefix": "Spatial Observation:",
+          "description": "Does `review` describe where a particular hotel feature or nearby place is situated relative to something else?"
         },
         {
-          "prefix": "Sequential Story:",
-          "description": "Does `review` tell a connected sequence of events in which the guest's experience unfolds from one incident to the next?"
+          "prefix": "Generic Evaluation:",
+          "description": "Does `review` rely mainly on broad evaluations such as comfortable, dirty, friendly, luxurious, or disappointing?"
         },
         {
-          "prefix": "General Evaluations:",
-          "description": "Is `review` mainly composed of broad judgments about quality, comfort, cleanliness, service, or location?"
+          "prefix": "Engages Other Reviews:",
+          "description": "Does `review` explicitly respond to something said in other guest reviews?"
         },
         {
           "prefix": "Physical Particulars:",
-          "description": "Does `review` describe a concrete physical characteristic of a hotel feature beyond its general quality or size?"
+          "description": "Does `review` describe a particular physical characteristic of a hotel object or fixture?"
         },
         {
           "prefix": "Compressed Conversational Style:",
-          "description": "Does `review` use a compressed, conversational writing style resembling a quick personal message?"
+          "description": "Does `review` use a compressed, note-like writing style?"
         },
         {
-          "prefix": "Firsthand Hotel Comparison:",
-          "description": "Does `review` compare this experience with the author's own previous hotel experiences?"
+          "prefix": "Prior Hotel Comparison:",
+          "description": "Does `review` compare this hotel with the reviewer's previous experience of other hotels?"
         },
         {
-          "prefix": "Staff Treatment Focus:",
-          "description": "Is the way hotel employees treated the reviewer a central subject of `review`?"
+          "prefix": "Expectation Disappointment Frame:",
+          "description": "Does `review` explicitly contrast the experience with a favorable expectation the reviewer had beforehand?"
         }
       ]
     },

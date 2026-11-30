@@ -2,112 +2,112 @@
   "questions": [
     {
       "name": "residential_tenancy",
-      "instructions": "Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?",
+      "instructions": "Does the dispute in `text` arise from an arrangement to live in a rented home or share residential housing?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes rent, security deposits, rental repairs, lease renewal or termination, eviction, and utility expenses shared with other occupants.",
-        "false": "A vacation booking or a dispute about ownership of a home alone does not count."
+        "true": "Include residential rental scams, rent, security deposits, repairs, lease termination, roommate rent arrangements, and debts arising from a tenancy.",
+        "false": "Exclude vacation bookings, hotel stays, home ownership alone, and a dispute limited to a rental-application screening fee."
       }
     },
     {
-      "name": "financial_accounts_and_borrowing",
-      "instructions": "Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?",
+      "name": "goods_transaction",
+      "instructions": "Does `text` describe a dispute arising from buying or selling a physical product?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes credit cards, student loans, banking, investment funds, credit reports, bankruptcy, and debt collectors.",
-        "false": "An unpaid purchase price, rent payment, or wage alone does not count as a financial account or loan."
+        "true": "Include private sales, retail sales, consignment, defective products, warranties, and disputed or unauthorized payments for merchandise.",
+        "false": "Ownership disputes arising solely from divorce, inheritance, or theft outside a sale do not count."
       }
     },
     {
-      "name": "customer_communication_practices",
-      "instructions": "Does `text` question how a business handles communications with its customers?",
+      "name": "customer_service_relationship",
+      "instructions": "Does `text` concern someone's rights or treatment as a customer of a service provider?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes customer-service calls, recording conversations, responses to complaints, and information given about customer accounts.",
-        "false": "Communications solely between an employer and employee or a landlord and residential tenant do not count."
+        "true": "Include repairs, construction, moving, parking, website services, travel reservations, and interactions with customer support.",
+        "false": "An employer owing wages or a client owing the author payment for their work does not by itself count."
       }
     },
     {
-      "name": "vehicle_use_enforcement",
-      "instructions": "Does `text` seek help with enforcement of rules about driving or parking a vehicle?",
+      "name": "borrowing_and_collection",
+      "instructions": "Does `text` raise an issue about a loan, credit-card debt, debt collection, credit reporting, or bankruptcy?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes towing, wheel clamps, parking permits, traffic citations, and restrictions on a driver's license, including enforcement by private parking operators.",
-        "false": "Vehicle purchases, mechanical defects, repair bills, and insurance payments alone do not count."
+        "true": "Include questions about liability for borrowing, repayment, interest, collection tactics, and the effects of debts on credit.",
+        "false": "Merely using a credit card to make a purchase does not count."
       }
     },
     {
-      "name": "household_utility_billing",
-      "instructions": "Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider?",
+      "name": "tax_obligations",
+      "instructions": "Does `text` raise a question about taxes, tax reporting, or tax withholding?",
+      "kind": "noul",
+      "criteria": null
+    },
+    {
+      "name": "financial_assets_and_accounts",
+      "instructions": "Does `text` seek help with access to or management of money held in a bank account, investment, or retirement fund?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes back-billing, startup charges, and threatened disconnection by these providers.",
-        "false": "Telephone, internet, and television subscriptions do not count."
+        "true": "Include identifying the account owner, withdrawing or transferring funds, and liquidating investments.",
+        "false": "Mentioning a bank account only as the destination of a purchase payment does not count."
       }
     },
     {
-      "name": "identity_misuse_protection",
-      "instructions": "Does `text` ask how to protect someone against misuse of their identity or personal identifying information?",
+      "name": "work_compensation",
+      "instructions": "Does `text` concern someone's rights as a worker or their payment for work they performed?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes concern that someone may use a Social Security number to open accounts, and requests for preventive credit alerts or freezes.",
-        "false": "An ordinary disagreement over an acknowledged loan or authorized account transaction does not count."
+        "true": "Include employees, independent contractors, and freelancers seeking compensation from an employer or client.",
+        "false": "A customer complaining about work they hired someone else to perform does not count."
       }
     },
     {
-      "name": "personal_repayment",
-      "instructions": "Does `text` describe one private individual being asked to return money that belongs to another individual?",
+      "name": "criminal_process_focus",
+      "instructions": "Is `text` asking about whether conduct is a crime or how authorities investigate or punish it?",
       "kind": "noul",
       "criteria": {
-        "true": "Includes personal loans, mistaken transfers, duplicate payments, and money taken from a shared payment account.",
-        "false": "Rent owed to a landlord, employment wages, and child or spousal support alone do not count."
-      }
-    },
-    {
-      "name": "refunds_and_retained_payments",
-      "instructions": "Does `text` ask about returning money already paid in connection with a purchase or agreement?",
-      "kind": "noul",
-      "criteria": {
-        "true": "Includes deposits, cancellation refunds, disputed deductions from a refund, and whether accepting a partial refund settles the dispute.",
-        "false": "A request to pay an outstanding bill or compensate a new injury alone does not count."
+        "true": "Include identifying an offense, police reporting or follow-up, evidence, prosecution, and criminal penalties.",
+        "false": "A dispute about refunds, chargebacks, or responsibility for a commercial loss does not count merely because fraud or stolen cards are mentioned."
       }
     }
   ],
-  "combiner": {
-    "kind": "choice",
-    "coef": [
-      [
-        0.19420441198683316,
-        -0.46334281447114456,
-        -1.9595708349169054,
-        1.049234306991273,
-        1.04322833687875,
-        -1.0595418448285792,
-        -1.232472840648128,
-        -1.1016350304447675,
-        0.3408830907126612,
-        0.6890487701879698
+  "combiners": {
+    "answer": {
+      "kind": "choice",
+      "coef": [
+        [
+          0.14482276890699072,
+          -0.5080935166911057,
+          -2.3332985225477585,
+          0.4911019186432068,
+          0.49106220993245836,
+          0.6279604877221542,
+          0.6349588846202252,
+          0.15913646255655478,
+          -0.8045789841377435,
+          -1.0703851189584175
+        ],
+        [
+          -0.14482276890699072,
+          0.5080935166911057,
+          2.3332985225477585,
+          -0.4911019186432068,
+          -0.49106220993245836,
+          -0.6279604877221542,
+          -0.6349588846202252,
+          -0.15913646255655478,
+          0.8045789841377435,
+          1.0703851189584175
+        ]
       ],
-      [
-        -0.19420441198683316,
-        0.46334281447114456,
-        1.9595708349169054,
-        -1.049234306991273,
-        -1.04322833687875,
-        1.0595418448285792,
-        1.232472840648128,
-        1.1016350304447675,
-        -0.3408830907126612,
-        -0.6890487701879698
-      ]
-    ],
-    "intercept": [
-      -1.0276122229346738,
-      1.0276122229346738
-    ],
-    "n_core": 2,
-    "n_side": 8,
-    "n_levels": 0
+      "intercept": [
+        -0.8202835994638069,
+        0.8202835994638069
+      ],
+      "n_original": 2,
+      "n_side": 8,
+      "n_levels": 0,
+      "knots": []
+    }
   },
   "ask": {
     "traces": [],
@@ -126,35 +126,35 @@
         },
         {
           "prefix": "Residential Tenancy:",
-          "description": "Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?"
+          "description": "Does the dispute in `text` arise from an arrangement to live in a rented home or share residential housing?"
         },
         {
-          "prefix": "Financial Accounts And Borrowing:",
-          "description": "Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?"
+          "prefix": "Goods Transaction:",
+          "description": "Does `text` describe a dispute arising from buying or selling a physical product?"
         },
         {
-          "prefix": "Customer Communication Practices:",
-          "description": "Does `text` question how a business handles communications with its customers?"
+          "prefix": "Customer Service Relationship:",
+          "description": "Does `text` concern someone's rights or treatment as a customer of a service provider?"
         },
         {
-          "prefix": "Vehicle Use Enforcement:",
-          "description": "Does `text` seek help with enforcement of rules about driving or parking a vehicle?"
+          "prefix": "Borrowing And Collection:",
+          "description": "Does `text` raise an issue about a loan, credit-card debt, debt collection, credit reporting, or bankruptcy?"
         },
         {
-          "prefix": "Household Utility Billing:",
-          "description": "Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider?"
+          "prefix": "Tax Obligations:",
+          "description": "Does `text` raise a question about taxes, tax reporting, or tax withholding?"
         },
         {
-          "prefix": "Identity Misuse Protection:",
-          "description": "Does `text` ask how to protect someone against misuse of their identity or personal identifying information?"
+          "prefix": "Financial Assets And Accounts:",
+          "description": "Does `text` seek help with access to or management of money held in a bank account, investment, or retirement fund?"
         },
         {
-          "prefix": "Personal Repayment:",
-          "description": "Does `text` describe one private individual being asked to return money that belongs to another individual?"
+          "prefix": "Work Compensation:",
+          "description": "Does `text` concern someone's rights as a worker or their payment for work they performed?"
         },
         {
-          "prefix": "Refunds And Retained Payments:",
-          "description": "Does `text` ask about returning money already paid in connection with a purchase or agreement?"
+          "prefix": "Criminal Process Focus:",
+          "description": "Is `text` asking about whether conduct is a crime or how authorities investigate or punish it?"
         }
       ]
     },

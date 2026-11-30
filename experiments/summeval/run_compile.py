@@ -13,20 +13,19 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-sys.path.insert(0, "/Users/dbreunig/Development/cmpnd/dspy-question-decompose")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/
 
 import dspy
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 from scipy.stats import spearmanr
 
-env = dotenv_values("/Users/dbreunig/Development/cmpnd/grand-comfort-bench/.env")
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(os.path.dirname(S), ".env"))  # API keys; variables already set take precedence
 
-import run as R  # data loading, instructions and levels shared with the earlier run
-from sideq import DSPyJevBackend, Question, SideQuestion, SideQuestions
+import task as R  # data loading, instructions and levels
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import Question
 
 
 def closeness(example, pred, trace=None):
@@ -53,7 +52,7 @@ def main(f, proposals=3, k=3):
     core = Question("consistency", R.QUESTION, "score", R.LEVELS)
     sig = dspy.Signature({"document": (str, dspy.InputField(desc="The source news article.")),
                           "summary": (str, dspy.InputField(desc="A machine-written summary of the article.")),
-                          "consistency": (DSPyJevBackend.annotation(core), dspy.OutputField(desc=R.QUESTION))},
+                          "consistency": (annotation(core), dspy.OutputField(desc=R.QUESTION))},
                          R.INSTRUCTIONS)
     student = dspy.Predict(sig)
     student.set_lm(dspy.LM("typesafe:jev-latest"))
@@ -76,7 +75,7 @@ def main(f, proposals=3, k=3):
                     for ex, s, p in zip(test, student_test, program_test)]}
     os.makedirs(f"{S}/summeval/results/compile", exist_ok=True)
     json.dump(out, open(f"{S}/summeval/results/compile/fold{f}.json", "w"), indent=1, default=str)
-    if isinstance(program, SideQuestion):
+    if isinstance(program, SideQuestionsPredict):
         program.save(f"{S}/summeval/results/compile/fold{f}_program.json")
     print(f"fold {f} DONE {out['seconds']}s returned={out['returned']} check={opt.report['check']} "
           f"teacher={out['teacher_calls']}", flush=True)

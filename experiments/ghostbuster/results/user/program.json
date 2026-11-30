@@ -2,65 +2,71 @@
   "questions": [
     {
       "name": "formal_source_citations",
-      "instructions": "Does `essay` contain formal source references, such as author-year citations, author-page citations, numbered notes, or bibliographic entries?",
+      "instructions": "Does `essay` include formal source citations, such as author–date references, author–page references, numbered notes, or bibliography entries?",
       "kind": "noul",
       "criteria": {
-        "true": "References explicitly identify sources using academic citation conventions.",
-        "false": "Merely naming a historical figure, company, literary work, or research organization does not count."
+        "true": "A source is identified through a recognizable citation convention, even if the formatting is imperfect.",
+        "false": "Merely mentioning a famous person, organization, book, or unnamed study does not qualify."
       }
     },
     {
-      "name": "unnatural_word_choices",
-      "instructions": "Does `essay` contain awkward word choices that make an expression sound mistranslated or use a word in an unsuitable sense?",
+      "name": "awkward_grammar",
+      "instructions": "Does `essay` contain sentences with noticeably awkward grammar?",
       "kind": "noul",
       "criteria": {
-        "true": "The wording is recognizably unnatural in context, rather than merely formal or technical.",
-        "false": "Unfamiliar subject terminology and ordinary academic language alone do not count."
+        "true": "Examples include broken sentence construction, missing necessary words, agreement errors, or tangled clauses.",
+        "false": "Long sentences or formal language alone do not qualify."
       }
     },
     {
-      "name": "sentence_construction_problems",
-      "instructions": "Does `essay` contain noticeable sentence-construction errors, such as broken clauses, missing necessary words, agreement errors, or accidentally merged text?",
-      "kind": "noul",
-      "criteria": null
-    },
-    {
-      "name": "fluent_sentence_level_prose",
-      "instructions": "Does `essay` maintain smooth, idiomatic sentence-level prose throughout?",
+      "name": "strained_word_choice",
+      "instructions": "Does `essay` use words in combinations that sound unnatural for their intended meaning?",
       "kind": "noul",
       "criteria": {
-        "true": "The phrasing consistently reads naturally, even if the content is repetitive, generic, or factually questionable.",
-        "false": "Noticeably awkward stretches, abrupt grammatical breakdowns, or unnatural phrasing interrupt the fluency."
+        "true": "The wording suggests an unsuitable synonym or a strained expression rather than an ordinary technical term.",
+        "false": "Unfamiliar subject vocabulary alone does not qualify."
+      }
+    },
+    {
+      "name": "uniformly_polished_prose",
+      "instructions": "Does `essay` maintain smooth, edited-sounding prose throughout?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The writing consistently reads fluently, including transitions between ideas.",
+        "false": "Noticeable rough patches interrupt the fluency, even if other passages sound polished."
       }
     }
   ],
-  "combiner": {
-    "kind": "choice",
-    "coef": [
-      [
-        -0.0,
-        -1.7260660490181883,
-        -2.4848633819867847,
-        -4.094752251657654,
-        -1.5684685093748618,
-        5.343077966825765
+  "combiners": {
+    "author": {
+      "kind": "choice",
+      "coef": [
+        [
+          -0.0,
+          -2.1582172697199367,
+          -1.8998501123951435,
+          -5.612580329686098,
+          -2.1493160776257962,
+          3.133391844751967
+        ],
+        [
+          0.0,
+          2.1582172697199367,
+          1.8998501123951435,
+          5.612580329686098,
+          2.1493160776257962,
+          -3.133391844751967
+        ]
       ],
-      [
-        0.0,
-        1.7260660490181883,
-        2.4848633819867847,
-        4.094752251657654,
-        1.5684685093748618,
-        -5.343077966825765
-      ]
-    ],
-    "intercept": [
-      -3.8807060897564596,
-      3.8807060897564596
-    ],
-    "n_core": 2,
-    "n_side": 4,
-    "n_levels": 0
+      "intercept": [
+        -3.542113415603839,
+        3.542113415603839
+      ],
+      "n_original": 2,
+      "n_side": 4,
+      "n_levels": 0,
+      "knots": []
+    }
   },
   "ask": {
     "traces": [],
@@ -79,19 +85,19 @@
         },
         {
           "prefix": "Formal Source Citations:",
-          "description": "Does `essay` contain formal source references, such as author-year citations, author-page citations, numbered notes, or bibliographic entries?"
+          "description": "Does `essay` include formal source citations, such as author–date references, author–page references, numbered notes, or bibliography entries?"
         },
         {
-          "prefix": "Unnatural Word Choices:",
-          "description": "Does `essay` contain awkward word choices that make an expression sound mistranslated or use a word in an unsuitable sense?"
+          "prefix": "Awkward Grammar:",
+          "description": "Does `essay` contain sentences with noticeably awkward grammar?"
         },
         {
-          "prefix": "Sentence Construction Problems:",
-          "description": "Does `essay` contain noticeable sentence-construction errors, such as broken clauses, missing necessary words, agreement errors, or accidentally merged text?"
+          "prefix": "Strained Word Choice:",
+          "description": "Does `essay` use words in combinations that sound unnatural for their intended meaning?"
         },
         {
-          "prefix": "Fluent Sentence Level Prose:",
-          "description": "Does `essay` maintain smooth, idiomatic sentence-level prose throughout?"
+          "prefix": "Uniformly Polished Prose:",
+          "description": "Does `essay` maintain smooth, edited-sounding prose throughout?"
         }
       ]
     },

@@ -1,6 +1,0 @@
-ghostbuster              jev             acc 0.512  AUC 0.965  top 50% 0.967  top 20% 0.978
-ghostbuster              reanchor        acc 0.967  AUC 0.432  top 50% 0.967  top 20% 0.978
-ghostbuster              side_questions  acc 1.000  AUC None  top 50% 1.000  top 20% 1.000
-circl                    jev             acc 0.433  AUC 0.676  top 50% 0.553  top 20% 0.800
-circl                    reanchor        acc 0.427  AUC 0.642  top 50% 0.520  top 20% 0.667
-circl                    side_questions  acc 0.457  AUC 0.647  top 50% 0.540  top 20% 0.750

@@ -16,16 +16,20 @@ from one_call import ROOT, TASKS  # also loads API keys
 import dspy
 import numpy as np
 
-from sideq import (COMPONENT, DSPyJevBackend, Prober, SideQuestionAdapter, core_question_from_predict, decide,
-                   dump_questions, parse_questions, task_context_from_signature)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question
+from dspy_side_questions.questions import dump_questions, parse_questions
+from dspy_side_questions.reflection import task_context_from_signature
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
 task = sys.argv[1]
 sig, train, test = TASKS[task]()
 name = list(sig.output_fields)[0]
-core = core_question_from_predict(dspy.Predict(sig), name)
+core = original_question(dspy.Predict(sig), name)
 kind = decision_type(sig.output_fields[name])
-prober = Prober(DSPyJevBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
+prober = Prober(DSPyDecisionBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
 
 
 def accuracy(examples, corrected):
@@ -43,9 +47,9 @@ for label, items in pools.items():
     candidate = {COMPONENT: dump_questions(parse_questions(json.dumps(items), 30, reserved={core.name}))}
     row = {}
     for mode, C in (("fixed", 1.0), ("cv", None)):
-        adapter = SideQuestionAdapter(prober, core, name, train, None, 30, C, seed=0,
-                                      task_context=task_context_from_signature(sig), n_folds=5,
-                                      score_fn=lambda ex, pred: accuracy(ex, pred))
+        adapter = LabelFit(prober, core, name, train, None, 30, C, seed=0,
+                           task_context=task_context_from_signature(sig), n_folds=5,
+                           score_fn=lambda ex, pred: accuracy(ex, pred))
         qs = adapter.questions(candidate)
         t0 = time.time()
         comb = adapter.combiner(candidate)

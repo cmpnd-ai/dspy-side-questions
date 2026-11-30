@@ -18,7 +18,6 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(EXP, "probes"))
-sys.path.insert(0, os.path.join(EXP, "prompts"))
 sys.path.insert(0, EXP)
 from probe import CVSS_KEYS, CVSS_QUESTIONS  # also loads API keys
 
@@ -28,7 +27,8 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 from jev_cost import measure, report
-from sideq import DSPyJevBackend, SideQuestion, SideQuestions
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
+from dspy_side_questions.decisions import annotation
 
 DATA = os.path.join(EXP, "data/cvss")
 QUESTIONS = {q.name: q for q in CVSS_QUESTIONS}
@@ -66,7 +66,7 @@ for name in sys.argv[1:] or list(QUESTIONS):
     train, val, test = split["train"], split["val"], split["test"]
 
     sig = dspy.Signature({"description": (str, dspy.InputField()),
-                          name: (DSPyJevBackend.annotation(q), dspy.OutputField(desc=q.instructions))}, INSTRUCTIONS)
+                          name: (annotation(q), dspy.OutputField(desc=q.instructions))}, INSTRUCTIONS)
     student = dspy.Predict(sig)
     student.set_lm(dspy.LM("typesafe:jev-latest"))
     teacher_lm = dspy.LM("openai/gpt-6.1-sol")
@@ -100,14 +100,14 @@ for name in sys.argv[1:] or list(QUESTIONS):
         print(f"  {n:<8} accuracy {acc[n]:.3f}  macro F1 {f1[n]:.3f}")
     print(f"  program - student accuracy: {acc['program'] - acc['student']:+.3f} "
           f"[{np.percentile(diffs, 2.5):+.3f}, {np.percentile(diffs, 97.5):+.3f}]")
-    for qq, w in zip(optimizer.report["questions"], optimizer.report["weights"]):
+    for qq, w in zip(optimizer.report["questions"], optimizer.report["weights"].get(name, [])):
         print(f"    {np.abs(np.array(w)).max():.3f}  {qq['instructions']}")
 
     result = {"metric": name, "report": optimizer.report, "returned": type(program).__name__, "seconds": seconds,
               "accuracy": acc, "macro_f1": f1, "ci": [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))],
               "teacher_usage": [h.get("usage") for h in teacher_lm.history],
               "test": [{"y": a, "student": s, "program": r} for a, s, r in zip(y.tolist(), p["student"].tolist(), p["program"].tolist())]}
-    if isinstance(program, SideQuestion):
+    if isinstance(program, SideQuestionsPredict):
         program.save(f"{out_dir}/{name}_program.json")
         cost = measure(student, program, test)
         report(cost)

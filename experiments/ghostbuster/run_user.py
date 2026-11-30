@@ -21,13 +21,11 @@ sys.path.insert(0, ROOT)
 
 import dspy
 import numpy as np
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 
-env = dotenv_values(os.path.join(ROOT, "../grand-comfort-bench/.env"))
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(ROOT, ".env"))  # API keys; variables already set take precedence
 
-from sideq import SideQuestion, SideQuestions
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
 from dspy.experimental import Choice
 
 QUESTION = "Was this essay written by an AI language model rather than a student?"
@@ -81,8 +79,8 @@ for name, p in preds.items():
     print(f"  {name:<8} test accuracy {acc[name]:.3f}  without citations ({sum(plain)}) {no_cite:.3f}")
 print(f"  program - student: {acc['program'] - acc['student']:+.3f} "
       f"[{np.percentile(diffs, 2.5):+.3f}, {np.percentile(diffs, 97.5):+.3f}]")
-for q, w in zip(optimizer.report["questions"], optimizer.report["weights"]):
-    print(f"  {w:+.3f}  {q['instructions']}")
+for q, w in zip(optimizer.report["questions"], next(iter(optimizer.report["weights"].values()), [])):
+    print(f"  {w:.3f}  {q['instructions']}")
 
 out = os.path.join(ROOT, "experiments/ghostbuster/results/user")
 os.makedirs(out, exist_ok=True)
@@ -91,7 +89,7 @@ json.dump({"report": optimizer.report, "returned": type(program).__name__, "seco
            "test": [{"y": a, "student": s, "program": p, "cites": not c}
                     for a, s, p, c in zip(y, preds["student"], preds["program"], plain)]},
           open(f"{out}/result.json", "w"), indent=1, default=str)
-if isinstance(program, SideQuestion):
+if isinstance(program, SideQuestionsPredict):
     program.save(f"{out}/program.json")
 
 # Cost and latency of one Jev call, student against returned program.

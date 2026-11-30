@@ -1,119 +1,125 @@
 {
  "task": "learned_hands_consumer",
  "report": {
-  "chosen": "side_questions",
+  "chosen": {
+   "answer": "side_questions"
+  },
   "check": {
    "examples": 33,
    "student": 0.6363636363636364,
-   "refit_core_only": 0.6666666666666666,
-   "side_questions": 0.8181818181818182,
+   "reanchor_only": 0.6666666666666666,
+   "side_questions": 0.7878787878787878,
+   "selected": 0.7878787878787878,
    "metric": "mean of metric"
   },
   "questions": [
    {
     "name": "residential_tenancy",
-    "instructions": "Does `text` describe a dispute arising from renting a residence or sharing responsibility for household rental expenses?",
-    "true": "Includes rent, security deposits, rental repairs, lease renewal or termination, eviction, and utility expenses shared with other occupants.",
-    "false": "A vacation booking or a dispute about ownership of a home alone does not count."
+    "instructions": "Does the dispute in `text` arise from an arrangement to live in a rented home or share residential housing?",
+    "true": "Include residential rental scams, rent, security deposits, repairs, lease termination, roommate rent arrangements, and debts arising from a tenancy.",
+    "false": "Exclude vacation bookings, hotel stays, home ownership alone, and a dispute limited to a rental-application screening fee."
    },
    {
-    "name": "financial_accounts_and_borrowing",
-    "instructions": "Does `text` seek help with a financial account, loan, investment, or collection of a financial debt?",
-    "true": "Includes credit cards, student loans, banking, investment funds, credit reports, bankruptcy, and debt collectors.",
-    "false": "An unpaid purchase price, rent payment, or wage alone does not count as a financial account or loan."
+    "name": "goods_transaction",
+    "instructions": "Does `text` describe a dispute arising from buying or selling a physical product?",
+    "true": "Include private sales, retail sales, consignment, defective products, warranties, and disputed or unauthorized payments for merchandise.",
+    "false": "Ownership disputes arising solely from divorce, inheritance, or theft outside a sale do not count."
    },
    {
-    "name": "customer_communication_practices",
-    "instructions": "Does `text` question how a business handles communications with its customers?",
-    "true": "Includes customer-service calls, recording conversations, responses to complaints, and information given about customer accounts.",
-    "false": "Communications solely between an employer and employee or a landlord and residential tenant do not count."
+    "name": "customer_service_relationship",
+    "instructions": "Does `text` concern someone's rights or treatment as a customer of a service provider?",
+    "true": "Include repairs, construction, moving, parking, website services, travel reservations, and interactions with customer support.",
+    "false": "An employer owing wages or a client owing the author payment for their work does not by itself count."
    },
    {
-    "name": "vehicle_use_enforcement",
-    "instructions": "Does `text` seek help with enforcement of rules about driving or parking a vehicle?",
-    "true": "Includes towing, wheel clamps, parking permits, traffic citations, and restrictions on a driver's license, including enforcement by private parking operators.",
-    "false": "Vehicle purchases, mechanical defects, repair bills, and insurance payments alone do not count."
+    "name": "borrowing_and_collection",
+    "instructions": "Does `text` raise an issue about a loan, credit-card debt, debt collection, credit reporting, or bankruptcy?",
+    "true": "Include questions about liability for borrowing, repayment, interest, collection tactics, and the effects of debts on credit.",
+    "false": "Merely using a credit card to make a purchase does not count."
    },
    {
-    "name": "household_utility_billing",
-    "instructions": "Does `text` describe a billing or account-setup dispute with a household water, sewer, electricity, gas, or trash provider?",
-    "true": "Includes back-billing, startup charges, and threatened disconnection by these providers.",
-    "false": "Telephone, internet, and television subscriptions do not count."
+    "name": "tax_obligations",
+    "instructions": "Does `text` raise a question about taxes, tax reporting, or tax withholding?",
+    "true": "",
+    "false": ""
    },
    {
-    "name": "identity_misuse_protection",
-    "instructions": "Does `text` ask how to protect someone against misuse of their identity or personal identifying information?",
-    "true": "Includes concern that someone may use a Social Security number to open accounts, and requests for preventive credit alerts or freezes.",
-    "false": "An ordinary disagreement over an acknowledged loan or authorized account transaction does not count."
+    "name": "financial_assets_and_accounts",
+    "instructions": "Does `text` seek help with access to or management of money held in a bank account, investment, or retirement fund?",
+    "true": "Include identifying the account owner, withdrawing or transferring funds, and liquidating investments.",
+    "false": "Mentioning a bank account only as the destination of a purchase payment does not count."
    },
    {
-    "name": "personal_repayment",
-    "instructions": "Does `text` describe one private individual being asked to return money that belongs to another individual?",
-    "true": "Includes personal loans, mistaken transfers, duplicate payments, and money taken from a shared payment account.",
-    "false": "Rent owed to a landlord, employment wages, and child or spousal support alone do not count."
+    "name": "work_compensation",
+    "instructions": "Does `text` concern someone's rights as a worker or their payment for work they performed?",
+    "true": "Include employees, independent contractors, and freelancers seeking compensation from an employer or client.",
+    "false": "A customer complaining about work they hired someone else to perform does not count."
    },
    {
-    "name": "refunds_and_retained_payments",
-    "instructions": "Does `text` ask about returning money already paid in connection with a purchase or agreement?",
-    "true": "Includes deposits, cancellation refunds, disputed deductions from a refund, and whether accepting a partial refund settles the dispute.",
-    "false": "A request to pay an outstanding bill or compensate a new injury alone does not count."
+    "name": "criminal_process_focus",
+    "instructions": "Is `text` asking about whether conduct is a crime or how authorities investigate or punish it?",
+    "true": "Include identifying an offense, police reporting or follow-up, evidence, prosecution, and criminal penalties.",
+    "false": "A dispute about refunds, chargebacks, or responsibility for a commercial loss does not count merely because fraud or stolen cards are mentioned."
    }
   ],
-  "weights": [
-   1.9595708349169054,
-   1.049234306991273,
-   1.04322833687875,
-   1.0595418448285792,
-   1.232472840648128,
-   1.1016350304447675,
-   0.3408830907126612,
-   0.6890487701879698
-  ],
-  "accepted_candidates": 2,
+  "weights": {
+   "answer": [
+    2.3332985225477585,
+    0.4911019186432068,
+    0.49106220993245836,
+    0.6279604877221542,
+    0.6349588846202252,
+    0.15913646255655478,
+    0.8045789841377435,
+    1.0703851189584175
+   ]
+  },
+  "accepted_candidates": 3,
   "val_scores": [
    0.5454545454545454,
-   0.8484848484848485,
-   0.8787878787878788
+   0.8181818181818182,
+   0.8181818181818182,
+   0.8181818181818182
   ],
   "decision_calls": 693
  },
- "returned": "SideQuestion",
- "seconds": 97,
+ "returned": "SideQuestionsPredict",
+ "seconds": 112,
  "teacher_usage": [
   {
-   "prompt_tokens": 24542,
-   "completion_tokens": 1550,
-   "total_tokens": 26092,
+   "prompt_tokens": 24555,
+   "completion_tokens": 1774,
+   "total_tokens": 26329,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
+    "cached_tokens": 1647,
     "cache_creation_tokens": 22905
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 207
+    "reasoning_tokens": 311
    }
   },
   {
-   "prompt_tokens": 32138,
-   "completion_tokens": 1808,
-   "total_tokens": 33946,
+   "prompt_tokens": 31486,
+   "completion_tokens": 2029,
+   "total_tokens": 33515,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 30501
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 29836
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 296
+    "reasoning_tokens": 465
    }
   },
   {
-   "prompt_tokens": 34029,
-   "completion_tokens": 1810,
-   "total_tokens": 35839,
+   "prompt_tokens": 33188,
+   "completion_tokens": 1762,
+   "total_tokens": 34950,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 32392
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 31538
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 264
+    "reasoning_tokens": 194
    }
   }
  ],
@@ -156,111 +162,6 @@
   {
    "y": "No",
    "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "Yes",
    "program": "No"
   },
   {
@@ -276,11 +177,6 @@
   {
    "y": "No",
    "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "No",
-   "student": "No",
    "program": "No"
   },
   {
@@ -330,7 +226,107 @@
   },
   {
    "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
    "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "No",
    "program": "No"
   },
   {
@@ -355,6 +351,16 @@
   },
   {
    "y": "No",
+   "student": "No",
+   "program": "No"
+  },
+  {
+   "y": "No",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "No",
    "student": "Yes",
    "program": "No"
   },
@@ -376,126 +382,6 @@
   {
    "y": "Yes",
    "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "No"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
-   "program": "Yes"
-  },
-  {
-   "y": "Yes",
-   "student": "Yes",
    "program": "No"
   },
   {
@@ -562,6 +448,126 @@
    "y": "Yes",
    "student": "Yes",
    "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "No"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "Yes"
+  },
+  {
+   "y": "Yes",
+   "student": "Yes",
+   "program": "No"
   },
   {
    "y": "Yes",

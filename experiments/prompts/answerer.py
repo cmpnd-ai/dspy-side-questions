@@ -18,8 +18,11 @@ from one_call import ROOT, TASKS, VARIANTS  # also loads API keys
 import dspy
 import numpy as np
 
-from sideq import (COMPONENT, DSPyJevBackend, Prober, SideQuestionAdapter, core_question_from_predict, decide,
-                   llm_teacher, task_context_from_signature)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question
+from dspy_side_questions.reflection import llm_proposer, task_context_from_signature
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
 
@@ -44,10 +47,10 @@ variant = sys.argv[3] if len(sys.argv) > 3 else "base"
 sig, train, test = TASKS[task]()
 predict = dspy.Predict(sig)
 name = list(sig.output_fields)[0]
-core = core_question_from_predict(predict, name)
+core = original_question(predict, name)
 kind = decision_type(sig.output_fields[name])
-jev = DSPyJevBackend(sig, dspy.LM("typesafe:jev-latest"))
-luna = DSPyJevBackend(sig, dspy.LM("openai/gpt-6-luna"))
+jev = DSPyDecisionBackend(sig, dspy.LM("typesafe:jev-latest"))
+luna = DSPyDecisionBackend(sig, dspy.LM("openai/gpt-6-luna"))
 inputs = list(sig.input_fields)
 probers = {"jev": Prober(jev, inputs), "luna": Prober(RoutedBackend(name, jev, luna), inputs)}
 
@@ -62,16 +65,16 @@ def scorer(prober):
 
 def adapter_for(prober, teacher):
     acc = scorer(prober)
-    return SideQuestionAdapter(prober, core, name, train, teacher, 10, 1.0, seed=0,
-                               task_context=task_context_from_signature(sig), n_folds=5,
-                               score_fn=lambda ex, pred: acc(ex, pred))
+    return LabelFit(prober, core, name, train, teacher, 10, 1.0, seed=0,
+                    task_context=task_context_from_signature(sig), n_folds=5,
+                    score_fn=lambda ex, pred: acc(ex, pred))
 
 
 seed = {COMPONENT: "[]"}
 ref = adapter_for(probers["jev"], None)
 batch = random.Random(f"{task}-minibatch-{rep}").sample(train, min(60, len(train)))
 reflective = ref.make_reflective_dataset(seed, ref.evaluate(batch, seed, capture_traces=True), [COMPONENT])
-candidate = adapter_for(probers["jev"], llm_teacher(dspy.LM("openai/gpt-6.1-sol"), VARIANTS[variant])) \
+candidate = adapter_for(probers["jev"], llm_proposer(dspy.LM("openai/gpt-6.1-sol"), VARIANTS[variant])) \
     .propose_new_texts(seed, reflective, [COMPONENT])
 
 out = {"task": task, "rep": rep, "variant": variant, "answerers": {}}
@@ -85,7 +88,7 @@ for who, prober in probers.items():
     train_side = prober.side_matrix(train, qs)
     yes[who] = train_side > 0.5
     coef = np.array(comb.coef)
-    signed = coef[0, comb.n_core:] if coef.ndim == 2 else coef[comb.n_core:]
+    signed = coef[0, comb.n_original:] if coef.ndim == 2 else coef[comb.n_original:]
     out["answerers"][who] = {
         "test": test_acc,
         "questions": [{"question": q.instructions, "yes_rate": round(float((train_side[:, j] > 0.5).mean()), 3),

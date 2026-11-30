@@ -23,16 +23,14 @@ sys.path.insert(0, ROOT)
 import dspy
 import numpy as np
 import pandas as pd
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 from scipy.stats import spearmanr
 from sklearn.metrics import cohen_kappa_score
 
-env = dotenv_values(os.path.join(ROOT, "../grand-comfort-bench/.env"))
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(ROOT, ".env"))  # API keys; variables already set take precedence
 
 from dspy.experimental import Score
-from sideq import SideQuestion, SideQuestions
+from dspy_side_questions import SideQuestions, SideQuestionsPredict
 
 DATA = os.path.join(ROOT, "experiments/data/circl")
 NAMES = ["Low", "Medium", "High", "Critical"]
@@ -115,7 +113,7 @@ for n in ("student", "program"):
 acc = {n: cohen_kappa_score(y, level[n], weights="quadratic") for n in level}
 print(f"  program - student qwk: {acc['program'] - acc['student']:+.3f} "
       f"[{np.percentile(diffs, 2.5):+.3f}, {np.percentile(diffs, 97.5):+.3f}]")
-for q, w in zip(optimizer.report["questions"], optimizer.report["weights"]):
+for q, w in zip(optimizer.report["questions"], next(iter(optimizer.report["weights"].values()), [])):
     print(f"  {w:+.3f}  {q['instructions']}")
 
 out = os.path.join(ROOT, "experiments/circl/results/user")
@@ -124,7 +122,7 @@ json.dump({"report": optimizer.report, "returned": type(program).__name__, "seco
            "teacher_usage": [h.get("usage") for h in teacher_lm.history],
            "test": [{"y": int(a), "student": int(s), "program": int(p)} for a, s, p in zip(y, level["student"], level["program"])]},
           open(f"{out}/result.json", "w"), indent=1, default=str)
-if isinstance(program, SideQuestion):
+if isinstance(program, SideQuestionsPredict):
     program.save(f"{out}/program.json")
 
 # Cost and latency of one Jev call, student against returned program.

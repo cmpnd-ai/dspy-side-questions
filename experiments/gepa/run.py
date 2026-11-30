@@ -34,11 +34,9 @@ sys.path.insert(0, os.path.join(EXP, "probes"))
 sys.path.insert(0, os.path.join(EXP, "prompts"))
 sys.path.insert(0, HERE)
 
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 
-env = dotenv_values(os.path.join(ROOT, "../grand-comfort-bench/.env"))
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(ROOT, ".env"))  # API keys; variables already set take precedence
 
 import cmpnd
 import dspy
@@ -49,7 +47,8 @@ from gepa.utils.stop_condition import MaxCandidateProposalsStopper
 from skilled_proposer import SkilledCodeProposer
 
 from decision_flex import DECISION_FLEX_INSTRUCTIONS, DECISION_SKILL
-from sideq import DSPyJevBackend, Question
+from dspy_side_questions.decisions import annotation
+from dspy_side_questions.questions import Question
 
 # Every LM call, from any copy of an LM that GEPA or Cmpnd makes, adds its calls and cost here by model.
 import threading
@@ -88,7 +87,7 @@ def opspam():
     core = Question("verdict", question, "choice", {"Deceptive": "Fabricated by someone who did not stay at the hotel.",
                                                     "Truthful": "Written by a real guest about an actual stay."})
     sig = dspy.Signature({"review": (str, dspy.InputField(desc="A review of a Chicago hotel.")),
-                          "verdict": (DSPyJevBackend.annotation(core), dspy.OutputField(desc=question))},
+                          "verdict": (annotation(core), dspy.OutputField(desc=question))},
                          "Decide whether an online hotel review is a genuine guest review or a fake one.")
     rows = list(csv.DictReader(open(os.path.join(EXP, "data/opspam/reviews.csv"))))
     ex = lambda r: dspy.Example(review=r["text"], verdict=r["label"]).with_inputs("review")
@@ -103,7 +102,7 @@ def cvss():
 
     cores = list(CVSS_QUESTIONS)
     fields = {"description": (str, dspy.InputField())}
-    fields.update({q.name: (DSPyJevBackend.annotation(q), dspy.OutputField(desc=q.instructions)) for q in cores})
+    fields.update({q.name: (annotation(q), dspy.OutputField(desc=q.instructions)) for q in cores})
     sig = dspy.Signature(fields, "Rate the CVSS v3.1 base metrics of a software vulnerability from its description.")
     names = [q.name for q in cores]
     rows = pd.read_csv(os.path.join(EXP, "data/cvss/vectors.csv"))

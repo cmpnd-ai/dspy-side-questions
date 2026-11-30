@@ -1,60 +1,63 @@
 {
  "report": {
-  "chosen": "refit_core_only",
+  "chosen": {
+   "consistency": "reanchor_only"
+  },
   "check": {
    "examples": 128,
    "student": 0.5417788053384756,
-   "refit_core_only": 0.5704454164494462,
-   "side_questions": 0.5622992269888646,
+   "reanchor_only": 0.6979328116676192,
+   "side_questions": null,
+   "selected": 0.6979328116676192,
    "metric": "dataset_metric"
   },
   "questions": [],
-  "weights": [],
+  "weights": {},
   "accepted_candidates": 2,
   "val_scores": [
-   0.9203310710605161,
-   0.9204869629768248,
-   0.917999089274941
+   0.9334169093580237,
+   0.9228351914404779,
+   0.9235045725231914
   ],
-  "decision_calls": 3751
+  "decision_calls": 3627
  },
- "returned": "SideQuestion",
- "seconds": 132,
+ "returned": "SideQuestionsPredict",
+ "seconds": 128,
  "teacher_usage": [
   {
-   "prompt_tokens": 18709,
-   "completion_tokens": 1713,
-   "total_tokens": 20422,
+   "prompt_tokens": 18668,
+   "completion_tokens": 1706,
+   "total_tokens": 20374,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 17072
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 17018
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 516
+    "reasoning_tokens": 344
    }
   },
   {
-   "prompt_tokens": 23339,
-   "completion_tokens": 1679,
-   "total_tokens": 25018,
+   "prompt_tokens": 24010,
+   "completion_tokens": 1765,
+   "total_tokens": 25775,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 21702
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 22360
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 273
+    "reasoning_tokens": 350
    }
   },
   {
-   "prompt_tokens": 22541,
-   "completion_tokens": 1677,
-   "total_tokens": 24218,
+   "prompt_tokens": 23211,
+   "completion_tokens": 1701,
+   "total_tokens": 24912,
    "prompt_tokens_details": {
-    "cached_tokens": 1634,
-    "cache_creation_tokens": 20904
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 21561
    },
    "completion_tokens_details": {
-    "reasoning_tokens": 199
+    "reasoning_tokens": 279
    }
   }
  ],
@@ -63,25 +66,25 @@
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
    "y": 4.0,
    "student": 2.06,
-   "program": 2.0369139184886684
+   "program": 1.420924346429889
   },
   {
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
    "y": 4.0,
    "student": 3.77,
-   "program": 3.7910452053901
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
    "y": 3.666666666666667,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
    "y": 4.0,
    "student": 3.34,
-   "program": 3.349947864239447
+   "program": 3.9471212859592297
   },
   {
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
@@ -111,7 +114,7 @@
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
    "y": 1.0,
    "student": 2.64,
-   "program": 2.63188242515699
+   "program": 2.9120192788047516
   },
   {
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
@@ -153,13 +156,13 @@
    "doc_id": "cnn-test-5139ccfabee55ddb83e7937f5802c0a67aee8975",
    "y": 3.333333333333333,
    "student": 3.8099999999999996,
-   "program": 3.832077516194811
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
    "y": 1.3333333333333335,
    "student": 1.65,
-   "program": 1.6163327327403723
+   "program": 1.190762384001536
   },
   {
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
@@ -171,7 +174,7 @@
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
@@ -201,13 +204,13 @@
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
    "y": 4.0,
    "student": 3.93,
-   "program": 3.9551744486089473
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
    "y": 3.666666666666667,
    "student": 3.1100000000000003,
-   "program": 3.1140120771123545
+   "program": 3.7205369386200378
   },
   {
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
@@ -231,13 +234,13 @@
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
    "y": 4.0,
    "student": 3.84,
-   "program": 3.8628517492983447
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
    "y": 4.0,
    "student": 3.89,
-   "program": 3.914142137804235
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-88c2481234e763c9bbc68d0ab1be1d2375c1349a",
@@ -255,31 +258,31 @@
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 0.0,
    "student": 1.75,
-   "program": 1.7189135097521517
+   "program": 1.2468994480084512
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 3.333333333333333,
    "student": 3.49,
-   "program": 3.503819029757117
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 4.0,
    "student": 3.43,
-   "program": 3.442270563550049
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
@@ -297,25 +300,25 @@
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 4.0,
    "student": 3.6799999999999997,
-   "program": 3.6987225060794975
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 3.666666666666667,
    "student": 0.38,
-   "program": 0.3135568646907713
+   "program": 0.46107925063745125
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 3.666666666666667,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
@@ -333,31 +336,31 @@
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 4.0,
    "student": 2.8699999999999997,
-   "program": 2.8678182122840834
+   "program": 3.4614478611015316
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 4.0,
    "student": 3.78,
-   "program": 3.801303283091277
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-b8b6e729fff27c4eef87887e61d3448de9c063f6",
    "y": 3.0,
    "student": 3.87,
-   "program": 3.893625982401879
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 1.3333333333333335,
    "student": 3.03,
-   "program": 3.03194745550293
+   "program": 3.6417249917194487
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
@@ -369,13 +372,13 @@
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
@@ -387,7 +390,7 @@
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
@@ -399,55 +402,55 @@
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 3.666666666666667,
    "student": 0.76,
-   "program": 0.7033638173355339
+   "program": 0.6911425143399893
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.61,
-   "program": 3.6269159621712523
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 3.666666666666667,
    "student": 3.77,
-   "program": 3.7910452053900996
+   "program": 4.0
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 1.6666666666666665,
    "student": 2.31,
-   "program": 2.2933658610181173
+   "program": 1.9092785291745398
   },
   {
    "doc_id": "cnn-test-fbbafa743a8c2ecd2cedf65c6c61956b2db8ec5c",
    "y": 3.333333333333333,
    "student": 3.03,
-   "program": 3.03194745550293
+   "program": 3.6417249917194487
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 1.0,
    "student": 2.29,
-   "program": 2.272849705615762
+   "program": 1.8342766763951448
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
@@ -459,13 +462,13 @@
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.89,
-   "program": 3.914142137804235
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
@@ -483,31 +486,31 @@
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.4499999999999997,
-   "program": 3.462786718952405
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 0.6666666666666667,
    "student": 0.4,
-   "program": 0.3340730200931272
+   "program": 0.4807822373625985
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
@@ -519,19 +522,19 @@
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.37,
-   "program": 3.3807220973429812
+   "program": 3.9766757660469505
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
    "y": 3.333333333333333,
    "student": 3.7600000000000002,
-   "program": 3.780787127688922
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-096e418a953af86df0d1560bec95bc7bfee2e34b",
@@ -543,13 +546,13 @@
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
    "y": 4.0,
    "student": 2.7899999999999996,
-   "program": 2.7857535906746596
+   "program": 3.2703422672591733
   },
   {
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
    "y": 4.0,
    "student": 3.84,
-   "program": 3.8628517492983447
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
@@ -567,7 +570,7 @@
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
    "y": 4.0,
    "student": 3.75,
-   "program": 3.7705290499877435
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
@@ -591,7 +594,7 @@
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
    "y": 4.0,
    "student": 3.9000000000000004,
-   "program": 3.9244002155054134
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
@@ -633,19 +636,19 @@
    "doc_id": "dm-test-0cdd7cdb5d99c36f25f1f4fa0e962d558f7ff07b",
    "y": 4.0,
    "student": 3.52,
-   "program": 3.5345932628606502
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
    "y": 1.3333333333333335,
    "student": 1.38,
-   "program": 1.339364634808567
+   "program": 1.0391923111828645
   },
   {
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
    "y": 4.0,
    "student": 3.65,
-   "program": 3.667948272975964
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
@@ -663,7 +666,7 @@
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
    "y": 4.0,
    "student": 3.65,
-   "program": 3.6679482729759636
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
@@ -687,7 +690,7 @@
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
    "y": 0.6666666666666667,
    "student": 1.12,
-   "program": 1.0726546145779403
+   "program": 0.8932359447648847
   },
   {
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
@@ -717,25 +720,25 @@
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
    "y": 3.666666666666667,
    "student": 2.97,
-   "program": 2.970398989295863
+   "program": 3.582616031544007
   },
   {
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-130ff8f2dfb6ab67861d5924b0ff5acd63c7d8ce",
    "y": 4.0,
    "student": 3.6999999999999997,
-   "program": 3.719238661481854
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 0.33333333333333326,
    "student": 1.3199999999999998,
-   "program": 1.2778161686014993
+   "program": 1.0055100727787152
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
@@ -753,7 +756,7 @@
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
@@ -765,7 +768,7 @@
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
@@ -783,25 +786,25 @@
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 0.33333333333333326,
    "student": 0.41000000000000003,
-   "program": 0.3443310977943052
+   "program": 0.490633730725172
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
@@ -813,25 +816,25 @@
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 3.333333333333333,
    "student": 3.79,
-   "program": 3.811561360792455
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 4.0,
    "student": 2.83,
-   "program": 2.8267859014793713
+   "program": 3.3658950641803527
   },
   {
    "doc_id": "dm-test-14c813567696f4e63a39993c09d4edb454036179",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 2.86,
-   "program": 2.8575601345829047
+   "program": 3.437559661871235
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
@@ -855,25 +858,25 @@
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 3.666666666666667,
    "student": 3.87,
-   "program": 3.893625982401879
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
@@ -885,12 +888,24 @@
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 3.9899999999999998,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9899999999999998,
+   "program": 4.0
+  },
+  {
+   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
+   "y": 4.0,
+   "student": 3.9699999999999998,
    "program": 4.0
   },
   {
@@ -903,43 +918,31 @@
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
-  },
-  {
-   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
-   "y": 4.0,
-   "student": 3.9899999999999998,
    "program": 4.0
-  },
-  {
-   "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
-   "y": 4.0,
-   "student": 3.9699999999999998,
-   "program": 3.9962067594136585
   },
   {
    "doc_id": "dm-test-1749a22e2b6facaa057213cb9b33261b319bbd2b",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 2.01,
-   "program": 1.9856235299827785
+   "program": 1.3928558144264311
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
@@ -951,13 +954,13 @@
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.13,
-   "program": 3.1345282325147097
+   "program": 3.7402399253451852
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
@@ -975,7 +978,7 @@
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 1.0,
    "student": 0.33999999999999997,
-   "program": 0.27252455388605945
+   "program": 0.42167327718715697
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
@@ -987,13 +990,13 @@
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
@@ -1005,25 +1008,25 @@
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 0.6666666666666667,
    "student": 2.18,
-   "program": 2.1600108509028035
+   "program": 1.4882888232381872
   },
   {
    "doc_id": "dm-test-2377095dda83df778e34304b7a09813808105d3b",
    "y": 4.0,
    "student": 3.17,
-   "program": 3.175560543319422
+   "program": 3.7796458987954784
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 0.33333333333333326,
    "student": 1.6600000000000001,
-   "program": 1.6265908104415503
+   "program": 1.1963760904022276
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
@@ -1041,13 +1044,13 @@
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
@@ -1065,13 +1068,13 @@
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 2.0,
    "student": 2.94,
-   "program": 2.9396247561923285
+   "program": 3.5530615514562873
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 1.0,
    "student": 2.17,
-   "program": 2.1497527732016257
+   "program": 1.4826751168374959
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
@@ -1083,7 +1086,7 @@
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 4.0,
    "student": 3.26,
-   "program": 3.267883242630023
+   "program": 3.8683093390586416
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
@@ -1107,55 +1110,55 @@
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2a48112ddee712f2364f128076cb2db555a043b1",
    "y": 4.0,
    "student": 2.87,
-   "program": 2.8678182122840834
+   "program": 3.4614478611015316
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 1.6666666666666665,
    "student": 2.7,
-   "program": 2.693430891364058
+   "program": 3.0553484741865207
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 2.47,
-   "program": 2.4574951042369646
+   "program": 2.5059198918897385
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 2.89,
-   "program": 2.888334367686439
+   "program": 3.503804084643419
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 2.89,
-   "program": 2.888334367686439
+   "program": 3.503804084643419
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 2.9699999999999998,
-   "program": 2.9703989892958624
+   "program": 3.582616031544007
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 2.83,
-   "program": 2.826785901479371
+   "program": 3.365895064180352
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 2.89,
-   "program": 2.888334367686439
+   "program": 3.503804084643419
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
@@ -1167,37 +1170,37 @@
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 3.6,
-   "program": 3.616657884470074
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 3.57,
-   "program": 3.58588365136654
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 2.89,
-   "program": 2.888334367686439
+   "program": 3.503804084643419
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 3.29,
-   "program": 3.2986574757335574
+   "program": 3.8978638191463615
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 3.38,
-   "program": 3.390980175044159
+   "program": 3.986527259409524
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 1.0,
    "student": 3.88,
-   "program": 3.903884060103057
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
@@ -1209,19 +1212,19 @@
    "doc_id": "dm-test-2c37d44d03ce2e91310339d884d33ee5aabf9abc",
    "y": 4.0,
    "student": 3.11,
-   "program": 3.1140120771123545
+   "program": 3.7205369386200378
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 0.33333333333333326,
    "student": 2.02,
-   "program": 1.9958816076839567
+   "program": 1.3984695208271227
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
@@ -1233,19 +1236,19 @@
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.48,
-   "program": 3.493560952055939
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
@@ -1257,13 +1260,13 @@
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 2.0,
-   "program": 1.9753654522816007
+   "program": 1.3872421080257398
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
@@ -1275,7 +1278,7 @@
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
@@ -1287,7 +1290,7 @@
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
@@ -1299,19 +1302,19 @@
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-36352fd1c61fd0c593ee7b84cbe213aa9b444439",
    "y": 4.0,
    "student": 3.61,
-   "program": 3.626915962171252
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
    "y": 4.0,
    "student": 2.24,
-   "program": 2.2215593171098718
+   "program": 1.646772044446657
   },
   {
    "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
@@ -1359,7 +1362,7 @@
    "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
    "y": 0.6666666666666667,
    "student": 2.5100000000000002,
-   "program": 2.4985274150416767
+   "program": 2.601472688810919
   },
   {
    "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
@@ -1395,25 +1398,25 @@
    "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
    "y": 4.0,
    "student": 2.92,
-   "program": 2.919108600789973
+   "program": 3.533358564731139
   },
   {
    "doc_id": "dm-test-3785743303ddb8b594be7c449a37458b99e83812",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 0.6666666666666667,
    "student": 2.46,
-   "program": 2.447237026535787
+   "program": 2.4717924250200034
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 3.666666666666667,
    "student": 3.62,
-   "program": 3.63717403987243
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
@@ -1425,13 +1428,13 @@
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 3.333333333333333,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
@@ -1449,25 +1452,25 @@
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 4.0,
    "student": 3.74,
-   "program": 3.7602709722865657
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 1.0,
    "student": 0.28,
-   "program": 0.21097608767899173
+   "program": 0.36256431701171565
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 4.0,
    "student": 3.8099999999999996,
-   "program": 3.832077516194811
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
@@ -1497,19 +1500,19 @@
    "doc_id": "dm-test-3ba3bde4a1440134bb38ec22ba50db59986b544c",
    "y": 4.0,
    "student": 3.2,
-   "program": 3.2063347764229557
+   "program": 3.8092003788832
   },
   {
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
    "y": 2.6666666666666665,
    "student": 3.35,
-   "program": 3.3602059419406247
+   "program": 3.956972779321803
   },
   {
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
    "y": 0.33333333333333326,
    "student": 3.5,
-   "program": 3.5140771074582946
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
@@ -1521,7 +1524,7 @@
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
@@ -1533,7 +1536,7 @@
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
@@ -1551,13 +1554,13 @@
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
    "y": 3.333333333333333,
    "student": 2.4,
-   "program": 2.385688560328719
+   "program": 2.246786866681817
   },
   {
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
    "y": 4.0,
    "student": 3.38,
-   "program": 3.390980175044159
+   "program": 3.986527259409524
   },
   {
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
@@ -1593,13 +1596,13 @@
    "doc_id": "dm-test-4e0de0ec6d5b9df174f54d03158de8f30aac861f",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 4.0,
    "student": 1.9100000000000001,
-   "program": 1.8830427529709992
+   "program": 1.336718750419516
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
@@ -1617,7 +1620,7 @@
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
@@ -1629,7 +1632,7 @@
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
@@ -1641,19 +1644,19 @@
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 0.0,
    "student": 0.8200000000000001,
-   "program": 0.7649122835426015
+   "program": 0.7248247527441386
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 3.666666666666667,
    "student": 3.5100000000000002,
-   "program": 3.5243351851594724
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
@@ -1671,19 +1674,19 @@
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 4.0,
    "student": 3.88,
-   "program": 3.903884060103057
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
    "y": 4.0,
    "student": 3.62,
-   "program": 3.63717403987243
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-4fb64a2298e18626db776fccf834be87388827e0",
@@ -1695,7 +1698,7 @@
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.36,
-   "program": 3.370464019641803
+   "program": 3.9668242726843763
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
@@ -1719,19 +1722,19 @@
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.82,
-   "program": 3.842335593895989
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
@@ -1743,7 +1746,7 @@
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 3.666666666666667,
    "student": 2.63,
-   "program": 2.621624347455812
+   "program": 2.8881310795744564
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
@@ -1755,13 +1758,13 @@
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.82,
-   "program": 3.842335593895989
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.84,
-   "program": 3.8628517492983447
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
@@ -1773,25 +1776,25 @@
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.86,
-   "program": 3.883367904700701
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.6,
-   "program": 3.616657884470074
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-54b857a66cbd8473d6732e5da52d48612e636a37",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
    "y": 4.0,
    "student": 3.3000000000000003,
-   "program": 3.3089155534347356
+   "program": 3.9077153125089357
   },
   {
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
@@ -1839,7 +1842,7 @@
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
    "y": 0.6666666666666667,
    "student": 0.55,
-   "program": 0.48794418561079667
+   "program": 0.5732546799254671
   },
   {
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
@@ -1863,7 +1866,7 @@
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
@@ -1875,7 +1878,7 @@
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
    "y": 4.0,
    "student": 3.63,
-   "program": 3.647432117573608
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6372eff07fd3d6f578f90d6115e01747edccc095",
@@ -1887,19 +1890,19 @@
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 2.6666666666666665,
    "student": 1.26,
-   "program": 1.2162677023944317
+   "program": 0.9718278343745661
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
@@ -1911,13 +1914,13 @@
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.72,
-   "program": 3.7397548168842096
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 3.666666666666667,
    "student": 3.9,
-   "program": 3.9244002155054134
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
@@ -1929,37 +1932,37 @@
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 1.3333333333333335,
    "student": 1.49,
-   "program": 1.4522034895215248
+   "program": 1.1009430815904713
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.4,
-   "program": 3.4114963304465142
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
@@ -1971,25 +1974,25 @@
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-6f027d030f9ca86446dc893f1d10ced4c9a3561f",
    "y": 3.666666666666667,
    "student": 2.78,
-   "program": 2.7754955129734817
+   "program": 3.246454068028879
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 1.82,
-   "program": 1.7907200536603975
+   "program": 1.286195392813292
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
@@ -2001,19 +2004,19 @@
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 3.666666666666667,
    "student": 3.31,
-   "program": 3.3191736311359135
+   "program": 3.917566805871509
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
@@ -2031,13 +2034,13 @@
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 1.0,
    "student": 2.23,
-   "program": 2.211301239408694
+   "program": 1.6092711180569605
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
@@ -2055,31 +2058,31 @@
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 1.6666666666666665,
    "student": 3.0,
-   "program": 3.0011732223993968
+   "program": 3.612170511631728
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 3.81,
-   "program": 3.8320775161948113
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-81bd721b16cad47dfd8d24baca5b30b006291db2",
    "y": 4.0,
    "student": 3.71,
-   "program": 3.7294967391830314
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
    "y": 4.0,
    "student": 1.8699999999999999,
-   "program": 1.8420104421662873
+   "program": 1.3142639248167498
   },
   {
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
@@ -2103,7 +2106,7 @@
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
@@ -2127,7 +2130,7 @@
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
    "y": 0.6666666666666667,
    "student": 0.87,
-   "program": 0.8162026720484913
+   "program": 0.7528932847475962
   },
   {
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
@@ -2151,7 +2154,7 @@
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
@@ -2163,7 +2166,7 @@
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
    "y": 4.0,
    "student": 3.69,
-   "program": 3.7089805837806753
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8847383b72167c3f3dd2161b5b091b580c8f4da7",
@@ -2175,7 +2178,7 @@
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
    "y": 0.6666666666666667,
    "student": 1.2,
-   "program": 1.1547192361873642
+   "program": 0.9381455959704169
   },
   {
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
@@ -2187,7 +2190,7 @@
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
@@ -2205,7 +2208,7 @@
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
@@ -2223,13 +2226,13 @@
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
    "y": 3.333333333333333,
    "student": 0.8500000000000001,
-   "program": 0.7956865166461354
+   "program": 0.7416658719462131
   },
   {
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
    "y": 3.666666666666667,
    "student": 3.2,
-   "program": 3.2063347764229557
+   "program": 3.8092003788832
   },
   {
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
@@ -2259,7 +2262,7 @@
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
    "y": 4.0,
    "student": 3.69,
-   "program": 3.7089805837806753
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8b51a10370a1219137e231192e65b9cd52238ea6",
@@ -2271,31 +2274,31 @@
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 1.3333333333333335,
    "student": 1.96,
-   "program": 1.934333141476889
+   "program": 1.3647872824229734
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.84,
-   "program": 3.8628517492983447
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.88,
-   "program": 3.903884060103057
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.9,
-   "program": 3.9244002155054134
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
@@ -2307,13 +2310,13 @@
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 3.333333333333333,
    "student": 2.81,
-   "program": 2.8062697460770156
+   "program": 3.3181186657197648
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
@@ -2331,43 +2334,43 @@
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.9,
-   "program": 3.9244002155054134
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 4.0,
    "student": 3.87,
-   "program": 3.893625982401879
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 3.333333333333333,
    "student": 3.47,
-   "program": 3.4833028743547603
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-8bc8f134bc3ceaeec0df8f29e96e13d319717ab8",
    "y": 1.0,
    "student": 3.0,
-   "program": 3.0011732223993968
+   "program": 3.612170511631728
   },
   {
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
    "y": 4.0,
    "student": 3.4699999999999998,
-   "program": 3.4833028743547603
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
@@ -2397,7 +2400,7 @@
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
    "y": 4.0,
    "student": 3.83,
-   "program": 3.8525936715971674
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
@@ -2409,13 +2412,13 @@
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
    "y": 4.0,
    "student": 3.84,
-   "program": 3.8628517492983447
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
    "y": 0.33333333333333326,
    "student": 2.8000000000000003,
-   "program": 2.796011668375838
+   "program": 3.294230466489468
   },
   {
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
@@ -2445,25 +2448,25 @@
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
    "y": 4.0,
    "student": 3.9200000000000004,
-   "program": 3.944916370907769
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
    "y": 4.0,
    "student": 2.7600000000000002,
-   "program": 2.7549793575711257
+   "program": 3.1986776695682897
   },
   {
    "doc_id": "dm-test-9b1af0f993d78353ebd56a1b180e882e751527b3",
    "y": 4.0,
    "student": 3.85,
-   "program": 3.873109826999523
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
    "y": 2.6666666666666665,
    "student": 2.0,
-   "program": 1.9753654522816007
+   "program": 1.3872421080257398
   },
   {
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
@@ -2481,7 +2484,7 @@
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
    "y": 4.0,
    "student": 3.8299999999999996,
-   "program": 3.8525936715971674
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
@@ -2511,13 +2514,13 @@
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
    "y": 0.6666666666666667,
    "student": 0.53,
-   "program": 0.4674280302084407
+   "program": 0.562027267124084
   },
   {
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
@@ -2535,7 +2538,7 @@
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
    "y": 4.0,
    "student": 3.91,
-   "program": 3.9346582932065908
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
@@ -2553,13 +2556,13 @@
    "doc_id": "dm-test-9d0fcbd873927674d12aafce4ae7754fd591d4e2",
    "y": 4.0,
    "student": 3.86,
-   "program": 3.883367904700701
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
    "y": 3.666666666666667,
    "student": 3.08,
-   "program": 3.08323784400882
+   "program": 3.690982458532317
   },
   {
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
@@ -2571,7 +2574,7 @@
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
    "y": 4.0,
    "student": 3.9299999999999997,
-   "program": 3.9551744486089464
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
@@ -2583,7 +2586,7 @@
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
@@ -2607,7 +2610,7 @@
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
    "y": 0.33333333333333326,
    "student": 1.54,
-   "program": 1.5034938780274145
+   "program": 1.1290116135939292
   },
   {
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
@@ -2631,7 +2634,7 @@
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
    "y": 4.0,
    "student": 3.93,
-   "program": 3.9551744486089473
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
@@ -2643,19 +2646,19 @@
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
    "y": 4.0,
    "student": 3.8000000000000003,
-   "program": 3.8218194384936335
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b255397ee863bd8faf9def57c0f76769153d905e",
    "y": 4.0,
    "student": 3.7800000000000002,
-   "program": 3.8013032830912774
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
    "y": 0.6666666666666667,
    "student": 1.6199999999999999,
-   "program": 1.5855584996368381
+   "program": 1.1739212647994612
   },
   {
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
@@ -2685,7 +2688,7 @@
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
    "y": 4.0,
    "student": 3.89,
-   "program": 3.914142137804235
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
@@ -2697,13 +2700,13 @@
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
    "y": 4.0,
    "student": 3.88,
-   "program": 3.903884060103057
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
    "y": 2.0,
    "student": 0.26,
-   "program": 0.19045993227663582
+   "program": 0.3428613302865684
   },
   {
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
@@ -2727,7 +2730,7 @@
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
    "y": 4.0,
    "student": 3.29,
-   "program": 3.2986574757335574
+   "program": 3.8978638191463615
   },
   {
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
@@ -2739,19 +2742,19 @@
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
    "y": 0.6666666666666667,
    "student": 0.9099999999999999,
-   "program": 0.8572349828532031
+   "program": 0.7753481103503622
   },
   {
    "doc_id": "dm-test-b5bc2ae78441e4ac08fb01823d5fc0f1627c3166",
    "y": 1.6666666666666665,
    "student": 2.71,
-   "program": 2.7036889690652357
+   "program": 3.0792366734168146
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
    "y": 3.0,
    "student": 3.87,
-   "program": 3.893625982401879
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
@@ -2769,7 +2772,7 @@
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
    "y": 3.333333333333333,
    "student": 3.74,
-   "program": 3.7602709722865657
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
@@ -2793,25 +2796,25 @@
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
    "y": 3.333333333333333,
    "student": 2.95,
-   "program": 2.949882833893507
+   "program": 3.5629130448188606
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
    "y": 4.0,
    "student": 3.35,
-   "program": 3.360205941940625
+   "program": 3.956972779321803
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
@@ -2835,7 +2838,7 @@
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
    "y": 4.0,
    "student": 3.7600000000000002,
-   "program": 3.780787127688922
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-c16c9fa34ccae7e2b9e29c3988ccb74974c4b3c0",
@@ -2847,37 +2850,37 @@
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.67,
-   "program": 3.6884644283783197
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.9000000000000004,
-   "program": 3.9244002155054134
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.93,
-   "program": 3.9551744486089473
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.88,
-   "program": 3.903884060103057
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.89,
-   "program": 3.914142137804235
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
@@ -2895,7 +2898,7 @@
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.4600000000000004,
-   "program": 3.473044796653583
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
@@ -2907,19 +2910,19 @@
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
@@ -2931,19 +2934,19 @@
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 3.666666666666667,
    "student": 2.9,
-   "program": 2.898592445387617
+   "program": 3.5136555780059924
   },
   {
    "doc_id": "dm-test-d296270ab4a4cf20f2d9c1aae7514687806f2b35",
    "y": 4.0,
    "student": 3.67,
-   "program": 3.6884644283783197
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
    "y": 3.666666666666667,
    "student": 3.21,
-   "program": 3.2165928541241335
+   "program": 3.8190518722457734
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
@@ -2961,13 +2964,13 @@
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
    "y": 4.0,
    "student": 3.72,
-   "program": 3.7397548168842096
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
    "y": 4.0,
    "student": 3.89,
-   "program": 3.914142137804235
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
@@ -2991,7 +2994,7 @@
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
    "y": 1.0,
    "student": 0.21000000000000002,
-   "program": 0.13916954377074603
+   "program": 0.2936038634737006
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
@@ -3015,19 +3018,19 @@
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
    "y": 4.0,
    "student": 3.42,
-   "program": 3.4320124858488708
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
    "y": 4.0,
    "student": 3.31,
-   "program": 3.3191736311359135
+   "program": 3.917566805871509
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
    "y": 2.6666666666666665,
    "student": 2.36,
-   "program": 2.3446562495240073
+   "program": 2.0967831611230294
   },
   {
    "doc_id": "dm-test-d89de9c2a76f2665560becfe5d761a4fc62b9926",
@@ -3039,13 +3042,13 @@
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 4.0,
    "student": 3.86,
-   "program": 3.883367904700701
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
@@ -3063,13 +3066,13 @@
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 4.0,
    "student": 3.3,
-   "program": 3.308915553434735
+   "program": 3.907715312508935
   },
   {
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
@@ -3087,7 +3090,7 @@
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 0.6666666666666667,
    "student": 1.48,
-   "program": 1.4419454118203467
+   "program": 1.09532937518978
   },
   {
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
@@ -3117,25 +3120,25 @@
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 4.0,
    "student": 3.64,
-   "program": 3.6576901952747862
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-dea0ed2e587495e516ac85056e21a2076a9a993c",
    "y": 4.0,
    "student": 3.96,
-   "program": 3.9859486817124803
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
    "y": 4.0,
    "student": 2.54,
-   "program": 2.5293016481452106
+   "program": 2.673137286501803
   },
   {
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
@@ -3153,7 +3156,7 @@
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
@@ -3165,7 +3168,7 @@
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
    "y": 4.0,
    "student": 3.9499999999999997,
-   "program": 3.975690604011302
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
@@ -3177,13 +3180,13 @@
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
    "y": 4.0,
    "student": 3.8499999999999996,
-   "program": 3.8731098269995226
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
    "y": 0.33333333333333326,
    "student": 1.44,
-   "program": 1.4009131010156348
+   "program": 1.0728745495870138
   },
   {
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
@@ -3213,7 +3216,7 @@
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
    "y": 3.666666666666667,
    "student": 3.8099999999999996,
-   "program": 3.832077516194811
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
@@ -3225,37 +3228,37 @@
    "doc_id": "dm-test-f37fd6e9b6cc18a7132568e307ef3b130931e809",
    "y": 4.0,
    "student": 3.48,
-   "program": 3.493560952055939
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 0.6666666666666667,
    "student": 1.54,
-   "program": 1.5034938780274145
+   "program": 1.1290116135939292
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 4.0,
    "student": 3.9699999999999998,
-   "program": 3.9962067594136585
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 4.0,
    "student": 3.94,
-   "program": 3.9654325263101247
+   "program": 4.0
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 4.0,
    "student": 3.17,
-   "program": 3.175560543319422
+   "program": 3.7796458987954784
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 3.0,
    "student": 3.22,
-   "program": 3.2268509318253114
+   "program": 3.8289033656083467
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
@@ -3273,19 +3276,19 @@
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 3.333333333333333,
    "student": 2.94,
-   "program": 2.9396247561923285
+   "program": 3.5530615514562873
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 4.0,
    "student": 1.0899999999999999,
-   "program": 1.0418803814744062
+   "program": 0.8763948255628099
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 4.0,
    "student": 3.3,
-   "program": 3.308915553434735
+   "program": 3.907715312508935
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
@@ -3303,7 +3306,7 @@
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 4.0,
    "student": 3.17,
-   "program": 3.175560543319422
+   "program": 3.7796458987954784
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
@@ -3315,13 +3318,13 @@
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 3.666666666666667,
    "student": 2.41,
-   "program": 2.3959466380298973
+   "program": 2.2842877930715155
   },
   {
    "doc_id": "dm-test-f468efac7b3c54f8c42c2c81dff108c52ebe0d7d",
    "y": 4.0,
    "student": 2.51,
-   "program": 2.4985274150416767
+   "program": 2.601472688810919
   }
  ]
 }

@@ -1,0 +1,180 @@
+{
+ "case": "hate",
+ "report": {
+  "chosen": {
+   "insult": "side_questions",
+   "violence": "reanchor_only",
+   "hatespeech": "side_questions"
+  },
+  "check": {
+   "examples": 40,
+   "student": 0.8,
+   "reanchor_only": 0.8375,
+   "side_questions": 0.88125,
+   "selected": 0.88125,
+   "metric": "mean of metric"
+  },
+  "questions": [
+   {
+    "name": "identity_slur",
+    "instructions": "Does `text` contain a derogatory name conventionally used to demean people based on race, ethnicity, religion, sex, sexual orientation, gender identity, or disability?",
+    "true": "Count slurs even when used about the speaker, in sexual material, or as an insult toward someone whose identity is unknown.",
+    "false": "Ordinary swear words and neutral identity labels alone do not count."
+   },
+   {
+    "name": "direct_vulgar_abuse",
+    "instructions": "Does `text` use profanity or obscene language to insult a person or group?",
+    "true": "The vulgar expression functions as an attack on someone.",
+    "false": "Profanity used only for emphasis or to describe sexual activity does not count."
+   },
+   {
+    "name": "negative_group_generalization",
+    "instructions": "Does `text` attribute an undesirable trait or behavior to an identity group in general?",
+    "true": "Include broad stereotypes and claims about what members of the group typically do.",
+    "false": "A claim restricted to a particular person's actions does not count."
+   },
+   {
+    "name": "group_danger_accusation",
+    "instructions": "Does `text` portray an identity group as responsible for serious wrongdoing or a threat to others?",
+    "true": "Include accusations of criminality, spreading disease, exploitation, coordinated deception, or domination attributed to the group.",
+    "false": "Reporting a particular person's wrongdoing without extending blame to an identity group does not count."
+   },
+   {
+    "name": "conduct_focused_criticism",
+    "instructions": "Is the criticism in `text` directed at people's actions, beliefs, policies, or political allegiances?",
+    "true": "Include criticism of religious practice, institutional conduct, or a selected political faction.",
+    "false": "A bare assertion that a demographic group is bad does not count as conduct-focused criticism."
+   },
+   {
+    "name": "identity_based_contempt",
+    "instructions": "Does `text` present someone's identity characteristic as a reason to despise or belittle them?",
+    "true": "Include identity labels attached to an insult in a way that makes the identity part of the attack.",
+    "false": "Merely mentioning the identity of someone criticized for their actions does not count."
+   },
+   {
+    "name": "sexual_context",
+    "instructions": "Does `text` discuss sexual activity, sexual desirability, or erotic material?",
+    "true": "Include sexual propositions, pornography promotion, erotic role-play, and statements about attraction.",
+    "false": "Mentioning sexual orientation or gender identity without sexual content does not count."
+   },
+   {
+    "name": "speaker_group_membership",
+    "instructions": "Does the author of `text` identify themselves as belonging to an identity group being discussed?",
+    "true": "Include explicit self-identification and clear references to the discussed group as the author's own group.",
+    "false": "Knowing or dating a member of the group does not itself establish membership."
+   },
+   {
+    "name": "supportive_stance",
+    "instructions": "Does `text` express support, affection, acceptance, or concern for people in an identity group?",
+    "true": "Include defending people against mistreatment and affirming their belonging or dignity.",
+    "false": "A superficially complimentary phrase used only to mock the group does not count."
+   },
+   {
+    "name": "mocking_presentation",
+    "instructions": "Does `text` use sarcasm, imitation, or a joke to make someone look foolish?",
+    "true": "Include rhetorical mockery even when the words could sound neutral or complimentary if read literally.",
+    "false": "Friendly humor without a target of ridicule does not count."
+   },
+   {
+    "name": "physical_harm_content",
+    "instructions": "Does `text` refer to physical injury, killing, rape, or destruction of people?",
+    "true": "Include reports, hypothetical scenarios, threats, and wishes involving such harm, regardless of the author's attitude.",
+    "false": "Ordinary profanity, consensual sex, social rejection, and figurative expressions alone do not count."
+   },
+   {
+    "name": "author_endorses_physical_harm",
+    "instructions": "Does the author of `text` express a desire for someone to suffer physical harm?",
+    "true": "Include threats, encouragement to attack, approval of attacks, and wishes that someone be injured or killed.",
+    "false": "Merely reporting harm, condemning it, or quoting a view to oppose it does not count. A vulgar sexual command alone does not establish a desire for physical harm."
+   },
+   {
+    "name": "exclusion_or_rights_denial",
+    "instructions": "Does `text` advocate excluding an identity group from a place, opportunity, or right?",
+    "true": "Include demands that people leave because of their identity, be barred from participation, or receive fewer rights.",
+    "false": "A personal dating preference or criticism of a particular person's suitability does not by itself count."
+   }
+  ],
+  "weights": {
+   "insult": [
+    0.0,
+    0.29727398829099216,
+    -0.22986716931428128,
+    0.0013604280700434768,
+    -0.20169810575836966,
+    0.2207376412365547,
+    0.04334123665934713,
+    -0.6301536423907687,
+    -0.510176082463459,
+    -0.07494160978702366,
+    0.22012672429178534,
+    0.0,
+    0.11013734316127623
+   ],
+   "hatespeech": [
+    1.318038223823789,
+    0.4197771314008321,
+    -0.0,
+    0.3153092620271084,
+    -0.0675655213677289,
+    0.0,
+    0.09204176414301328,
+    -0.0,
+    0.0,
+    0.0,
+    0.024382587682940444,
+    -0.06474950123693275,
+    -0.0
+   ]
+  },
+  "accepted_candidates": 1,
+  "val_scores": [
+   0.8854166666666666,
+   0.8895833333333334
+  ],
+  "decision_calls": 480
+ },
+ "seconds": 92,
+ "overall": {
+  "student": 0.8069444444444446,
+  "program": 0.8791666666666667
+ },
+ "per_field": {
+  "student": {
+   "insult": 0.8458333333333333,
+   "violence": 0.9,
+   "hatespeech": 0.675
+  },
+  "program": {
+   "insult": 0.8770833333333333,
+   "violence": 0.8979166666666667,
+   "hatespeech": 0.8625
+  }
+ },
+ "round_trip_same": 5,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 13872,
+   "completion_tokens": 2478,
+   "total_tokens": 16350,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 12222
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 516
+   }
+  },
+  {
+   "prompt_tokens": 26535,
+   "completion_tokens": 2389,
+   "total_tokens": 28924,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 24885
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 320
+   }
+  }
+ ]
+}

@@ -16,22 +16,25 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "experiments"))
 
 import dspy
 import numpy as np
 import pandas as pd
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 
-env = dotenv_values(os.path.join(ROOT, "../grand-comfort-bench/.env"))
-os.environ["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
-os.environ["TYPESAFE_API_KEY"] = env["TYPESAFE_API_KEY"]
+load_dotenv(os.path.join(ROOT, ".env"))  # API keys; variables already set take precedence
 
 from dspy.experimental import Choice
-from sideq import (COMPONENT, DSPyJevBackend, Prober, Question, SideQuestionAdapter, core_question_from_predict,
-                   decide, default_teacher_instructions, llm_teacher, task_context_from_signature, _uncorrected)
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+from dspy_side_questions.decisions import decide, original_question, uncorrected
+from dspy_side_questions.reflection import (default_proposer_instructions, llm_proposer,
+                                            task_context_from_signature)
+from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
-BASE = default_teacher_instructions()
+BASE = default_proposer_instructions()
 STEP1 = """1. Before reading the examples, list the factors that decide the answer to their question. Use
    the task description, their question and its answer options. Include the elements of any rule
    or definition, and the ways items commonly differ."""
@@ -88,7 +91,7 @@ def load_beemo(machine):
 
 def load_legalbench(task):
     sys.path.insert(0, os.path.join(ROOT, "experiments/legalbench"))
-    import run as LB
+    import tasks as LB
     cfg, rows = LB.TASKS[task], LB.load(task)
     order = list(range(len(rows)))
     random.Random(f"{task}-user").shuffle(order)
@@ -112,9 +115,9 @@ if __name__ == "__main__":
     sig, train, test = TASKS[task]()
     predict = dspy.Predict(sig)
     name = list(sig.output_fields)[0]
-    core = core_question_from_predict(predict, name)
+    core = original_question(predict, name)
     kind = decision_type(sig.output_fields[name])
-    prober = Prober(DSPyJevBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
+    prober = Prober(DSPyDecisionBackend(sig, dspy.LM("typesafe:jev-latest")), list(sig.input_fields))
 
 
     def predictions(examples, corrected):
@@ -127,9 +130,9 @@ if __name__ == "__main__":
 
 
     def adapter_for(teacher):
-        return SideQuestionAdapter(prober, core, name, train, teacher, 10, 1.0, seed=0,
-                                   task_context=task_context_from_signature(sig), n_folds=5,
-                                   score_fn=lambda ex, pred: accuracy(ex, pred))
+        return LabelFit(prober, core, name, train, teacher, 10, 1.0, seed=0,
+                        task_context=task_context_from_signature(sig), n_folds=5,
+                        score_fn=lambda ex, pred: accuracy(ex, pred))
 
 
     def test_accuracy(adapter, candidate):
@@ -142,7 +145,7 @@ if __name__ == "__main__":
     seed = {COMPONENT: "[]"}
     ref = adapter_for(None)
     refit_test, _, _ = test_accuracy(ref, seed)
-    student_test = float(np.mean(accuracy(test, [_uncorrected(core, r) for r in prober.answers(test, [core])[0]])))
+    student_test = float(np.mean(accuracy(test, [uncorrected(core, r) for r in prober.answers(test, [core])[0]])))
     print(f"{task}: train {len(train)}, test {len(test)}; student {student_test:.3f}, refitted core {refit_test:.3f}", flush=True)
 
     out = {"task": task, "student_test": student_test, "refit_test": refit_test, "runs": []}
@@ -153,11 +156,11 @@ if __name__ == "__main__":
 
         def one(variant):
             lm = dspy.LM("openai/gpt-6.1-sol")
-            adapter = adapter_for(llm_teacher(lm, VARIANTS[variant]))
+            adapter = adapter_for(llm_proposer(lm, VARIANTS[variant]))
             candidate = adapter.propose_new_texts(seed, reflective, [COMPONENT])
             acc, qs, comb = test_accuracy(adapter, candidate)
             coef = np.array(comb.coef)
-            signed = coef[0, comb.n_core:] if coef.ndim == 2 else coef[comb.n_core:]
+            signed = coef[0, comb.n_original:] if coef.ndim == 2 else coef[comb.n_original:]
             first = list(core.criteria)[0]
             other = list(core.criteria)[1]
             reasoning = lm.history[-1]["outputs"] if lm.history else None

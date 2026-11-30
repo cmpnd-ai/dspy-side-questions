@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dspy-side-questions"
+dynamic = ["version"]
+description = "A DSPy optimizer that adds learned yes/no side questions to decision-model programs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Drew Breunig", email = "hello@cmpnd.ai" }]
+keywords = ["dspy", "gepa", "optimizer", "prompt optimization", "classification"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "dspy>=3.5.0",
+    "gepa",
+    "numpy",
+    "pydantic>=2",
+    "scikit-learn>=1.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/cmpnd-ai/dspy-side-questions"
+Source = "https://github.com/cmpnd-ai/dspy-side-questions"
+Issues = "https://github.com/cmpnd-ai/dspy-side-questions/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.hatch.version]
+path = "src/dspy_side_questions/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dspy_side_questions"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/dspy_side_questions", "/README.md", "/LICENSE", "/pyproject.toml"]

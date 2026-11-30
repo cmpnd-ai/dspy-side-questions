@@ -1,4 +1,8 @@
-"""Combine per-task LegalBench results: balanced accuracy per task, macro mean, bootstrap intervals."""
+"""Combine per-task LegalBench results: balanced accuracy per task, macro mean, bootstrap intervals.
+
+Usage: aggregate.py [run]    (a folder in legalbench/results/; default v3)
+Reads the fold results of the earlier harness runs: v1, v2_partial and v3.
+"""
 
 import glob
 import os
@@ -12,7 +16,11 @@ S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/
 ROWS = ("raw", "baseline", "final")
 
 tasks = {}
-for path in sorted(glob.glob(f"{S}/legalbench/results/{sys.argv[1] if len(sys.argv) > 1 else 'latest'}/*.json")):
+run = sys.argv[1] if len(sys.argv) > 1 else "v3"
+paths = sorted(glob.glob(f"{S}/legalbench/results/{run}/*.json"))
+if not paths:
+    sys.exit(f"No results in experiments/legalbench/results/{run}/.")
+for path in paths:
     d = json.load(open(path))
     y = np.array([r["y"] for r in d["rows"]])
     preds = {k: np.array([np.argmax(r[k]) for r in d["rows"]]) for k in ROWS}

@@ -1,0 +1,229 @@
+{
+ "case": "cvss",
+ "report": {
+  "chosen": {
+   "attack_vector": "side_questions",
+   "attack_complexity": "reanchor_only",
+   "privileges_required": "reanchor_only",
+   "user_interaction": "side_questions",
+   "scope": "reanchor_only",
+   "confidentiality": "side_questions",
+   "integrity": "side_questions",
+   "availability": "side_questions"
+  },
+  "check": {
+   "examples": 40,
+   "student": 0.753125,
+   "reanchor_only": 0.84375,
+   "side_questions": 0.896875,
+   "selected": 0.903125,
+   "metric": "mean of metric"
+  },
+  "questions": [
+   {
+    "name": "browser_script_injection",
+    "instructions": "Does `description` identify a vulnerability that injects attacker-controlled scripts or HTML into content displayed by a web browser?",
+    "true": "Include stored, reflected, and DOM-based cross-site scripting, including XSS enabled through another flaw.",
+    "false": "Server-side command execution or execution of a native program alone does not count."
+   },
+   {
+    "name": "malicious_navigation",
+    "instructions": "Does `description` describe sending a legitimate user to an attacker-chosen website through a redirect or manipulated link destination?",
+    "true": "",
+    "false": ""
+   },
+   {
+    "name": "native_execution",
+    "instructions": "Does `description` say exploitation lets the attacker execute operating-system commands or native program code?",
+    "true": "Include execution through malicious executables, uploaded server-side code, or a stated remote-code-execution consequence.",
+    "false": "Browser JavaScript or HTML injection alone does not count. A memory-safety flaw alone does not establish code execution."
+   },
+   {
+    "name": "privilege_gain",
+    "instructions": "Does `description` describe gaining higher privileges or executing with another user's operating-system privileges?",
+    "true": "Count privileges gained as an outcome, regardless of the attacker's starting privileges.",
+    "false": "Merely requiring an administrator to perform the attack does not count."
+   },
+   {
+    "name": "kernel_component",
+    "instructions": "Is the vulnerable component in `description` part of an operating-system kernel or kernel driver?",
+    "true": "Include kernel networking subsystems even when their function names mention sockets or network protocols.",
+    "false": "An ordinary application running on an operating system does not count."
+   },
+   {
+    "name": "reusable_processing_library",
+    "instructions": "Does `description` identify the affected software as a reusable library, framework, or package for processing data supplied to other applications?",
+    "true": "Include parsers, decoders, deserialization utilities, and embedded-browser frameworks.",
+    "false": "A standalone viewer or editor alone does not count."
+   },
+   {
+    "name": "victim_opens_content",
+    "instructions": "Does `description` describe a person opening or viewing attacker-supplied content as the trigger for exploitation?",
+    "true": "Include opening a malicious document, visiting a crafted URL, and viewing an injected web page.",
+    "false": "Automatic processing by a library or server alone does not count. Routine installation or a prior ordinary login alone does not count."
+   },
+   {
+    "name": "private_information_exposure",
+    "instructions": "Does `description` describe exposing private information such as credentials, secret values, configuration data, private records, or process memory?",
+    "true": "The information must be exposed to the attacker as a described consequence.",
+    "false": "An invalid memory access, a memory leak that consumes resources, or a crash alone does not count as information exposure."
+   },
+   {
+    "name": "unauthorized_persistent_changes",
+    "instructions": "Does `description` describe the attacker creating or changing files, stored records, or application settings?",
+    "true": "Include arbitrary file writes, overwriting executables, unauthorized database changes, and storing injected content.",
+    "false": "Internal memory corruption alone does not count as changing stored data."
+   },
+   {
+    "name": "crash_or_exhaustion",
+    "instructions": "Does `description` describe a crash, denial of service, or exhaustion of resources?",
+    "true": "Include kernel panics, fatal faults, and memory leaks that retain allocated memory.",
+    "false": "Disclosure of memory contents is not resource exhaustion. A bare reference to memory corruption alone does not establish a crash."
+   },
+   {
+    "name": "memory_safety_mechanism",
+    "instructions": "Does `description` identify an invalid memory operation, such as an out-of-bounds access, buffer overflow, use-after-free, or double free?",
+    "true": "",
+    "false": ""
+   },
+   {
+    "name": "external_exploit_dependency",
+    "instructions": "Does `description` say exploitation depends on an event or state that the attacker must wait for or obtain from outside their own supplied input?",
+    "true": "Examples include a concurrent operation, a victim-dependent timing window, possession of a separately compromised secret, or an independently occurring system state.",
+    "false": "Crafting unusual input, following several deterministic steps, or merely using the affected feature does not by itself count."
+   }
+  ],
+  "weights": {
+   "attack_vector": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.033606300378676,
+    0.0,
+    0.7305257063754799,
+    0.0,
+    0.0,
+    1.0183437706227687,
+    0.38906163364283497,
+    0.0
+   ],
+   "user_interaction": [
+    1.8710684200144128,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.22484810510322328,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "confidentiality": [
+    6.610691668181699,
+    3.434555558794858,
+    1.4745462496229513,
+    0.2162451614405373,
+    0.5319217257132596,
+    0.5113143825778852,
+    1.695816692881911,
+    0.0,
+    2.5111275303281726,
+    3.455502945551438,
+    1.621635519292293,
+    0.22368675977544386
+   ],
+   "integrity": [
+    6.237919231254938,
+    3.425841119012301,
+    0.0,
+    0.10296466815702604,
+    0.0,
+    0.0,
+    0.4209161301965084,
+    0.0,
+    0.0,
+    0.0,
+    0.18100320783009005,
+    0.0
+   ],
+   "availability": [
+    1.72775406939407,
+    0.0,
+    0.21551136421681938,
+    0.7923167811921665,
+    0.0,
+    0.0,
+    0.0,
+    0.5573567479527841,
+    0.3293525440702255,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "accepted_candidates": 1,
+  "val_scores": [
+   0.84375,
+   0.93125
+  ],
+  "decision_calls": 480
+ },
+ "seconds": 115,
+ "overall": {
+  "student": 0.76875,
+  "program": 0.9010416666666666
+ },
+ "per_field": {
+  "student": {
+   "attack_vector": 0.8916666666666667,
+   "attack_complexity": 0.8333333333333334,
+   "privileges_required": 0.7333333333333333,
+   "user_interaction": 0.9166666666666666,
+   "scope": 0.7666666666666667,
+   "confidentiality": 0.5166666666666667,
+   "integrity": 0.7916666666666666,
+   "availability": 0.7
+  },
+  "program": {
+   "attack_vector": 0.95,
+   "attack_complexity": 0.9416666666666667,
+   "privileges_required": 0.7583333333333333,
+   "user_interaction": 0.9416666666666667,
+   "scope": 0.975,
+   "confidentiality": 0.8583333333333333,
+   "integrity": 0.8916666666666667,
+   "availability": 0.8916666666666667
+  }
+ },
+ "round_trip_same": 5,
+ "teacher_usage": [
+  {
+   "prompt_tokens": 50224,
+   "completion_tokens": 2513,
+   "total_tokens": 52737,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 48574
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 375
+   }
+  },
+  {
+   "prompt_tokens": 60711,
+   "completion_tokens": 3065,
+   "total_tokens": 63776,
+   "prompt_tokens_details": {
+    "cached_tokens": 1647,
+    "cache_creation_tokens": 59061
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 937
+   }
+  }
+ ]
+}

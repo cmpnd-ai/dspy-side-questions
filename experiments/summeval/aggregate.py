@@ -15,7 +15,10 @@ from sklearn.metrics import cohen_kappa_score
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/
 run = sys.argv[1] if len(sys.argv) > 1 else "latest"
-folds = [json.load(open(p)) for p in sorted(glob.glob(f"{S}/summeval/results/{run}/fold*.json"))]
+paths = sorted(glob.glob(f"{S}/summeval/results/{run}/fold*.json"))
+if not paths:
+    sys.exit(f"No fold results in experiments/summeval/results/{run}/.")
+folds = [json.load(open(p)) for p in paths]
 rows = [r for f in folds for r in f["rows"]]
 docs = sorted({r["doc_id"] for r in rows})
 by_doc = {d: [r for r in rows if r["doc_id"] == d] for d in docs}

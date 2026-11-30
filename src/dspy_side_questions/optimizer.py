@@ -1,0 +1,298 @@
+"""SideQuestions: the DSPy optimizer."""
+
+from __future__ import annotations
+
+import random
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any
+
+import dspy
+import gepa
+import numpy as np
+from dspy.adapters.types.decision import decision_type
+from dspy.teleprompt.teleprompt import Teleprompter
+from gepa.utils.stop_condition import MaxCandidateProposalsStopper
+
+from dspy_side_questions.adapter import COMPONENT, SideQuestionsAdapter
+from dspy_side_questions.backend import DSPyDecisionBackend, Prober, example_id
+from dspy_side_questions.decisions import (decide, decision_config, decision_fields, forced_decision,
+                                           original_question, uncorrected)
+from dspy_side_questions.fitting import FieldFit
+from dspy_side_questions.program import ProgramRunner, SideQuestionsPredict, find_predict, replace_predict
+from dspy_side_questions.reflection import InstructionProposer, llm_proposer, task_context_from_signature
+
+
+def _metric_result(metric, example, prediction) -> tuple[float, str | None]:
+    """The metric's score, and its feedback text when it returns a dspy.Prediction with `feedback`."""
+    verdict = metric(example, prediction)
+    if hasattr(verdict, "score"):
+        return float(verdict.score), getattr(verdict, "feedback", None) or None
+    return float(verdict), None
+
+
+def _metric_value(metric, example, prediction) -> float:
+    return _metric_result(metric, example, prediction)[0]
+
+
+class _Run:
+    """One compile: the student's decision fields, the answer cache, and the path from a field-level
+    prediction through the student's forward to the metric."""
+
+    def __init__(self, student, metric, map_fn):
+        self.path, predict = find_predict(student)
+        self.predict, self.signature = predict, predict.signature
+        self.names = decision_fields(self.signature)
+        lm = predict.lm or dspy.settings.lm
+        if lm is None:
+            raise ValueError("The student needs a decision LM, bound with set_lm or dspy.configure.")
+        self.originals = {n: original_question(predict, n) for n in self.names}
+        self.kinds = {n: decision_type(self.signature.output_fields[n]) for n in self.names}
+        self.configs = {n: decision_config(predict, n) for n in self.names}
+        self.prober = Prober(DSPyDecisionBackend(self.signature, lm), list(self.signature.input_fields))
+        self.runner = ProgramRunner(student, self.path)
+        self.metric, self.map = metric, map_fn
+        self._answer_scores = {n: {} for n in self.names}
+
+    def raw_answers(self, examples) -> dict[str, np.ndarray]:
+        return dict(zip(self.names, self.prober.answers(examples, list(self.originals.values()))))
+
+    def predictions(self, examples, corrected: dict) -> list:
+        """The Predict-level prediction for each example, from each field's corrected answers."""
+        raw = self.raw_answers(examples)
+        return [dspy.Prediction(**{n: decide(self.kinds[n], self.originals[n], self.configs[n], corrected[n][i],
+                                             raw[n][i]) for n in self.names}) for i in range(len(examples))]
+
+    def outputs(self, examples, preds) -> list:
+        """What the student's forward returns for each prediction."""
+        return self.map(lambda pair: self.runner(*pair), list(zip(examples, preds)))
+
+    def judge(self, examples, corrected: dict):
+        """(scores, feedback) for the joint prediction, through the student's forward."""
+        preds = self.predictions(examples, corrected)
+        results = self.map(lambda pair: _metric_result(self.metric, pair[0], self.runner(*pair)),
+                           list(zip(examples, preds)))
+        return [r[0] for r in results], [r[1] for r in results]
+
+    def student_decisions(self, examples) -> list[dict]:
+        raw = self.raw_answers(examples)
+        return [{n: decide(self.kinds[n], self.originals[n], self.configs[n], uncorrected(self.originals[n], raw[n][i]),
+                           raw[n][i]) for n in self.names} for i in range(len(examples))]
+
+    def answer_scores(self, name: str):
+        """targets(examples) for one field: the metric's score for each possible answer, cached per example.
+        The other fields stay at the student's answers."""
+        original, cache = self.originals[name], self._answer_scores[name]
+
+        def targets(examples):
+            ids = [example_id(self.prober.inputs_of(ex)) for ex in examples]
+            todo = list({eid: ex for eid, ex in zip(ids, examples) if eid not in cache}.items())
+            if todo:
+                base = self.student_decisions([ex for _, ex in todo]) if len(self.names) > 1 else [{} for _ in todo]
+
+                def score(job):
+                    j, a = job
+                    pred = dspy.Prediction(**{**base[j], name: forced_decision(self.kinds[name], original, a)})
+                    return _metric_value(self.metric, todo[j][1], self.runner(todo[j][1], pred))
+
+                jobs = [(j, a) for j in range(len(todo)) for a in range(original.n_answers)]
+                for (j, a), value in zip(jobs, self.map(score, jobs)):
+                    cache.setdefault(todo[j][0], np.zeros(original.n_answers))[a] = value
+            return np.array([cache[eid] for eid in ids])
+
+        return targets
+
+
+class SideQuestions(Teleprompter):
+    """Optimizer: do additional yes/no questions improve a decision program on the user's metric?
+
+    The program's Predict may have one or more decision output fields (Noul, Choice or Score). GEPA
+    searches over one shared list of side questions, proposed by the reflection LM; every field gets
+    its own combiner, and the metric scores every candidate's joint prediction. The metric is the only
+    supervision. To fit a field's combiner, the metric scores every possible answer to that field on
+    each training example, with the program's other fields at the student's answers. After the search,
+    each field picks one of three options on a check set the search never saw: the student's answer,
+    its answer reanchored (recalibrated with no side questions), or its side-question combiner. Fields
+    are chosen one at a time to maximize the metric, preferring the simpler option on ties. compile()
+    returns a copy of the student, with its Predict replaced by a SideQuestionsPredict unless every
+    field keeps the student's answer. `report` records the comparison.
+
+    Args:
+        metric: Per-example metric, as in dspy.Evaluate: metric(example, prediction) -> a number, or a
+            dspy.Prediction with `score` and optional `feedback`. Feedback text reaches the reflection LM.
+            With several fields, it scores the whole prediction.
+        reflection_lm: The LM that proposes side questions.
+        instruction_proposer: Replaces the default proposer (see reflection.InstructionProposer). With
+            one, reflection_lm is optional.
+        dataset_metric: Optional dataset-level metric, dataset_metric(examples, predictions) -> number,
+            used for the final comparison instead of the mean of `metric` (Spearman, F1, QWK).
+        max_questions: Side questions per candidate. None means 10 for one field and 15 for several.
+        max_proposals: GEPA iterations, each with at most one reflection call.
+        reflection_minibatch_size: Training examples per GEPA minibatch, capped at the trainset size.
+        check_fraction: Share of the valset held out from the search for the final comparison.
+            Zero compares on the same valset GEPA used to select, which favors the side questions.
+        C, class_weight, n_folds: Combiner penalty, class weighting, and cross-fitting folds. C=None
+            chooses the penalty for each field and candidate by cross-validation on the trainset.
+        num_threads: Concurrent metric calls.
+    """
+
+    OPTIONS = ("student", "reanchor_only", "side_questions")
+
+    def __init__(self, metric, reflection_lm=None, *, instruction_proposer: InstructionProposer | None = None,
+                 dataset_metric=None, max_questions: int | None = None, max_proposals: int = 3,
+                 reflection_minibatch_size: int = 60, check_fraction: float = 0.5, C: float | None = None,
+                 class_weight=None, n_folds: int = 5, num_threads: int = 8, seed: int = 0, **gepa_kwargs):
+        super().__init__()
+        if instruction_proposer is None and reflection_lm is None:
+            raise ValueError("Pass a reflection_lm or an instruction_proposer.")
+        self.metric, self.dataset_metric = metric, dataset_metric
+        self.instruction_proposer = instruction_proposer or llm_proposer(reflection_lm)
+        self.max_questions, self.max_proposals = max_questions, max_proposals
+        self.minibatch, self.check_fraction = reflection_minibatch_size, check_fraction
+        self.C, self.class_weight, self.n_folds, self.seed = C, class_weight, n_folds, seed
+        self.num_threads = num_threads
+        self.gepa_kwargs = gepa_kwargs
+        self.report: dict[str, Any] = {}
+
+    def _map(self, fn, items) -> list:
+        with ThreadPoolExecutor(max(1, self.num_threads)) as pool:
+            return list(pool.map(fn, items))
+
+    def _score(self, examples, outputs) -> float:
+        if self.dataset_metric is not None:
+            return float(self.dataset_metric(examples, outputs))
+        return float(np.mean(self._map(lambda pair: _metric_value(self.metric, *pair), list(zip(examples, outputs)))))
+
+    def compile(self, student, *, trainset, teacher=None, valset=None, checkset=None):
+        """Return an optimized copy of the student; the student is unchanged.
+
+        valset: examples for the search and the final comparison. Without one, a third of the trainset
+            is held out as the valset.
+        checkset: examples for the final comparison. When given, the whole valset goes to the search
+            and check_fraction is ignored. Pass it when examples come in groups that must not straddle the split.
+        teacher: not supported. SideQuestions takes no teacher program.
+        """
+        if teacher is not None:
+            raise ValueError("SideQuestions takes no teacher program. To change how questions are proposed, "
+                             "pass instruction_proposer= to SideQuestions().")
+        run = _Run(student, self.metric, self._map)
+        trainset, searchset, checkset = self._split(trainset, valset, checkset)
+        adapter, result = self._search(run, trainset, searchset)
+        best = result.best_candidate
+        questions, options = self._options(run, adapter, best, checkset)
+        chosen, selected = self._select(run, options, checkset)
+        kept, combiners = self._keep(run, questions, options, chosen)
+
+        def uniform(option):
+            return self._check_score(run, options, checkset, {n: option if option in options[n] else "student"
+                                                              for n in run.names})
+
+        side_fields = [n for n in run.names if chosen[n] == "side_questions"]
+        self.report = {
+            "chosen": chosen,
+            "check": {"examples": len(checkset), "student": uniform("student"),
+                      "reanchor_only": uniform("reanchor_only"),
+                      "side_questions": uniform("side_questions") if any("side_questions" in o for o in options.values()) else None,
+                      "selected": selected, "metric": "dataset_metric" if self.dataset_metric else "mean of metric"},
+            "questions": [q.to_side_json() for q in kept],
+            "weights": {n: combiners[n].side_weights() for n in side_fields},
+            "accepted_candidates": len(result.candidates) - 1, "val_scores": result.val_aggregate_scores,
+            "decision_calls": run.prober.backend.calls,
+        }
+        program = self._build(run, student, kept, combiners, chosen)
+        program._compiled = True
+        return program
+
+    def _split(self, trainset, valset, checkset):
+        """(fit set, search set, check set). Without a valset, a third of the trainset becomes the valset."""
+        trainset = list(trainset)
+        if valset is None:
+            order = list(range(len(trainset)))
+            random.Random(self.seed).shuffle(order)
+            n_val = len(trainset) // 3
+            valset, trainset = [trainset[i] for i in order[:n_val]], [trainset[i] for i in order[n_val:]]
+        valset = list(valset)
+        if checkset is not None:
+            return trainset, valset, list(checkset)
+        order = list(range(len(valset)))
+        random.Random(self.seed).shuffle(order)
+        n_check = int(round(self.check_fraction * len(valset)))
+        if not n_check:
+            return trainset, valset, valset
+        return trainset, [valset[i] for i in order[n_check:]], [valset[i] for i in order[:n_check]]
+
+    def _search(self, run: _Run, trainset, searchset):
+        """GEPA over the shared list of side questions, starting from an empty list."""
+        max_questions = self.max_questions or (10 if len(run.names) == 1 else 15)
+        fields = [FieldFit(run.prober, run.originals[n], run.answer_scores(n), trainset, max_questions, self.C,
+                           seed=self.seed, class_weight=self.class_weight, n_folds=self.n_folds,
+                           target_cuts=run.configs[n].get("cuts"))
+                  for n in run.names]
+        adapter = SideQuestionsAdapter(fields, run.judge, self.instruction_proposer, max_questions,
+                                       task_context=task_context_from_signature(run.signature))
+        kwargs = {"stop_callbacks": MaxCandidateProposalsStopper(self.max_proposals), **self.gepa_kwargs}
+        result = gepa.optimize(
+            seed_candidate={COMPONENT: "[]"}, trainset=trainset, valset=searchset, adapter=adapter,
+            max_metric_calls=None, reflection_minibatch_size=min(self.minibatch, len(trainset)),
+            seed=self.seed, **kwargs,
+        )
+        return adapter, result
+
+    def _options(self, run: _Run, adapter: SideQuestionsAdapter, best, checkset):
+        """Each field's options on the check set: {option: (combiner, corrected answers)}."""
+        empty = {COMPONENT: "[]"}
+        questions = adapter.questions(best)
+        adapter.prefetch(checkset, best)
+        raw = run.raw_answers(checkset)
+        side = run.prober.side_matrix(checkset, questions)
+        none = np.zeros((len(checkset), 0))
+        options = {}
+        for n in run.names:
+            reanchor, comb = adapter.combiner(n, empty), adapter.combiner(n, best)
+            options[n] = {"student": (None, [uncorrected(run.originals[n], r) for r in raw[n]]),
+                          "reanchor_only": (reanchor, reanchor.predict(raw[n], none))}
+            if questions and any(abs(w) > 1e-6 for w in comb.side_weights()):
+                options[n]["side_questions"] = (comb, comb.predict(raw[n], side))
+        return questions, options
+
+    def _check_score(self, run: _Run, options, checkset, choice: dict) -> float:
+        preds = run.predictions(checkset, {n: options[n][c][1] for n, c in choice.items()})
+        return self._score(checkset, run.outputs(checkset, preds))
+
+    def _select(self, run: _Run, options, checkset):
+        """One field at a time, starting from the student; a switch must raise the check score."""
+        chosen = {n: "student" for n in run.names}
+        score = self._check_score(run, options, checkset, chosen)
+        for _ in range(2):
+            changed = False
+            for n in run.names:
+                for option in self.OPTIONS:
+                    if option in options[n] and option != chosen[n]:
+                        s = self._check_score(run, options, checkset, {**chosen, n: option})
+                        if s > score + 1e-12:
+                            chosen, score, changed = {**chosen, n: option}, s, True
+            if not changed:
+                break
+        return chosen, score
+
+    @staticmethod
+    def _keep(run: _Run, questions, options, chosen):
+        """The side questions a chosen side-question combiner uses, and each field's final combiner."""
+        side_fields = [n for n in run.names if chosen[n] == "side_questions"]
+        keep = sorted({i for n in side_fields for i, w in enumerate(options[n]["side_questions"][0].side_weights())
+                       if abs(w) > 1e-6})
+        combiners = {n: None if chosen[n] == "student" else
+                     options[n]["side_questions"][0].drop_side(keep) if chosen[n] == "side_questions" else
+                     options[n]["reanchor_only"][0] for n in run.names}
+        return [questions[i] for i in keep], combiners
+
+    @staticmethod
+    def _build(run: _Run, student, kept, combiners, chosen):
+        """A copy of the student, with its Predict replaced unless every field keeps the student's answer."""
+        if all(c == "student" for c in chosen.values()):
+            return student.deepcopy()
+        replacement = SideQuestionsPredict(run.signature, kept, combiners)
+        replacement.ask.lm = run.predict.lm
+        for n in run.names:
+            if run.configs[n]:
+                replacement.ask.fields[n] = dict(run.configs[n])
+        return replace_predict(student, run.path, replacement)

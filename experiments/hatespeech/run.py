@@ -36,7 +36,9 @@ from sklearn.metrics import cohen_kappa_score
 
 from dspy.teleprompt.reanchor.reanchor import ReAnchor
 from shared_pool import level_of, search
-from sideq import COMPONENT, DSPyJevBackend
+from dspy_side_questions.adapter import COMPONENT
+from dspy_side_questions.backend import DSPyDecisionBackend
+from dspy_side_questions.decisions import annotation
 
 DATA = os.path.join(EXP, "data/hatespeech")
 INSTRUCTIONS = "Rate how a social media comment treats the identity group(s) it targets."
@@ -72,7 +74,7 @@ jev = dspy.LM("typesafe:jev-latest")
 teacher_lm = dspy.LM("openai/gpt-6.1-sol")
 fields = {"text": (str, dspy.InputField())}
 for q in CORES:
-    fields[q.name] = (DSPyJevBackend.annotation(q), dspy.OutputField(desc=q.instructions))
+    fields[q.name] = (annotation(q), dspy.OutputField(desc=q.instructions))
 sig = dspy.Signature(fields, INSTRUCTIONS)
 
 
@@ -120,7 +122,7 @@ for q in CORES:
     kept |= set(used)
 
     student = dspy.Predict(dspy.Signature({"text": (str, dspy.InputField()),
-                                           q.name: (DSPyJevBackend.annotation(q), dspy.OutputField(desc=q.instructions))},
+                                           q.name: (annotation(q), dspy.OutputField(desc=q.instructions))},
                                           INSTRUCTIONS))
     student.set_lm(jev)
     metric = lambda e, p, trace=None, n=q.name, k=q.size - 1: 1 - ((getattr(p, n).level - getattr(e, n)) / k) ** 2
@@ -144,8 +146,8 @@ base = sig
 for name in NAMES[1:]:
     base = base.delete(name)
 plain_lm, shared_lm = dspy.LM("typesafe:jev-latest", cache=False), dspy.LM("typesafe:jev-latest", cache=False)
-runs = {"plain": (DSPyJevBackend(base, plain_lm), CORES, plain_lm),
-        "shared": (DSPyJevBackend(base, shared_lm), CORES + [q for q in pool if q.name in kept], shared_lm)}
+runs = {"plain": (DSPyDecisionBackend(base, plain_lm), CORES, plain_lm),
+        "shared": (DSPyDecisionBackend(base, shared_lm), CORES + [q for q in pool if q.name in kept], shared_lm)}
 timing = {k: [] for k in runs}
 for i, e in enumerate(test[:41]):
     for k in (list(runs) if i % 2 == 0 else list(runs)[::-1]):
