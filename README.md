@@ -16,8 +16,8 @@ We can improve performance by asking the following questions as well:
 In our benchmarks, this raised accuracy by up to 28 points, at about twice the cost per call and 1.0 to 1.2 times the latency. Thanks to the caching behavior of system one models, adding additional questions does not scale our cost or latency linearly.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hotel-reviews-dark.svg">
-  <img src="assets/hotel-reviews-light.svg" width="100%" alt="Bar chart of test accuracy on deceptive hotel reviews: Jev 57.3% at 0.06 s and $0.026 per 1,000 reviews, Jev with SideQuestions 79.5% at 0.07 s and $0.059, GPT-6-Luna 72.0% at 1.74 s and $0.136.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hotel-reviews-dark.svg?v=2">
+  <img src="assets/hotel-reviews-light.svg?v=2" width="100%" alt="Bar chart of test accuracy on deceptive hotel reviews: Jev 57.3% at 0.06 s and $0.026 per 1,000 reviews, Jev with SideQuestions 79.5% at 0.07 s and $0.059, GPT-6-Luna 72.0% at 1.74 s and $0.136.">
 </picture>
 
 ## How SideQuestions Works
@@ -215,8 +215,8 @@ Each benchmark below follows one protocol: one train/val/test split, one `compil
 `jev-latest` is the decision LM. The chart compares each result with DSPy's `ReAnchor`, which recalibrates the student's answer without adding questions.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg">
-  <img src="assets/benchmarks-light.svg" width="100%" alt="Bar chart of six benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on five of the six.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg?v=2">
+  <img src="assets/benchmarks-light.svg?v=2" width="100%" alt="Bar chart of six benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on five of the six.">
 </picture>
 
 | Benchmark | Output | Returned | Student → program on test |
