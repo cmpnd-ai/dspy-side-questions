@@ -15,10 +15,7 @@ We can improve performance by asking the following questions as well:
 
 In our benchmarks, this raised accuracy by up to 49 points, at about twice the cost per call and 1.0 to 1.2 times the latency. Thanks to the caching behavior of system one models, adding additional questions does not scale our cost or latency linearly.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/hero-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/hero-light.svg" width="100%" alt="Bar chart of test accuracy on three benchmarks for Jev, GPT-6-Luna and Jev with SideQuestions. Deceptive hotel reviews: 57.3%, 72.0% and 79.5%. Beemo raw model output: 50.2%, 53.7% and 78.2%. Ghostbuster essays: 51.2%, 79.8% and 100.0%. Jev with SideQuestions answers in 0.07 s at $0.053 to $0.064 per 1,000 calls; GPT-6-Luna takes 1.5 to 2.1 s at $0.136 to $0.221.">
-</picture>
+<img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/hero.png" width="100%" alt="Bar chart of test accuracy on three benchmarks for Jev, GPT-6-Luna and Jev with SideQuestions. Deceptive hotel reviews: 57.3%, 72.0% and 79.5%. Beemo raw model output: 50.2%, 53.7% and 78.2%. Ghostbuster essays: 51.2%, 79.8% and 100.0%. Jev with SideQuestions answers in 0.07 s at $0.053 to $0.064 per 1,000 calls; GPT-6-Luna takes 1.5 to 2.1 s at $0.136 to $0.221.">
 
 ## How SideQuestions Works
 
@@ -225,10 +222,7 @@ Each benchmark below follows one protocol: one train/val/test split, one `compil
 
 `jev-latest` is the decision LM. The chart compares each result with DSPy's `ReAnchor`, which recalibrates the student's answer without adding questions.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks-light.svg" width="100%" alt="Bar chart of six benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on five of the six.">
-</picture>
+<img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/benchmarks.png" width="100%" alt="Bar chart of six benchmarks on Jev, each with Jev, Jev with ReAnchor and Jev with SideQuestions, and each arm's score, gain, questions per call, latency and cost. SideQuestions scores highest on five of the six.">
 
 Side questions help most when the decision model ranks the inputs poorly. When it ranks them well and only its cutoff is wrong, reanchoring alone fixes the cutoff without extra questions.
 
@@ -236,10 +230,7 @@ Side questions help most when the decision model ranks the inputs poorly. When i
 
 These runs repeat the hotel-review benchmark with three other decision models through the LunaRoute gateway.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/decision-models-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/decision-models-light.svg" width="100%" alt="Bar chart of hotel-review accuracy on four decision models. SideQuestions raises jev-latest from 0.573 to 0.795, clef-flash from 0.502 to 0.759, djev from 0.502 to 0.730 and pplx-decider-v1.3 from 0.566 to 0.836. Reusing Jev's side questions scores 0.750, 0.745 and 0.823 on the other three.">
-</picture>
+<img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/decision-models.png" width="100%" alt="Bar chart of hotel-review accuracy on four decision models. SideQuestions raises jev-latest from 0.573 to 0.795, clef-flash from 0.502 to 0.759, djev from 0.502 to 0.730 and pplx-decider-v1.3 from 0.566 to 0.836. Reusing Jev's side questions scores 0.750, 0.745 and 0.823 on the other three.">
 
 The side questions also transfer between models. The questions found on Jev, with the combiner refitted to each model's answers, score 0.750 on clef-flash, 0.745 on djev and 0.823 on pplx-decider. Each of those is within 1.5 points of a fresh `compile` on the same model.
 
@@ -247,10 +238,7 @@ The side questions also transfer between models. The questions found on Jev, wit
 
 These runs use a small slice of each benchmark (120 train, 80 val, 120 test) and two proposals, with `jev-latest` as the decision LM. The metric is the mean over outputs of a per-output score: 1 if correct for Choice and Noul, and 1 minus the level error over the scale's length for Score.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/several-outputs-dark.svg">
-  <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/several-outputs-light.svg" width="100%" alt="Bar chart of three several-output benchmarks on Jev. Hotel reviews and polarity rise from 0.754 to 0.912, CVSS v3.1 base metrics from 0.769 to 0.897, and Measuring Hate Speech items from 0.807 to 0.879.">
-</picture>
+<img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/several-outputs.png" width="100%" alt="Bar chart of three several-output benchmarks on Jev. Hotel reviews and polarity rise from 0.754 to 0.912, CVSS v3.1 base metrics from 0.769 to 0.897, and Measuring Hate Speech items from 0.807 to 0.879.">
 
 Each output makes its own choice. In the CVSS run, confidentiality rose from 0.517 to 0.858 with side questions, and scope rose from 0.767 to 0.975 with reanchoring alone. The polarity output was already at 0.967 and kept the student's answer.
 
