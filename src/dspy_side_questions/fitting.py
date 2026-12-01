@@ -38,6 +38,8 @@ class FieldFit:
         self.target_cuts = list(target_cuts) if target_cuts else [i + 0.5 for i in range(original.size - 1)]
         self.score_fn = score_fn or self._level_score
         self.reserved = {original.name}
+        # Every original question in the program; they always travel together in a request.
+        self.originals = [original]
         self._fits: dict[str, Combiner] = {}
         self._oof_preds: dict[str, dict[str, np.ndarray]] = {}
         self._penalties: dict[str, float] = {}
@@ -70,8 +72,10 @@ class FieldFit:
     def questions(self, text: str) -> list[Question]:
         return parse_questions(text, self.max_questions, reserved=self.reserved)
 
-    def original_answers(self, examples) -> np.ndarray:
-        return self.prober.answers(examples, [self.original])[0]
+    def original_answers(self, examples, questions: list[Question] = ()) -> np.ndarray:
+        """The original question's answers, from a request with the original questions and `questions`."""
+        asked = self.prober.answers(examples, self.originals + list(questions))
+        return asked[[q.name for q in self.originals].index(self.original.name)]
 
     def _fit(self, original, side, scores, C: float) -> Combiner:
         rows, y, w = metric_targets(self.original.kind, scores)
@@ -104,7 +108,8 @@ class FieldFit:
         return float((w * loss).sum() / w.sum())
 
     def _fit_inputs(self, text: str):
-        return (self.original_answers(self.fitset), self.prober.side_matrix(self.fitset, self.questions(text)),
+        qs = self.questions(text)
+        return (self.original_answers(self.fitset, qs), self.prober.side_matrix(self.fitset, qs, self.originals),
                 self.targets(self.fitset))
 
     def penalty(self, text: str) -> float:
@@ -204,8 +209,8 @@ class FieldFit:
         Fit-set examples get cross-fitted predictions."""
         qs = self.questions(text)
         comb = self.combiner(text)
-        original = self.original_answers(examples)
-        side = self.prober.side_matrix(examples, qs)
+        original = self.original_answers(examples, qs)
+        side = self.prober.side_matrix(examples, qs, self.originals)
         pred = comb.predict(original, side)
         if self.folds is not None:
             oof = self.oof_predictions(text)

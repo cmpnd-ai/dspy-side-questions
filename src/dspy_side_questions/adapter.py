@@ -35,6 +35,7 @@ class SideQuestionsAdapter:
         self.fitset = fields[0].fitset
         for f in fields:
             f.reserved = set(self.fields)
+            f.originals = self.originals
 
     def questions(self, candidate) -> list[Question]:
         return next(iter(self.fields.values())).questions(candidate[COMPONENT])
@@ -69,7 +70,7 @@ class SideQuestionsAdapter:
         traces = None
         if capture_traces:
             qs = self.questions(candidate)
-            side = self.prober.side_matrix(batch, qs)
+            side = self.prober.side_matrix(batch, qs, self.originals)
             best = {n: f.labels(batch) for n, f in self.fields.items()}
             traces = []
             for i, ex in enumerate(batch):

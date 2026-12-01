@@ -249,9 +249,11 @@ class SideQuestions(Teleprompter):
         """Each field's options on the check set: {option: (combiner, decision parameters, corrected answers)}.
         reanchor_only keeps the model's answer and changes only its decision parameters."""
         questions = adapter.questions(best)
-        adapter.prefetch(checkset, best)
+        # The student and a reanchored program ask the original questions alone. A SideQuestionsPredict
+        # asks them with the side questions, and a general LLM can answer them differently there.
         raw = run.raw_answers(checkset)
-        side = run.prober.side_matrix(checkset, questions)
+        asked = dict(zip(run.names, run.prober.answers(checkset, adapter.originals + questions)))
+        side = run.prober.side_matrix(checkset, questions, adapter.originals)
         options = {}
         for n in run.names:
             answers = [uncorrected(run.originals[n], r) for r in raw[n]]
@@ -261,7 +263,7 @@ class SideQuestions(Teleprompter):
                 options[n]["reanchor_only"] = (None, reanchor, answers)
             comb = adapter.combiner(n, best)
             if questions and any(abs(w) > 1e-6 for w in comb.side_weights()):
-                options[n]["side_questions"] = (comb, run.configs[n], comb.predict(raw[n], side))
+                options[n]["side_questions"] = (comb, run.configs[n], comb.predict(asked[n], side))
         return questions, options
 
     def _check_score(self, run: _Run, options, checkset, choice: dict) -> float:

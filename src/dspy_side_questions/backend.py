@@ -1,4 +1,4 @@
-"""Asking a decision model any set of questions about an example, with answers cached per question."""
+"""Asking a decision model any set of questions about an example, with answers cached per request."""
 
 from __future__ import annotations
 
@@ -53,10 +53,12 @@ def example_id(inputs: dict[str, Any]) -> str:
 
 
 class Prober:
-    """Caches answers per (example, question).
+    """Caches answers per (example, question list).
 
-    Decision models answer each question independently, so a cached answer stays valid when the other
-    questions in a candidate change. Only missing answers are requested, one request per example.
+    A request asks one list of questions about one example. An answer is reused only for the same list,
+    because a general LLM writes every field in one generation and the other questions in the request
+    can change its answer. The original questions asked alone are what the student sees; asked with
+    side questions, they are what a SideQuestionsPredict sees.
     """
 
     def __init__(self, backend: DecisionBackend, inputs: list[str] | Callable[[Any], dict[str, Any]],
@@ -66,7 +68,7 @@ class Prober:
         self.backend = backend
         self.inputs = inputs
         self.workers = workers
-        self.cache: dict[tuple[str, str], list[float]] = {}
+        self.cache: dict[tuple[str, tuple[str, ...]], dict[str, list[float]]] = {}
 
     def inputs_of(self, example) -> dict[str, Any]:
         if callable(self.inputs):
@@ -74,32 +76,35 @@ class Prober:
         return {k: example[k] for k in self.inputs}
 
     def answers(self, examples, questions: list[Question]) -> list[np.ndarray]:
-        """One (n_examples, q.size) array per question. Missing answers are fetched in parallel."""
-        out = [np.zeros((len(examples), q.size)) for q in questions]
-        todo = {}
+        """One (n_examples, q.size) array per question, all asked in one request per example. Missing
+        requests are fetched in parallel."""
+        key = tuple(q.key() for q in questions)
+        ids, todo = [], {}
         for ex in examples:
             inputs = self.inputs_of(ex)
             eid = example_id(inputs)
-            missing = [q for q in questions if (eid, q.key()) not in self.cache]
-            if missing and eid not in todo:
-                todo[eid] = (inputs, missing)
+            ids.append(eid)
+            if (eid, key) not in self.cache:
+                todo.setdefault(eid, inputs)
 
         def fetch(item):
-            eid, (inputs, missing) = item
-            return eid, missing, self.backend.ask(inputs, missing)
+            eid, inputs = item
+            return eid, self.backend.ask(inputs, questions)
 
         if todo:
             with ThreadPoolExecutor(max(1, self.workers)) as pool:
-                for eid, missing, got in pool.map(fetch, todo.items()):
-                    for q in missing:
-                        self.cache[(eid, q.key())] = list(got[q.name])
-        for i, ex in enumerate(examples):
-            eid = example_id(self.inputs_of(ex))
+                for eid, got in pool.map(fetch, todo.items()):
+                    self.cache[(eid, key)] = {q.key(): list(got[q.name]) for q in questions}
+        out = [np.zeros((len(examples), q.size)) for q in questions]
+        for i, eid in enumerate(ids):
             for j, q in enumerate(questions):
-                out[j][i] = self.cache[(eid, q.key())]
+                out[j][i] = self.cache[(eid, key)][q.key()]
         return out
 
-    def side_matrix(self, examples, questions: list[Question]) -> np.ndarray:
+    def side_matrix(self, examples, questions: list[Question], originals: list[Question] = ()) -> np.ndarray:
+        """The side questions' answers, asked in one request after the original questions."""
         if not questions:
             return np.zeros((len(examples), 0))
-        return np.column_stack([a[:, 0] for a in self.answers(examples, questions)])
+        originals = list(originals)
+        asked = self.answers(examples, originals + list(questions))[len(originals):]
+        return np.column_stack([a[:, 0] for a in asked])

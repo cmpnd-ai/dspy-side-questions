@@ -124,6 +124,27 @@ def test_compile_several_fields(fake):
     assert fake[0].calls <= 2 * (200 + 120)
 
 
+class ContextBackend(FakeBackend):
+    """Like a general LLM: the urgent answer is right only when side questions share the request."""
+
+    def ask(self, inputs, questions):
+        out = super().ask(inputs, questions)
+        if any(q.name not in ("urgent", "team", "anger") for q in questions):
+            out["urgent"] = [0.9 if parse(inputs["text"])["urgent"] == "1" else 0.1]
+        return out
+
+
+def test_check_scores_the_student_on_its_own_request(monkeypatch):
+    monkeypatch.setattr(optimizer, "DSPyDecisionBackend", ContextBackend)
+    proposer = fixed_proposer(["is_urgent_flag", "is_billing", "is_tech", "is_sales", "is_anger_high"])
+    opt = SideQuestions(joint_metric, instruction_proposer=proposer, max_proposals=1, reflection_minibatch_size=40)
+    opt.compile(student(), trainset=make_examples(200, 1), valset=make_examples(120, 2))
+    check = opt.report["check"]
+    # Scored on the answers it gets when asked alone, the student stays near chance on every field.
+    assert check["student"] < 0.4, check
+    assert check["selected"] > check["student"] + 0.3, check
+
+
 def test_student_demos_carry_through(fake):
     s = student()
     s.demos = make_examples(2, 9)
@@ -344,7 +365,7 @@ class StubProber:
     def answers(self, examples, questions):
         return [self.answers_[list(examples)]]
 
-    def side_matrix(self, examples, questions):
+    def side_matrix(self, examples, questions, originals=()):
         return np.zeros((len(examples), 0))
 
 
