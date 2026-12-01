@@ -15,6 +15,8 @@ We can improve performance by asking the following questions as well:
 
 In our benchmarks, this raised accuracy by up to 49 points, at about twice the cost per call and 1.0 to 1.2 times the latency. Thanks to the caching behavior of system one models, adding additional questions does not scale our cost or latency linearly.
 
+Read more about `SideQuestions` in [Optimizing Decision Models with Side Questions](https://www.cmpnd.ai/blog/optimizing-decision-models-side-questions.html) on the Cmpnd blog.
+
 <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/hero.png" width="100%" alt="Bar chart of test accuracy on three benchmarks for Jev, GPT-6-Luna and Jev with SideQuestions. Deceptive hotel reviews: 57.3%, 72.0% and 79.5%. Beemo raw model output: 50.2%, 53.7% and 78.2%. Ghostbuster essays: 51.2%, 79.8% and 100.0%. Jev with SideQuestions answers in 0.07 s at $0.053 to $0.064 per 1,000 calls; GPT-6-Luna takes 1.5 to 2.1 s at $0.136 to $0.221.">
 
 ## How SideQuestions Works
