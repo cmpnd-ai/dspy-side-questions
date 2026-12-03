@@ -55,7 +55,7 @@ jev = dspy.LM("typesafe:jev-latest")
 
 program = SideQuestionsPredict(sig)
 program.load(os.path.join(EXP, PROGRAMS[task]))
-program.ask.lm = jev
+program.lm = jev
 comb = program.combiner
 coef = np.array(comb.coef)
 
@@ -107,7 +107,7 @@ for label, s in signatures.items():
     adapter = LabelFit(prober, core, name, train, None, 10, None, seed=0, n_folds=5,
                        score_fn=lambda ex, c, preds=preds: [per_example(e, p) for e, p in zip(ex, preds(ex, c))])
     refit = SideQuestionsPredict(s, [], adapter.combiner({COMPONENT: "[]"}))
-    refit.ask.lm = jev
+    refit.lm = jev
     arms[label] = student
     arms[f"{label}_refit"] = refit
 arms["program"] = program

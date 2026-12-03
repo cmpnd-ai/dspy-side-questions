@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextvars
 import hashlib
 import json
 import threading
@@ -38,14 +39,30 @@ class DSPyDecisionBackend:
         self.demos = list(demos)
         self.calls = 0
         self._lock = threading.Lock()
+        self._predicts: dict[tuple, dspy.Predict] = {}
+
+    def _predict(self, questions) -> dspy.Predict:
+        """The Predict for a question list, built once per list."""
+        key = tuple((q.name, q.key()) for q in questions)
+        if key not in self._predicts:
+            predict = dspy.Predict(with_questions(self.base, questions))
+            predict.set_lm(self.lm)
+            self._predicts[key] = predict
+        return self._predicts[key]
 
     def ask(self, inputs, questions):
-        predict = dspy.Predict(with_questions(self.base, questions))
-        predict.set_lm(self.lm)
-        result = predict(demos=self.demos, **inputs)
+        result = self._predict(questions)(demos=self.demos, **inputs)
         with self._lock:
             self.calls += 1
         return {q.name: answer_vector(q, getattr(result, q.name)) for q in questions}
+
+
+def map_in_context(fn: Callable, items, workers: int) -> list:
+    """fn over items on a thread pool. Each call runs in a copy of the caller's context, so settings
+    from dspy.context (callbacks, track_usage, the LM) reach the worker threads."""
+    context = contextvars.copy_context()
+    with ThreadPoolExecutor(max(1, workers)) as pool:
+        return list(pool.map(lambda item: context.copy().run(fn, item), items))
 
 
 def example_id(inputs: dict[str, Any]) -> str:
@@ -69,32 +86,71 @@ class Prober:
         self.inputs = inputs
         self.workers = workers
         self.cache: dict[tuple[str, tuple[str, ...]], dict[str, list[float]]] = {}
+        self.log = None
+        self._resolved: dict[int, tuple[Any, str, dict[str, Any], str]] = {}
+
+    def snapshot(self) -> dict:
+        """The cached answers, grouped by question list so each question's text is stored once per list."""
+        grouped: dict[tuple[str, ...], dict[str, list]] = {}
+        for (eid, key), answers in list(self.cache.items()):
+            grouped.setdefault(key, {})[eid] = [answers[k] for k in key]
+        return {"answers": grouped}
+
+    def restore(self, snapshot: dict) -> int:
+        """Add the answers in a snapshot to the cache. Returns how many requests it held."""
+        n = 0
+        for key, by_example in snapshot.get("answers", {}).items():
+            for eid, vectors in by_example.items():
+                self.cache[(eid, key)] = dict(zip(key, vectors))
+                n += 1
+        return n
+
+    def resolve(self, examples) -> list[tuple[str, dict[str, Any]]]:
+        """(request id, inputs) per example, worked out once per example object. The request id names
+        the inputs alone, because the model's answers depend on nothing else. An inputs function runs
+        on the thread pool, because it may call the student's forward."""
+        missing = list({id(ex): ex for ex in examples if id(ex) not in self._resolved}.values())
+        if missing:
+            if callable(self.inputs):
+                found = map_in_context(self.inputs, missing, self.workers)
+            else:
+                found = [{k: ex[k] for k in self.inputs} for ex in missing]
+            for ex, inputs in zip(missing, found):
+                # Holding the example keeps its id() from being reused.
+                whole = ex.toDict() if hasattr(ex, "toDict") else {"example": ex}
+                self._resolved[id(ex)] = (ex, example_id(inputs), inputs, example_id(whole))
+        return [self._resolved[id(ex)][1:3] for ex in examples]
+
+    def ids(self, examples) -> list[str]:
+        """An id per example that names all of its fields. Metric scores and cross-fitted predictions
+        are keyed by it, so examples with the same inputs and different labels stay apart."""
+        self.resolve(examples)
+        return [self._resolved[id(ex)][3] for ex in examples]
 
     def inputs_of(self, example) -> dict[str, Any]:
-        if callable(self.inputs):
-            return self.inputs(example)
-        return {k: example[k] for k in self.inputs}
+        return self.resolve([example])[0][1]
 
     def answers(self, examples, questions: list[Question]) -> list[np.ndarray]:
         """One (n_examples, q.size) array per question, all asked in one request per example. Missing
-        requests are fetched in parallel."""
+        requests are fetched in parallel. When a request fails, the error is raised and no new requests
+        start; every answer that arrived stays cached."""
         key = tuple(q.key() for q in questions)
         ids, todo = [], {}
-        for ex in examples:
-            inputs = self.inputs_of(ex)
-            eid = example_id(inputs)
+        for eid, inputs in self.resolve(examples):
             ids.append(eid)
             if (eid, key) not in self.cache:
                 todo.setdefault(eid, inputs)
 
         def fetch(item):
             eid, inputs = item
-            return eid, self.backend.ask(inputs, questions)
+            got = self.backend.ask(inputs, questions)
+            self.cache[(eid, key)] = {q.key(): [float(v) for v in got[q.name]] for q in questions}
 
         if todo:
-            with ThreadPoolExecutor(max(1, self.workers)) as pool:
-                for eid, got in pool.map(fetch, todo.items()):
-                    self.cache[(eid, key)] = {q.key(): list(got[q.name]) for q in questions}
+            if self.log is not None:
+                self.log.event("ask", f"Asking the decision model {len(todo)} requests of {len(questions)} questions.",
+                               requests=len(todo), questions=len(questions))
+            map_in_context(fetch, list(todo.items()), self.workers)
         out = [np.zeros((len(examples), q.size)) for q in questions]
         for i, eid in enumerate(ids):
             for j, q in enumerate(questions):

@@ -2,16 +2,17 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import threading
+import warnings
 from dataclasses import asdict
 from typing import Any
 
 import dspy
 import numpy as np
 from dspy.adapters.types.decision import decision_type
-from dspy.predict.parameter import Parameter
-from dspy.signatures.signature import ensure_signature
 
 from dspy_side_questions.combiner import Combiner
 from dspy_side_questions.decisions import (answer_vector, decide, decision_config, decision_fields,
@@ -20,82 +21,149 @@ from dspy_side_questions.decisions import (answer_vector, decide, decision_confi
 from dspy_side_questions.questions import Question
 
 
-class SideQuestionsPredict(dspy.Module, Parameter):
+class SideQuestionsPredict(dspy.Predict):
     """A drop-in replacement for a decision Predict with one or more decision output fields.
 
     One request asks every original question and every side question. Each field with a fitted combiner
     turns its original answer and the side answers into its decision; a field without one keeps the
     model's answer. Decisions come back with the signature's own types. With no questions and no
-    combiners it behaves like dspy.Predict(signature). The inner Predict, `ask`, holds the expanded
-    signature and each field's decision parameters.
+    combiners it behaves like dspy.Predict(signature).
+
+    It is a Predict: `signature` stays the student's signature, and `lm`, `demos`, `config` and `fields`
+    (each field's decision parameters) work as they do there. The side questions join the signature
+    only for the request.
 
     combiners maps field names to Combiners. A single Combiner is accepted for a one-field signature.
-    Like Predict, it is a Parameter, so a module that holds it saves and loads its questions and combiners.
+
+    fitted_on is the prompt_id() the combiners were fitted on. The program warns when its instructions,
+    questions or demos no longer match, because the weights then describe another prompt.
     """
 
-    def __init__(self, signature, questions=(), combiners: dict[str, Combiner | None] | Combiner | None = None):
-        super().__init__()
-        self.signature = ensure_signature(signature)
-        self.fields = decision_fields(self.signature)
-        predict = dspy.Predict(self.signature)
-        self.originals = {name: original_question(predict, name) for name in self.fields}
+    def __init__(self, signature, questions=(), combiners: dict[str, Combiner | None] | Combiner | None = None,
+                 callbacks=None, **config):
+        super().__init__(signature, callbacks=callbacks, **config)
         self.questions = list(questions)
         self.combiners = self._as_dict(combiners)
-        self._build()
+        self.fitted_on: str | None = None
+        self._expansion = None
+
+    @property
+    def originals(self) -> dict[str, Question]:
+        """The original question of each decision field, by field name."""
+        return {name: original_question(self, name) for name in decision_fields(self.signature)}
+
+    @property
+    def field_names(self) -> list[str]:
+        """The decision output fields, in signature order. `fields` holds their decision parameters."""
+        return decision_fields(self.signature)
+
+    @property
+    def ask(self) -> "SideQuestionsPredict":
+        """Deprecated: 0.1 kept the LM, demos and decision parameters on an inner Predict named `ask`."""
+        warnings.warn("SideQuestionsPredict.ask is deprecated. The program is itself the Predict: use "
+                      "program.lm, program.demos and program.fields.", DeprecationWarning, stacklevel=2)
+        return self
 
     def _as_dict(self, combiners) -> dict[str, Combiner | None]:
+        names = self.field_names
         if isinstance(combiners, Combiner):
-            if len(self.fields) != 1:
+            if len(names) != 1:
                 raise ValueError("Pass a dict of combiners for a signature with several output fields.")
-            combiners = {self.fields[0]: combiners}
+            combiners = {names[0]: combiners}
         combiners = dict(combiners or {})
-        unknown = set(combiners) - set(self.fields)
+        unknown = set(combiners) - set(names)
         if unknown:
             raise ValueError(f"Combiners for unknown fields: {sorted(unknown)}.")
-        return {name: combiners.get(name) for name in self.fields}
+        return {name: combiners.get(name) for name in names}
 
     @property
     def combiner(self) -> Combiner | None:
         """The combiner of a one-field program."""
-        if len(self.fields) != 1:
+        if len(self.combiners) != 1:
             raise AttributeError("This program has several fields; use .combiners.")
-        return self.combiners[self.fields[0]]
+        return next(iter(self.combiners.values()))
 
-    def _build(self):
-        self.ask = dspy.Predict(with_questions(self.signature, self.questions))
+    def expanded_signature(self, signature=None):
+        """The signature of the request: the given signature (the program's own by default) with one
+        output field per side question."""
+        signature = self.signature if signature is None else signature
+        questions = tuple(self.questions)
+        cached = self._expansion
+        if cached is None or cached[0] is not signature or cached[1] != questions:
+            cached = self._expansion = (signature, questions, with_questions(signature, self.questions))
+        return cached[2]
 
-    def forward(self, **inputs):
-        result = self.ask(**inputs)
-        side = np.array([[getattr(result, q.name).probability for q in self.questions]]).reshape(1, -1)
+    def prompt_id(self, signature=None, demos=None) -> str:
+        """Names everything the model reads besides the inputs: instructions, input fields, original
+        questions, side questions and demos."""
+        signature = self.signature if signature is None else signature
+        inputs = [[name, (fld.json_schema_extra or {}).get("desc", "")] for name, fld in signature.input_fields.items()]
+        questions = [[q.name, q.key()] for q in [*self.originals.values(), *self.questions]]
+        demos = [dict(d) for d in (self.demos if demos is None else demos)]
+        text = json.dumps([signature.instructions, inputs, questions, demos], sort_keys=True, default=str)
+        return hashlib.sha1(text.encode()).hexdigest()
+
+    def _forward_preprocess(self, **kwargs):
+        lm, config, signature, demos, kwargs = super()._forward_preprocess(**kwargs)
+        if self.fitted_on and self.prompt_id(signature, demos) != self.fitted_on:
+            warnings.warn("This program's prompt changed after its combiners were fitted: the instructions, "
+                          "questions or demos differ. Compile again to fit the weights to the new prompt.",
+                          UserWarning, stacklevel=2)
+        return lm, config, self.expanded_signature(signature), demos, kwargs
+
+    def _forward_postprocess(self, completions, signature, **kwargs):
+        traced = kwargs.pop("_trace", True)
+        answers = super()._forward_postprocess(completions, signature, _trace=False, **kwargs)
+        pred = self._combine(answers)
+        # The trace holds the combined prediction, so its outputs match the program's signature.
+        if traced and dspy.settings.trace is not None and dspy.settings.max_trace_size > 0:
+            trace = dspy.settings.trace
+            if len(trace) >= dspy.settings.max_trace_size:
+                trace.pop(0)
+            trace.append((self, {**kwargs}, pred))
+        return pred
+
+    def _combine(self, answers) -> dspy.Prediction:
+        """Each field's decision from the model's answers to the original and side questions."""
+        side = np.array([getattr(answers, q.name).probability for q in self.questions], dtype=float).reshape(1, -1)
         out = {}
-        for name in self.fields:
-            original, comb = self.originals[name], self.combiners[name]
-            raw = np.array(answer_vector(original, getattr(result, name)))
+        for name, original in self.originals.items():
+            comb = self.combiners[name]
+            raw = np.array(answer_vector(original, getattr(answers, name)))
             if comb is None:
                 corrected = uncorrected(original, raw)
             else:
                 corrected = comb.predict(raw[None, :], side if comb.n_side else np.zeros((1, 0)))[0]
             kind = decision_type(self.signature.output_fields[name])
-            out[name] = decide(kind, original, decision_config(self.ask, name), corrected, raw)
+            out[name] = decide(kind, original, decision_config(self, name), corrected, raw)
         return dspy.Prediction(**out)
 
     def dump_state(self, json_mode=True):
-        return {"questions": [asdict(q) for q in self.questions],
-                "combiners": {n: asdict(c) if c else None for n, c in self.combiners.items()},
-                "ask": self.ask.dump_state(json_mode=json_mode)}
+        state = super().dump_state(json_mode=json_mode)
+        state["questions"] = [asdict(q) for q in self.questions]
+        state["combiners"] = {n: asdict(c) if c else None for n, c in self.combiners.items()}
+        state["fitted_on"] = self.fitted_on
+        return state
 
     def load_state(self, state, *, allow_unsafe_lm_state=False):
-        """Rebuild the expanded Predict from the saved questions, then load its state."""
-        self.questions = [Question(**q) for q in state.get("questions", [])]
+        state = dict(state)
+        questions = [Question(**q) for q in state.pop("questions", [])]
+        fitted_on = state.pop("fitted_on", None)
         if "combiners" in state:
-            saved = {n: Combiner.from_dict(c) if c else None for n, c in state["combiners"].items()}
+            saved = {n: Combiner.from_dict(c) if c else None for n, c in state.pop("combiners").items()}
         else:  # files saved by 0.1 hold one "combiner"
-            saved = Combiner.from_dict(state["combiner"]) if state.get("combiner") else None
+            one = state.pop("combiner", None)
+            saved = Combiner.from_dict(one) if one else None
+        if "ask" in state:  # older files hold the state of an inner Predict, whose signature has the side questions
+            state = state["ask"]
+            n_fields = len(self.signature.fields)
+            state = {**state, "signature": {**state["signature"], "fields": state["signature"]["fields"][:n_fields]}}
+        lm = self.lm
+        super().load_state(state, allow_unsafe_lm_state=allow_unsafe_lm_state)
+        self.lm = self.lm or lm
+        self.questions = questions
         self.combiners = self._as_dict(saved)
-        lm = self.ask.lm
-        self._build()
-        self.ask.load_state(state["ask"], allow_unsafe_lm_state=allow_unsafe_lm_state)
-        self.ask.lm = self.ask.lm or lm
+        self.fitted_on = fitted_on
         return self
 
 
@@ -123,8 +191,11 @@ def find_predict(student) -> tuple[str, Any]:
     A decision Predict has only Noul, Choice or Score outputs. The student may hold other Predicts,
     which run unchanged."""
     if isinstance(student, dspy.Predict):
-        return "self", student
-    found = [(path, p) for path, p in student.named_predictors() if is_decision_signature(p.signature)]
+        found = [("self", student)]
+    else:
+        found = [(path, p) for path, p in student.named_predictors() if is_decision_signature(p.signature)]
+    if any(isinstance(p, SideQuestionsPredict) and p.questions for _, p in found):
+        raise ValueError("This program already has side questions. Compile the original student instead.")
     if len(found) != 1:
         raise ValueError(f"Side questions support a program with exactly one decision Predict, whose outputs are "
                          f"all Noul, Choice or Score. This program has {len(found)}.")
@@ -146,8 +217,8 @@ def with_side_questions(student):
     Call `load` on the result to restore a program that SideQuestions compiled from the same student.
     """
     path, predict = find_predict(student)
-    replacement = SideQuestionsPredict(predict.signature)
-    replacement.ask.lm = predict.lm
+    replacement = SideQuestionsPredict(predict.signature, **predict.config)
+    replacement.lm = predict.lm
     return replace_predict(student, path, replacement)
 
 

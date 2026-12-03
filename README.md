@@ -162,7 +162,7 @@ program = optimizer.compile(student, trainset=train, valset=val)
 
 Each output keeps the option with the highest score. On ties, it keeps the simpler option.
 
-`compile` returns a copy of the student. If side questions are found that improve performance, the copy's `Predict` becomes a `SideQuestionsPredict` that asks those side questions in the same call as the original questions. An output that keeps `reanchor_only` also gets a `SideQuestionsPredict`, with no side questions. If every output keeps `student`, the copy is unchanged.
+`compile` returns a copy of the student. If side questions are found that improve performance, the copy's `Predict` becomes a `SideQuestionsPredict` that asks those side questions in the same call as the original questions. An output that keeps `reanchor_only` gets its new threshold, weights or cuts in `Predict.fields`. If no output keeps side questions, the copy's `Predict` stays a plain `Predict`. If every output keeps `student`, the copy is unchanged.
 
 ### Reading the report
 
@@ -193,15 +193,22 @@ Each output keeps the option with the highest score. On ties, it keeps the simpl
 
 ### Saving and loading
 
-`SideQuestionsPredict` keeps the student's signature and output types. It applies each field's threshold, Choice weights or Score cuts from `Predict.fields`. `program.save(path)` writes JSON. To restore it, build the student again, then call `with_side_questions(student).load(path)`. `with_side_questions` swaps the student's `Predict` for an empty `SideQuestionsPredict`, which `load` fills in.
+`SideQuestionsPredict` keeps the student's signature and output types. It applies each field's threshold, Choice weights or Score cuts from `Predict.fields`. `program.save(path)` writes JSON. To restore it, build the student again, wrap it, then load the file:
+
+```python
+program = with_side_questions(student)
+program.load(path)
+```
+
+`with_side_questions` swaps the student's `Predict` for an empty `SideQuestionsPredict`, which `load` fills in.
 
 ### Options
 
 | Argument | Default | Meaning |
 | --- | --- | --- |
 | `metric` | required | Per-example DSPy metric over the program's output. It returns a number, or a `dspy.Prediction` with `score` and `feedback`. GEPA scores every candidate with it, the combiners are fitted against it, and its feedback goes to the reflection LM. |
-| `reflection_lm` | `None` | The LM that writes side questions. Required unless `instruction_proposer` is given. |
-| `instruction_proposer` | `None` | A function that replaces the default proposer, as in GEPA. |
+| `reflection_lm` | `None` | The LM that writes side questions. Required unless `questions_proposer` is given. |
+| `questions_proposer` | `None` | A function that proposes side questions in place of the default proposer. |
 | `dataset_metric` | `None` | `dataset_metric(examples, predictions)`. It replaces the mean of `metric` in the final comparison, for metrics such as Spearman, F1 or QWK. |
 | `max_questions` | `None` | Side questions per candidate. `None` means 10 for one output and 15 for several. |
 | `max_proposals` | 3 | GEPA iterations, each with at most one reflection call. |
@@ -213,6 +220,9 @@ Each output keeps the option with the highest score. On ties, it keeps the simpl
 | `class_weight` | `None` | `"balanced"` reweights rare labels for Noul and Choice outputs. |
 | `n_folds` | 5 | Cross-fitting folds for scoring trainset examples. |
 | `num_threads` | 8 | Concurrent metric calls. |
+| `log_dir` | `None` | A folder for the run's progress and checkpoints. `events.jsonl` gets a line per event, and `report.json` and `program.json` are written at the end. Call `compile` again with the same `log_dir` to resume from the last finished GEPA round, or with a larger `max_proposals` to continue a finished search. A file named `gepa.stop` in the folder ends the search after its current round. |
+
+Other keyword arguments go to `gepa.optimize`. For example, `callbacks=[...]` adds GEPA callbacks.
 
 ---
 

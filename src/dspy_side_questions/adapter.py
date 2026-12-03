@@ -10,7 +10,7 @@ from gepa.core.adapter import EvaluationBatch
 
 from dspy_side_questions.fitting import FieldFit
 from dspy_side_questions.questions import Question, dump_questions, parse_questions
-from dspy_side_questions.reflection import InstructionProposer, example_record, field_record
+from dspy_side_questions.reflection import QuestionsProposer, example_record, field_record
 
 COMPONENT = "side_questions"
 
@@ -25,17 +25,14 @@ class SideQuestionsAdapter:
     request per example.
     """
 
-    def __init__(self, fields: list[FieldFit], judge: Callable, instruction_proposer: InstructionProposer,
+    def __init__(self, fields: list[FieldFit], judge: Callable, questions_proposer: QuestionsProposer,
                  max_questions: int, task_context: str = ""):
         self.fields = {f.original.name: f for f in fields}
         self.originals = [f.original for f in fields]
-        self.judge, self.instruction_proposer = judge, instruction_proposer
+        self.judge, self.questions_proposer = judge, questions_proposer
         self.max_questions, self.task_context = max_questions, task_context
         self.prober = fields[0].prober
         self.fitset = fields[0].fitset
-        for f in fields:
-            f.reserved = set(self.fields)
-            f.originals = self.originals
 
     def questions(self, candidate) -> list[Question]:
         return next(iter(self.fields.values())).questions(candidate[COMPONENT])
@@ -47,13 +44,9 @@ class SideQuestionsAdapter:
         self.prober.answers(examples, self.originals + self.questions(candidate))
 
     def run(self, examples, candidate):
-        """Per field: (combiner, original answers, prediction). Fit-set examples get cross-fitted predictions."""
+        """Each field's FieldRun. Fit-set examples get cross-fitted predictions."""
         self.prefetch(list(self.fitset) + list(examples), candidate)
-        out = {}
-        for name, f in self.fields.items():
-            _, comb, original, _, pred = f.run(examples, candidate[COMPONENT])
-            out[name] = (comb, original, pred)
-        return out
+        return {name: f.run(examples, candidate[COMPONENT]) for name, f in self.fields.items()}
 
     def side_weights(self, candidate) -> list[float]:
         """Per side question, the largest absolute weight any field gives it."""
@@ -62,9 +55,16 @@ class SideQuestionsAdapter:
 
     # --- GEPA protocol ---
 
+    def get_adapter_state(self) -> dict:
+        """Saved in GEPA's checkpoint at the start of each round: every decision-model answer so far."""
+        return self.prober.snapshot()
+
+    def set_adapter_state(self, state: dict) -> None:
+        self.prober.restore(state)
+
     def evaluate(self, batch, candidate, capture_traces=False):
         runs = self.run(batch, candidate)
-        scores, feedback = self.judge(batch, {n: r[2] for n, r in runs.items()})
+        scores, feedback = self.judge(batch, {n: r.prediction for n, r in runs.items()})
         scores = np.asarray(scores, dtype=float)
         feedback = feedback or [None] * len(batch)
         traces = None
@@ -75,12 +75,11 @@ class SideQuestionsAdapter:
             traces = []
             for i, ex in enumerate(batch):
                 item = self.prober.inputs_of(ex)
-                rows = {n: field_record(self.fields[n].original, item, qs, original[i], side[i], pred[i],
+                rows = {n: field_record(self.fields[n].original, item, qs, r.original[i], side[i], r.prediction[i],
                                         best[n][i], scores[i], feedback[i])
-                        for n, (_, original, pred) in runs.items()}
+                        for n, r in runs.items()}
                 traces.append(example_record(rows, feedback[i]))
-        outputs = [{n: (r[2][i].tolist() if hasattr(r[2][i], "tolist") else r[2][i]) for n, r in runs.items()}
-                   for i in range(len(batch))]
+        outputs = [{n: np.asarray(r.prediction[i]).tolist() for n, r in runs.items()} for i in range(len(batch))]
         return EvaluationBatch(outputs=outputs, scores=scores.tolist(), trajectories=traces)
 
     def make_reflective_dataset(self, candidate, eval_batch, components_to_update):
@@ -89,7 +88,7 @@ class SideQuestionsAdapter:
 
     def propose_new_texts(self, candidate, reflective_dataset, components_to_update):
         original = self.originals[0] if len(self.originals) == 1 else self.originals
-        proposed = self.instruction_proposer(original, self.questions(candidate), self.side_weights(candidate),
+        proposed = self.questions_proposer(original, self.questions(candidate), self.side_weights(candidate),
                                              list(reflective_dataset[COMPONENT]), self.max_questions,
                                              task_context=self.task_context)
         questions = parse_questions(json.dumps(proposed), self.max_questions, reserved=set(self.fields))

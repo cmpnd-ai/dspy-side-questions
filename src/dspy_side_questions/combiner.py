@@ -21,13 +21,11 @@ def _logit(p):
 
 
 def _l1_logistic(C: float, multinomial: bool = False, class_weight=None):
-    import sklearn
     from sklearn.linear_model import LogisticRegression
 
-    major, minor = (int(x) for x in sklearn.__version__.split(".")[:2])
-    l1 = {"l1_ratio": 1.0} if (major, minor) >= (1, 8) else {"penalty": "l1"}  # 1.8 deprecated penalty=
     solver = "saga" if multinomial else "liblinear"
-    return LogisticRegression(solver=solver, C=C, max_iter=5000, class_weight=class_weight, random_state=0, **l1)
+    return LogisticRegression(solver=solver, C=C, l1_ratio=1.0, max_iter=5000, class_weight=class_weight,
+                              random_state=0)
 
 
 @dataclass

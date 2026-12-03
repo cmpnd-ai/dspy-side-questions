@@ -5,7 +5,7 @@ from dspy_side_questions.optimizer import SideQuestions
 from dspy_side_questions.program import SideQuestionsPredict, with_side_questions
 from dspy_side_questions.reflection import default_proposer_instructions, llm_proposer
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "Combiner",

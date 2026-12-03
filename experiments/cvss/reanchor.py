@@ -54,7 +54,7 @@ for name in sys.argv[1:] or list(QUESTIONS):
     if os.path.exists(path):
         program = SideQuestionsPredict(sig)
         program.load(path)
-        program.ask.lm = jev
+        program.lm = jev
         arms["side_questions"] = program
     else:  # compile returned the refitted core; run_user.py saved no program
         arms["side_questions"] = None

@@ -103,7 +103,7 @@ labels = list(CRITERIA)
 gold = lambda examples: np.array([[float(e.verdict == label) for label in labels] for e in examples])
 fit = FieldFit(Prober(DSPyDecisionBackend(Review, lm), ["review"]), core, gold, train, C=None)
 transfer = SideQuestionsPredict(Review, saved.questions, fit.combiner(dump_questions(saved.questions)))
-transfer.ask.lm = lm
+transfer.lm = lm
 transfer_seconds = round(time.time() - t0)
 
 # Compile: one SideQuestions run on this student.

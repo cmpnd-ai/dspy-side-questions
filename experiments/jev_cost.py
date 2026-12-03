@@ -14,7 +14,7 @@ import numpy as np
 def _questions(program) -> int:
     """Questions answered per call: the decision output fields of the program's one Predict."""
     (_, predict), = program.named_predictors()
-    return len(predict.signature.output_fields)
+    return len(predict.signature.output_fields) + len(getattr(predict, "questions", ()))
 
 
 def _uncached(program):

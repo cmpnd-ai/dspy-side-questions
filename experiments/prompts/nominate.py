@@ -26,7 +26,7 @@ from dspy_side_questions.adapter import COMPONENT
 from dspy_side_questions.backend import DSPyDecisionBackend, Prober
 from dspy_side_questions.decisions import decide, original_question
 from dspy_side_questions.questions import dump_questions, parse_questions
-from dspy_side_questions.reflection import _proposer_signature, llm_proposer, task_context_from_signature
+from dspy_side_questions.reflection import ProposeAdditionalQuestions, llm_proposer, task_context_from_signature
 from label_fit import LabelFit
 from dspy.adapters.types.decision import decision_type
 
@@ -117,7 +117,7 @@ def measurements(candidate):
 
 
 def nominate(instructions, questions_so_far, examples):
-    propose = dspy.Predict(_proposer_signature().with_instructions(instructions))
+    propose = dspy.Predict(ProposeAdditionalQuestions.with_instructions(instructions))
     options = {"noul": "yes/no", "choice": "pick one option", "score": "position on an ordered scale, lowest first"}
     lm = dspy.LM("openai/gpt-6.1-sol")
     with dspy.context(lm=lm):

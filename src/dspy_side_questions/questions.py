@@ -29,8 +29,7 @@ class Question:
     criteria: Any = None
 
     def key(self) -> str:
-        # The answer depends on the text and criteria, never on the field name or on the other
-        # questions in the request, because decision models answer each question independently.
+        # Names one question by its text and criteria. The field name is left out.
         return json.dumps([self.kind, self.instructions, self.criteria], sort_keys=True)
 
     @property

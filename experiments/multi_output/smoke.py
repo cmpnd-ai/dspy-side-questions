@@ -111,7 +111,7 @@ if isinstance(program, SideQuestionsPredict):
     program.save(path)
     loaded = SideQuestionsPredict(sig)
     loaded.load(path)
-    loaded.ask.lm = lm
+    loaded.lm = lm
     same = [all(getattr(loaded(**e.inputs()), q.name) == getattr(p, q.name) for q in cores) for e, p in zip(test[:5], preds["program"])]
     round_trip = sum(same)
 
