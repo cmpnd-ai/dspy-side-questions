@@ -42,6 +42,9 @@ test = ["pytest", "ruff"]
 line-length = 120
 target-version = "py311"
 
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
 [tool.hatch.version]
 path = "src/dspy_side_questions/__init__.py"
 
