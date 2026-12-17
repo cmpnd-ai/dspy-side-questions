@@ -11,8 +11,9 @@ from dataclasses import dataclass, field, fields
 
 import numpy as np
 
-from dspy_side_questions.decisions import EPS
 from dspy_side_questions.questions import Kind
+
+EPS = 1e-4
 
 
 def _logit(p):
@@ -29,6 +30,8 @@ def _regression(X, y, weights, C, kind):
     """
     if not np.isfinite(C) or C <= 0:
         raise ValueError('C must be finite and positive')
+    if not np.isfinite(weights).all() or np.any(weights < 0) or weights.sum() <= 0:
+        raise ValueError('expected nonnegative weights with positive total')
     center = np.zeros(X.shape[1]) if kind == 'noul' else np.average(X, axis=0, weights=weights)
     design = np.column_stack([X - center, np.ones(len(X))])
     scale = np.sqrt(np.average(design ** 2, axis=0, weights=weights))
@@ -41,9 +44,8 @@ def _regression(X, y, weights, C, kind):
     gram = design.T @ (weights[:, None] * design)
     curvature = 1 if kind == 'score' else (.25 if y.shape[1] == 1 else .5)
     step = 1 / (curvature * np.abs(gram).sum(axis=1).max())
-    coef = point = np.zeros((design.shape[1], y.shape[1]))
-    momentum = 1.
-    for _ in range(5000):
+
+    def gradient(point):
         pred = design @ point
         if kind != 'score':
             if y.shape[1] == 1:
@@ -51,11 +53,27 @@ def _regression(X, y, weights, C, kind):
             else:
                 pred = np.exp(pred - pred.max(1, keepdims=True))
                 pred /= pred.sum(1, keepdims=True)
-        grad = design.T @ (weights[:, None] * (pred - y))
-        z = point - step * grad
-        updated = np.sign(z) * np.maximum(np.abs(z) - step * penalty, 0)
+        return design.T @ (weights[:, None] * (pred - y))
+
+    coef = point = np.zeros((design.shape[1], y.shape[1]))
+    momentum = 1.
+    for _ in range(5000):
+        grad = gradient(point)
+        # Separable labels flatten the logistic loss as confidence grows. Try a longer
+        # step, then backtrack until the gradient change fits the quadratic bound.
+        if kind != 'score':
+            step *= 1.1
+        for _backtrack in range(40):
+            z = point - step * grad
+            updated = np.sign(z) * np.maximum(np.abs(z) - step * penalty, 0)
+            change = updated - point
+            if kind == 'score' or step * np.sum((gradient(updated) - grad) * change) <= np.sum(change ** 2):
+                break
+            step /= 2
+        else:
+            raise RuntimeError('combiner line search failed')
         # The proximal gradient mapping vanishes at an optimum.
-        if np.max(np.abs(updated - point)) <= step * weights.sum() * 1e-8:
+        if np.max(np.abs(change)) <= step * weights.sum() * 1e-8:
             coef = updated
             break
         delta = updated - coef

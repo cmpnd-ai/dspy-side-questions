@@ -12,9 +12,9 @@ import dspy
 import numpy as np
 from dspy.experimental import Choice, Noul, Score
 
+from dspy_side_questions.combiner import EPS
 from dspy_side_questions.questions import Question
 
-EPS = 1e-4
 DECISION_PARAMETERS = ("threshold", "weights", "cuts")
 
 
