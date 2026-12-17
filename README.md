@@ -224,6 +224,25 @@ program.load(path)
 
 Other keyword arguments go to `gepa.optimize`. For example, `callbacks=[...]` adds GEPA callbacks.
 
+### Fit a candidate from recorded answers
+
+`fit_candidate` takes plain data and runs the same NumPy fits as `compile`. It makes no model or metric calls. Pass every field in one call, with rows in the same order across all matrices.
+
+```python
+from dspy_side_questions.numerics import fit_candidate
+
+fits = fit_candidate(
+    fields={"flag": {"kind": "noul", "original": [[.2], [.4], [.6], [.8]],
+                     "scores": [[1, 0], [0, 1], [1, 0], [0, 1]]}},
+    side=[[.1], [.9], [.2], [.8]],
+    n_folds=2,
+)
+```
+
+Each `original` row holds the original answer probabilities from the same request as `side`. Each `scores` row holds the metric score for every forced answer. Noul has one probability and two scores (false, true). Choice takes `labels` in probability order. Score uses ascending level order and accepts `target_cuts`.
+
+Each result contains the full `combiner` for `Combiner.from_dict`, the chosen `C` and out-of-fold predictions (`oof`) for the fit rows, or `None` when cross-fitting is off. Fit the seed with one empty `side` row per example to get `reanchor` settings where possible. Cache that result separately from candidates with side questions.
+
 ---
 
 ## Results

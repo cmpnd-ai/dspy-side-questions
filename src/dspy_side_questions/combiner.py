@@ -11,8 +11,9 @@ from dataclasses import dataclass, field, fields
 
 import numpy as np
 
-from dspy_side_questions.decisions import EPS
 from dspy_side_questions.questions import Kind
+
+EPS = 1e-4
 
 
 def _logit(p):
@@ -20,12 +21,71 @@ def _logit(p):
     return np.log(p / (1 - p))
 
 
-def _l1_logistic(C: float, multinomial: bool = False, class_weight=None):
-    from sklearn.linear_model import LogisticRegression
+def _regression(X, y, weights, C, kind):
+    """Weighted sum of half squared errors or negative log likelihoods plus ||coef||₁/C.
 
-    solver = "saga" if multinomial else "liblinear"
-    return LogisticRegression(solver=solver, C=C, l1_ratio=1.0, max_iter=5000, class_weight=class_weight,
-                              random_state=0)
+    Accelerated proximal gradient with adaptive restart. Only Noul penalizes the intercept
+    (liblinear's synthetic feature). Center the other designs and scale the penalty along
+    with each column so preconditioning leaves the objective unchanged.
+    """
+    if not np.isfinite(C) or C <= 0:
+        raise ValueError('C must be finite and positive')
+    if not np.isfinite(weights).all() or np.any(weights < 0) or weights.sum() <= 0:
+        raise ValueError('expected nonnegative weights with positive total')
+    center = np.zeros(X.shape[1]) if kind == 'noul' else np.average(X, axis=0, weights=weights)
+    design = np.column_stack([X - center, np.ones(len(X))])
+    scale = np.sqrt(np.average(design ** 2, axis=0, weights=weights))
+    scale[scale < 1e-10] = 1
+    design /= scale
+    penalty = 1 / (C * scale[:, None])
+    if kind != 'noul':
+        penalty[-1] = 0
+    # Bound the Hessian by the weighted Gram matrix times the loss curvature.
+    gram = design.T @ (weights[:, None] * design)
+    curvature = 1 if kind == 'score' else (.25 if y.shape[1] == 1 else .5)
+    step = 1 / (curvature * np.abs(gram).sum(axis=1).max())
+
+    def gradient(point):
+        pred = design @ point
+        if kind != 'score':
+            if y.shape[1] == 1:
+                pred = .5 + .5 * np.tanh(pred / 2)
+            else:
+                pred = np.exp(pred - pred.max(1, keepdims=True))
+                pred /= pred.sum(1, keepdims=True)
+        return design.T @ (weights[:, None] * (pred - y))
+
+    coef = point = np.zeros((design.shape[1], y.shape[1]))
+    momentum = 1.
+    for _ in range(5000):
+        grad = gradient(point)
+        # Separable labels flatten the logistic loss as confidence grows. Try a longer
+        # step, then backtrack until the gradient change fits the quadratic bound.
+        if kind != 'score':
+            step *= 1.1
+        for _backtrack in range(40):
+            z = point - step * grad
+            updated = np.sign(z) * np.maximum(np.abs(z) - step * penalty, 0)
+            change = updated - point
+            if kind == 'score' or step * np.sum((gradient(updated) - grad) * change) <= np.sum(change ** 2):
+                break
+            step /= 2
+        else:
+            raise RuntimeError('combiner line search failed')
+        # The proximal gradient mapping vanishes at an optimum.
+        if np.max(np.abs(change)) <= step * weights.sum() * 1e-8:
+            coef = updated
+            break
+        delta = updated - coef
+        if np.sum((point - updated) * delta) > 0:
+            momentum = 1.
+        next_momentum = (1 + np.sqrt(1 + 4 * momentum ** 2)) / 2
+        point = updated + ((momentum - 1) / next_momentum) * delta
+        momentum, coef = next_momentum, updated
+    else:
+        raise RuntimeError('combiner fit did not converge')
+    slopes = coef[:-1].T / scale[:-1]
+    return slopes, coef[-1] - slopes @ center
 
 
 @dataclass
@@ -115,29 +175,35 @@ class Combiner:
         sample_weight: one weight per row, as built by metric_targets."""
         n_side = side.shape[1]
         base = cls.identity(kind, original.shape[1], n_side)
+        if not len(y):
+            return base
         X = base.features(original, side)
+        w = np.ones(len(y)) if sample_weight is None else np.asarray(sample_weight, dtype=float)
         if kind == "score":
-            from sklearn.linear_model import Lasso
-
-            # alpha ~ 1/(C * n) mirrors the logistic C convention; small alpha = weak penalty.
-            model = Lasso(alpha=1.0 / (C * max(len(y), 1)), max_iter=10000).fit(X, y.astype(float),
-                                                                                sample_weight=sample_weight)
-            return cls(kind, model.coef_.tolist(), [float(model.intercept_)], 1, n_side, original.shape[1])
-        y_idx = y.astype(int)
-        present = sorted(set(y_idx.tolist()))
+            rows, icpt = _regression(X, y[:, None], w / w.mean(), C, kind)
+            return cls(kind, rows[0].tolist(), icpt.tolist(), 1, n_side, original.shape[1])
+        present, index = np.unique(y.astype(int), return_inverse=True)
         if len(present) < 2:
             return base
-        model = _l1_logistic(C, multinomial=(kind == "choice"), class_weight=class_weight).fit(
-            X, y_idx, sample_weight=sample_weight)
+        if class_weight == 'balanced':
+            totals = np.bincount(index, weights=w)
+            w = w * (w.sum() / (len(present) * totals[index]))
+        elif isinstance(class_weight, dict):
+            w = w * np.array([class_weight.get(c, 1.) for c in present])[index]
+        elif class_weight is not None:
+            raise ValueError('expected balanced or a class weight mapping')
+        target = index[:, None] if len(present) == 2 else np.eye(len(present))[index]
+        rows, icpt = _regression(X, target, w, C, kind)
         if kind == "noul":
-            return cls(kind, model.coef_[0].tolist(), [float(model.intercept_[0])], 1, n_side)
+            return cls(kind, rows[0].tolist(), icpt.tolist(), 1, n_side)
         # Choice: map fitted classes back to the full option list; absent options get a very low logit.
         k = original.shape[1]
         coef = [[0.0] * X.shape[1] for _ in range(k)]
         intercept = [-1e3] * k
-        rows = model.coef_ if len(model.classes_) > 2 else np.vstack([-model.coef_[0] / 2, model.coef_[0] / 2])
-        icpt = model.intercept_ if len(model.classes_) > 2 else np.array([-model.intercept_[0] / 2, model.intercept_[0] / 2])
-        for r, c in enumerate(model.classes_):
+        if len(present) == 2:
+            rows = np.vstack([-rows[0] / 2, rows[0] / 2])
+            icpt = np.array([-icpt[0] / 2, icpt[0] / 2])
+        for r, c in enumerate(present):
             coef[int(c)] = rows[r].tolist()
             intercept[int(c)] = float(icpt[r])
         return cls(kind, coef, intercept, k, n_side)

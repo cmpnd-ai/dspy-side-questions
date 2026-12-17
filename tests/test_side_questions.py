@@ -721,7 +721,7 @@ def test_log_dir_refuses_a_different_run(fake, tmp_path):
 
 
 def test_inverted_cuts_stay_inside_when_they_pile_up():
-    from dspy_side_questions.fitting import _invert_cuts
+    from dspy_side_questions.numerics import _invert_cuts
 
     class Flat:
         """Always level 0.6: the lowest cut falls to the bottom and both upper cuts pile at the top."""

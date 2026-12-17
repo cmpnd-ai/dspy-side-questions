@@ -10,7 +10,7 @@ import dspy
 import numpy as np
 import pydantic
 
-from dspy_side_questions.decisions import EPS
+from dspy_side_questions.combiner import EPS
 from dspy_side_questions.questions import Question
 
 QuestionsProposer = Callable[..., list[dict]]
