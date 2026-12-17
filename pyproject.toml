@@ -27,7 +27,6 @@ dependencies = [
     "gepa>=0.1.4,<0.2",
     "numpy>=1.26",
     "pydantic>=2",
-    "scikit-learn>=1.8",
 ]
 
 [project.urls]
@@ -36,7 +35,7 @@ Source = "https://github.com/cmpnd-ai/dspy-side-questions"
 Issues = "https://github.com/cmpnd-ai/dspy-side-questions/issues"
 
 [project.optional-dependencies]
-test = ["pytest", "ruff"]
+test = ["pytest", "ruff", "scikit-learn>=1.8,<1.12"]
 
 [tool.ruff]
 line-length = 120

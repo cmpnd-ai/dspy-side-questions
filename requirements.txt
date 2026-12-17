@@ -4,4 +4,5 @@ pandas
 playwright
 pyarrow
 python-dotenv
+scikit-learn>=1.8
 scipy
