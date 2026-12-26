@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `SideQuestionsPredict` works with DSPy 3.5.1, which changed the `Predict` methods it overrides. Under 3.5.1, version 0.2.0 raises a `TypeError` when a compiled program is called. DSPy 3.5.0 still works.
+
 ## 0.2.0
 
 `SideQuestionsPredict` is now a subclass of `dspy.Predict`. DSPy tools that look for a `Predict`, such as `set_lm`, `named_predictors` and other optimizers, now find it.

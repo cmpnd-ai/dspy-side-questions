@@ -12,7 +12,9 @@ from typing import Any
 
 import dspy
 import numpy as np
+from dspy.adapters.decision import resolve_adapter
 from dspy.adapters.types.decision import decision_type
+from dspy.predict.predict import _get_adapter
 
 from dspy_side_questions.combiner import Combiner
 from dspy_side_questions.decisions import (answer_vector, decide, decision_config, decision_fields,
@@ -103,24 +105,40 @@ class SideQuestionsPredict(dspy.Predict):
         text = json.dumps([signature.instructions, inputs, questions, demos], sort_keys=True, default=str)
         return hashlib.sha1(text.encode()).hexdigest()
 
-    def _forward_preprocess(self, **kwargs):
-        lm, config, signature, demos, kwargs = super()._forward_preprocess(**kwargs)
+    # DSPy 3.5.0 passes the inputs to these two methods as keywords. DSPy 3.5.1 passes one dict, and its
+    # _forward_preprocess also returns the adapter.
+    def _forward_preprocess(self, inputs=None, /, **kwargs):
+        if inputs is None:
+            lm, config, signature, demos, kwargs = super()._forward_preprocess(**kwargs)
+            return lm, config, self._request_signature(signature, demos), demos, kwargs
+        _, lm, config, signature, demos = super()._forward_preprocess(inputs)
+        expanded = self._request_signature(signature, demos)
+        # The adapter holds the questions it asks, so it is resolved again with the side questions.
+        adapter = resolve_adapter(lm, _get_adapter(), expanded, self.fields, self.signature)
+        return adapter, lm, config, expanded, demos
+
+    def _request_signature(self, signature, demos):
+        """The expanded signature. Warns when the prompt is not the one the combiners were fitted on."""
         if self.fitted_on and self.prompt_id(signature, demos) != self.fitted_on:
             warnings.warn("This program's prompt changed after its combiners were fitted: the instructions, "
                           "questions or demos differ. Compile again to fit the weights to the new prompt.",
-                          UserWarning, stacklevel=2)
-        return lm, config, self.expanded_signature(signature), demos, kwargs
+                          UserWarning, stacklevel=3)
+        return self.expanded_signature(signature)
 
-    def _forward_postprocess(self, completions, signature, **kwargs):
-        traced = kwargs.pop("_trace", True)
-        answers = super()._forward_postprocess(completions, signature, _trace=False, **kwargs)
+    def _forward_postprocess(self, completions, signature, inputs=None, /, **kwargs):
+        recorded = dict(kwargs if inputs is None else inputs)
+        traced = recorded.pop("_trace", True)
+        if inputs is None:
+            answers = super()._forward_postprocess(completions, signature, _trace=False, **recorded)
+        else:
+            answers = super()._forward_postprocess(completions, signature, {**recorded, "_trace": False})
         pred = self._combine(answers)
         # The trace holds the combined prediction, so its outputs match the program's signature.
         if traced and dspy.settings.trace is not None and dspy.settings.max_trace_size > 0:
             trace = dspy.settings.trace
             if len(trace) >= dspy.settings.max_trace_size:
                 trace.pop(0)
-            trace.append((self, {**kwargs}, pred))
+            trace.append((self, recorded, pred))
         return pred
 
     def _combine(self, answers) -> dspy.Prediction:
