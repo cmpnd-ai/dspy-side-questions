@@ -8,6 +8,7 @@ from typing import Callable
 import numpy as np
 from gepa.core.adapter import EvaluationBatch
 
+from dspy_side_questions.callbacks import _CallbackList
 from dspy_side_questions.fitting import FieldFit
 from dspy_side_questions.questions import Question, dump_questions, parse_questions
 from dspy_side_questions.reflection import QuestionsProposer, example_record, field_record
@@ -26,11 +27,12 @@ class SideQuestionsAdapter:
     """
 
     def __init__(self, fields: list[FieldFit], judge: Callable, questions_proposer: QuestionsProposer,
-                 max_questions: int, task_context: str = ""):
+                 max_questions: int, task_context: str = "", callbacks: _CallbackList | None = None):
         self.fields = {f.original.name: f for f in fields}
         self.originals = [f.original for f in fields]
         self.judge, self.questions_proposer = judge, questions_proposer
         self.max_questions, self.task_context = max_questions, task_context
+        self._callbacks = callbacks if callbacks is not None else _CallbackList()
         self.prober = fields[0].prober
         self.fitset = fields[0].fitset
 
@@ -88,8 +90,9 @@ class SideQuestionsAdapter:
 
     def propose_new_texts(self, candidate, reflective_dataset, components_to_update):
         original = self.originals[0] if len(self.originals) == 1 else self.originals
-        proposed = self.questions_proposer(original, self.questions(candidate), self.side_weights(candidate),
-                                             list(reflective_dataset[COMPONENT]), self.max_questions,
-                                             task_context=self.task_context)
+        with self._callbacks.phase("reflection"):
+            proposed = self.questions_proposer(original, self.questions(candidate), self.side_weights(candidate),
+                                                 list(reflective_dataset[COMPONENT]), self.max_questions,
+                                                 task_context=self.task_context)
         questions = parse_questions(json.dumps(proposed), self.max_questions, reserved=set(self.fields))
         return {COMPONENT: dump_questions(questions)}
