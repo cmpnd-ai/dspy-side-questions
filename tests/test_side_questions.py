@@ -641,8 +641,10 @@ def test_forward_and_metric_run_once_per_prediction(fake):
     opt.compile(Counted(), trainset=train, valset=val)
     assert opt.report["chosen"] == {"team": "side_questions"}
     # Three forced answers per example, plus at most one distinct prediction per example and option.
+    from collections import Counter
+
     assert len(forwards) == len(judged) <= (3 + 3) * 320
-    assert len(set(zip(forwards, judged))) <= 320
+    assert Counter(forwards) == Counter(judged) and len(set(forwards)) <= 320
     assert "MainThread" not in capture_threads
 
 

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Iterator, Sequence
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from typing import Any
+
+_NOOP = nullcontext()
 
 
 class SideQuestionsObserver:
@@ -45,11 +47,13 @@ class _CallbackList:
             if callable(hook):
                 hook(event)
 
-    @contextmanager
-    def phase(self, name: str) -> Iterator[None]:
+    def phase(self, name: str):
         if not self._callbacks:
-            yield
-            return
+            return _NOOP
+        return self._enter_phase(name)
+
+    @contextmanager
+    def _enter_phase(self, name: str) -> Iterator[None]:
         with ExitStack() as stack:
             for cb in self._callbacks:
                 hook = getattr(cb, "phase", None)
