@@ -31,12 +31,13 @@ class DSPyDecisionBackend:
     with every request.
     """
 
-    def __init__(self, signature, lm, demos=()):
+    def __init__(self, signature, lm, demos=(), on_probe: Callable[[dict[str, Any]], None] | None = None):
         self.base = signature
         for name in list(signature.output_fields):
             self.base = self.base.delete(name)
         self.lm = lm
         self.demos = list(demos)
+        self.on_probe = on_probe
         self.calls = 0
         self._lock = threading.Lock()
         self._predicts: dict[tuple, dspy.Predict] = {}
@@ -54,6 +55,14 @@ class DSPyDecisionBackend:
         result = self._predict(questions)(demos=self.demos, **inputs)
         with self._lock:
             self.calls += 1
+        if self.on_probe is not None:
+            self.on_probe({
+                "example_id": example_id(inputs),
+                "question_key": Prober.request_key(questions),
+                "inputs": inputs,
+                "questions": list(questions),
+                "prediction": result,
+            })
         return {q.name: answer_vector(q, getattr(result, q.name)) for q in questions}
 
 
@@ -127,6 +136,15 @@ class Prober:
         self.resolve(examples)
         return [self._resolved[id(ex)][3] for ex in examples]
 
+    @staticmethod
+    def request_key(questions: list[Question]) -> tuple[str, ...]:
+        """Cache key for one question list, matching the key sent to ``on_probe``."""
+        return tuple(q.key() for q in questions)
+
+    def example_id_of(self, example) -> str:
+        """Request id for one example's inputs, matching ``example_id`` sent to ``on_probe``."""
+        return self.resolve([example])[0][0]
+
     def inputs_of(self, example) -> dict[str, Any]:
         return self.resolve([example])[0][1]
 
@@ -134,7 +152,7 @@ class Prober:
         """One (n_examples, q.size) array per question, all asked in one request per example. Missing
         requests are fetched in parallel. When a request fails, the error is raised and no new requests
         start; every answer that arrived stays cached."""
-        key = tuple(q.key() for q in questions)
+        key = self.request_key(questions)
         ids, todo = [], {}
         for eid, inputs in self.resolve(examples):
             ids.append(eid)

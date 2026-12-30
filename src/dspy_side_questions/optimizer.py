@@ -15,8 +15,9 @@ from dspy.teleprompt.teleprompt import Teleprompter
 from gepa.utils.stop_condition import MaxCandidateProposalsStopper
 
 from dspy_side_questions.adapter import COMPONENT, SideQuestionsAdapter
-from dspy_side_questions.combiner import Combiner
 from dspy_side_questions.backend import DSPyDecisionBackend, Prober, example_id, map_in_context
+from dspy_side_questions.callbacks import _CallbackList
+from dspy_side_questions.combiner import Combiner
 from dspy_side_questions.decisions import (decide, decision_config, decision_fields, forced_decision,
                                            original_question, uncorrected)
 from dspy_side_questions.fitting import FieldFit
@@ -46,7 +47,7 @@ class _Run:
     """One compile: the student's decision fields, the answer cache, and the path from a field-level
     prediction through the student's forward to the metric."""
 
-    def __init__(self, student, metric, map_fn):
+    def __init__(self, student, metric, map_fn, callbacks: _CallbackList | None = None):
         self.path, predict = find_predict(student)
         self.predict, self.signature = predict, predict.signature
         self.names = decision_fields(self.signature)
@@ -57,10 +58,23 @@ class _Run:
         self.originals = {n: original_question(predict, n) for n in self.names}
         self.kinds = {n: decision_type(self.signature.output_fields[n]) for n in self.names}
         self.configs = {n: decision_config(predict, n) for n in self.names}
+        self._callbacks = callbacks if callbacks is not None else _CallbackList()
         fields = list(self.signature.input_fields)
         # A wrapper may transform its inputs, so its forward supplies what the Predict sees.
-        inputs = fields if self.path == "self" else InputCapture(student, self.path, fields)
-        self.prober = Prober(DSPyDecisionBackend(self.signature, lm, predict.demos), inputs)
+        if self.path == "self":
+            inputs = fields
+        else:
+            capture = InputCapture(student, self.path, fields)
+
+            def captured_inputs(example):
+                with self._callbacks.phase("capture"):
+                    return capture(example)
+
+            inputs = captured_inputs
+        backend = DSPyDecisionBackend(self.signature, lm, predict.demos)
+        if hasattr(backend, "on_probe"):
+            backend.on_probe = lambda event: self._callbacks.emit("on_probe", event)
+        self.prober = Prober(backend, inputs)
         self.runner = ProgramRunner(student, self.path)
         self.metric, self.map = metric, map_fn
         self._answer_scores = {n: {} for n in self.names}
@@ -87,7 +101,12 @@ class _Run:
         key = self._key(example, pred)
         if key not in self._outputs:
             # Holding the example keeps its id() from being reused.
-            self._outputs[key] = (example, self.runner(example, pred))
+            if self.runner.fixed is not None:
+                with self._callbacks.phase("replay"):
+                    out = self.runner(example, pred)
+            else:
+                out = self.runner(example, pred)
+            self._outputs[key] = (example, out)
         return self._outputs[key][1]
 
     def result(self, example, pred) -> tuple[float, str | None]:
@@ -95,7 +114,9 @@ class _Run:
         runs once per example and prediction."""
         key = self._key(example, pred)
         if key not in self._results:
-            self._results[key] = _metric_result(self.metric, example, self.output(example, pred))
+            out = self.output(example, pred)
+            with self._callbacks.phase("metric"):
+                self._results[key] = _metric_result(self.metric, example, out)
         return self._results[key]
 
     def outputs(self, examples, preds) -> list:
@@ -184,7 +205,7 @@ class SideQuestions(Teleprompter):
                  dataset_metric=None, max_questions: int | None = None, max_proposals: int = 3,
                  reflection_minibatch_size: int = 60, check_fraction: float = 0.5, C: float | None = None,
                  class_weight=None, n_folds: int = 5, num_threads: int = 8, seed: int = 0,
-                 log_dir: str | None = None, **gepa_kwargs):
+                 log_dir: str | None = None, observers=(), **gepa_kwargs):
         super().__init__()
         if "instruction_proposer" in gepa_kwargs:  # the argument's name in 0.1
             warnings.warn("instruction_proposer is deprecated. Pass questions_proposer.", DeprecationWarning,
@@ -195,11 +216,13 @@ class SideQuestions(Teleprompter):
         if "run_dir" in gepa_kwargs:
             raise ValueError("Pass log_dir instead of run_dir. GEPA's checkpoint goes in log_dir.")
         self.metric, self.dataset_metric = metric, dataset_metric
+        self.reflection_lm = reflection_lm
         self.questions_proposer = questions_proposer or llm_proposer(reflection_lm)
         self.max_questions, self.max_proposals = max_questions, max_proposals
         self.minibatch, self.check_fraction = reflection_minibatch_size, check_fraction
         self.C, self.class_weight, self.n_folds, self.seed = C, class_weight, n_folds, seed
         self.num_threads, self.log_dir = num_threads, log_dir
+        self.observers = list(observers)
         self.gepa_kwargs = gepa_kwargs
         self.report: dict[str, Any] = {}
 
@@ -218,7 +241,8 @@ class SideQuestions(Teleprompter):
         if teacher is not None:
             raise ValueError("SideQuestions takes no teacher program. To change how questions are proposed, "
                              "pass questions_proposer= to SideQuestions().")
-        run = _Run(student, self.metric, self._map)
+        cb = _CallbackList(self.observers)
+        run = _Run(student, self.metric, self._map, callbacks=cb)
         trainset, searchset, checkset = self._split(trainset, valset, checkset)
         log = RunLog(self.log_dir)
         log.check_run(self._run_record(run, trainset, searchset, checkset))
@@ -232,7 +256,8 @@ class SideQuestions(Teleprompter):
         log.event("split", f"{'Resuming' if resuming else 'Starting'}: {len(trainset)} fit, {len(searchset)} search "
                   f"and {len(checkset)} check examples.", resume=resuming, fit=len(trainset),
                   search=len(searchset), check=len(checkset))
-        adapter, result = self._search(run, trainset, searchset, log)
+        cb.emit("on_split", {"trainset": trainset, "searchset": searchset, "checkset": checkset, "run": run})
+        adapter, result = self._search(run, trainset, searchset, log, cb)
         best = result.best_candidate
         questions, options = self._options(run, adapter, best, checkset)
         chosen, selected = self._select(run, options, checkset)
@@ -244,10 +269,11 @@ class SideQuestions(Teleprompter):
             return self._check_score(run, options, checkset, {n: option if option in options[n] else "student"
                                                               for n in run.names})
 
+        student_score = uniform("student")
         side_fields = [n for n in run.names if chosen[n] == "side_questions"]
         self.report = {
             "chosen": chosen,
-            "check": {"examples": len(checkset), "student": uniform("student"),
+            "check": {"examples": len(checkset), "student": student_score,
                       "reanchor_only": uniform("reanchor_only"),
                       "side_questions": uniform("side_questions") if any("side_questions" in o for o in options.values()) else None,
                       "selected": selected, "metric": "dataset_metric" if self.dataset_metric else "mean of metric"},
@@ -257,6 +283,24 @@ class SideQuestions(Teleprompter):
             "accepted_candidates": len(result.candidates) - 1, "val_scores": result.val_aggregate_scores,
             "decision_calls": run.prober.backend.calls,
         }
+        kept_keys = {q.key() for q in kept}
+        cb.emit("on_check_complete", {
+            "run": run,
+            "adapter": adapter,
+            "search_result": result,
+            "best_candidate": best,
+            "checkset": checkset,
+            "questions": questions,
+            "kept": kept,
+            "unused": [q for q in questions if q.key() not in kept_keys],
+            "options": options,
+            "chosen": chosen,
+            "combiners": combiners,
+            "configs": configs,
+            "student_score": student_score,
+            "selected_score": selected,
+            "prober": run.prober,
+        })
         program = self._build(run, student, kept, combiners, configs, chosen)
         program._compiled = True
         if log.dir is not None:
@@ -302,7 +346,7 @@ class SideQuestions(Teleprompter):
             return trainset, valset, valset
         return trainset, [valset[i] for i in order[n_check:]], [valset[i] for i in order[:n_check]]
 
-    def _search(self, run: _Run, trainset, searchset, log: RunLog):
+    def _search(self, run: _Run, trainset, searchset, log: RunLog, callbacks: _CallbackList):
         """GEPA over the shared list of side questions, starting from an empty list."""
         max_questions = self.max_questions or (10 if len(run.names) == 1 else 15)
         fields = [FieldFit(run.prober, run.originals[n], run.answer_scores(n), trainset, max_questions, self.C,
@@ -310,7 +354,7 @@ class SideQuestions(Teleprompter):
                            target_cuts=run.configs[n].get("cuts"), originals=list(run.originals.values()))
                   for n in run.names]
         adapter = SideQuestionsAdapter(fields, run.judge, self.questions_proposer, max_questions,
-                                       task_context=task_context_from_signature(run.signature))
+                                       task_context=task_context_from_signature(run.signature), callbacks=callbacks)
         kwargs = {"stop_callbacks": MaxCandidateProposalsStopper(self.max_proposals), "logger": GEPALogger(),
                   "track_best_outputs": False, **self.gepa_kwargs, "run_dir": log.dir,
                   "callbacks": [*self.gepa_kwargs.get("callbacks", []), GEPAEvents(log, COMPONENT)]}
@@ -346,7 +390,9 @@ class SideQuestions(Teleprompter):
         preds = run.predictions(checkset, {n: options[n][c].answers for n, c in choice.items()},
                                 {n: options[n][c].config for n, c in choice.items()})
         if self.dataset_metric is not None:
-            return float(self.dataset_metric(checkset, run.outputs(checkset, preds)))
+            outputs = run.outputs(checkset, preds)
+            with run._callbacks.phase("metric"):
+                return float(self.dataset_metric(checkset, outputs))
         return float(np.mean(run.scores(checkset, preds)))
 
     def _select(self, run: _Run, options, checkset):

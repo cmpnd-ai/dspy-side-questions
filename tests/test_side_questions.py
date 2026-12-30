@@ -641,8 +641,10 @@ def test_forward_and_metric_run_once_per_prediction(fake):
     opt.compile(Counted(), trainset=train, valset=val)
     assert opt.report["chosen"] == {"team": "side_questions"}
     # Three forced answers per example, plus at most one distinct prediction per example and option.
+    from collections import Counter
+
     assert len(forwards) == len(judged) <= (3 + 3) * 320
-    assert len(set(zip(forwards, judged))) <= 320
+    assert Counter(forwards) == Counter(judged) and len(set(forwards)) <= 320
     assert "MainThread" not in capture_threads
 
 
@@ -731,3 +733,81 @@ def test_inverted_cuts_stay_inside_when_they_pile_up():
 
     cuts = _invert_cuts(Flat(), [0.5, 1.5, 2.5], 4)
     assert all(0 < c < 3 for c in cuts) and cuts == sorted(set(cuts)), cuts
+
+
+def test_callbacks_receive_lifecycle_and_phases(fake):
+    from contextlib import contextmanager
+
+    from dspy_side_questions import SideQuestionsObserver
+
+    class Wrapper(dspy.Module):
+        def __init__(self):
+            super().__init__()
+            self.decide = student()
+
+        def forward(self, text):
+            return self.decide(text=text.strip())
+
+    class RecordingObserver(SideQuestionsObserver):
+        def __init__(self):
+            self.splits = []
+            self.checks = []
+            self.phases = []
+
+        def on_split(self, event):
+            self.splits.append(event)
+
+        def on_check_complete(self, event):
+            self.checks.append(event)
+
+        @contextmanager
+        def phase(self, name):
+            self.phases.append(name)
+            yield
+
+    cb = RecordingObserver()
+    proposer = fixed_proposer(["is_urgent_flag", "is_billing", "is_tech", "is_sales", "is_anger_high"])
+    opt = SideQuestions(joint_metric, reflection_lm=dspy.LM("openai/gpt-6-luna"), questions_proposer=proposer,
+                        max_proposals=1, reflection_minibatch_size=40, observers=[cb])
+    assert opt.reflection_lm is not None
+    opt.compile(Wrapper(), trainset=make_examples(80, 1), valset=make_examples(40, 2))
+
+    assert len(cb.splits) == 1
+    assert len(cb.splits[0]["trainset"]) == 80
+    assert len(cb.splits[0]["searchset"]) == 20
+    assert len(cb.splits[0]["checkset"]) == 20
+
+    assert len(cb.checks) == 1
+    check = cb.checks[0]
+    assert check["student_score"] == opt.report["check"]["student"]
+    assert check["selected_score"] == opt.report["check"]["selected"]
+    assert check["chosen"] == opt.report["chosen"]
+    assert [q.name for q in check["kept"]] == [q["name"] for q in opt.report["questions"]]
+    assert {"metric", "reflection", "capture", "replay"} <= set(cb.phases)
+
+
+def test_dspy_decision_backend_emits_on_probe():
+    from dspy_side_questions.backend import DSPyDecisionBackend, Prober
+    from dspy_side_questions.decisions import original_question
+
+    class UrgentOnly(dspy.Signature):
+        """Check urgency."""
+
+        text: str = dspy.InputField()
+        urgent: Noul = dspy.OutputField(desc="Is the ticket urgent?")
+
+    probes = []
+    lm = DummyLM([{"urgent": {"noul": 0.8}, "flag": {"noul": 0.9}}])
+    pred = dspy.Predict(UrgentOnly)
+    orig = original_question(pred, "urgent")
+    q = side_question("flag", "Is it flagged?")
+    backend = DSPyDecisionBackend(pred.signature, lm, on_probe=probes.append)
+    prober = Prober(backend, ["text"], workers=1)
+    ex = dspy.Example(text="hello").with_inputs("text")
+
+    prober.answers([ex], [orig, q])
+    assert len(probes) == 1
+    p = probes[0]
+    assert p["example_id"] == prober.example_id_of(ex)
+    assert p["question_key"] == Prober.request_key([orig, q])
+    assert isinstance(p["prediction"], dspy.Prediction)
