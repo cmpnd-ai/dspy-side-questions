@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2
+
+### Added
+
+- `SideQuestionsObserver` and `SideQuestions(..., observers=...)` for observing compile splits, decision-model probes, check-pass selection and internal phases (`"metric"`, `"reflection"`, `"capture"`, `"replay"`).
+- `SideQuestions.reflection_lm` keeps the passed reflection LM on the optimizer instance.
+- `Prober.request_key` and `Prober.example_id_of` expose the keys `Prober` uses to cache answers.
+
 ## 0.2.1
 
 ### Fixed
