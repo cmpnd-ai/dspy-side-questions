@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import copy
+from functools import wraps
 import random
 import warnings
-from typing import Any, NamedTuple
+from typing import Any, Callable, NamedTuple
 
 import dspy
 import gepa
@@ -21,9 +22,11 @@ from dspy_side_questions.combiner import Combiner
 from dspy_side_questions.decisions import (decide, decision_config, decision_fields, forced_decision,
                                            original_question, uncorrected)
 from dspy_side_questions.fitting import FieldFit
+from dspy_side_questions.groups import group_folds, grouped_split
 from dspy_side_questions.program import (InputCapture, ProgramRunner, SideQuestionsPredict, find_predict,
                                          replace_predict)
 from dspy_side_questions.reflection import QuestionsProposer, llm_proposer, task_context_from_signature
+from dspy_side_questions.selection import Selection, nested_decisions, reward
 from dspy_side_questions.run_log import GEPAEvents, GEPALogger, RunLog
 
 
@@ -77,6 +80,7 @@ class _Run:
         self.prober = Prober(backend, inputs)
         self.runner = ProgramRunner(student, self.path)
         self.metric, self.map = metric, map_fn
+        self.groups = None
         self._answer_scores = {n: {} for n in self.names}
         self._outputs: dict[tuple, tuple] = {}
         self._results: dict[tuple, tuple] = {}
@@ -160,6 +164,21 @@ class _Run:
         return targets
 
 
+def _legacy_fold_keyword(init):
+    """Catch duplicate names before Python supplies the default fold count."""
+
+    @wraps(init)
+    def wrapped(*args, **kwargs):
+        if "n_folds" in kwargs:
+            if "cross_validation_folds" in kwargs:
+                raise TypeError("Specify only one of cross_validation_folds and n_folds.")
+            warnings.warn("n_folds is deprecated. Pass cross_validation_folds.", DeprecationWarning, stacklevel=2)
+            kwargs["cross_validation_folds"] = kwargs.pop("n_folds")
+        return init(*args, **kwargs)
+
+    return wrapped
+
+
 class SideQuestions(Teleprompter):
     """Optimizer: do additional yes/no questions improve a decision program on the user's metric?
 
@@ -189,9 +208,19 @@ class SideQuestions(Teleprompter):
         reflection_minibatch_size: Training examples per GEPA minibatch, capped at the trainset size.
         check_fraction: Share of the valset held out from the search for the final comparison.
             Zero compares on the same valset GEPA used to select, which favors the side questions.
-        C, class_weight, n_folds: Combiner penalty, class weighting, and cross-fitting folds. C=None
-            chooses the penalty for each field and candidate by cross-validation on the trainset.
+        C: Inverse regularization strength. None selects it by cross-validation for each field and candidate.
+        class_weight: Class weighting for Noul and Choice outputs.
+        cross_validation_folds: Number of training folds. Each fold is scored using weights fitted
+            on the other folds. Defaults to 5. Blended selection requires at least 3.
         num_threads: Concurrent metric calls.
+        group_by: Example field name or callable returning a group ID. Keep groups together
+            across partitions and use shared, group-disjoint fit folds for every output.
+        selection: "check" uses check reward. "blended" gives equal weight to check and
+            nested cross-fitted training reward after the question list is frozen.
+        verify_assembled: Score the pruned request on check examples after selection.
+            May need one more decision call per check example. Does not change the choice.
+        diagnostics: Report per-field margins, alternatives and per-example check changes.
+        report_stability: Repeat selection omitting one check group (or row) at a time.
         log_dir: A folder for the run's progress, checkpoints and result (see run_log). Calling compile
             again with the same log_dir and the same student, data and settings resumes the run from
             GEPA's last checkpoint, written at the start of each round with the decision model's answers.
@@ -201,15 +230,18 @@ class SideQuestions(Teleprompter):
 
     OPTIONS = ("student", "reanchor_only", "side_questions")
 
+    @_legacy_fold_keyword
     def __init__(self, metric, reflection_lm=None, *, questions_proposer: QuestionsProposer | None = None,
                  dataset_metric=None, max_questions: int | None = None, max_proposals: int = 3,
                  reflection_minibatch_size: int = 60, check_fraction: float = 0.5, C: float | None = None,
-                 class_weight=None, n_folds: int = 5, num_threads: int = 8, seed: int = 0,
-                 log_dir: str | None = None, observers=(), **gepa_kwargs):
+                 class_weight=None, cross_validation_folds: int = 5, num_threads: int = 8, seed: int = 0,
+                 log_dir: str | None = None, observers=(), group_by: str | Callable | None = None,
+                 selection: str = "check", verify_assembled: bool = False,
+                 diagnostics: bool = False, report_stability: bool = False, **gepa_kwargs):
         super().__init__()
         if "instruction_proposer" in gepa_kwargs:  # the argument's name in 0.1
             warnings.warn("instruction_proposer is deprecated. Pass questions_proposer.", DeprecationWarning,
-                          stacklevel=2)
+                          stacklevel=3)
             questions_proposer = questions_proposer or gepa_kwargs.pop("instruction_proposer")
         if questions_proposer is None and reflection_lm is None:
             raise ValueError("Pass a reflection_lm or an questions_proposer.")
@@ -220,8 +252,16 @@ class SideQuestions(Teleprompter):
         self.questions_proposer = questions_proposer or llm_proposer(reflection_lm)
         self.max_questions, self.max_proposals = max_questions, max_proposals
         self.minibatch, self.check_fraction = reflection_minibatch_size, check_fraction
-        self.C, self.class_weight, self.n_folds, self.seed = C, class_weight, n_folds, seed
+        self.C, self.class_weight, self.seed = C, class_weight, seed
+        self.cross_validation_folds = cross_validation_folds
         self.num_threads, self.log_dir = num_threads, log_dir
+        if selection not in ("check", "blended"):
+            raise ValueError("selection must be 'check' or 'blended'.")
+        self.selection = selection
+        self.verify_assembled = verify_assembled
+        self.diagnostics = diagnostics
+        self.report_stability = report_stability
+        self.group_by = group_by
         self.observers = list(observers)
         self.gepa_kwargs = gepa_kwargs
         self.report: dict[str, Any] = {}
@@ -235,7 +275,7 @@ class SideQuestions(Teleprompter):
         valset: examples for the search and the final comparison. Without one, a third of the trainset
             is held out as the valset.
         checkset: examples for the final comparison. When given, the whole valset goes to the search
-            and check_fraction is ignored. Pass it when examples come in groups that must not straddle the split.
+            and check_fraction is ignored. With group_by, the sets must have disjoint groups.
         teacher: not supported. SideQuestions takes no teacher program.
         """
         if teacher is not None:
@@ -243,7 +283,15 @@ class SideQuestions(Teleprompter):
                              "pass questions_proposer= to SideQuestions().")
         cb = _CallbackList(self.observers)
         run = _Run(student, self.metric, self._map, callbacks=cb)
-        trainset, searchset, checkset = self._split(trainset, valset, checkset)
+        if self.group_by is None:
+            trainset, searchset, checkset = self._split(trainset, valset, checkset)
+        else:
+            (trainset, searchset, checkset), run.groups = grouped_split(
+                trainset, valset, checkset, self.group_by, self.check_fraction, self.cross_validation_folds, self.seed,
+                blended=self.selection == "blended")
+        fit_units = len(set(run.groups[0])) if run.groups is not None else len(trainset)
+        if self.selection == "blended" and min(self.cross_validation_folds, fit_units) < 3:
+            raise ValueError("Blended selection requires at least three training groups and three folds.")
         log = RunLog(self.log_dir)
         log.check_run(self._run_record(run, trainset, searchset, checkset))
         resuming = log.resuming
@@ -258,16 +306,19 @@ class SideQuestions(Teleprompter):
                   search=len(searchset), check=len(checkset))
         cb.emit("on_split", {"trainset": trainset, "searchset": searchset, "checkset": checkset, "run": run})
         adapter, result = self._search(run, trainset, searchset, log, cb)
+        search_calls = run.prober.backend.calls
         best = result.best_candidate
         questions, options = self._options(run, adapter, best, checkset)
-        chosen, selected = self._select(run, options, checkset)
+        nested = nested_decisions(run, adapter, best, options) if self.selection == "blended" else None
+        selector = Selection(run, options, checkset, self.dataset_metric, trainset, nested)
+        chosen, evidence = selector.select()
+        selected = evidence["check"]
         log.event("selected", "Chose " + ", ".join(f"{n}: {c}" for n, c in chosen.items())
                   + f"; check score {selected:.3f}.", chosen=chosen, score=selected)
         kept, combiners, configs = self._keep(run, questions, options, chosen)
 
         def uniform(option):
-            return self._check_score(run, options, checkset, {n: option if option in options[n] else "student"
-                                                              for n in run.names})
+            return selector.check({n: option if option in options[n] else "student" for n in run.names})
 
         student_score = uniform("student")
         side_fields = [n for n in run.names if chosen[n] == "side_questions"]
@@ -283,6 +334,10 @@ class SideQuestions(Teleprompter):
             "accepted_candidates": len(result.candidates) - 1, "val_scores": result.val_aggregate_scores,
             "decision_calls": run.prober.backend.calls,
         }
+        if nested is not None:
+            self.report["selection"] = dict(method=self.selection, **evidence)
+        if run.groups is not None:
+            self.report["groups"] = dict(zip(("fit", "search", "check"), [len(set(g)) for g in run.groups]))
         kept_keys = {q.key() for q in kept}
         cb.emit("on_check_complete", {
             "run": run,
@@ -302,6 +357,30 @@ class SideQuestions(Teleprompter):
             "prober": run.prober,
         })
         program = self._build(run, student, kept, combiners, configs, chosen)
+        before = run.prober.backend.calls
+        assembled_preds = None
+        if self.verify_assembled:
+            if kept:
+                assembled_preds = self._assembled_predictions(run, program, checkset, kept)
+                assembled = reward(run, self.dataset_metric, checkset, assembled_preds)
+            else:
+                assembled_preds = selector.predictions(chosen)
+                assembled = selected
+            self.report["decision_calls"] = run.prober.backend.calls
+            self.report["assembled"] = dict(score=assembled, delta_from_selected=assembled - selected,
+                                            decision_calls=run.prober.backend.calls - before)
+            log.event("assembled", f"Assembled check score {assembled:.3f}.", **self.report["assembled"])
+        if self.diagnostics:
+            details = selector.diagnostics(chosen, self.OPTIONS, len(questions), len(kept), assembled_preds)
+            details["decision_calls"] = dict(search=search_calls, selection=before - search_calls,
+                                             verification=run.prober.backend.calls - before)
+            self.report["diagnostics"] = details
+            log.event("diagnostics", f"Kept {len(kept)} of {len(questions)} questions.", **details)
+        if self.report_stability:
+            stability = selector.stability(chosen)
+            self.report["stability"] = stability
+            log.event("stability", f"Selection changed in {stability['changed']} of {stability['evaluated']} "
+                      "valid omissions.", **stability)
         program._compiled = True
         if log.dir is not None:
             log.write_json("report.json", self.report)
@@ -316,6 +395,11 @@ class SideQuestions(Teleprompter):
             return [example_id(ex.toDict()) for ex in examples]
 
         return {
+            **({"report_stability": True} if self.report_stability else {}),
+            **({"diagnostics": True} if self.diagnostics else {}),
+            **({"verify_assembled": True} if self.verify_assembled else {}),
+            **({"selection": self.selection} if self.selection != "check" else {}),
+            **({"groups": run.groups} if run.groups is not None else {}),
             "decision_lm": getattr(run.lm, "model", type(run.lm).__name__),
             "signature": {"instructions": run.signature.instructions, "inputs": list(run.signature.input_fields),
                           "questions": [q.key() for q in run.originals.values()]},
@@ -325,7 +409,8 @@ class SideQuestions(Teleprompter):
                          "check": example_id({"ids": ids(checkset)})},
             "settings": {"max_questions": self.max_questions, "reflection_minibatch_size": self.minibatch,
                          "check_fraction": self.check_fraction, "C": self.C, "class_weight": self.class_weight,
-                         "n_folds": self.n_folds, "seed": self.seed},
+                         # Preserve the checkpoint format used before the public argument was renamed.
+                         "n_folds": self.cross_validation_folds, "seed": self.seed},
         }
 
     def _split(self, trainset, valset, checkset):
@@ -349,9 +434,12 @@ class SideQuestions(Teleprompter):
     def _search(self, run: _Run, trainset, searchset, log: RunLog, callbacks: _CallbackList):
         """GEPA over the shared list of side questions, starting from an empty list."""
         max_questions = self.max_questions or (10 if len(run.names) == 1 else 15)
+        folds = None
+        if run.groups is not None:
+            folds = group_folds(run.groups[0], self.cross_validation_folds, self.seed)
         fields = [FieldFit(run.prober, run.originals[n], run.answer_scores(n), trainset, max_questions, self.C,
-                           seed=self.seed, class_weight=self.class_weight, n_folds=self.n_folds,
-                           target_cuts=run.configs[n].get("cuts"), originals=list(run.originals.values()))
+                           seed=self.seed, class_weight=self.class_weight, n_folds=self.cross_validation_folds,
+                           target_cuts=run.configs[n].get("cuts"), originals=list(run.originals.values()), folds=folds)
                   for n in run.names]
         adapter = SideQuestionsAdapter(fields, run.judge, self.questions_proposer, max_questions,
                                        task_context=task_context_from_signature(run.signature), callbacks=callbacks)
@@ -386,30 +474,15 @@ class SideQuestions(Teleprompter):
                 options[n]["side_questions"] = _Option(comb, run.configs[n], comb.predict(asked[n], side))
         return questions, options
 
-    def _check_score(self, run: _Run, options, checkset, choice: dict) -> float:
-        preds = run.predictions(checkset, {n: options[n][c].answers for n, c in choice.items()},
-                                {n: options[n][c].config for n, c in choice.items()})
-        if self.dataset_metric is not None:
-            outputs = run.outputs(checkset, preds)
-            with run._callbacks.phase("metric"):
-                return float(self.dataset_metric(checkset, outputs))
-        return float(np.mean(run.scores(checkset, preds)))
-
-    def _select(self, run: _Run, options, checkset):
-        """One field at a time, starting from the student; a switch must raise the check score."""
-        chosen = {n: "student" for n in run.names}
-        score = self._check_score(run, options, checkset, chosen)
-        for _ in range(2):
-            changed = False
-            for n in run.names:
-                for option in self.OPTIONS:
-                    if option in options[n] and option != chosen[n]:
-                        s = self._check_score(run, options, checkset, {**chosen, n: option})
-                        if s > score + 1e-12:
-                            chosen, score, changed = {**chosen, n: option}, s, True
-            if not changed:
-                break
-        return chosen, score
+    @staticmethod
+    def _assembled_predictions(run, program, checkset, kept):
+        """Use the same joint request and combiner as inference, including non-side fields."""
+        predict = program if run.path == "self" else dict(program.named_predictors())[run.path]
+        originals = list(run.originals.values())
+        answers = run.prober.answers(checkset, originals + kept)
+        side = np.column_stack([a[:, 0] for a in answers[len(originals):]])
+        return [predict._combine_vectors({n: a[i] for n, a in zip(run.names, answers)}, side[i:i + 1])
+                for i in range(len(checkset))]
 
     @staticmethod
     def _keep(run: _Run, questions, options, chosen):
@@ -429,7 +502,7 @@ class SideQuestions(Teleprompter):
         Predict. The Predict becomes a SideQuestionsPredict only when a field uses side questions."""
         if not any(c == "side_questions" for c in chosen.values()):
             program = student.deepcopy()
-            _, predict = find_predict(program)
+            predict = program if run.path == "self" else dict(program.named_predictors())[run.path]
             for n in run.names:
                 if chosen[n] == "reanchor_only":
                     predict.fields[n] = {**(predict.fields.get(n) or {}), **configs[n]}
