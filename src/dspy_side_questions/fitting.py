@@ -43,7 +43,7 @@ class FieldFit:
     def __init__(self, prober: Prober, original: Question, targets: Callable, fitset, max_questions: int = 10,
                  C: float | None = 1.0, seed: int = 0, class_weight=None, n_folds: int = 5,
                  score_fn: Callable | None = None, target_cuts: list[float] | None = None,
-                 originals: list[Question] | None = None):
+                 originals: list[Question] | None = None, folds: np.ndarray | None = None):
         self.prober, self.original, self.targets = prober, original, targets
         self.fitset, self.max_questions, self.C = fitset, max_questions, C
         self.class_weight = class_weight
@@ -56,7 +56,7 @@ class FieldFit:
         self._cross_fits: dict[tuple[str, float], np.ndarray] = {}
         self._penalties: dict[str, float] = {}
         self._reanchor: dict | None | bool = False
-        self.folds = self._assign_folds(n_folds, seed)
+        self.folds = self._assign_folds(n_folds, seed) if folds is None else folds
 
     def _assign_folds(self, n_folds: int, seed: int) -> np.ndarray | None:
         """Stratified fold index per fit-set example; None disables cross-fitting."""

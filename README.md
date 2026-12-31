@@ -34,7 +34,7 @@ System one models differ from LLMs, in three important ways:
 3. The decision model answers the suggested questions on the training examples. `SideQuestions` measures how much each answer helps, gives it a weight, and drops questions that add nothing.
 4. A small regression model combines the original answer with the accepted side answers to produce the final answer.
 
-GEPA runs this loop several times, evolving new lists of side questions from the best lists so far. At the end, a held-out check set decides for each output whether to use the side questions, a reanchored answer or the student's original answer.
+GEPA runs this loop several times, evolving new lists of side questions from the best lists so far. By default, a held-out check set decides for each output whether to use the side questions, a reanchored answer or the student's original answer.
 
 <img src="https://raw.githubusercontent.com/cmpnd-ai/dspy-side-questions/main/assets/side-questions.gif" width="100%" alt="Animation of one SideQuestions compile call in five steps. The student program asks Jev one question and misses two of three training reviews. A reflection LM reads the misses and writes yes/no side questions into the program. The program gains a regression, which fits a weight to each question from Jev's answers on the training reviews and gives an unhelpful question zero weight. The loop repeats and the third review turns right. On held-out hotel reviews, test accuracy rises from 0.573 for the student and 0.656 for the reanchored student to 0.795 with side questions.">
 
@@ -160,7 +160,7 @@ program = optimizer.compile(student, trainset=train, valset=val)
 2. `reanchor_only`: the student's answer [reanchored](https://www.cmpnd.ai/blog/building-jev-programs-with-dspy.html), with no side questions.
 3. `side_questions`: the student's answer combined with the winning side questions.
 
-Each output keeps the option with the highest score. On ties, it keeps the simpler option.
+Starting with the student, `compile` changes one output at a time and keeps a change only if it improves the program’s score.
 
 `compile` returns a copy of the student. If side questions are found that improve performance, the copy's `Predict` becomes a `SideQuestionsPredict` that asks those side questions in the same call as the original questions. An output that keeps `reanchor_only` gets its new threshold, weights or cuts in `Predict.fields`. If no output keeps side questions, the copy's `Predict` stays a plain `Predict`. If every output keeps `student`, the copy is unchanged.
 
@@ -184,7 +184,7 @@ Each output keeps the option with the highest score. On ties, it keeps the simpl
 | Key | Meaning |
 | --- | --- |
 | `chosen` | The option each output uses in the returned program. |
-| `check` | Scores on the held-out check set. `student`, `reanchor_only` and `side_questions` give every output the same option, and `side_questions` falls back to the student's answer for outputs without side-question weights. `selected` scores the mix in `chosen`, which is the returned program. Compare `selected` with `student` to see the improvement. On a small check set (`examples`), a few points can be noise. |
+| `check` | Check scores for each option. `selected` scores the chosen mix before unused questions are removed. With `verify_assembled=True`, `report["assembled"]["score"]` scores the final request. |
 | `questions` | The side questions the returned program asks. Questions no output uses are dropped. |
 | `weights` | For each output that chose side questions, its combiner's weight on each question, in the order of `questions`. A larger absolute weight moves the decision more. A weight of 0 means another output uses that question. |
 | `accepted_candidates` | How many question lists the search accepted. |
@@ -215,11 +215,16 @@ program.load(path)
 | `reflection_minibatch_size` | 60 | Training examples the reflection LM sees per proposal. |
 | `check_fraction` | 0.5 | Share of the valset held out for the final comparison. |
 | `valset` (on `compile`) | `None` | Examples for the search and the final comparison. Without one, `compile` holds out a third of the trainset. |
-| `checkset` (on `compile`) | `None` | An explicit check set. Pass one when examples come in groups that must not straddle the split. |
+| `checkset` (on `compile`) | `None` | An explicit check set. Overrides `check_fraction`. |
 | `C` | `None` | Combiner penalty. `None` picks it for each output and candidate by cross-validation on the trainset. |
 | `class_weight` | `None` | `"balanced"` reweights rare labels for Noul and Choice outputs. |
-| `n_folds` | 5 | Cross-fitting folds for scoring trainset examples. |
+| `cross_validation_folds` | 5 | Number of training folds. Each fold is scored using weights learned on the others. |
 | `num_threads` | 8 | Concurrent metric calls. |
+| `group_by` | `None` | Field name or function that identifies examples to keep together across splits and folds. |
+| `selection` | `"check"` | `"blended"` averages the check score and cross-validated training score. Requires at least three folds. |
+| `verify_assembled` | `False` | Score the final question list. May add one decision call per check example. |
+| `diagnostics` | `False` | Report why each option won or lost, changes in scores and request counts. |
+| `report_stability` | `False` | Report how often omitting one check group or example changes the choice. |
 | `log_dir` | `None` | A folder for the run's progress and checkpoints. `events.jsonl` gets a line per event, and `report.json` and `program.json` are written at the end. Call `compile` again with the same `log_dir` to resume from the last finished GEPA round, or with a larger `max_proposals` to continue a finished search. A file named `gepa.stop` in the folder ends the search after its current round. |
 
 Other keyword arguments go to `gepa.optimize`. For example, `callbacks=[...]` adds GEPA callbacks.

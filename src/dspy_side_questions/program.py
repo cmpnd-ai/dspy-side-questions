@@ -144,10 +144,15 @@ class SideQuestionsPredict(dspy.Predict):
     def _combine(self, answers) -> dspy.Prediction:
         """Each field's decision from the model's answers to the original and side questions."""
         side = np.array([getattr(answers, q.name).probability for q in self.questions], dtype=float).reshape(1, -1)
+        vectors = {n: np.array(answer_vector(q, getattr(answers, n))) for n, q in self.originals.items()}
+        return self._combine_vectors(vectors, side)
+
+    def _combine_vectors(self, vectors, side) -> dspy.Prediction:
+        """Shared by inference and verification of the pruned request."""
         out = {}
         for name, original in self.originals.items():
             comb = self.combiners[name]
-            raw = np.array(answer_vector(original, getattr(answers, name)))
+            raw = vectors[name]
             if comb is None:
                 corrected = uncorrected(original, raw)
             else:
