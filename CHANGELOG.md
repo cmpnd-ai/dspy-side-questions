@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Added optional grouped splits, blended selection, verification of the final question list, selection diagnostics and stability reporting. Defaults are unchanged.
 - `SideQuestions` now accepts `cross_validation_folds` (default 5). The old `n_folds` keyword still works with a deprecation warning. Existing checkpoints remain compatible.
